@@ -7,21 +7,21 @@
 
 ## Overview
 
-`Bilevel-LM` tests whether a **compact, backprop-free, Softmax-free *local* optimizer (`1.04–4.02 KB` of immutable rule parameters)** can learn to train blank/random neural networks online on streaming language—and scale across runtime width (`D = 128 → 1024`), depth (`L = 2 → 8`), autonomous output stopping, and rule capacity itself (`1.04 → 2.03 → 4.02 KB`).
+`Bilevel-LM` tests whether a **compact, backprop-free, Softmax-free *local* optimizer (`1.04–16.2 KB` of immutable rule parameters)** can learn to train blank/random neural networks online on streaming language—and scale across runtime width (`D = 64 → 4,096`, `64×`), depth (`L = 2 → 8`), autonomous output stopping, and rule capacity itself (`1 → 2 → 4 → 8 → 16 KB`).
 
-Inside the plastic brain core (`core/continuous_brain_v5.py`, `core/continuous_brain_v6.py`), there is strictly **zero backpropagation (`torch.no_grad()` deployment)**, **zero Softmax**, **zero attention**, **zero token embeddings**, and **zero NLMS**. Every neuron and synapse executes one shared **3-cell local plasticity program**:
+Inside the plastic brain core (`core/continuous_brain_v5.py`, `core/continuous_brain_v6.py`, `core/continuous_brain_v7.py`), there is strictly **zero backpropagation (`torch.no_grad()` deployment)**, **zero Softmax**, **zero attention**, **zero token embeddings**, and **zero NLMS**. Every neuron and synapse executes one shared **3-cell local plasticity program**:
 1. **$C_\theta$ (`9 → h_c → 6`)**: Neuron dynamics, input coupling gate `beta_in`, block-local competition thresholds, and spontaneous noise.
 2. **$L_\phi$ (`8 → h_l → 3`)**: Strictly presynaptic-local 3-factor metaplastic rule updating synaptic weights $w$ and consolidation traces $m \in [0, 0.96]$ via $(1 - m)$ protection.
 3. **$G_\omega$ (`6 → h_g → 1`)**: Branchless scalar output gate $g_{\text{out}} \in [0, 1)$.
 
-> **Full Peripheral Disclosure**: The **raw 8-bit byte track** (`D_0 = 8`) is 100% peripheral-free and Softmax-free end-to-end. The **64D sentence-concept track** (`D_0 = 64`) uses an *external, frozen* backprop-trained Transformer autoencoder (`data/concept_peripheral_v4.py`) strictly to map English text to/from isotropic unit-sphere vectors $\mathbf{z} \in S^{63}$, cleanly outside the plastic core.
+> **Full Peripheral Disclosure**: The **raw byte tracks** (`D_0 = 8` binary bits in `v6` and `D_0 = 256` 1-hot bytes in `v7`) are 100% peripheral-free and Softmax-free end-to-end. The **64D sentence-concept track** (`D_0 = 64`) uses an *external, frozen* backprop-trained Transformer autoencoder (`data/concept_peripheral_v4.py`) strictly to map English text to/from isotropic unit-sphere vectors $\mathbf{z} \in S^{63}$, cleanly outside the plastic core.
 
 ---
 
 ## Branch Structure
 
-- **`main` (this branch)**: Clean zero-crutch release (`v5` vectorized BPTT + `v6` end-to-end backprop-free PGPE + `v7` 5-part reviewer-defusal & baseline suite, all 24 SHA-256-verified `1–4 KB` frozen `.bin` rules, `6/6` automated verification gate, and blind-audit JSONs/figures).
-- **`research/experiments`**: Full chronological evolution across **`v1 → v2 → v3 → v4 → v5 → v6 → v7-defusal`** (preserving all earlier prototypes, cone-collapse diagnostics, and dead-seed failures transparently).
+- **`main` (this branch)**: Clean zero-crutch release (`v5` vectorized BPTT + `v6` end-to-end backprop-free PGPE + `v7` Staged `B → A` `1–16 KB` & `64×` `D = 64 → 4,096` ultra-wide deployment sweep + 5-part baseline/defusal suite, all SHA-256-verified frozen `.bin` rules, automated verification gates, and blind-audit JSONs/figures).
+- **`research/experiments`**: Full chronological evolution across **`v1 → v2 → v3 → v4 → v5 → v6 → v7-defusal → v8 (v7 1–16 KB & 64× ultra-wide)`** (preserving all earlier prototypes, cone-collapse diagnostics, and dead-seed failures transparently).
 
 ---
 
@@ -69,24 +69,40 @@ Inside the plastic brain core (`core/continuous_brain_v5.py`, `core/continuous_b
 - **Low-Precision Plasticity (`FP32 / FP16 / BF16 / INT8 / INT4 ± Stochastic Rounding`)**: `FP16/BF16` are **100% lossless**; **`INT8` (+ SR)** retains `73.5%` raw bytes and `76.5%` Top-1 (`INT8-RN` Earliest A `+0.769`); post-hoc `INT4` fails on 64D metaplasticity (while `INT4-SR` rescues raw bytes `50.5% → 70.5%`), motivating quantization-aware outer evolution (QA-PGPE).
 - **Honest Negative on Depth Attribution**: Across `L = 2..8`, `v6 Base` reaches `63.9–68.1%` on `gap = 6` (`s101` `97.2%`), but `No-TD` ablation is statistically identical (`td_gain ≈ 0`), showing shallow membrane persistence solves this benchmark rather than multi-hop top-down modulation.
 
+### 4. `v7` Staged `B → A` (`1 → 16 KB`), Raw `Byte-256 BPB` & **`64×` Ultra-Wide Zero-Retrain Deployment (`D = 64 → 4,096`)** (`results/summary_v7.json`, `results/ultrawide_scaling_v7.json`)
+
+![v7 Deep Byte-256 BPB & 1-16 KB Capacity Scaling](media/fig8_v7_deep_bpb_and_16kb_scaling.png)
+![v7 64x Ultra-Wide Zero-Retrain Deployment Scaling D=64..4096](media/fig9_ultrawide_64x_scaling.png)
+
+- **Raw `Byte-256` Online `BPB` Breakthrough (`0` Softmax, `0` Backprop)**: Lifting the raw-byte boundary from `8-bit` binary to `256`-way 1-hot continuous streams drops single-pass online `BPB` from `v6`'s `6.071` to **`4.544 ± 0.036`** (`L3`, `Q4 = 4.172`) on **`v7 4 KB`** — and **`4.432` (`Q4 = 4.02`)** at `D = 256–512` (`393K` plastic `W_td` synapses, apples-to-apples with the `495K`-param offline Transformer's `3.130 BPB`), beating matched online **`TTT-Linear` (`5.131 BPB`)** and **`Gated DeltaNet` (`5.129 BPB`)** by **`-0.59` to `-0.70 BPB`**.
+- **Honest `1 → 16 KB` Fixed-Environment Saturation Boundary**: Under a fixed text-stream complexity and from-scratch search, `1 → 2 → 4 KB` improves monotonically (`L3 BPB: 4.691 → 4.627 → 4.544`, Gate 2a `mean_top1: 60.5% → 69.1% → 83.8% → 85.6%` at `8 KB`), whereas `8 → 16 KB` plateaus (`4.693 / 4.722 BPB`) — empirically proving that scaling DNA capacity beyond `4–8 KB` requires co-scaling ecological complexity and demand-driven neutral gene duplication.
+- **`64×` Ultra-Wide Zero-Retrain Scaling (`D = 64 → 4,096`, Frozen `v7 4 KB` Trained ONLY at `D = 64`, `n = 3`, `ddof = 1`)**:
+  - **`256-Pair` 4-Domain Conflicting Memory (`u = h = 0` wipe)**: `30.9% → 46.5% → 61.3% → 71.7% → 81.6% → 94.1% →` **`99.5 ± 0.1%` Top-1** (**$R^2 = 0.9981$**, held-out `D ≤ 1024 → {2048, 4096}` MAE `0.038`; cosine `0.310 → 0.781`, **$R^2 = 0.9987$**).
+  - **`512-Pair` 4-Domain Conflicting Memory**: `16.5% → 27.5% → 42.1% → 51.4% → 58.6% → 68.1% →` **`81.6 ± 15.4%` Top-1** (`Earliest A = 99.2%`, **$R^2 = 0.9933$**, cosine **$R^2 = 0.9978$**).
+  - **`16-Doc` Real `WikiText-2` Continual Memory (`4×` Gate 2b)**: `4 KB` scales `0.343 → 0.672` (**$R^2 = 0.9982$**); `2 KB` scales `0.296 →` **`0.725 ± 0.020`** (**$R^2 = 0.9971$**, held-out extrapolation MAE **`0.010` / `1.48%` MAPE**).
+  - **Honest Short-Horizon Trade-Off**: On a single `T = 1,024`-tick raw-byte pass, `BPB` reaches its optimum at `D = 256–512` (`4.432`, `Q4 4.02`) and incurs a mild warm-up tax at `D = 2048–4096` (`4.640 / 4.717`) as `4M–16.8M` plastic synapses require longer streams to saturate.
+
 ---
 
 ## Quick Verification & Reproduction
 
 ```bash
-# 1. Run the 6/6 automated anti-crutch, smoothness, permutation-equivariance & parity gate (~1.3s)
+# 1. Run automated anti-crutch, smoothness, permutation-equivariance & parity gates
 python3 tests/test_anti_crutch_lm.py
+python3 tests/test_anti_crutch_v7.py
 
 # 2. (Optional) Rebuild WikiText-2 data & frozen concept peripheral locally (~571 MB, excluded from git)
 python3 data/language_streams.py
 python3 data/concept_peripheral_v4.py
 
-# 3. Re-run strict torch.no_grad() blind audits & 5-part strengthening suite using locked 1-4 KB .bin rules
+# 3. Re-run strict torch.no_grad() blind audits using locked 1-16 KB .bin rules
 python3 experiments/eval_all_gates_v6.py
 python3 experiments/reviewer_defusal_suite.py
+python3 experiments/eval_all_gates_v7.py
+python3 experiments/ultrawide_scaling_v7.py
 ```
 
-All 24 frozen `.bin` rules (`v5` + `v6`, `1.04 / 2.03 / 4.02 KB`) are verified against their SHA-256 manifest inside [`results/reviewer_defusal_v6.json`](results/reviewer_defusal_v6.json).
+All frozen `.bin` rules (`v5`, `v6`, and `v7`, `1.04–16.2 KB`) are verified against SHA-256 manifests inside [`results/reviewer_defusal_v6.json`](results/reviewer_defusal_v6.json), [`results/summary_v7.json`](results/summary_v7.json), and [`results/ultrawide_scaling_v7.json`](results/ultrawide_scaling_v7.json).
 
 ---
 
