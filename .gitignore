@@ -1,0 +1,11 @@
+# Large datasets, pretrained peripheral weights & runtime caches (regenerated locally)
+data/*.pt
+data/*.npz
+data/wiki_*.json
+.tmp/
+.cache/
+logs/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
