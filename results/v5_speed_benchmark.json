@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "v5_5step_total_sec": 11.204,
+  "v5_sec_per_step": 2.241,
+  "v4_ref_sec_per_step": 15.0,
+  "speedup_vs_v4_15s": 6.69,
+  "est_180step_seed_min": 6.7,
+  "peak_vram_mb": 0.0
+}
