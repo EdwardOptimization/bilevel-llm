@@ -1,0 +1,19 @@
+{
+  "device": "cuda",
+  "benchmarks": {
+    "pop=128": {
+      "pop_size": 128,
+      "sec_per_gen": 1.53,
+      "5gen_total_sec": 7.652,
+      "est_400gen_seed_min": 10.7,
+      "peak_vram_mb": 864.1
+    },
+    "pop=256": {
+      "pop_size": 256,
+      "sec_per_gen": 2.814,
+      "5gen_total_sec": 14.07,
+      "est_400gen_seed_min": 19.3,
+      "peak_vram_mb": 1713.7
+    }
+  }
+}
