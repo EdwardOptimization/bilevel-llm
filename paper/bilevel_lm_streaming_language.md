@@ -1,12 +1,12 @@
 # Scaling Backprop-Free Local Optimizers in Continuous Streaming Language
 
-**Companion Paper 1 (Streaming Language Wing) — `EdwardOptimization/bilevel-llm`**
+**Technical Report (Streaming Language Wing) — `EdwardOptimization/bilevel-llm`**
 
 > **Part of the 4-Repository Research Program:**
-> - **Flagship Synthesis Paper**: [`scaling-local-optimizers-up`](https://github.com/EdwardOptimization/scaling-local-optimizers-up)
-> - **Companion 1 (This Paper — Streaming Language)**: [`bilevel-llm`](https://github.com/EdwardOptimization/bilevel-llm)
-> - **Companion 2 (3D Self-Healing Bodies, Dexterous Hands & Tokenizer-Free Speech)**: [`basic-mind`](https://github.com/EdwardOptimization/basic-mind)
-> - **Companion 3 (`Pure-2-Cell` Digital Phylogeny & Zero-Retrain Embodied Scaling)**: [`streamdna`](https://github.com/EdwardOptimization/streamdna)
+> - **Flagship Paper**: [`scaling-local-optimizers-up`](https://github.com/EdwardOptimization/scaling-local-optimizers-up)
+> - **Embodied Phylogeny Paper**: [`streamdna`](https://github.com/EdwardOptimization/streamdna)
+> - **Language Technical Report (This Report)**: [`bilevel-llm`](https://github.com/EdwardOptimization/bilevel-llm)
+> - **3D Body & Speech Technical Report**: [`basic-mind`](https://github.com/EdwardOptimization/basic-mind)
 
 ---
 

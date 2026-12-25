@@ -1,14 +1,14 @@
 # Bilevel-LM: Zero-Softmax Continuous Local-Optimizer Language Brain
 
-📄 **Companion Paper 1**: [**PDF (`paper/bilevel_lm_streaming_language.pdf`)**](paper/bilevel_lm_streaming_language.pdf) · [**Markdown (`paper/bilevel_lm_streaming_language.md`)**](paper/bilevel_lm_streaming_language.md) · [**LaTeX (`paper/bilevel_lm_streaming_language.tex`)**](paper/bilevel_lm_streaming_language.tex) · **Full `v1 → v7` Experimental History**: branch [`research/experiments`](../../tree/research/experiments)
+📄 **Technical Report**: [**PDF (`paper/bilevel_lm_streaming_language.pdf`)**](paper/bilevel_lm_streaming_language.pdf) · [**Markdown (`paper/bilevel_lm_streaming_language.md`)**](paper/bilevel_lm_streaming_language.md) · [**LaTeX (`paper/bilevel_lm_streaming_language.tex`)**](paper/bilevel_lm_streaming_language.tex) · **Full `v1 → v7` Experimental History**: branch [`research/experiments`](../../tree/research/experiments)
 
 ### 4-Repository Research Program
 | Role | Repository | Core Focus |
 |---|---|---|
-| **Flagship Synthesis** | [**`scaling-local-optimizers-up`**](https://github.com/EdwardOptimization/scaling-local-optimizers-up) | *Scaling Local Optimizers Up: From Zero-Retrain Deployment Power Laws to Minimal Digital Phylogeny* |
-| **Companion Paper 1 (This Repo)** | [**`bilevel-llm`**](https://github.com/EdwardOptimization/bilevel-llm) | Streaming language (`1–16 KB`), `64×` (`D = 64 → 4,096`) width power laws ($R^2 = 0.9981$), peripheral-free `Byte-256` (`4.432 BPB`) |
-| **Companion Paper 2** | [**`basic-mind`**](https://github.com/EdwardOptimization/basic-mind) | `252–552 B` 3D MuJoCo self-healing bodies (`30 s` amputation $p = 5.02\times 10^{-5}$), `24-DoF` dexterous hands, `16 kHz` inner speech |
-| **Companion Paper 3** | [**`streamdna`**](https://github.com/EdwardOptimization/streamdna) | `Pure-2-Cell` (`1–8 KB`) 6-stage physical digital phylogeny (`v9.1`), neutral gene duplication, zero-shot 3D & AV cross-universe exams |
+| **Flagship Paper** | [**`scaling-local-optimizers-up`**](https://github.com/EdwardOptimization/scaling-local-optimizers-up) | *Scaling Local Optimizers Up: From Zero-Retrain Deployment Power Laws to Minimal Digital Phylogeny* |
+| **Embodied Phylogeny Paper** | [**`streamdna`**](https://github.com/EdwardOptimization/streamdna) | *StreamDNA*: `Pure-2-Cell` (`1–8 KB`) 6-stage physical digital phylogeny (`v9.1`), neutral gene duplication, zero-shot 3D & AV exams |
+| **Language Technical Report (This Repo)** | [**`bilevel-llm`**](https://github.com/EdwardOptimization/bilevel-llm) | Streaming language (`1–16 KB`), `64×` (`D = 64 → 4,096`) width power laws ($R^2 = 0.9981$), peripheral-free `Byte-256` (`4.432 BPB`) |
+| **3D Body & Speech Technical Report** | [**`basic-mind`**](https://github.com/EdwardOptimization/basic-mind) | `252–552 B` 3D MuJoCo self-healing bodies (`30 s` amputation $p = 5.02\times 10^{-5}$), `24-DoF` dexterous hands, `16 kHz` inner speech |
 
 ---
 
