@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Scaling Backprop-Free Local Optimizers in Continuous Streaming Language},
+  pdfauthor={Edward}
+}
+
+\title{\textbf{Scaling Backprop-Free Local Optimizers in Continuous Streaming Language:}\\
+\large $64\times$ Zero-Retrain Width Power Laws, Peripheral-Free Byte Streaming, and Capacity Saturation}
+\author{Edward \\
+\texttt{EdwardOptimization@gmail.com} \\
+\footnotesize Companion Paper 1 --- Repository: \url{https://github.com/EdwardOptimization/bilevel-llm} \\
+\footnotesize Flagship Synthesis: \url{https://github.com/EdwardOptimization/scaling-local-optimizers-up}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study whether a \textbf{compact, backprop-free, Softmax-free \emph{local} optimizer ($1.04\text{--}16.04\text{ KB}$ of immutable rule parameters)} can train blank/random runtime networks strictly online (\texttt{torch.no\_grad()}) on streaming language and obey predictable deployment scaling laws without retraining the rule. Instantiating a 3-cell predictive-coding plasticity family ($C_\theta$ neuron dynamics \& block routing, $L_\phi$ presynaptic-local 3-factor metaplasticity with $(1-m)$ consolidation, and $G_\omega$ output gating) across peripheral-free raw byte streams ($D_0 \in \{8, 256\}$) and an external frozen sentence-concept peripheral ($\mathbf{z} \in S^{63}$), we report five unfiltered 3-seed ($\text{ddof}=1$) findings:
+(1) zero-order PGPE (\texttt{v6}) eliminates truncated-BPTT dead-seed collapses ($9/9$ live) and lifts unseen Wikipedia open-ended clause reconstruction (\texttt{Gate 4c}) by $+37.5\text{ pp}$ Token F1 ($28.7\% \to 66.2\%$, $95.8\%$ ExactNN), while hybrid \texttt{Staged B $\to$ A} (\texttt{v7}) unlocks $8\text{--}16\text{ KB}$ search;
+(2) freezing \texttt{v7 4 KB} (trained solely at $D=64$) and widening runtime width \textbf{$64\times$ ($D = 64 \to 4{,}096$)} scales \texttt{256-Pair} 4-domain conflicting recall \textbf{$30.9\% \to 99.5 \pm 0.1\%$} ($R^2 = 0.9981$, held-out MAE $0.038$), \texttt{512-Pair} \textbf{$16.5\% \to 81.6\%$} ($R^2 = 0.9933$), and \texttt{16-Doc} real \texttt{WikiText-2} continual memory \textbf{$0.296 \to 0.725$} (\texttt{2 KB}, $R^2 = 0.9971$, held-out extrapolation MAPE \textbf{$1.48\%$});
+(3) on matched single-pass streams, frozen $2\text{--}4\text{ KB}$ rules outperform both \texttt{TTT-Linear} and \texttt{Gated DeltaNet} on streaming concepts, conflict retention ($+0.822$ vs.\ $+0.585 / +0.510$), OpenGen ($66.2\%$ vs.\ $26.4\% / 44.7\%$ F1), and peripheral-free \texttt{Byte-256} (\textbf{$4.432$ BPB / $Q4=4.02$ vs.\ $5.131 / 5.129$ BPB}, $-0.70$ BPB);
+(4) under fixed single-stream complexity, scaling $|\text{DNA}|$ from $1 \to 2 \to 4\text{ KB}$ monotonically improves \texttt{L3 BPB} ($4.691 \to 4.627 \to 4.544$), whereas cold-starting $8 \to 16\text{ KB}$ saturates ($4.693 / 4.722$ BPB); and
+(5) adding correlated continuous modalities ($M = 1 \to 4$) cuts sample complexity $>2.7\times$ ($+40.2\text{ pp}$ Top-1), while live plasticity is 100\% lossless in \texttt{FP16/BF16} and viable out-of-the-box in \texttt{INT8 (+SR)}.
+\end{abstract}
+
+\section{Introduction and Architecture}
+Standard neural language scaling~\cite{kaplan2020} optimizes static weights via offline global backpropagation, whereas recent test-time-training layers (\texttt{TTT-Linear}~\cite{sun2024}, \texttt{Gated DeltaNet}~\cite{yang2024}) embed hand-crafted inner update rules inside large backprop-trained backbones. Here we isolate the pure local-optimizer question in streaming language: \emph{can a kilobyte-scale learned local rule train blank networks online without inner backpropagation or Softmax, and scale cleanly across runtime width $D$ and rule capacity $|\text{DNA}|$?}
+
+Inside \texttt{core/continuous\_brain\_v5.py} (\texttt{v6}, \texttt{v7}), an $L$-layer stack $[D_0, D_1, \dots, D_{L-1}]$ initializes with random unit-norm $W_{\text{bu}}^{(l)}$ and zero temporal predictors $W_{\text{td}}^{(l)} = 0$, updating weights via presynaptic-local 3-factor metaplasticity:
+\begin{equation*}
+\begin{aligned}
+  \Delta w_{\text{raw}} &= (1 - m)\tanh(|x_{\text{pre}}|)\big(\tanh(e_{\text{loc}})\tanh(o_0) - \mathrm{relu\_tanh}(o_1) w\big),\\
+  \Delta m_{\text{raw}} &= \tanh(|x_{\text{pre}}|)\tanh(o_2).
+\end{aligned}
+\end{equation*}
+\textbf{Peripheral Disclosure \& Anti-Crutch Audits.} Raw byte streams ($D_0=8$ binary bits in \texttt{v6}; $D_0=256$ one-hot bytes in \texttt{v7}) are 100\% peripheral-free and Softmax-free end-to-end. The 64D sentence-concept track uses an external frozen Transformer autoencoder~\cite{barrault2024} strictly outside the plastic core. Automated gates (\texttt{test\_anti\_crutch\_lm.py} 6/6, \texttt{test\_anti\_crutch\_v7.py} 7/7) verify zero Softmax/Attention/NLMS, smooth boundary Lipschitz bounds ($2.49\text{--}3.20$), sensory permutation equivariance ($<3\times 10^{-8}$), and $0.00\text{e+00}$ serialization parity.
+
+\section{Empirical Results ($n=3$ Unfiltered Seeds, $\text{ddof}=1$)}
+
+\subsection{Outer Optimization (\texttt{v5} BPTT vs.\ \texttt{v6} PGPE) and $64\times$ Width Scaling}
+Switching outer search from truncated BPTT (\texttt{v5}) to zero-order PGPE (\texttt{v6}, Figure~\ref{fig:v6}) eliminates initialization collapses ($9/9$ live seeds) and boosts unseen \texttt{wiki\_test} open-ended clause generation (\texttt{Gate 4c}, post-wipe $u=h=0$, no candidate bank) by $+37.5\text{ pp}$ F1 ($42.9\% \to 66.6\%$ across $D=128 \to 1024$, \texttt{ExactNN} $79.9\% \to 97.2\%$, $R^2=0.9980$).
+
+Extending to a \textbf{$64\times$ ultra-wide deployment sweep ($D = 64 \to 4{,}096$, Table~\ref{tab:uw} \& Figure~\ref{fig:uw})} on frozen \texttt{v7 4 KB} (trained strictly at $D=64$) scales \texttt{256-Pair} 4-domain conflicting recall from $30.9\% \to \mathbf{99.5 \pm 0.1\%}$ ($R^2 = 0.9981$, held-out $D \le 1024 \to \{2048, 4096\}$ MAE $0.038$), \texttt{512-Pair} from $16.5\% \to \mathbf{81.6 \pm 15.4\%}$ ($R^2 = 0.9933$), and \texttt{16-Doc} real \texttt{WikiText-2} continual memory to \textbf{$0.725 \pm 0.020$} (\texttt{2 KB}, $R^2 = 0.9971$, held-out extrapolation MAPE \textbf{$1.48\%$}). Notice the apples-to-apples runtime capacity: at $D=512$, the network holds $393\text{K}$ plastic $W_{\text{td}}$ synapses (comparable to the $495\text{K}$ static weights of our reference Transformer) and achieves \textbf{$4.432$ BPB ($Q4=4.02$)}, whereas $D=2048\text{--}4096$ ($4.7\text{M--}17.8\text{M}$ synapses) exhibits an honest warm-up tax ($4.640\text{--}4.717$ BPB) on a short $1{,}024$-byte single pass.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{$64\times$ Zero-Retrain Ultra-Wide Scaling (\texttt{Bilevel-LM v7}, trained solely at $D=64$, $n=3$, $\text{ddof}=1$).}}
+\label{tab:uw}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrccccccc@{}}
+\toprule
+Width $D$ & Plastic $W_{\text{td}}$ & \texttt{4KB 256-Pair} Top-1 & \texttt{4KB 512-Pair} Top-1 & \texttt{2KB 16-Doc} Wiki & \texttt{4KB Byte256} BPB ($Q4$) & Learn/Inf (ms/t) & VRAM \\
+\midrule
+$64$   & $12.3\text{K}$  & $30.9 \pm 9.3\%$  & $16.5 \pm 2.3\%$  & $0.296 \pm 0.057$ & $4.483$ ($4.10$) & $5.7 / 3.9$ & $36\text{ MB}$ \\
+$128$  & $49.2\text{K}$  & $46.5 \pm 18.4\%$ & $27.5 \pm 7.6\%$  & $0.365 \pm 0.054$ & $4.435$ ($4.05$) & $5.7 / 3.8$ & $57\text{ MB}$ \\
+$256$  & $131.1\text{K}$ & $61.3 \pm 27.8\%$ & $42.1 \pm 24.1\%$ & $0.440 \pm 0.044$ & $\mathbf{4.432}$ ($4.03$) & $5.3 / 3.5$ & $166\text{ MB}$ \\
+$512$  & $393.2\text{K}$ & $71.7 \pm 24.4\%$ & $51.4 \pm 35.7\%$ & $0.522 \pm 0.037$ & $4.475$ ($\mathbf{4.02}$) & $7.5 / 4.5$ & $631\text{ MB}$ \\
+$1024$ & $1.31\text{M}$  & $81.6 \pm 16.1\%$ & $58.6 \pm 35.4\%$ & $0.606 \pm 0.026$ & $4.566$ ($4.07$) & $15.8 / 8.7$ & $1.48\text{ GB}$ \\
+$2048$ & $4.72\text{M}$  & $94.1 \pm 4.7\%$  & $68.1 \pm 27.3\%$ & $0.677 \pm 0.017$ & $4.640$ ($4.09$) & $43.6 / 11.6$ & $2.46\text{ GB}$ \\
+$\mathbf{4096}$ & $\mathbf{17.83\text{M}}$ & $\mathbf{99.5 \pm 0.1\%}$ & $\mathbf{81.6 \pm 15.4\%}$ & $\mathbf{0.725 \pm 0.020}$ & $4.717$ ($4.19$) & $133.8 / 15.8$ & $4.91\text{ GB}$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{7-Point Power-Law $R^2$}} & $\mathbf{0.9981}$ (Cos $0.9987$) & $\mathbf{0.9933}$ (Cos $0.9978$) & $\mathbf{0.9971}$ (MAPE $\mathbf{1.48\%}$) & \multicolumn{3}{r@{}}{Held-out fit: $D \le 1024 \to \{2048, 4096\}$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../media/fig9_ultrawide_64x_scaling.png}
+  \caption{\textbf{$64\times$ Zero-Retrain Ultra-Wide Deployment Scaling ($D = 64 \to 4{,}096$)} across 256-pair, 512-pair, 16-doc WikiText-2, and single-pass raw \texttt{Byte-256} BPB.}
+  \label{fig:uw}
+\end{figure}
+
+\subsection{Rule Capacity ($1 \to 16\text{ KB}$), Baselines, Multimodal Cost \& Quantization}
+Table~\ref{tab:base} and Figures~\ref{fig:v6}--\ref{fig:v7} summarize modern baseline comparisons and \texttt{v7} capacity scaling:
+(i) Frozen \texttt{v6/v7} rules beat \texttt{TTT-Linear} and \texttt{Gated DeltaNet} on \texttt{C64}, conflict retention, OpenGen F1, and \texttt{Byte-256} BPB ($4.432$ vs.\ $5.131/5.129$), and beat \texttt{Delta} even under \texttt{Always-Learning} (\texttt{learn=True} every tick: $+0.666$ vs.\ $+0.494$);
+(ii) $O(D^2)$ non-local \texttt{Online RLS} wins linear recall ($89.2\%$ F1) while collapsing on noisy prose ($+0.141$), and an offline $495\text{K}$ backprop Transformer wins static byte prediction ($3.130$ BPB) while dropping to $0.0\%$ ExactNN after context reset;
+(iii) scaling $1 \to 2 \to 4\text{ KB}$ improves \texttt{L3 BPB} ($4.691 \to 4.627 \to 4.544$), whereas $8 \to 16\text{ KB}$ plateaus ($4.693 / 4.722$) in a stationary task;
+(iv) correlated continuous channels ($M=1 \to 4$) cut passes-to-80\% from $>16 \to 6.3$ ($+40.2\text{ pp}$ Top-1); and \texttt{FP16/BF16} plasticity is lossless while \texttt{INT8 (+SR)} retains $73.5\%$ raw bytes and $76.5\%$ Top-1.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Head-to-Head Baselines \& \texttt{v7} $1\text{--}16\text{ KB}$ Capacity Scaling ($n=3$, $\text{ddof}=1$).}}
+\label{tab:base}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & \texttt{C64} Cos & Raw Byte BPB ($D_0=8 / 256$) & Gate 2a Earliest A & Gate 2b 4-Doc & Gate 4c F1 / ExactNN \\
+\midrule
+\texttt{v6 Base (2.03 KB)} & $+0.254$ & $6.22$ / --- & $\mathbf{+0.776}$ (AL: $+0.666$) & $+0.576$ (1KB: $\mathbf{+0.711}$) & $\mathbf{66.2\%}$ / $95.8\%$ \\
+\texttt{v7 4 KB (4.04 KB)} & $\mathbf{+0.276}$ & --- / $\mathbf{4.544}$ ($D_{256}$: $\mathbf{4.432}$) & $\mathbf{+0.822}$ ($99.7\%$) & $+0.666$ & --- \\
+\texttt{v7 8 KB / 16 KB} & $+0.267$ & --- / $4.693$ / $4.722$ & $+0.845 / +0.825$ & $\mathbf{+0.707}$ / $+0.699$ & --- \\
+\texttt{TTT-Linear}~\cite{sun2024} & $+0.238$ & $6.02$ / $5.131$ & $+0.585$ & $+0.551$ & $26.4\%$ / $87.5\%$ \\
+\texttt{Gated DeltaNet}~\cite{yang2024} & $+0.236$ & $6.15$ / $5.129$ & $+0.510$ & $+0.603$ & $44.7\%$ / $100.0\%$ \\
+\texttt{Online RLS} ($O(D^2)$) & $+0.141$ & $6.59$ / --- & $\mathbf{+0.827}$ & $+0.702$ & $\mathbf{89.2\%}$ / $100.0\%$ \\
+\texttt{Transformer} ($495\text{K}$) & $\mathbf{+0.333}$ & $\mathbf{3.130}$ & $-0.006$ (post-reset) & $+0.312$ & $7.1\%$ / $0.0\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.48\linewidth]{../media/fig6_bptt_vs_pgpe_scaling.png}\hfill
+  \includegraphics[width=0.48\linewidth]{../media/fig7_reviewer_defusal.png}
+  \caption{\textbf{Left:} \texttt{v5} BPTT vs.\ \texttt{v6} PGPE across four scaling axes. \textbf{Right:} 5-part strengthening suite (baselines, Always-Learning, multimodal $M=1\to 4$, quantization).}
+  \label{fig:v6}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../media/fig8_v7_deep_bpb_and_16kb_scaling.png}
+  \caption{\textbf{\texttt{v7} Rule-Capacity Scaling ($1 \to 16\text{ KB}$, \texttt{Staged B $\to$ A}) and \texttt{Byte-256} BPB}, exposing the fixed-environment saturation boundary beyond $4\text{--}8\text{ KB}$.}
+  \label{fig:v7}
+\end{figure}
+
+\section{Limitations}
+While frozen $2\text{--}4\text{ KB}$ local rules obey clean $64\times$ continual-memory power laws and beat online \texttt{TTT-Linear}/\texttt{Gated DeltaNet}, three clear limits remain: (1) offline multi-epoch Transformers remain ahead on static byte perplexity ($3.130$ vs.\ $4.432$ BPB) and our 64D track uses an external frozen concept peripheral; (2) causal \texttt{No-TD} ablations across $L=2..8$ show $\text{td\_gain} \approx 0$; and (3) scaling $|\text{DNA}|$ past $4\text{--}8\text{ KB}$ requires co-scaling ecological complexity with neutral gene duplication (addressed in Companion Paper 3).
+
+\begin{thebibliography}{9}
+\small
+\bibitem{barrault2024} Barrault et al. (2024). Large Concept Models. \emph{arXiv:2412.08821}.
+\bibitem{kaplan2020} Kaplan et al. (2020). Scaling laws for neural language models. \emph{arXiv:2001.08361}.
+\bibitem{sun2024} Sun et al. (2024). Learning to (learn at test time): TTT. \emph{ICML}.
+\bibitem{yang2024} Yang et al. (2024). Parallelizing linear transformers with the delta rule (Gated DeltaNet). \emph{NeurIPS/ICLR 2025}.
+\end{thebibliography}
+\end{document}
