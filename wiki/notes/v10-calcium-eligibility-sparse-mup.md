@@ -6,3 +6,5 @@
 - **核验原件**：[`summary_streamlm_v10.json`](../../streamlm_v10/results/streamlm_v10/summary_streamlm_v10.json) · [`parity_v10_5080.json`](../../streamlm_v10/results/streamlm_v10/parity_v10_5080.json) · [`fig_streamlm_v10_overview.png`](../../streamlm_v10/results/streamlm_v10/fig_streamlm_v10_overview.png)
 
 **主线判断**　已归档里程碑 · 252×（N=80→4,096）稀疏 μP 零重训严格单调扩容（+3,202.4 / 93.6%）与 L1/L4 全面跃升彻底证真，同时精准锁定 L3 静默 2-hop 与声音线归因未耦合两大课题，待主协调方审阅后转入 v11 拆拐杖实验。
+
+> **2026-12-26 独立代码复核补记（已在 `StreamLM v11` 彻底修复）**：主协调方逐行复核 `streamlm_v10/data/symbolic_ecology_v10.py` 时捕获三处历史评测瑕疵：（1）第 492 与 591 行周期性刷新固定先发骗子、后发诚实者（未做 `50/50` 随机排序），使盲目覆写最近一条规则的 Speaker-Blind Recency 策略在 `L4_5_muted` 上即可取得 `57.6%`（`+250.6`），导致 `v10` 的 `L4` 适应度与准确率存在近因顺序捷径虚高；（2）第 486/496 行使 `Arm C` 同时叠加 `"A:"/"B:"` 文本前缀与双耳声音线，混杂了文本与声学通道；（3）`audit_streamlm_v10.py` 的 `L3` 消融未对短窗口做等周期散文补齐。上述三项均已在 `StreamLM v11` 彻底修复并由 `test_gate0_v11.py` Check 6–7 强制机械锁死。

@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "fixtures": [
+    {
+      "fixture": "F1_L1_H16_armC",
+      "max_weight_l1": 27273.236328125,
+      "gpu_vs_cpu32_max_dfit": 1.52587890625e-05,
+      "gpu_vs_cpu32_rel_dw": 2.1483974421698804e-07,
+      "gpu_vs_cpu32_max_dskipP": 0.0,
+      "gpu_vs_cpu64_max_dfit": 0.000232696533203125,
+      "gpu_vs_cpu64_rel_dw": 2.1483974421698804e-07
+    },
+    {
+      "fixture": "F2_L2_H16_armB",
+      "max_weight_l1": 7754.92041015625,
+      "gpu_vs_cpu32_max_dfit": 3.814697265625e-06,
+      "gpu_vs_cpu32_rel_dw": 1.2592811060585518e-07,
+      "gpu_vs_cpu32_max_dskipP": 0.0,
+      "gpu_vs_cpu64_max_dfit": 16.130577087402344,
+      "gpu_vs_cpu64_rel_dw": 0.000965300714597106
+    },
+    {
+      "fixture": "F3_L3_H32_armC",
+      "max_weight_l1": 12432.8876953125,
+      "gpu_vs_cpu32_max_dfit": 0.0,
+      "gpu_vs_cpu32_rel_dw": 3.1418687740369933e-07,
+      "gpu_vs_cpu32_max_dskipP": 0.0,
+      "gpu_vs_cpu64_max_dfit": 0.00019073486328125,
+      "gpu_vs_cpu64_rel_dw": 5.822274943056982e-06
+    },
+    {
+      "fixture": "F4_L4_H16_armA",
+      "max_weight_l1": 16248.013671875,
+      "gpu_vs_cpu32_max_dfit": 3.814697265625e-06,
+      "gpu_vs_cpu32_rel_dw": 6.761644044672721e-07,
+      "gpu_vs_cpu32_max_dskipP": 7.152557373046875e-07,
+      "gpu_vs_cpu64_max_dfit": 0.00028228759765625,
+      "gpu_vs_cpu64_rel_dw": 6.911902801221004e-07
+    },
+    {
+      "fixture": "F5_L4_H32_armC",
+      "max_weight_l1": 1146.75146484375,
+      "gpu_vs_cpu32_max_dfit": 1.52587890625e-05,
+      "gpu_vs_cpu32_rel_dw": 1.4317362911242526e-05,
+      "gpu_vs_cpu32_max_dskipP": 3.337860107421875e-06,
+      "gpu_vs_cpu64_max_dfit": 0.0001373291015625,
+      "gpu_vs_cpu64_rel_dw": 2.661219014044036e-06
+    },
+    {
+      "fixture": "F6_L4_H64_armB",
+      "max_weight_l1": 21649.044921875,
+      "gpu_vs_cpu32_max_dfit": 3.814697265625e-06,
+      "gpu_vs_cpu32_rel_dw": 2.7065280505667033e-07,
+      "gpu_vs_cpu32_max_dskipP": 0.0,
+      "gpu_vs_cpu64_max_dfit": 0.0001068115234375,
+      "gpu_vs_cpu64_rel_dw": 2.7065283347837976e-07
+    }
+  ]
+}
