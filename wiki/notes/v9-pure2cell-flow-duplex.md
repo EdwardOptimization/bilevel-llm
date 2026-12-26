@@ -1,0 +1,8 @@
+<!-- wiki-note {"id":"v9-pure2cell-flow-duplex","version":"StreamLM v9 (91055f0)","tags":"StreamLM v9 Pure-2-Cell 无层全双工 L1-L4 ArmA ArmB ArmC 说话人分辨 块跳过 CPU吞吐","sources":[{"path":"streamlm_v9/results/streamlm_v9/summary_streamlm_v9.json","sha256":"c60bb64e177e936fa0c470a477b8662c703722eae25c0a9799e6c92a6162e40a"},{"path":"streamlm_v9/results/streamlm_v9/parity_v9_5080.json","sha256":"bd49d387131c69018431f3f5d2a9c8be368e41705ea04381ac62fcaa30f1d8c4"}]} -->
+# StreamLM v9（91055f0）：1,120 B 无层 Pure-2-Cell 全双工流、说话人三臂实验与三处物理瓶颈
+
+**结论**　**彻底拆掉多层手工层级结构，建成无层 `1,120 B` `Pure-2-Cell`（$C_\theta + L_\phi$）原生 C++/CUDA 全双工流式语言脑（`runtime_heap_allocs = 0`、`max_energy_balance_err = 1.00e-11`、16 核纯 CPU 吞吐在 `N=80/128/192` 达 `466.5K / 125.0K / 63.0K bytes/s`）：完成 `Arm A/B/C × 3 种子 × L1..L4` 全部 9 条谱系选育与 16 核 FP64 盲审，`L1` 适应度达 `+1,858.0`（Arm A）/ `+1,785.0`（Arm C）、`L2` 突变覆写 `71.4%`、`L3` 1-hop `83.1%`，且 Arm C 零重训跨 `N = 80 → 512` 从 `+85.3` 大幅跃升至 `+2,053.2`。同时通过逐项消融诚实揪出三处物理根因：① $L_\phi$ 仅靠 1 拍瞬时脉冲 `h_prev != 0` 门控，无法桥接相隔 3 拍的 `L3` 二跳指针（`flow_2hop = 10.0%`, `mean_flow_latency = 0.0`）与相隔 6–8 拍的 `L4` 骗子延迟毒伤（`Arm A/C trust = 40.8%–51.9%`）；② `Arm A/C` 声音通道出生自带 `0.65 * N(0,1)` 随机权重污染了词法表征 `H(XY)`，导致无声音线的 `Arm B` 活跃种子在 `S4` 反超（`+205.7, 57.5%`）；③ `mitosis` 新生细胞对全 `N_max` 循环列加未缩放 `0.15` 噪声 + 树突超极化 `u_old < 0` 负负得正伪解阻，令 `N = 1,024 → 4,096` 回落（`+1,906 → +897`）。**
+
+- **核验原件**：[`summary_streamlm_v9.json`](../../streamlm_v9/results/streamlm_v9/summary_streamlm_v9.json) · [`parity_v9_5080.json`](../../streamlm_v9/results/streamlm_v9/parity_v9_5080.json)
+
+**主线判断**　已归档里程碑 · 验证无层 1.1 KB Pure-2-Cell 全双工流与 N=80→512 零重训扩容，并精确定位瞬时脉冲断链、声音初值污染与高宽分裂噪声三大根因，直接导出 StreamLM v10。
