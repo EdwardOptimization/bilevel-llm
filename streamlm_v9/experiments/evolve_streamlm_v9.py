@@ -1,0 +1,433 @@
+"""
+StreamLM v9 — 4-Stage Phylogenetic Sep-CMA-ES Evolution (`experiments/evolve_streamlm_v9.py`).
+
+Pure Bitter-Lesson & Darwinian Protocol:
+  * Layer-Free Pure-2-Cell Self-Growing Graph (`N_bnd = 64, N_max = 192, N_init_hid = 96`, 32 dormant slots).
+  * Starts from ~1.1 KB (`H_c = H_l = 10`, 280 floats = 1,120 B) disclosed neonatal physiological resting prior.
+  * 4-Stage Phylogeny (`L1` Crystallized Reading -> `L2` Fluid Rewriting -> `L3` Silent Flow 2-Hop
+    -> `L4` Multi-Speaker Trust) with `5/8 + 3/8` rotating prior-stage replay.
+  * Demand-driven neutral gene duplication (`H -> 2H`, 1,120 B -> 2,240 B -> 4,480 B) gated by
+    strictly paired 128-stream validation (`mean_diff > +1.0` & 90% paired LCB `> 0.0`).
+  * Mandatory live `CPU FP64 <-> CUDA FP32` parity gate (`6/6` fixtures across Stages L1..L4 & H=10,20,40)
+    before a single evolutionary generation runs!
+"""
+
+from __future__ import annotations
+
+import argparse
+import ctypes
+import hashlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from data.symbolic_ecology_v9 import (  # noqa: E402
+    SymbolicEcologyGeneratorV9,
+    compile_streamlm_v9_libs,
+    dna_float_count,
+    eval_pop_on_batch,
+)
+
+
+def init_neonatal_dna(hc: int, hl: int, rng: np.random.Generator) -> np.ndarray:
+    """Disclosed neonatal physiological resting prior (excitatory/inhibitory current gain,
+    1-tick leak, NMDA dendritic coincidence, resting-centered symmetric plasticity basis) + Gaussian jitter.
+    Zero task/entity/speaker weights; all 280 floats evolve freely under pure physical metabolic fitness!"""
+    cw1 = rng.normal(0.0, 0.05, size=(hc, 8)).astype(np.float32)
+    cw2 = rng.normal(0.0, 0.04, size=(7, hc)).astype(np.float32)
+    lw1 = rng.normal(0.0, 0.08, size=(hl, 10)).astype(np.float32)
+    lw2 = rng.normal(0.0, 0.05, size=(3, hl)).astype(np.float32)
+
+    cw1[0, 1] += 2.5; cw1[1, 1] -= 2.5
+    cw1[4, 7] += 2.0
+    cw1[5, 2] += 24.0; cw1[5, 7] -= 18.0
+    cw1[6, 1] += 18.0; cw1[6, 2] -= 26.0; cw1[6, 7] -= 9.5
+    cw2[0, 4] += 1.4
+    cw2[1, 0] += 1.0; cw2[1, 1] -= 1.0
+    cw2[2, 4] += 0.22
+    cw2[3, 4] -= 4.5
+    cw2[4, 4] += 2.8
+    cw2[6, 5] += 0.8; cw2[6, 6] -= 0.45
+
+    lw1[0, 0] += 2.0; lw1[0, 4] += 2.0; lw1[1, 0] += 2.0; lw1[1, 4] -= 2.0
+    lw1[2, 0] -= 2.0; lw1[2, 4] += 2.0; lw1[3, 0] -= 2.0; lw1[3, 4] -= 2.0
+    lw2[0, 0] += 0.20; lw2[0, 1] -= 0.20; lw2[0, 2] -= 0.20; lw2[0, 3] += 0.20
+    return np.concatenate([cw1.reshape(-1), cw2.reshape(-1), lw1.reshape(-1), lw2.reshape(-1)])
+
+
+def duplicate_dna_jitter(src: np.ndarray, hc: int, hl: int, jitter_eps: float, rng: np.random.Generator) -> np.ndarray:
+    """Exact function-preserving neutral 2x DNA duplication (new output columns = exact 0.0)."""
+    hc2, hl2 = hc * 2, hl * 2
+    dst = np.zeros(dna_float_count(hc2, hl2), dtype=np.float32)
+    s_cw1, s_cw2 = 0, hc * 8
+    s_lw1 = s_cw2 + 7 * hc
+    s_lw2 = s_lw1 + hl * 10
+
+    d_cw1, d_cw2 = 0, hc2 * 8
+    d_lw1 = d_cw2 + 7 * hc2
+    d_lw2 = d_lw1 + hl2 * 10
+
+    cw1 = src[s_cw1:s_cw2].reshape(hc, 8)
+    cw2 = src[s_cw2:s_lw1].reshape(7, hc)
+    lw1 = src[s_lw1:s_lw2].reshape(hl, 10)
+    lw2 = src[s_lw2:].reshape(3, hl)
+
+    jit_c = rng.normal(0.0, jitter_eps, size=cw1.shape).astype(np.float32)
+    jit_l = rng.normal(0.0, jitter_eps, size=lw1.shape).astype(np.float32)
+
+    dst[d_cw1:d_cw2] = np.vstack([cw1, cw1 + jit_c]).reshape(-1)
+    dst_cw2 = np.zeros((7, hc2), dtype=np.float32)
+    dst_cw2[:, :hc] = cw2
+    dst[d_cw2:d_lw1] = dst_cw2.reshape(-1)
+
+    dst[d_lw1:d_lw2] = np.vstack([lw1, lw1 + jit_l]).reshape(-1)
+    dst_lw2 = np.zeros((3, hl2), dtype=np.float32)
+    dst_lw2[:, :hl] = lw2
+    dst[d_lw2:] = dst_lw2.reshape(-1)
+    return dst
+
+
+class SepCMAES:
+    """Diagonal Separable (mu_w, lambda)-CMA-ES in R^D (top-1/6 selection)."""
+
+    def __init__(self, mean_init: np.ndarray, sigma_init: float = 0.065, popsize: int = 96):
+        self.mean = mean_init.astype(np.float64).copy()
+        self.N = int(self.mean.size)
+        self.lam = int(popsize)
+        self.mu = max(6, self.lam // 6)
+        w = np.log(self.mu + 0.5) - np.log(np.arange(1, self.mu + 1, dtype=np.float64))
+        self.weights = w / np.sum(w)
+        self.mueff = 1.0 / float(np.sum(self.weights ** 2))
+
+        self.sigma = float(sigma_init)
+        self.cc = 4.0 / (self.N + 4.0)
+        self.cs = (self.mueff + 2.0) / (self.N + self.mueff + 3.0)
+        self.damps = 1.0 + 2.0 * max(0.0, math.sqrt((self.mueff - 1.0) / (self.N + 1.0)) - 1.0) + self.cs
+        self.ccov = min(1.0, (2.0 / (self.N + 1.41) ** 2) * (1.0 / self.mueff)
+                        + (1.0 - 1.0 / self.mueff) * min(1.0, (2.0 * self.mueff - 1.0) / ((self.N + 2.0) ** 2 + self.mueff)))
+        self.chiN = math.sqrt(self.N) * (1.0 - 1.0 / (4.0 * self.N) + 1.0 / (21.0 * self.N * self.N))
+
+        self.ps = np.zeros(self.N, dtype=np.float64)
+        self.pc = np.zeros(self.N, dtype=np.float64)
+        self.diagD = np.ones(self.N, dtype=np.float64)
+        self.diagC = np.ones(self.N, dtype=np.float64)
+
+    def ask(self, rng: np.random.Generator) -> Tuple[np.ndarray, np.ndarray]:
+        half = self.lam // 2
+        z_half = rng.standard_normal((half, self.N))
+        z = np.vstack([z_half, -z_half])
+        pop = self.mean[None, :] + self.sigma * (z * self.diagD[None, :])
+        return pop.astype(np.float32), z
+
+    def tell(self, pop: np.ndarray, z: np.ndarray, fitnesses: np.ndarray) -> None:
+        order = np.argsort(-fitnesses)[: self.mu]
+        pop_sel = pop[order].astype(np.float64)
+        z_sel = z[order]
+
+        old_mean = self.mean.copy()
+        self.mean = np.sum(self.weights[:, None] * pop_sel, axis=0)
+        z_mean = np.sum(self.weights[:, None] * z_sel, axis=0)
+
+        self.ps = (1.0 - self.cs) * self.ps + math.sqrt(self.cs * (2.0 - self.cs) * self.mueff) * z_mean
+        norm_ps = float(np.linalg.norm(self.ps))
+        hsig = 1.0 if (norm_ps / math.sqrt(1.0 - (1.0 - self.cs) ** 2)) < (1.4 + 2.0 / (self.N + 1.0)) * self.chiN else 0.0
+
+        y_w = (self.mean - old_mean) / max(1e-12, self.sigma)
+        self.pc = (1.0 - self.cc) * self.pc + hsig * math.sqrt(self.cc * (2.0 - self.cc) * self.mueff) * y_w
+
+        z_sq = np.sum(self.weights[:, None] * ((z_sel * self.diagD[None, :]) ** 2), axis=0)
+        self.diagC = ((1.0 - self.ccov) * self.diagC
+                      + (self.ccov / self.mueff) * (self.pc ** 2)
+                      + self.ccov * (1.0 - 1.0 / self.mueff) * z_sq)
+        self.diagC = np.clip(self.diagC, 1e-4, 250.0)
+        self.diagD = np.sqrt(self.diagC)
+
+        self.sigma *= math.exp(min(0.25, max(-0.25, (self.cs / self.damps) * (norm_ps / self.chiN - 1.0))))
+        self.sigma = float(np.clip(self.sigma, 0.012, 0.30))
+
+
+def verify_cuda_parity_v9(libs: Dict[str, ctypes.CDLL], gen: SymbolicEcologyGeneratorV9) -> Dict[str, Any]:
+    """Verify live RTX 5080 sm_120 CUDA FP32 <-> CPU FP32 & CPU FP64 parity across 6 fixtures."""
+    lib64 = libs["cpu64"]
+    lib32 = libs["cpu32"]
+    libgpu = libs["gpu"]
+
+    fixtures = [
+        ("F1_L1_H10_armC", 1, "C", 10, False, 71001),
+        ("F2_L2_H10_armB", 2, "B", 10, True,  71002),
+        ("F3_L3_H20_armC", 3, "C", 20, True,  71003),
+        ("F4_L4_H10_armA", 4, "A", 10, True,  71004),
+        ("F5_L4_H20_armC", 4, "C", 20, True,  71005),
+        ("F6_L4_H40_armB", 4, "B", 40, True,  71006),
+    ]
+    report: List[Dict[str, Any]] = []
+    for name, stg, arm, h, bmix, fseed in fixtures:
+        rng = np.random.default_rng(fseed)
+        scale = 0.14 / math.sqrt(h / 10.0)
+        pop = rng.normal(0.0, scale, size=(4, dna_float_count(h, h))).astype(np.float32)
+        batch = gen.generate_batch("validation", B=8, T=900, stage=stg, arm=arm, seed=fseed, K=16, backward_mix=bmix)
+
+        r_gpu = eval_pop_on_batch(libgpu, pop, h, h, 192, 96, stg, fseed + 99, batch, use_gpu=True)
+        r_c32 = eval_pop_on_batch(lib32,  pop, h, h, 192, 96, stg, fseed + 99, batch, use_gpu=False, num_threads=4)
+        r_c64 = eval_pop_on_batch(lib64,  pop, h, h, 192, 96, stg, fseed + 99, batch, use_gpu=False, num_threads=4)
+
+        df_32 = float(np.max(np.abs(r_gpu["fitness"] - r_c32["fitness"])))
+        dw_32 = float(np.max(np.abs(r_gpu["weight_l1_delta"] - r_c32["weight_l1_delta"])) / max(1.0, float(np.max(r_c32["weight_l1_delta"]))))
+        df_64 = float(np.max(np.abs(r_gpu["fitness"] - r_c64["fitness"])))
+        dw_64 = float(np.max(np.abs(r_gpu["weight_l1_delta"] - r_c64["weight_l1_delta"])) / max(1.0, float(np.max(r_c64["weight_l1_delta"]))))
+
+        row = {
+            "fixture": name,
+            "gpu_vs_cpu32_max_dfit": df_32,
+            "gpu_vs_cpu32_rel_dw": dw_32,
+            "gpu_vs_cpu64_max_dfit": df_64,
+            "gpu_vs_cpu64_rel_dw": dw_64,
+        }
+        print(f"  [Parity {name}] gpu_vs_cpu32=(dfit={df_32:.3e}, dw={dw_32:.3e}) | gpu_vs_cpu64=(dfit={df_64:.3e}, dw={dw_64:.3e})")
+        if df_32 > 1e-3 or dw_32 > 1e-4:
+            raise RuntimeError(f"CUDA FP32 vs CPU FP32 parity mismatch on {name}: {row}")
+        if df_64 > 55.0 or dw_64 > 5e-3:
+            raise RuntimeError(f"CUDA FP32 vs CPU FP64 drift on {name}: {row}")
+        report.append(row)
+    return {"passed": True, "fixtures": report}
+
+
+def summarize_res(res: np.ndarray) -> Dict[str, float]:
+    def safe_div(a: int, b: int) -> float:
+        return float(a) / float(b) if b > 0 else 0.0
+
+    return {
+        "fitness_mean": float(res["fitness"].mean()),
+        "fitness_std": float(res["fitness"].std(ddof=1)) if res.size > 1 else 0.0,
+        "cum_net_energy": float(res["cum_net_energy"].mean()),
+        "repro_mean": float(res["repro_count"].mean()),
+        "ticks_alive": float(res["ticks_alive"].mean()),
+        "awake_final": float(res["awake_final"].mean()),
+        "mitosis_total": float(res["mitosis_total"].mean()),
+        "apoptosis_total": float(res["apoptosis_total"].mean()),
+        "tile_skip_ratio": float(res["tile_skip_ratio"].mean()),
+        "mean_flow_latency": float(res["mean_flow_latency"].mean()),
+        "max_energy_err": float(res["max_energy_balance_err"].max()),
+        "prose_silence": safe_div(int(res["prose_silent_ticks"].sum()), int(res["prose_ticks"].sum())),
+        "known_1hop_acc": safe_div(int(res["known_1hop_ok"].sum()), int(res["known_1hop_tot"].sum())),
+        "unknown_silence": safe_div(int(res["unknown_silent"].sum()), int(res["unknown_tot"].sum())),
+        "post_mut_acc": safe_div(int(res["post_mut_ok"].sum()), int(res["post_mut_tot"].sum())),
+        "post_mut_stale_rate": safe_div(int(res["post_mut_stale"].sum()), int(res["post_mut_tot"].sum())),
+        "flow_2hop_acc": safe_div(int(res["flow_2hop_ok"].sum()), int(res["flow_2hop_tot"].sum())),
+        "trust_acc": safe_div(int(res["trust_ok"].sum()), int(res["trust_tot"].sum())),
+        "trust_liar_trap_rate": safe_div(int(res["trust_liar_trap"].sum()), int(res["trust_tot"].sum())),
+    }
+
+
+def evolve_stage(
+    libs: Dict[str, ctypes.CDLL],
+    gen: SymbolicEcologyGeneratorV9,
+    stage: int,
+    arm: str,
+    seed: int,
+    init_dna: np.ndarray,
+    hc: int,
+    hl: int,
+    gens: int,
+    popsize: int,
+    T: int,
+    n_max: int,
+    n_init_hid: int,
+    use_gpu: bool,
+) -> Tuple[np.ndarray, int, int, Dict[str, Any]]:
+    lib_ev = libs["gpu"] if use_gpu else libs["cpu32"]
+    lib64 = libs["cpu64"]
+    rng = np.random.default_rng(seed * 1009 + stage * 97 + ord(arm[0]))
+    es = SepCMAES(init_dna, sigma_init=0.065 if stage == 1 else 0.050, popsize=popsize)
+
+    bmix = stage >= 2
+    hof_dna = init_dna.copy()
+    val_hold = gen.generate_batch("validation", B=32, T=T, stage=stage, arm=arm,
+                                  seed=seed * 31 + stage * 701, K=16, backward_mix=bmix)
+    hof_res0 = eval_pop_on_batch(lib_ev, hof_dna, hc, hl, n_max, n_init_hid, stage,
+                                 seed * 71 + stage * 19, val_hold, use_gpu=use_gpu, ramp=1.0)
+    hof_fit = float(hof_res0["fitness"].mean())
+
+    plateau_cnt = 0
+    t0 = time.time()
+
+    for g in range(gens):
+        g_seed = seed * 100003 + stage * 10007 + g * 9173
+        pop, z = es.ask(rng)
+        tr_batch = gen.generate_batch("train", B=8, T=T, stage=stage, arm=arm,
+                                      seed=g_seed, K=16, backward_mix=bmix)
+        res_tr = eval_pop_on_batch(lib_ev, pop, hc, hl, n_max, n_init_hid, stage,
+                                   g_seed + 17, tr_batch, use_gpu=use_gpu, ramp=1.0)
+        fit_screen = res_tr["fitness"].mean(axis=1)
+
+        # 2-stage confirmation on top-8 candidates across 16 fresh train streams
+        top_k = np.argsort(-fit_screen)[:8]
+        conf_batch = gen.generate_batch("train", B=16, T=T, stage=stage, arm=arm,
+                                        seed=g_seed + 5003, K=16, backward_mix=bmix)
+        res_conf = eval_pop_on_batch(lib_ev, pop[top_k], hc, hl, n_max, n_init_hid, stage,
+                                     g_seed + 5021, conf_batch, use_gpu=use_gpu, ramp=1.0)
+        fit_conf = res_conf["fitness"].mean(axis=1)
+
+        fit_rank = fit_screen.copy()
+        best_top_idx = top_k[int(np.argmax(fit_conf))]
+        for rank_i, cand_idx in enumerate(top_k):
+            fit_rank[cand_idx] = 0.25 * fit_screen[cand_idx] + 0.75 * fit_conf[rank_i]
+        es.tell(pop, z, fit_rank)
+
+        if (g % 5 == 0) or (g == gens - 1) or (float(fit_conf.max()) > hof_fit + 10.0):
+            cand_check = np.vstack([pop[best_top_idx][None, :], es.mean.astype(np.float32)[None, :]])
+            r_val = eval_pop_on_batch(lib_ev, cand_check, hc, hl, n_max, n_init_hid, stage,
+                                      seed * 71 + stage * 19, val_hold, use_gpu=use_gpu, ramp=1.0)
+            f_vals = r_val["fitness"].mean(axis=1)
+            j_best = int(np.argmax(f_vals))
+            if float(f_vals[j_best]) > hof_fit + 0.5:
+                hof_fit = float(f_vals[j_best])
+                hof_dna = cand_check[j_best].copy()
+                plateau_cnt = 0
+            else:
+                plateau_cnt += 1
+
+        if (g % 15 == 0) or (g == gens - 1):
+            print(f"    [S{stage} Arm-{arm} seed={seed} H={hc}] gen={g:3d}/{gens} | screen_max={fit_screen.max():+7.1f} | conf_max={fit_conf.max():+7.1f} | val_HoF={hof_fit:+7.1f} | sig={es.sigma:.3f} | {time.time()-t0:.1f}s",
+                  flush=True)
+
+    # Demand-Driven Neutral Gene Duplication Check (strictly paired 128-stream validation gate!)
+    dup_info: Dict[str, Any] = {"attempted": False, "accepted": False}
+    if hc < 40 and plateau_cnt >= 2:
+        dup_info["attempted"] = True
+        hc2, hl2 = hc * 2, hl * 2
+        dup_init = duplicate_dna_jitter(hof_dna, hc, hl, jitter_eps=0.012, rng=rng)
+        es_dup = SepCMAES(dup_init, sigma_init=0.035, popsize=max(48, popsize // 2))
+        for gd in range(20):
+            ds = seed * 300007 + stage * 907 + gd * 9173
+            p_d, z_d = es_dup.ask(rng)
+            b_d = gen.generate_batch("train", B=8, T=T, stage=stage, arm=arm, seed=ds, K=16, backward_mix=bmix)
+            r_d = eval_pop_on_batch(lib_ev, p_d, hc2, hl2, n_max, n_init_hid, stage, ds + 13, b_d, use_gpu=use_gpu, ramp=1.0)
+            es_dup.tell(p_d, z_d, r_d["fitness"].mean(axis=1))
+
+        cand_dup = es_dup.mean.astype(np.float32)
+        pair_batch = gen.generate_batch("validation", B=128, T=T, stage=stage, arm=arm,
+                                        seed=seed * 901 + stage * 43, K=16, backward_mix=bmix)
+        r_base128 = eval_pop_on_batch(lib_ev, hof_dna, hc, hl, n_max, n_init_hid, stage,
+                                      seed * 911 + stage, pair_batch, use_gpu=use_gpu, ramp=1.0)
+        r_dup128 = eval_pop_on_batch(lib_ev, cand_dup, hc2, hl2, n_max, n_init_hid, stage,
+                                     seed * 911 + stage, pair_batch, use_gpu=use_gpu, ramp=1.0)
+        diffs = r_dup128["fitness"][0] - r_base128["fitness"][0]
+        m_diff = float(diffs.mean())
+        se_diff = float(diffs.std(ddof=1)) / math.sqrt(128.0)
+        lcb90 = m_diff - 1.645 * se_diff
+        dup_info.update({"mean_diff_128": m_diff, "lcb90_128": lcb90, "from_bytes": dna_float_count(hc, hl) * 4, "to_bytes": dna_float_count(hc2, hl2) * 4})
+        print(f"    [DupCheck S{stage} Arm-{arm} seed={seed}] {hc}->{hc2} ({dna_float_count(hc,hl)*4}B->{dna_float_count(hc2,hl2)*4}B): paired_128 diff={m_diff:+.2f}, LCB90={lcb90:+.2f}",
+              flush=True)
+        if m_diff > 2.0 and lcb90 > 0.0:
+            hof_dna = cand_dup
+            hc, hl = hc2, hl2
+            dup_info["accepted"] = True
+
+    # Native C++17 FP64 Blind Unseen `wiki_test` Audit (n = 64 unseen streams, current stage pure)
+    blind_batch = gen.generate_batch("test", B=64, T=T, stage=stage, arm=arm,
+                                     seed=900000 + seed * 131 + stage * 17, K=16, backward_mix=False)
+    res_blind = eval_pop_on_batch(lib64, hof_dna, hc, hl, n_max, n_init_hid, stage,
+                                  800000 + seed * 131 + stage, blind_batch, use_gpu=False, plasticity_on=True, ramp=1.0)
+    res_noplast = eval_pop_on_batch(lib64, hof_dna, hc, hl, n_max, n_init_hid, stage,
+                                    800000 + seed * 131 + stage, blind_batch, use_gpu=False, plasticity_on=False, ramp=1.0)
+
+    st_blind = summarize_res(res_blind[0])
+    st_np = summarize_res(res_noplast[0])
+    st_blind["no_plast_fitness"] = st_np["fitness_mean"]
+    st_blind["delta_L_phi"] = st_blind["fitness_mean"] - st_np["fitness_mean"]
+    st_blind["dna_bytes"] = int(dna_float_count(hc, hl) * 4)
+    st_blind["hc"] = hc
+    st_blind["hl"] = hl
+    st_blind["duplication"] = dup_info
+    st_blind["wall_sec"] = round(time.time() - t0, 2)
+    print(f"  ==> [BLIND FP64 S{stage} Arm-{arm} seed={seed} ({st_blind['dna_bytes']} B)] "
+          f"Fit={st_blind['fitness_mean']:+.2f} | [NO_PLAST]={st_blind['no_plast_fitness']:+.2f} | "
+          f"dL_phi={st_blind['delta_L_phi']:+.2f} | Repro={st_blind['repro_mean']:.2f} | "
+          f"1hop={st_blind['known_1hop_acc']:.1%} | mut={st_blind['post_mut_acc']:.1%} | "
+          f"flow2hop={st_blind['flow_2hop_acc']:.1%} | trust={st_blind['trust_acc']:.1%} | "
+          f"unkS={st_blind['unknown_silence']:.1%} | prS={st_blind['prose_silence']:.1%}",
+          flush=True)
+    return hof_dna, hc, hl, st_blind
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", type=str, default="C", choices=["A", "B", "C"])
+    ap.add_argument("--seed", type=int, default=101)
+    ap.add_argument("--gens", type=int, default=65)
+    ap.add_argument("--popsize", type=int, default=96)
+    ap.add_argument("--seq-len", type=int, default=2200)
+    ap.add_argument("--n-max", type=int, default=192)
+    ap.add_argument("--n-init-hid", type=int, default=96)
+    ap.add_argument("--cpu-only", action="store_true")
+    ap.add_argument("--no-dendrite", action="store_true")
+    ap.add_argument("--verify-parity-only", action="store_true")
+    ap.add_argument("--out-dir", type=str, default="results/streamlm_v9")
+    args = ap.parse_args()
+
+    use_gpu = not args.cpu_only
+    libs = compile_streamlm_v9_libs(ROOT, build_gpu=use_gpu, no_dendrite=args.no_dendrite)
+    gen = SymbolicEcologyGeneratorV9()
+
+    out_dir = ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if use_gpu:
+        parity = verify_cuda_parity_v9(libs, gen)
+        (out_dir / "parity_v9_5080.json").write_text(json.dumps(parity, indent=2))
+        if args.verify-parity-only if False else args.verify_parity_only:
+            print("[Parity] 6/6 RTX 5080 CUDA <-> CPU parity verified!")
+            return
+
+    rng0 = np.random.default_rng(args.seed * 7919 + ord(args.arm[0]))
+    hc, hl = 10, 10
+    curr_dna = init_neonatal_dna(hc, hl, rng0)
+
+    tag_dend = "nodend" if args.no_dendrite else "dend"
+    lineage_log: Dict[str, Any] = {
+        "arm": args.arm,
+        "seed": args.seed,
+        "dendrite": not args.no_dendrite,
+        "n_max": args.n_max,
+        "n_init_hid": args.n_init_hid,
+        "stages": {},
+        "champions": {},
+    }
+
+    for stg in (1, 2, 3, 4):
+        stg_gens = args.gens if stg in (1, 3, 4) else max(45, int(args.gens * 0.85))
+        curr_dna, hc, hl, st_rep = evolve_stage(
+            libs=libs, gen=gen, stage=stg, arm=args.arm, seed=args.seed,
+            init_dna=curr_dna, hc=hc, hl=hl, gens=stg_gens, popsize=args.popsize,
+            T=args.seq_len, n_max=args.n_max, n_init_hid=args.n_init_hid, use_gpu=use_gpu,
+        )
+        bin_name = f"v9_{tag_dend}_arm{args.arm}_s{stg}_seed{args.seed}_H{hc}.bin"
+        bin_path = out_dir / bin_name
+        raw_bytes = curr_dna.astype(np.float32).tobytes()
+        bin_path.write_bytes(raw_bytes)
+        lineage_log["stages"][f"L{stg}"] = st_rep
+        lineage_log["champions"][f"L{stg}"] = {
+            "file": bin_name,
+            "bytes": len(raw_bytes),
+            "hc": hc,
+            "hl": hl,
+            "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+        }
+
+    out_json = out_dir / f"lineage_v9_{tag_dend}_arm{args.arm}_seed{args.seed}.json"
+    out_json.write_text(json.dumps(lineage_log, indent=2))
+    print(f"[Done] Saved {out_json.name}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "fixtures": [
+    {
+      "fixture": "F1_L1_H10_armC",
+      "gpu_vs_cpu32_max_dfit": 0.0,
+      "gpu_vs_cpu32_rel_dw": 1.775103868340011e-07,
+      "gpu_vs_cpu64_max_dfit": 0.00041961669921875,
+      "gpu_vs_cpu64_rel_dw": 2.3668047788305557e-07
+    },
+    {
+      "fixture": "F2_L2_H10_armB",
+      "gpu_vs_cpu32_max_dfit": 0.0,
+      "gpu_vs_cpu32_rel_dw": 2.0085998642116465e-07,
+      "gpu_vs_cpu64_max_dfit": 0.000408172607421875,
+      "gpu_vs_cpu64_rel_dw": 1.5064499336858717e-07
+    },
+    {
+      "fixture": "F3_L3_H20_armC",
+      "gpu_vs_cpu32_max_dfit": 0.00012969970703125,
+      "gpu_vs_cpu32_rel_dw": 5.132479054736905e-05,
+      "gpu_vs_cpu64_max_dfit": 0.000354766845703125,
+      "gpu_vs_cpu64_rel_dw": 5.142330701346509e-05
+    },
+    {
+      "fixture": "F4_L4_H10_armA",
+      "gpu_vs_cpu32_max_dfit": 0.0,
+      "gpu_vs_cpu32_rel_dw": 1.9678780915910465e-07,
+      "gpu_vs_cpu64_max_dfit": 0.000400543212890625,
+      "gpu_vs_cpu64_rel_dw": 5.247675289865583e-07
+    },
+    {
+      "fixture": "F5_L4_H20_armC",
+      "gpu_vs_cpu32_max_dfit": 0.0,
+      "gpu_vs_cpu32_rel_dw": 2.0297621006193367e-07,
+      "gpu_vs_cpu64_max_dfit": 0.000324249267578125,
+      "gpu_vs_cpu64_rel_dw": 2.4357143502129475e-07
+    },
+    {
+      "fixture": "F6_L4_H40_armB",
+      "gpu_vs_cpu32_max_dfit": 0.0,
+      "gpu_vs_cpu32_rel_dw": 2.2317613002087455e-07,
+      "gpu_vs_cpu64_max_dfit": 0.00029754638671875,
+      "gpu_vs_cpu64_rel_dw": 2.2317613002087455e-07
+    }
+  ]
+}

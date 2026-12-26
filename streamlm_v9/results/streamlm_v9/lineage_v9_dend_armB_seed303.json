@@ -1,0 +1,163 @@
+{
+  "arm": "B",
+  "seed": 303,
+  "dendrite": true,
+  "n_max": 192,
+  "n_init_hid": 96,
+  "stages": {
+    "L1": {
+      "fitness_mean": 1695.2529296875,
+      "fitness_std": 400.9542236328125,
+      "cum_net_energy": 1447.5343017578125,
+      "repro_mean": 9.46875,
+      "ticks_alive": 2200.0,
+      "awake_final": 192.0,
+      "mitosis_total": 32.0,
+      "apoptosis_total": 0.0,
+      "tile_skip_ratio": 0.4659067392349243,
+      "mean_flow_latency": 0.0,
+      "max_energy_err": 7.503331289626658e-12,
+      "prose_silence": 0.9673463207832845,
+      "known_1hop_acc": 0.6309682328324139,
+      "unknown_silence": 0.46846846846846846,
+      "post_mut_acc": 0.0,
+      "post_mut_stale_rate": 0.0,
+      "flow_2hop_acc": 0.0,
+      "trust_acc": 0.0,
+      "trust_liar_trap_rate": 0.0,
+      "no_plast_fitness": -92.6359634399414,
+      "delta_L_phi": 1787.8888931274414,
+      "dna_bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "duplication": {
+        "attempted": false,
+        "accepted": false
+      },
+      "wall_sec": 264.4
+    },
+    "L2": {
+      "fitness_mean": 843.009765625,
+      "fitness_std": 314.53692626953125,
+      "cum_net_energy": 717.3638916015625,
+      "repro_mean": 4.59375,
+      "ticks_alive": 2160.421875,
+      "awake_final": 192.0,
+      "mitosis_total": 32.0,
+      "apoptosis_total": 0.0,
+      "tile_skip_ratio": 0.4229229688644409,
+      "mean_flow_latency": 0.0,
+      "max_energy_err": 7.73070496506989e-12,
+      "prose_silence": 0.9416004988567865,
+      "known_1hop_acc": 0.6942893945899528,
+      "unknown_silence": 0.4280442804428044,
+      "post_mut_acc": 0.6964755391899,
+      "post_mut_stale_rate": 0.17096265123619148,
+      "flow_2hop_acc": 0.0,
+      "trust_acc": 0.0,
+      "trust_liar_trap_rate": 0.0,
+      "no_plast_fitness": -92.64180755615234,
+      "delta_L_phi": 935.6515731811523,
+      "dna_bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "duplication": {
+        "attempted": false,
+        "accepted": false
+      },
+      "wall_sec": 169.18
+    },
+    "L3": {
+      "fitness_mean": 443.396484375,
+      "fitness_std": 344.4456787109375,
+      "cum_net_energy": 377.8089599609375,
+      "repro_mean": 2.21875,
+      "ticks_alive": 2023.75,
+      "awake_final": 192.0,
+      "mitosis_total": 32.0,
+      "apoptosis_total": 0.0,
+      "tile_skip_ratio": 0.5057802796363831,
+      "mean_flow_latency": 0.0,
+      "max_energy_err": 9.549694368615746e-12,
+      "prose_silence": 0.991643709825528,
+      "known_1hop_acc": 0.8434959349593496,
+      "unknown_silence": 0.6666666666666666,
+      "post_mut_acc": 0.0,
+      "post_mut_stale_rate": 0.0,
+      "flow_2hop_acc": 0.10038445108927808,
+      "trust_acc": 0.0,
+      "trust_liar_trap_rate": 0.0,
+      "no_plast_fitness": -92.60151672363281,
+      "delta_L_phi": 535.9980010986328,
+      "dna_bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "duplication": {
+        "attempted": false,
+        "accepted": false
+      },
+      "wall_sec": 184.66
+    },
+    "L4": {
+      "fitness_mean": 104.17792510986328,
+      "fitness_std": 258.7782287597656,
+      "cum_net_energy": 80.63589477539062,
+      "repro_mean": 0.640625,
+      "ticks_alive": 1505.28125,
+      "awake_final": 192.0,
+      "mitosis_total": 32.0,
+      "apoptosis_total": 0.0,
+      "tile_skip_ratio": 0.4355852007865906,
+      "mean_flow_latency": 0.0,
+      "max_energy_err": 7.16227077646181e-12,
+      "prose_silence": 0.9453401720410323,
+      "known_1hop_acc": 0.0,
+      "unknown_silence": 0.27607361963190186,
+      "post_mut_acc": 0.0,
+      "post_mut_stale_rate": 0.0,
+      "flow_2hop_acc": 0.0,
+      "trust_acc": 0.5712988192552225,
+      "trust_liar_trap_rate": 0.2865576748410536,
+      "no_plast_fitness": -92.62274169921875,
+      "delta_L_phi": 196.80066680908203,
+      "dna_bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "duplication": {
+        "attempted": false,
+        "accepted": false
+      },
+      "wall_sec": 147.12
+    }
+  },
+  "champions": {
+    "L1": {
+      "file": "v9_dend_armB_s1_seed303_H10.bin",
+      "bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "sha256": "01672ef766f50ed099e6499badacc86ee604827ca3e42104ee133f635e23f769"
+    },
+    "L2": {
+      "file": "v9_dend_armB_s2_seed303_H10.bin",
+      "bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "sha256": "034eea21f491cc9f9a4d522586f8ecc319879bf7f1c7267a4442eee1877c6932"
+    },
+    "L3": {
+      "file": "v9_dend_armB_s3_seed303_H10.bin",
+      "bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "sha256": "00a5780ea23e73d9a92fb18fb8a6dbae5bc87f74bb655e23a63363f2afaefde4"
+    },
+    "L4": {
+      "file": "v9_dend_armB_s4_seed303_H10.bin",
+      "bytes": 1120,
+      "hc": 10,
+      "hl": 10,
+      "sha256": "93b4b9fd53922ce463798ddbe141fdbefbe7b649e1a03c0d4bc4a3b1d3c992cc"
+    }
+  }
+}
