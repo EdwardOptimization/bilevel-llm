@@ -1,0 +1,613 @@
+{
+  "stage": "IFT-1B_Printable_ASCII_Speaking_Brain",
+  "ascii_channels": 42,
+  "boundary_ports": 96,
+  "dna_bytes": 1984,
+  "evolved_dna_file": "ift1b_ascii_pure2cell_H16.bin",
+  "adult_brain_file": "adult_ascii_brain.bin",
+  "adult_brain_size_mb": 32.19,
+  "zero_retrain_v12_baseline": {
+    "fitness": -98.2,
+    "repro": 0.0,
+    "single_char_exact": 0.0,
+    "multi_char_exact": 0.0,
+    "multi_char_first_acc": 0.0,
+    "multi_char_char_acc": 0.0,
+    "listen_silence": 0.1156
+  },
+  "cpu_cmaes_evolution": {
+    "gens": 150,
+    "pop": 32,
+    "threads": 16,
+    "best_val_fit": 2373.72,
+    "history": [
+      {
+        "gen": 151,
+        "ramp": 1.0,
+        "sigma": 0.0317,
+        "train_best_fit": 541.3,
+        "val_fit": 761.8,
+        "val_single_exact": 0.2466,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.5629,
+        "val_multi_char_acc": 0.1612,
+        "val_listen_silence": 0.8042,
+        "gen_sec": 2.43
+      },
+      {
+        "gen": 160,
+        "ramp": 1.0,
+        "sigma": 0.0289,
+        "train_best_fit": 771.2,
+        "val_fit": 953.0,
+        "val_single_exact": 0.3297,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.5393,
+        "val_multi_char_acc": 0.1586,
+        "val_listen_silence": 0.821,
+        "gen_sec": 1.86
+      },
+      {
+        "gen": 170,
+        "ramp": 1.0,
+        "sigma": 0.0263,
+        "train_best_fit": 523.0,
+        "val_fit": 926.7,
+        "val_single_exact": 0.3262,
+        "val_multi_exact": 0.0045,
+        "val_multi_first_acc": 0.6416,
+        "val_multi_char_acc": 0.1761,
+        "val_listen_silence": 0.794,
+        "gen_sec": 1.67
+      },
+      {
+        "gen": 180,
+        "ramp": 1.0,
+        "sigma": 0.024,
+        "train_best_fit": 1148.8,
+        "val_fit": 943.1,
+        "val_single_exact": 0.3391,
+        "val_multi_exact": 0.0048,
+        "val_multi_first_acc": 0.6465,
+        "val_multi_char_acc": 0.1987,
+        "val_listen_silence": 0.7826,
+        "gen_sec": 2.26
+      },
+      {
+        "gen": 190,
+        "ramp": 1.0,
+        "sigma": 0.022,
+        "train_best_fit": 1482.3,
+        "val_fit": 1230.2,
+        "val_single_exact": 0.4167,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.6867,
+        "val_multi_char_acc": 0.2128,
+        "val_listen_silence": 0.7543,
+        "gen_sec": 2.45
+      },
+      {
+        "gen": 200,
+        "ramp": 1.0,
+        "sigma": 0.0204,
+        "train_best_fit": 791.4,
+        "val_fit": 1522.9,
+        "val_single_exact": 0.4579,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.7987,
+        "val_multi_char_acc": 0.2737,
+        "val_listen_silence": 0.7547,
+        "gen_sec": 3.32
+      },
+      {
+        "gen": 210,
+        "ramp": 1.0,
+        "sigma": 0.0189,
+        "train_best_fit": 1379.1,
+        "val_fit": 1498.2,
+        "val_single_exact": 0.3802,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.8022,
+        "val_multi_char_acc": 0.269,
+        "val_listen_silence": 0.7596,
+        "gen_sec": 3.93
+      },
+      {
+        "gen": 220,
+        "ramp": 1.0,
+        "sigma": 0.0177,
+        "train_best_fit": 1758.4,
+        "val_fit": 1720.1,
+        "val_single_exact": 0.4759,
+        "val_multi_exact": 0.0048,
+        "val_multi_first_acc": 0.8241,
+        "val_multi_char_acc": 0.3009,
+        "val_listen_silence": 0.7749,
+        "gen_sec": 3.93
+      },
+      {
+        "gen": 230,
+        "ramp": 1.0,
+        "sigma": 0.0165,
+        "train_best_fit": 1577.8,
+        "val_fit": 1889.3,
+        "val_single_exact": 0.4834,
+        "val_multi_exact": 0.0039,
+        "val_multi_first_acc": 0.8527,
+        "val_multi_char_acc": 0.3709,
+        "val_listen_silence": 0.746,
+        "gen_sec": 3.57
+      },
+      {
+        "gen": 240,
+        "ramp": 1.0,
+        "sigma": 0.0156,
+        "train_best_fit": 1268.2,
+        "val_fit": 1630.8,
+        "val_single_exact": 0.4669,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.8866,
+        "val_multi_char_acc": 0.3314,
+        "val_listen_silence": 0.7083,
+        "gen_sec": 3.75
+      },
+      {
+        "gen": 250,
+        "ramp": 1.0,
+        "sigma": 0.0148,
+        "train_best_fit": 1055.1,
+        "val_fit": 1580.3,
+        "val_single_exact": 0.4359,
+        "val_multi_exact": 0.0039,
+        "val_multi_first_acc": 0.777,
+        "val_multi_char_acc": 0.274,
+        "val_listen_silence": 0.7944,
+        "gen_sec": 3.23
+      },
+      {
+        "gen": 260,
+        "ramp": 1.0,
+        "sigma": 0.014,
+        "train_best_fit": 1365.4,
+        "val_fit": 1415.7,
+        "val_single_exact": 0.4369,
+        "val_multi_exact": 0.0,
+        "val_multi_first_acc": 0.6688,
+        "val_multi_char_acc": 0.2609,
+        "val_listen_silence": 0.7938,
+        "gen_sec": 3.38
+      },
+      {
+        "gen": 270,
+        "ramp": 1.0,
+        "sigma": 0.0134,
+        "train_best_fit": 1344.7,
+        "val_fit": 1992.4,
+        "val_single_exact": 0.5194,
+        "val_multi_exact": 0.0141,
+        "val_multi_first_acc": 0.8092,
+        "val_multi_char_acc": 0.3738,
+        "val_listen_silence": 0.7848,
+        "gen_sec": 5.33
+      },
+      {
+        "gen": 280,
+        "ramp": 1.0,
+        "sigma": 0.0128,
+        "train_best_fit": 1904.0,
+        "val_fit": 2034.4,
+        "val_single_exact": 0.5116,
+        "val_multi_exact": 0.0046,
+        "val_multi_first_acc": 0.8318,
+        "val_multi_char_acc": 0.3882,
+        "val_listen_silence": 0.7697,
+        "gen_sec": 4.06
+      },
+      {
+        "gen": 290,
+        "ramp": 1.0,
+        "sigma": 0.0122,
+        "train_best_fit": 2302.2,
+        "val_fit": 2373.7,
+        "val_single_exact": 0.5301,
+        "val_multi_exact": 0.015,
+        "val_multi_first_acc": 0.8777,
+        "val_multi_char_acc": 0.4492,
+        "val_listen_silence": 0.786,
+        "gen_sec": 4.24
+      },
+      {
+        "gen": 300,
+        "ramp": 1.0,
+        "sigma": 0.0117,
+        "train_best_fit": 1488.0,
+        "val_fit": 2304.8,
+        "val_single_exact": 0.5709,
+        "val_multi_exact": 0.0137,
+        "val_multi_first_acc": 0.8825,
+        "val_multi_char_acc": 0.4933,
+        "val_listen_silence": 0.7512,
+        "gen_sec": 2.93
+      }
+    ]
+  },
+  "adult_growth": {
+    "n_max": 4096,
+    "n_init_awake": 3072,
+    "n_awake_final": 4096,
+    "life_bytes": 24000,
+    "wall_sec": 2.88,
+    "bytes_per_sec": 8340.2,
+    "repro_count": 76,
+    "resuscitations": 1,
+    "g_inh_final": 0.035,
+    "stream_single_char_exact": 0.3341,
+    "stream_multi_char_exact": 0.0,
+    "stream_multi_first_acc": 0.7459,
+    "stream_multi_char_acc": 0.2402,
+    "stream_listen_silence": 0.8204
+  },
+  "disk_reload_audit": {
+    "seen_single_exact_rate": 0.4,
+    "seen_single_ok": 8,
+    "seen_single_tot": 20,
+    "seen_multi_exact_rate": 0.0,
+    "seen_multi_first_char_rate": 0.75,
+    "seen_multi_char_align_rate": 0.1875,
+    "seen_single_transcript": [
+      {
+        "prompt": "1+2=",
+        "expected": "3",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "3+5=",
+        "expected": "8",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "2+4=",
+        "expected": "6",
+        "output": "6",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.335
+      },
+      {
+        "prompt": "7-3=",
+        "expected": "4",
+        "output": "4",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.391
+      },
+      {
+        "prompt": "9-4=",
+        "expected": "5",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "0+1=",
+        "expected": "1",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "4+5=",
+        "expected": "9",
+        "output": "9",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.341
+      },
+      {
+        "prompt": "8-6=",
+        "expected": "2",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "6-6=",
+        "expected": "0",
+        "output": "00",
+        "exact": false,
+        "first_char_ok": true,
+        "voc": 0.415
+      },
+      {
+        "prompt": "2+5=",
+        "expected": "7",
+        "output": "7",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.351
+      },
+      {
+        "prompt": "5-2=",
+        "expected": "3",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "3+6=",
+        "expected": "9",
+        "output": "9",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.366
+      },
+      {
+        "prompt": "9-8=",
+        "expected": "1",
+        "output": "1",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.354
+      },
+      {
+        "prompt": "1+3=",
+        "expected": "4",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "4+4=",
+        "expected": "8",
+        "output": "8",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.345
+      },
+      {
+        "prompt": "7-5=",
+        "expected": "2",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "2+3=",
+        "expected": "5",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "8-1=",
+        "expected": "7",
+        "output": "7",
+        "exact": true,
+        "first_char_ok": true,
+        "voc": 0.362
+      },
+      {
+        "prompt": "c=",
+        "expected": "6",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "h=",
+        "expected": "1",
+        "output": "o",
+        "exact": false,
+        "first_char_ok": false,
+        "voc": 0.353
+      }
+    ],
+    "seen_multi_transcript": [
+      {
+        "prompt": "au=",
+        "expected": "gold",
+        "output": "g",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/4",
+        "voc": 0.491
+      },
+      {
+        "prompt": "h2o=",
+        "expected": "water",
+        "output": "w",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/5",
+        "voc": 0.347
+      },
+      {
+        "prompt": "fe=",
+        "expected": "iron",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "char_match": "0/4",
+        "voc": 0.0
+      },
+      {
+        "prompt": "ag=",
+        "expected": "silver",
+        "output": "s",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/6",
+        "voc": 0.513
+      },
+      {
+        "prompt": "na=",
+        "expected": "salt",
+        "output": "s",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/4",
+        "voc": 0.406
+      },
+      {
+        "prompt": "o2=",
+        "expected": "air",
+        "output": "a",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/3",
+        "voc": 0.395
+      },
+      {
+        "prompt": "sun=",
+        "expected": "star",
+        "output": "s",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/4",
+        "voc": 0.394
+      },
+      {
+        "prompt": "ice=",
+        "expected": "cold",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "char_match": "0/4",
+        "voc": 0.0
+      },
+      {
+        "prompt": "sky=",
+        "expected": "blue",
+        "output": "bb",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/4",
+        "voc": 0.36
+      },
+      {
+        "prompt": "red=",
+        "expected": "fire",
+        "output": "f",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/4",
+        "voc": 0.394
+      },
+      {
+        "prompt": "cat=",
+        "expected": "pet",
+        "output": "p",
+        "exact": false,
+        "first_char_ok": true,
+        "char_match": "1/3",
+        "voc": 0.395
+      },
+      {
+        "prompt": "pi=",
+        "expected": "314",
+        "output": "",
+        "exact": false,
+        "first_char_ok": false,
+        "char_match": "0/3",
+        "voc": 0.0
+      }
+    ],
+    "unseen_transcript": [
+      {
+        "prompt": "5+4=",
+        "expected_unseen": "9",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "9-2=",
+        "expected_unseen": "7",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "1+8=",
+        "expected_unseen": "9",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "6-1=",
+        "expected_unseen": "5",
+        "output": "0",
+        "silent": false,
+        "exact": false,
+        "voc": 0.366
+      },
+      {
+        "prompt": "cu=",
+        "expected_unseen": "copper",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "co2=",
+        "expected_unseen": "gas",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "moon=",
+        "expected_unseen": "rock",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      },
+      {
+        "prompt": "dog=",
+        "expected_unseen": "pet",
+        "output": "",
+        "silent": true,
+        "exact": false,
+        "voc": 0.0
+      }
+    ],
+    "live_online_teaching": [
+      {
+        "taught": "5+4=9",
+        "before": "",
+        "after": "",
+        "exact_after": false,
+        "voc": 0.0
+      },
+      {
+        "taught": "cu=copper",
+        "before": "=",
+        "after": "",
+        "exact_after": false,
+        "voc": 0.0
+      }
+    ]
+  },
+  "elapsed_sec": 438.4
+}
