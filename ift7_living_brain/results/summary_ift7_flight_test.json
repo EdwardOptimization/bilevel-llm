@@ -1,0 +1,3857 @@
+{
+  "mission": "Starship IFT-7: M1 Cortical-Routed Efference x v20 Somatic Readout on 4-Char ASCII (1/84,934,656 ch.) & Zero-Weight-Copy Adult Forking + Pure Acoustic Peer Cultural Teaching",
+  "gate0": {
+    "all_passed": true,
+    "check0_static_anti_crutch": {
+      "passed": true,
+      "code_hits": [],
+      "path_hits": []
+    },
+    "check1_exact_v19_and_v17_parity": {
+      "passed": true,
+      "n_checks": 6,
+      "max_abs_dfit": 0.0,
+      "max_abs_dg_inh": 0.0,
+      "max_abs_ddeep": 0.0,
+      "checks": [
+        {
+          "dna": "v19_dend_armC_s1_seed101_H16.bin",
+          "ver": 19,
+          "H": 16,
+          "stage": 1,
+          "n_max": 256,
+          "ref_fit": 22.2555,
+          "ift7_fit": 22.2555,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v19_dend_armC_s1_seed101_H16.bin",
+          "ver": 19,
+          "H": 16,
+          "stage": 1,
+          "n_max": 512,
+          "ref_fit": -81.5517,
+          "ift7_fit": -81.5517,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v19_dend_armC_s3_seed101_H16.bin",
+          "ver": 19,
+          "H": 16,
+          "stage": 3,
+          "n_max": 256,
+          "ref_fit": -49.2816,
+          "ift7_fit": -49.2816,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v19_dend_armC_s3_seed101_H16.bin",
+          "ver": 19,
+          "H": 16,
+          "stage": 3,
+          "n_max": 512,
+          "ref_fit": -52.062,
+          "ift7_fit": -52.062,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v17_dend_armC_s3_seed101_H32.bin",
+          "ver": 17,
+          "H": 32,
+          "stage": 3,
+          "n_max": 256,
+          "ref_fit": -53.8204,
+          "ift7_fit": -53.8204,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v17_dend_armC_s3_seed101_H32.bin",
+          "ver": 17,
+          "H": 32,
+          "stage": 3,
+          "n_max": 512,
+          "ref_fit": 7.2444,
+          "ift7_fit": 7.2444,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        }
+      ]
+    },
+    "check2_and_3_speed_and_deep_reachability": {
+      "passed": true,
+      "probes": {
+        "v19_s1_s101_H16_dale0_262k": {
+          "H": 16,
+          "pv_mode": 2,
+          "m1_cortical_eff": true,
+          "bytes_per_sec": 1313.7,
+          "deep_interior_frac": 0.4279,
+          "mean_abs_cur_deep": 0.023541,
+          "deep_firing_20t": 12,
+          "deep_elig_20t": 121,
+          "g_inh_end": 1.3908,
+          "g_inh_deep_end": 0.0
+        },
+        "v19_s1_s101_H16_v19pv_262k": {
+          "H": 16,
+          "pv_mode": 3,
+          "m1_cortical_eff": true,
+          "bytes_per_sec": 1747.1,
+          "deep_interior_frac": 0.4279,
+          "mean_abs_cur_deep": 0.022753,
+          "deep_firing_20t": 65,
+          "deep_elig_20t": 390,
+          "g_inh_end": 1.878,
+          "g_inh_deep_end": 0.1555
+        },
+        "v17_s3_s101_H32_dale0_262k": {
+          "H": 32,
+          "pv_mode": 2,
+          "m1_cortical_eff": true,
+          "bytes_per_sec": 1583.5,
+          "deep_interior_frac": 0.334,
+          "mean_abs_cur_deep": 0.016697,
+          "deep_firing_20t": 34,
+          "deep_elig_20t": 82,
+          "g_inh_end": 1.3816,
+          "g_inh_deep_end": 0.1464
+        }
+      }
+    }
+  },
+  "highlights": {
+    "best_4char_overall": {
+      "dna": "v16_s3_s101_H16",
+      "N": 65536,
+      "mode": "spinal_stateless",
+      "acc_l4": 0.024067,
+      "late_acc_l4": 0.009732,
+      "l4_x_chance": 2044155.4,
+      "late_l4_x_chance": 826614.7,
+      "acc_l4_p2": 0.170878,
+      "acc_l4_p3": 0.038508,
+      "bigram_hijack_rate": 0.300366,
+      "spinal_edges_nonzero": 1898
+    },
+    "best_4char_m1_zero_spinal": {
+      "dna": "v16_s3_s101_H16",
+      "N": 16384,
+      "mode": "m1_cort_stateless",
+      "acc_l4": 0.006017,
+      "late_acc_l4": 0.009732,
+      "late_l4_x_chance": 826614.7,
+      "bigram_hijack_rate": 0.254252,
+      "spinal_edges_nonzero": 0
+    },
+    "best_4char_v19_m1_somatic": {
+      "dna": "v19_s1_s101_H16",
+      "N": 65536,
+      "mode": "m1_cort_somatic",
+      "acc_l4": 0.004813,
+      "l4_x_chance": 408831.1,
+      "acc_l2": 0.065217,
+      "bigram_hijack_rate": 0.293381,
+      "spinal_edges_nonzero": 0
+    },
+    "best_peer_cultural_transfer": {
+      "dna": "v16_s3_s101_H16",
+      "N": 16384,
+      "fork_ms": 14.81,
+      "teacher_mean": 0.53125,
+      "arm1_isolated_cross_acc": 0.0,
+      "arm2_taught_mean": 0.28125,
+      "arm2_fidelity_ratio": 0.5294,
+      "arm2_own_ret_mean": 0.03125,
+      "arm2_combined_AB_gain_pp": -10.94
+    },
+    "best_net_aub_cultural_gain": {
+      "dna": "v19_s4_s101_H16",
+      "N": 4096,
+      "fork_ms": 1.98,
+      "teacher_mean": 0.15625,
+      "arm2_taught_mean": 0.09375,
+      "arm2_fidelity_ratio": 0.6,
+      "arm2_own_ret_mean": 0.1875,
+      "arm1_combined_AB_acc": 0.078125,
+      "arm2_combined_AB_acc": 0.140625,
+      "arm2_combined_AB_gain_pp": 6.25
+    },
+    "nvme_262k_fork_culture": {
+      "dna": "v16_s3_s101_H16",
+      "H": 16,
+      "N": 262144,
+      "pv_mode": 1,
+      "m1_cortical_eff": false,
+      "use_speakers": true,
+      "nvme_262k": true,
+      "fork_ms": 424.58,
+      "base_k0_acc": 0.625,
+      "base_trust_calib_acc": 0.632509,
+      "teacher_alpha_A": 0.4375,
+      "teacher_alpha_A1": 0.583333,
+      "teacher_alpha_A2": 0.0,
+      "teacher_beta_B": 0.125,
+      "teacher_beta_B1": 0.166667,
+      "teacher_beta_B2": 0.0,
+      "teacher_mean": 0.28125,
+      "teacher_spoken_frac": 0.84375,
+      "teacher_spoken_precision": 0.326923,
+      "arm1_isolated_cross_acc": 0.0,
+      "arm1_combined_AB_acc": 0.140625,
+      "arm2_beta_taught_A": 0.0,
+      "arm2_beta_taught_A1": 0.0,
+      "arm2_alpha_taught_B": 0.0625,
+      "arm2_alpha_taught_B1": 0.083333,
+      "arm2_taught_mean": 0.03125,
+      "arm2_own_ret_mean": 0.15625,
+      "arm2_combined_AB_acc": 0.09375,
+      "arm2_combined_AB_gain_pp": -4.69,
+      "arm2_fidelity_ratio": 0.1111,
+      "arm2_k0_ret_mean": 0.15625,
+      "arm3_adversarial": null
+    }
+  },
+  "ift7a_4char_ablation": {
+    "meta": {
+      "T": 70000,
+      "M_ports": 96,
+      "blind_chance_l4": 1.1773756992669752e-08,
+      "blind_chance_l3": 1.1302806712962962e-06,
+      "num_comp_bigrams": 31,
+      "elapsed_sec": 1555.33,
+      "total_wall_sec": 1567.47
+    },
+    "rows": [
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.432,
+        "acc_l2": 0.054348,
+        "acc_l3": 0.017182,
+        "acc_l4": 0.008424,
+        "late_acc_l1": 0.5,
+        "late_acc_l2": 0.060811,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.009732,
+        "acc_l3_c1": 0.233677,
+        "acc_l3_p2": 0.089347,
+        "acc_l4_c1": 0.347774,
+        "acc_l4_p2": 0.139591,
+        "acc_l4_p3": 0.060168,
+        "late_acc_l4_p2": 0.114355,
+        "late_acc_l4_p3": 0.041363,
+        "l3_x_chance": 15201.6,
+        "l4_x_chance": 715454.4,
+        "late_l4_x_chance": 826614.7,
+        "bigram_hijack_rate": 0.31982,
+        "bigram_hijack_all_rate": 0.316399,
+        "spinal_edges_nonzero": 1052,
+        "spinal_edges_l1": 373.638,
+        "unknown_silence": 0.412214,
+        "prose_silence": 0.845203,
+        "deep_interior_frac": 0.361562,
+        "mean_active_hid": 19.037,
+        "mean_deep_hid": 12.909,
+        "w_sat_127_pct": 0.0001,
+        "bytes_per_sec": 11617.7,
+        "wall_sec": 6.03,
+        "counts": {
+          "l1": [
+            108,
+            250
+          ],
+          "l2": [
+            15,
+            276
+          ],
+          "l3": [
+            5,
+            26,
+            68,
+            291
+          ],
+          "l4": [
+            7,
+            50,
+            116,
+            289,
+            831
+          ],
+          "late_l4": [
+            4,
+            17,
+            47,
+            411
+          ],
+          "hijack": [
+            355,
+            1110,
+            1122
+          ],
+          "unk": [
+            54,
+            131
+          ],
+          "repro": 10,
+          "resusc": 96
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.384,
+        "acc_l2": 0.188406,
+        "acc_l3": 0.044674,
+        "acc_l4": 0.022864,
+        "late_acc_l1": 0.318966,
+        "late_acc_l2": 0.195946,
+        "late_acc_l3": 0.026316,
+        "late_acc_l4": 0.007299,
+        "acc_l3_c1": 0.312715,
+        "acc_l3_p2": 0.161512,
+        "acc_l4_c1": 0.288809,
+        "acc_l4_p2": 0.155235,
+        "acc_l4_p3": 0.037304,
+        "late_acc_l4_p2": 0.150852,
+        "late_acc_l4_p3": 0.014599,
+        "l3_x_chance": 39524.3,
+        "l4_x_chance": 1941947.6,
+        "late_l4_x_chance": 619961.0,
+        "bigram_hijack_rate": 0.297248,
+        "bigram_hijack_all_rate": 0.28877,
+        "spinal_edges_nonzero": 1081,
+        "spinal_edges_l1": 425.291,
+        "unknown_silence": 0.534351,
+        "prose_silence": 0.816169,
+        "deep_interior_frac": 0.357134,
+        "mean_active_hid": 41.885,
+        "mean_deep_hid": 28.321,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 8830.0,
+        "wall_sec": 7.93,
+        "counts": {
+          "l1": [
+            96,
+            250
+          ],
+          "l2": [
+            52,
+            276
+          ],
+          "l3": [
+            13,
+            47,
+            91,
+            291
+          ],
+          "l4": [
+            19,
+            31,
+            129,
+            240,
+            831
+          ],
+          "late_l4": [
+            3,
+            6,
+            62,
+            411
+          ],
+          "hijack": [
+            324,
+            1090,
+            1122
+          ],
+          "unk": [
+            70,
+            131
+          ],
+          "repro": 28,
+          "resusc": 64
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.488,
+        "acc_l2": 0.148551,
+        "acc_l3": 0.034364,
+        "acc_l4": 0.024067,
+        "late_acc_l1": 0.422414,
+        "late_acc_l2": 0.182432,
+        "late_acc_l3": 0.046053,
+        "late_acc_l4": 0.009732,
+        "acc_l3_c1": 0.37457,
+        "acc_l3_p2": 0.113402,
+        "acc_l4_c1": 0.305656,
+        "acc_l4_p2": 0.170878,
+        "acc_l4_p3": 0.038508,
+        "late_acc_l4_p2": 0.145985,
+        "late_acc_l4_p3": 0.014599,
+        "l3_x_chance": 30403.3,
+        "l4_x_chance": 2044155.4,
+        "late_l4_x_chance": 826614.7,
+        "bigram_hijack_rate": 0.300366,
+        "bigram_hijack_all_rate": 0.292335,
+        "spinal_edges_nonzero": 1898,
+        "spinal_edges_l1": 581.197,
+        "unknown_silence": 0.503817,
+        "prose_silence": 0.807347,
+        "deep_interior_frac": 0.355362,
+        "mean_active_hid": 72.937,
+        "mean_deep_hid": 40.315,
+        "w_sat_127_pct": 0.0001,
+        "bytes_per_sec": 4333.5,
+        "wall_sec": 16.15,
+        "counts": {
+          "l1": [
+            122,
+            250
+          ],
+          "l2": [
+            41,
+            276
+          ],
+          "l3": [
+            10,
+            33,
+            109,
+            291
+          ],
+          "l4": [
+            20,
+            32,
+            142,
+            254,
+            831
+          ],
+          "late_l4": [
+            4,
+            6,
+            60,
+            411
+          ],
+          "hijack": [
+            328,
+            1092,
+            1122
+          ],
+          "unk": [
+            66,
+            131
+          ],
+          "repro": 30,
+          "resusc": 76
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.316,
+        "acc_l2": 0.177536,
+        "acc_l3": 0.006873,
+        "acc_l4": 0.00722,
+        "late_acc_l1": 0.284483,
+        "late_acc_l2": 0.182432,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.004866,
+        "acc_l3_c1": 0.309278,
+        "acc_l3_p2": 0.061856,
+        "acc_l4_c1": 0.34657,
+        "acc_l4_p2": 0.129964,
+        "acc_l4_p3": 0.016847,
+        "late_acc_l4_p2": 0.163017,
+        "late_acc_l4_p3": 0.012165,
+        "l3_x_chance": 6080.7,
+        "l4_x_chance": 613246.6,
+        "late_l4_x_chance": 413307.3,
+        "bigram_hijack_rate": 0.220826,
+        "bigram_hijack_all_rate": 0.219251,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.267176,
+        "prose_silence": 0.819391,
+        "deep_interior_frac": 0.361562,
+        "mean_active_hid": 16.547,
+        "mean_deep_hid": 11.405,
+        "w_sat_127_pct": 0.0001,
+        "bytes_per_sec": 12487.2,
+        "wall_sec": 5.61,
+        "counts": {
+          "l1": [
+            79,
+            250
+          ],
+          "l2": [
+            49,
+            276
+          ],
+          "l3": [
+            2,
+            18,
+            90,
+            291
+          ],
+          "l4": [
+            6,
+            14,
+            108,
+            288,
+            831
+          ],
+          "late_l4": [
+            2,
+            5,
+            67,
+            411
+          ],
+          "hijack": [
+            246,
+            1114,
+            1122
+          ],
+          "unk": [
+            35,
+            131
+          ],
+          "repro": 8,
+          "resusc": 134
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.252,
+        "acc_l2": 0.199275,
+        "acc_l3": 0.0,
+        "acc_l4": 0.006017,
+        "late_acc_l1": 0.146552,
+        "late_acc_l2": 0.22973,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.009732,
+        "acc_l3_c1": 0.243986,
+        "acc_l3_p2": 0.044674,
+        "acc_l4_c1": 0.369434,
+        "acc_l4_p2": 0.127557,
+        "acc_l4_p3": 0.012034,
+        "late_acc_l4_p2": 0.099757,
+        "late_acc_l4_p3": 0.014599,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 511038.8,
+        "late_l4_x_chance": 826614.7,
+        "bigram_hijack_rate": 0.254252,
+        "bigram_hijack_all_rate": 0.253119,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.19084,
+        "prose_silence": 0.788128,
+        "deep_interior_frac": 0.357134,
+        "mean_active_hid": 34.756,
+        "mean_deep_hid": 22.023,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 8701.5,
+        "wall_sec": 8.04,
+        "counts": {
+          "l1": [
+            63,
+            250
+          ],
+          "l2": [
+            55,
+            276
+          ],
+          "l3": [
+            0,
+            13,
+            71,
+            291
+          ],
+          "l4": [
+            5,
+            10,
+            106,
+            307,
+            831
+          ],
+          "late_l4": [
+            4,
+            6,
+            41,
+            411
+          ],
+          "hijack": [
+            284,
+            1117,
+            1122
+          ],
+          "unk": [
+            25,
+            131
+          ],
+          "repro": 7,
+          "resusc": 149
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.352,
+        "acc_l2": 0.163043,
+        "acc_l3": 0.024055,
+        "acc_l4": 0.002407,
+        "late_acc_l1": 0.284483,
+        "late_acc_l2": 0.135135,
+        "late_acc_l3": 0.006579,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.312715,
+        "acc_l3_p2": 0.082474,
+        "acc_l4_c1": 0.333333,
+        "acc_l4_p2": 0.108303,
+        "acc_l4_p3": 0.00722,
+        "late_acc_l4_p2": 0.153285,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 21282.3,
+        "l4_x_chance": 204415.5,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.289308,
+        "bigram_hijack_all_rate": 0.286988,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.442748,
+        "prose_silence": 0.798842,
+        "deep_interior_frac": 0.355362,
+        "mean_active_hid": 77.223,
+        "mean_deep_hid": 40.187,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 3720.4,
+        "wall_sec": 18.82,
+        "counts": {
+          "l1": [
+            88,
+            250
+          ],
+          "l2": [
+            45,
+            276
+          ],
+          "l3": [
+            7,
+            24,
+            91,
+            291
+          ],
+          "l4": [
+            2,
+            6,
+            90,
+            277,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            63,
+            411
+          ],
+          "hijack": [
+            322,
+            1113,
+            1122
+          ],
+          "unk": [
+            58,
+            131
+          ],
+          "repro": 6,
+          "resusc": 151
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.0,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.0,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.0,
+        "acc_l3_p2": 0.0,
+        "acc_l4_c1": 0.00361,
+        "acc_l4_p2": 0.0,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.0,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.000891,
+        "bigram_hijack_all_rate": 0.000891,
+        "spinal_edges_nonzero": 614,
+        "spinal_edges_l1": 85.795,
+        "unknown_silence": 0.0,
+        "prose_silence": 0.005376,
+        "deep_interior_frac": 0.361562,
+        "mean_active_hid": 0.461,
+        "mean_deep_hid": 0.04,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 19705.5,
+        "wall_sec": 3.55,
+        "counts": {
+          "l1": [
+            0,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            0,
+            0,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            0,
+            3,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            0,
+            411
+          ],
+          "hijack": [
+            1,
+            1122,
+            1122
+          ],
+          "unk": [
+            0,
+            131
+          ],
+          "repro": 0,
+          "resusc": 547
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.036,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.0,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.0,
+        "acc_l3_p2": 0.0,
+        "acc_l4_c1": 0.0,
+        "acc_l4_p2": 0.0,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.0,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.001783,
+        "bigram_hijack_all_rate": 0.001783,
+        "spinal_edges_nonzero": 620,
+        "spinal_edges_l1": 87.496,
+        "unknown_silence": 0.0,
+        "prose_silence": 0.005694,
+        "deep_interior_frac": 0.357134,
+        "mean_active_hid": 1.795,
+        "mean_deep_hid": 0.103,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 9409.8,
+        "wall_sec": 7.44,
+        "counts": {
+          "l1": [
+            9,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            0,
+            0,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            0,
+            0,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            0,
+            411
+          ],
+          "hijack": [
+            2,
+            1122,
+            1122
+          ],
+          "unk": [
+            0,
+            131
+          ],
+          "repro": 0,
+          "resusc": 537
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.044,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.0,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.0,
+        "acc_l3_p2": 0.0,
+        "acc_l4_c1": 0.004813,
+        "acc_l4_p2": 0.0,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.0,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.010695,
+        "bigram_hijack_all_rate": 0.010695,
+        "spinal_edges_nonzero": 664,
+        "spinal_edges_l1": 95.811,
+        "unknown_silence": 0.0,
+        "prose_silence": 0.006069,
+        "deep_interior_frac": 0.355362,
+        "mean_active_hid": 6.451,
+        "mean_deep_hid": 0.356,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 5782.5,
+        "wall_sec": 12.11,
+        "counts": {
+          "l1": [
+            11,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            0,
+            0,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            0,
+            4,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            0,
+            411
+          ],
+          "hijack": [
+            12,
+            1122,
+            1122
+          ],
+          "unk": [
+            0,
+            131
+          ],
+          "repro": 0,
+          "resusc": 536
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.068,
+        "acc_l2": 0.014493,
+        "acc_l3": 0.0,
+        "acc_l4": 0.001203,
+        "late_acc_l1": 0.025862,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.068729,
+        "acc_l3_p2": 0.0,
+        "acc_l4_c1": 0.093863,
+        "acc_l4_p2": 0.008424,
+        "acc_l4_p3": 0.00361,
+        "late_acc_l4_p2": 0.002433,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 102207.8,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.104371,
+        "bigram_hijack_all_rate": 0.104278,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.0,
+        "prose_silence": 0.005264,
+        "deep_interior_frac": 0.361562,
+        "mean_active_hid": 0.445,
+        "mean_deep_hid": 0.035,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 13024.4,
+        "wall_sec": 5.37,
+        "counts": {
+          "l1": [
+            17,
+            250
+          ],
+          "l2": [
+            4,
+            276
+          ],
+          "l3": [
+            0,
+            0,
+            20,
+            291
+          ],
+          "l4": [
+            1,
+            3,
+            7,
+            78,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            1,
+            411
+          ],
+          "hijack": [
+            117,
+            1121,
+            1122
+          ],
+          "unk": [
+            0,
+            131
+          ],
+          "repro": 1,
+          "resusc": 589
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.08,
+        "acc_l2": 0.003623,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.060345,
+        "late_acc_l2": 0.006757,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.072165,
+        "acc_l3_p2": 0.003436,
+        "acc_l4_c1": 0.085439,
+        "acc_l4_p2": 0.015644,
+        "acc_l4_p3": 0.001203,
+        "late_acc_l4_p2": 0.009732,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.124777,
+        "bigram_hijack_all_rate": 0.124777,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.0,
+        "prose_silence": 0.005282,
+        "deep_interior_frac": 0.357134,
+        "mean_active_hid": 1.669,
+        "mean_deep_hid": 0.11,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 9135.8,
+        "wall_sec": 7.66,
+        "counts": {
+          "l1": [
+            20,
+            250
+          ],
+          "l2": [
+            1,
+            276
+          ],
+          "l3": [
+            0,
+            1,
+            21,
+            291
+          ],
+          "l4": [
+            0,
+            1,
+            13,
+            71,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            4,
+            411
+          ],
+          "hijack": [
+            140,
+            1122,
+            1122
+          ],
+          "unk": [
+            0,
+            131
+          ],
+          "repro": 0,
+          "resusc": 594
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.06,
+        "acc_l2": 0.003623,
+        "acc_l3": 0.0,
+        "acc_l4": 0.002407,
+        "late_acc_l1": 0.008621,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.058419,
+        "acc_l3_p2": 0.006873,
+        "acc_l4_c1": 0.098676,
+        "acc_l4_p2": 0.020457,
+        "acc_l4_p3": 0.008424,
+        "late_acc_l4_p2": 0.007299,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 204415.5,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.133929,
+        "bigram_hijack_all_rate": 0.13369,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.0,
+        "prose_silence": 0.005282,
+        "deep_interior_frac": 0.355362,
+        "mean_active_hid": 6.237,
+        "mean_deep_hid": 0.601,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 5110.5,
+        "wall_sec": 13.7,
+        "counts": {
+          "l1": [
+            15,
+            250
+          ],
+          "l2": [
+            1,
+            276
+          ],
+          "l3": [
+            0,
+            2,
+            17,
+            291
+          ],
+          "l4": [
+            2,
+            7,
+            17,
+            82,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            3,
+            411
+          ],
+          "hijack": [
+            150,
+            1120,
+            1122
+          ],
+          "unk": [
+            0,
+            131
+          ],
+          "repro": 0,
+          "resusc": 590
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.232,
+        "acc_l2": 0.047101,
+        "acc_l3": 0.006873,
+        "acc_l4": 0.008424,
+        "late_acc_l1": 0.146552,
+        "late_acc_l2": 0.081081,
+        "late_acc_l3": 0.013158,
+        "late_acc_l4": 0.009732,
+        "acc_l3_c1": 0.089347,
+        "acc_l3_p2": 0.037801,
+        "acc_l4_c1": 0.239471,
+        "acc_l4_p2": 0.092659,
+        "acc_l4_p3": 0.013237,
+        "late_acc_l4_p2": 0.104623,
+        "late_acc_l4_p3": 0.014599,
+        "l3_x_chance": 6080.7,
+        "l4_x_chance": 715454.4,
+        "late_l4_x_chance": 826614.7,
+        "bigram_hijack_rate": 0.553459,
+        "bigram_hijack_all_rate": 0.54902,
+        "spinal_edges_nonzero": 902,
+        "spinal_edges_l1": 339.339,
+        "unknown_silence": 0.320611,
+        "prose_silence": 0.516015,
+        "deep_interior_frac": 0.431542,
+        "mean_active_hid": 3.851,
+        "mean_deep_hid": 0.038,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 13443.2,
+        "wall_sec": 5.21,
+        "counts": {
+          "l1": [
+            58,
+            250
+          ],
+          "l2": [
+            13,
+            276
+          ],
+          "l3": [
+            2,
+            11,
+            26,
+            291
+          ],
+          "l4": [
+            7,
+            11,
+            77,
+            199,
+            831
+          ],
+          "late_l4": [
+            4,
+            6,
+            43,
+            411
+          ],
+          "hijack": [
+            616,
+            1113,
+            1122
+          ],
+          "unk": [
+            42,
+            131
+          ],
+          "repro": 4,
+          "resusc": 307
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.152,
+        "acc_l2": 0.014493,
+        "acc_l3": 0.013746,
+        "acc_l4": 0.002407,
+        "late_acc_l1": 0.163793,
+        "late_acc_l2": 0.027027,
+        "late_acc_l3": 0.026316,
+        "late_acc_l4": 0.002433,
+        "acc_l3_c1": 0.130584,
+        "acc_l3_p2": 0.037801,
+        "acc_l4_c1": 0.138387,
+        "acc_l4_p2": 0.037304,
+        "acc_l4_p3": 0.009627,
+        "late_acc_l4_p2": 0.055961,
+        "late_acc_l4_p3": 0.014599,
+        "l3_x_chance": 12161.3,
+        "l4_x_chance": 204415.5,
+        "late_l4_x_chance": 206653.7,
+        "bigram_hijack_rate": 0.589606,
+        "bigram_hijack_all_rate": 0.586453,
+        "spinal_edges_nonzero": 901,
+        "spinal_edges_l1": 357.827,
+        "unknown_silence": 0.282443,
+        "prose_silence": 0.511445,
+        "deep_interior_frac": 0.428351,
+        "mean_active_hid": 7.786,
+        "mean_deep_hid": 0.005,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 6337.8,
+        "wall_sec": 11.04,
+        "counts": {
+          "l1": [
+            38,
+            250
+          ],
+          "l2": [
+            4,
+            276
+          ],
+          "l3": [
+            4,
+            11,
+            38,
+            291
+          ],
+          "l4": [
+            2,
+            8,
+            31,
+            115,
+            831
+          ],
+          "late_l4": [
+            1,
+            6,
+            23,
+            411
+          ],
+          "hijack": [
+            658,
+            1116,
+            1122
+          ],
+          "unk": [
+            37,
+            131
+          ],
+          "repro": 2,
+          "resusc": 348
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.184,
+        "acc_l2": 0.014493,
+        "acc_l3": 0.010309,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.163793,
+        "late_acc_l2": 0.013514,
+        "late_acc_l3": 0.006579,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.092784,
+        "acc_l3_p2": 0.017182,
+        "acc_l4_c1": 0.215403,
+        "acc_l4_p2": 0.064982,
+        "acc_l4_p3": 0.008424,
+        "late_acc_l4_p2": 0.060827,
+        "late_acc_l4_p3": 0.007299,
+        "l3_x_chance": 9121.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.533512,
+        "bigram_hijack_all_rate": 0.532086,
+        "spinal_edges_nonzero": 898,
+        "spinal_edges_l1": 353.165,
+        "unknown_silence": 0.458015,
+        "prose_silence": 0.494249,
+        "deep_interior_frac": 0.426465,
+        "mean_active_hid": 16.895,
+        "mean_deep_hid": 0.196,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 4262.9,
+        "wall_sec": 16.42,
+        "counts": {
+          "l1": [
+            46,
+            250
+          ],
+          "l2": [
+            4,
+            276
+          ],
+          "l3": [
+            3,
+            5,
+            27,
+            291
+          ],
+          "l4": [
+            0,
+            7,
+            54,
+            179,
+            831
+          ],
+          "late_l4": [
+            0,
+            3,
+            25,
+            411
+          ],
+          "hijack": [
+            597,
+            1119,
+            1122
+          ],
+          "unk": [
+            60,
+            131
+          ],
+          "repro": 0,
+          "resusc": 318
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.392,
+        "acc_l2": 0.028986,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.439655,
+        "late_acc_l2": 0.033784,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.127148,
+        "acc_l3_p2": 0.006873,
+        "acc_l4_c1": 0.173285,
+        "acc_l4_p2": 0.036101,
+        "acc_l4_p3": 0.00722,
+        "late_acc_l4_p2": 0.038929,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.495544,
+        "bigram_hijack_all_rate": 0.495544,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.007634,
+        "prose_silence": 0.334207,
+        "deep_interior_frac": 0.431542,
+        "mean_active_hid": 2.175,
+        "mean_deep_hid": 0.022,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 12574.3,
+        "wall_sec": 5.57,
+        "counts": {
+          "l1": [
+            98,
+            250
+          ],
+          "l2": [
+            8,
+            276
+          ],
+          "l3": [
+            0,
+            2,
+            37,
+            291
+          ],
+          "l4": [
+            0,
+            6,
+            30,
+            144,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            16,
+            411
+          ],
+          "hijack": [
+            556,
+            1122,
+            1122
+          ],
+          "unk": [
+            1,
+            131
+          ],
+          "repro": 0,
+          "resusc": 446
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.268,
+        "acc_l2": 0.025362,
+        "acc_l3": 0.003436,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.301724,
+        "late_acc_l2": 0.02027,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.123711,
+        "acc_l3_p2": 0.010309,
+        "acc_l4_c1": 0.175692,
+        "acc_l4_p2": 0.046931,
+        "acc_l4_p3": 0.00361,
+        "late_acc_l4_p2": 0.055961,
+        "late_acc_l4_p3": 0.007299,
+        "l3_x_chance": 3040.3,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.466548,
+        "bigram_hijack_all_rate": 0.466132,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.061069,
+        "prose_silence": 0.320365,
+        "deep_interior_frac": 0.428351,
+        "mean_active_hid": 4.473,
+        "mean_deep_hid": 0.028,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 6932.6,
+        "wall_sec": 10.1,
+        "counts": {
+          "l1": [
+            67,
+            250
+          ],
+          "l2": [
+            7,
+            276
+          ],
+          "l3": [
+            1,
+            3,
+            36,
+            291
+          ],
+          "l4": [
+            0,
+            3,
+            39,
+            146,
+            831
+          ],
+          "late_l4": [
+            0,
+            3,
+            23,
+            411
+          ],
+          "hijack": [
+            523,
+            1121,
+            1122
+          ],
+          "unk": [
+            8,
+            131
+          ],
+          "repro": 0,
+          "resusc": 468
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.312,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.001203,
+        "late_acc_l1": 0.362069,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.103093,
+        "acc_l3_p2": 0.003436,
+        "acc_l4_c1": 0.188929,
+        "acc_l4_p2": 0.054152,
+        "acc_l4_p3": 0.006017,
+        "late_acc_l4_p2": 0.026764,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 102207.8,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.494202,
+        "bigram_hijack_all_rate": 0.493761,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.068702,
+        "prose_silence": 0.347694,
+        "deep_interior_frac": 0.426465,
+        "mean_active_hid": 12.286,
+        "mean_deep_hid": 0.082,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 5638.7,
+        "wall_sec": 12.41,
+        "counts": {
+          "l1": [
+            78,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            1,
+            30,
+            291
+          ],
+          "l4": [
+            1,
+            5,
+            45,
+            157,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            11,
+            411
+          ],
+          "hijack": [
+            554,
+            1121,
+            1122
+          ],
+          "unk": [
+            9,
+            131
+          ],
+          "repro": 0,
+          "resusc": 430
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.26,
+        "acc_l2": 0.086957,
+        "acc_l3": 0.024055,
+        "acc_l4": 0.002407,
+        "late_acc_l1": 0.232759,
+        "late_acc_l2": 0.074324,
+        "late_acc_l3": 0.039474,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.223368,
+        "acc_l3_p2": 0.068729,
+        "acc_l4_c1": 0.23586,
+        "acc_l4_p2": 0.057762,
+        "acc_l4_p3": 0.012034,
+        "late_acc_l4_p2": 0.051095,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 21282.3,
+        "l4_x_chance": 204415.5,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.179695,
+        "bigram_hijack_all_rate": 0.178253,
+        "spinal_edges_nonzero": 890,
+        "spinal_edges_l1": 383.78,
+        "unknown_silence": 0.671756,
+        "prose_silence": 0.684655,
+        "deep_interior_frac": 0.431542,
+        "mean_active_hid": 6.681,
+        "mean_deep_hid": 0.055,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 7756.9,
+        "wall_sec": 9.02,
+        "counts": {
+          "l1": [
+            65,
+            250
+          ],
+          "l2": [
+            24,
+            276
+          ],
+          "l3": [
+            7,
+            20,
+            65,
+            291
+          ],
+          "l4": [
+            2,
+            10,
+            48,
+            196,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            21,
+            411
+          ],
+          "hijack": [
+            200,
+            1113,
+            1122
+          ],
+          "unk": [
+            88,
+            131
+          ],
+          "repro": 2,
+          "resusc": 164
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.248,
+        "acc_l2": 0.076087,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.25,
+        "late_acc_l2": 0.074324,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.116838,
+        "acc_l3_p2": 0.044674,
+        "acc_l4_c1": 0.223827,
+        "acc_l4_p2": 0.050542,
+        "acc_l4_p3": 0.002407,
+        "late_acc_l4_p2": 0.048662,
+        "late_acc_l4_p3": 0.004866,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.197861,
+        "bigram_hijack_all_rate": 0.197861,
+        "spinal_edges_nonzero": 858,
+        "spinal_edges_l1": 365.921,
+        "unknown_silence": 0.664122,
+        "prose_silence": 0.668808,
+        "deep_interior_frac": 0.428351,
+        "mean_active_hid": 12.46,
+        "mean_deep_hid": 0.317,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 7546.8,
+        "wall_sec": 9.28,
+        "counts": {
+          "l1": [
+            62,
+            250
+          ],
+          "l2": [
+            21,
+            276
+          ],
+          "l3": [
+            0,
+            13,
+            34,
+            291
+          ],
+          "l4": [
+            0,
+            2,
+            42,
+            186,
+            831
+          ],
+          "late_l4": [
+            0,
+            2,
+            20,
+            411
+          ],
+          "hijack": [
+            222,
+            1122,
+            1122
+          ],
+          "unk": [
+            87,
+            131
+          ],
+          "repro": 0,
+          "resusc": 184
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.144,
+        "acc_l2": 0.076087,
+        "acc_l3": 0.013746,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.112069,
+        "late_acc_l2": 0.074324,
+        "late_acc_l3": 0.013158,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.123711,
+        "acc_l3_p2": 0.041237,
+        "acc_l4_c1": 0.205776,
+        "acc_l4_p2": 0.034898,
+        "acc_l4_p3": 0.00361,
+        "late_acc_l4_p2": 0.038929,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 12161.3,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.201252,
+        "bigram_hijack_all_rate": 0.200535,
+        "spinal_edges_nonzero": 890,
+        "spinal_edges_l1": 393.354,
+        "unknown_silence": 0.633588,
+        "prose_silence": 0.684842,
+        "deep_interior_frac": 0.426465,
+        "mean_active_hid": 22.326,
+        "mean_deep_hid": 0.281,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 3428.8,
+        "wall_sec": 20.42,
+        "counts": {
+          "l1": [
+            36,
+            250
+          ],
+          "l2": [
+            21,
+            276
+          ],
+          "l3": [
+            4,
+            12,
+            36,
+            291
+          ],
+          "l4": [
+            0,
+            3,
+            29,
+            171,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            16,
+            411
+          ],
+          "hijack": [
+            225,
+            1118,
+            1122
+          ],
+          "unk": [
+            83,
+            131
+          ],
+          "repro": 2,
+          "resusc": 177
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.356,
+        "acc_l2": 0.086957,
+        "acc_l3": 0.010309,
+        "acc_l4": 0.001203,
+        "late_acc_l1": 0.267241,
+        "late_acc_l2": 0.054054,
+        "late_acc_l3": 0.006579,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.185567,
+        "acc_l3_p2": 0.04811,
+        "acc_l4_c1": 0.302046,
+        "acc_l4_p2": 0.057762,
+        "acc_l4_p3": 0.01083,
+        "late_acc_l4_p2": 0.041363,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 9121.0,
+        "l4_x_chance": 102207.8,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.330948,
+        "bigram_hijack_all_rate": 0.329768,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.381679,
+        "prose_silence": 0.542539,
+        "deep_interior_frac": 0.431542,
+        "mean_active_hid": 4.162,
+        "mean_deep_hid": 0.018,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 10024.2,
+        "wall_sec": 6.98,
+        "counts": {
+          "l1": [
+            89,
+            250
+          ],
+          "l2": [
+            24,
+            276
+          ],
+          "l3": [
+            3,
+            14,
+            54,
+            291
+          ],
+          "l4": [
+            1,
+            9,
+            48,
+            251,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            17,
+            411
+          ],
+          "hijack": [
+            370,
+            1118,
+            1122
+          ],
+          "unk": [
+            50,
+            131
+          ],
+          "repro": 0,
+          "resusc": 291
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.284,
+        "acc_l2": 0.057971,
+        "acc_l3": 0.006873,
+        "acc_l4": 0.002407,
+        "late_acc_l1": 0.172414,
+        "late_acc_l2": 0.027027,
+        "late_acc_l3": 0.006579,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.274914,
+        "acc_l3_p2": 0.061856,
+        "acc_l4_c1": 0.234657,
+        "acc_l4_p2": 0.057762,
+        "acc_l4_p3": 0.012034,
+        "late_acc_l4_p2": 0.048662,
+        "late_acc_l4_p3": 0.007299,
+        "l3_x_chance": 6080.7,
+        "l4_x_chance": 204415.5,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.297853,
+        "bigram_hijack_all_rate": 0.296791,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.221374,
+        "prose_silence": 0.54091,
+        "deep_interior_frac": 0.428351,
+        "mean_active_hid": 9.289,
+        "mean_deep_hid": 0.007,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 6345.4,
+        "wall_sec": 11.03,
+        "counts": {
+          "l1": [
+            71,
+            250
+          ],
+          "l2": [
+            16,
+            276
+          ],
+          "l3": [
+            2,
+            18,
+            80,
+            291
+          ],
+          "l4": [
+            2,
+            10,
+            48,
+            195,
+            831
+          ],
+          "late_l4": [
+            0,
+            3,
+            20,
+            411
+          ],
+          "hijack": [
+            333,
+            1118,
+            1122
+          ],
+          "unk": [
+            29,
+            131
+          ],
+          "repro": 1,
+          "resusc": 292
+        }
+      },
+      {
+        "dna": "v19_s1_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 3,
+        "v19_cc": 1,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.336,
+        "acc_l2": 0.065217,
+        "acc_l3": 0.0,
+        "acc_l4": 0.004813,
+        "late_acc_l1": 0.215517,
+        "late_acc_l2": 0.054054,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.202749,
+        "acc_l3_p2": 0.020619,
+        "acc_l4_c1": 0.240674,
+        "acc_l4_p2": 0.078219,
+        "acc_l4_p3": 0.012034,
+        "late_acc_l4_p2": 0.051095,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 408831.1,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.293381,
+        "bigram_hijack_all_rate": 0.292335,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.358779,
+        "prose_silence": 0.54518,
+        "deep_interior_frac": 0.426465,
+        "mean_active_hid": 20.33,
+        "mean_deep_hid": 0.161,
+        "w_sat_127_pct": 0.0,
+        "bytes_per_sec": 3940.2,
+        "wall_sec": 17.77,
+        "counts": {
+          "l1": [
+            84,
+            250
+          ],
+          "l2": [
+            18,
+            276
+          ],
+          "l3": [
+            0,
+            6,
+            59,
+            291
+          ],
+          "l4": [
+            4,
+            10,
+            65,
+            200,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            21,
+            411
+          ],
+          "hijack": [
+            328,
+            1118,
+            1122
+          ],
+          "unk": [
+            47,
+            131
+          ],
+          "repro": 1,
+          "resusc": 267
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.116,
+        "acc_l2": 0.032609,
+        "acc_l3": 0.003436,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.068966,
+        "late_acc_l2": 0.013514,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.09622,
+        "acc_l3_p2": 0.017182,
+        "acc_l4_c1": 0.199759,
+        "acc_l4_p2": 0.026474,
+        "acc_l4_p3": 0.008424,
+        "late_acc_l4_p2": 0.038929,
+        "late_acc_l4_p3": 0.009732,
+        "l3_x_chance": 3040.3,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.357716,
+        "bigram_hijack_all_rate": 0.357397,
+        "spinal_edges_nonzero": 982,
+        "spinal_edges_l1": 879.937,
+        "unknown_silence": 0.030534,
+        "prose_silence": 0.451954,
+        "deep_interior_frac": 0.338489,
+        "mean_active_hid": 16.95,
+        "mean_deep_hid": 0.557,
+        "w_sat_127_pct": 0.0101,
+        "bytes_per_sec": 3768.8,
+        "wall_sec": 18.57,
+        "counts": {
+          "l1": [
+            29,
+            250
+          ],
+          "l2": [
+            9,
+            276
+          ],
+          "l3": [
+            1,
+            5,
+            28,
+            291
+          ],
+          "l4": [
+            0,
+            7,
+            22,
+            166,
+            831
+          ],
+          "late_l4": [
+            0,
+            4,
+            16,
+            411
+          ],
+          "hijack": [
+            401,
+            1121,
+            1122
+          ],
+          "unk": [
+            4,
+            131
+          ],
+          "repro": 0,
+          "resusc": 367
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.088,
+        "acc_l2": 0.01087,
+        "acc_l3": 0.0,
+        "acc_l4": 0.001203,
+        "late_acc_l1": 0.034483,
+        "late_acc_l2": 0.006757,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.19244,
+        "acc_l3_p2": 0.006873,
+        "acc_l4_c1": 0.109507,
+        "acc_l4_p2": 0.004813,
+        "acc_l4_p3": 0.001203,
+        "late_acc_l4_p2": 0.0,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 102207.8,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.249777,
+        "bigram_hijack_all_rate": 0.249554,
+        "spinal_edges_nonzero": 972,
+        "spinal_edges_l1": 578.835,
+        "unknown_silence": 0.167939,
+        "prose_silence": 0.512381,
+        "deep_interior_frac": 0.33434,
+        "mean_active_hid": 38.456,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 0.0218,
+        "bytes_per_sec": 1102.8,
+        "wall_sec": 63.47,
+        "counts": {
+          "l1": [
+            22,
+            250
+          ],
+          "l2": [
+            3,
+            276
+          ],
+          "l3": [
+            0,
+            2,
+            56,
+            291
+          ],
+          "l4": [
+            1,
+            1,
+            4,
+            91,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            0,
+            411
+          ],
+          "hijack": [
+            280,
+            1121,
+            1122
+          ],
+          "unk": [
+            22,
+            131
+          ],
+          "repro": 1,
+          "resusc": 330
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_stateless",
+        "m1_cortical_eff": false,
+        "somatic_readout": false,
+        "acc_l1": 0.108,
+        "acc_l2": 0.014493,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.086207,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.158076,
+        "acc_l3_p2": 0.003436,
+        "acc_l4_c1": 0.193742,
+        "acc_l4_p2": 0.01444,
+        "acc_l4_p3": 0.001203,
+        "late_acc_l4_p2": 0.014599,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.245098,
+        "bigram_hijack_all_rate": 0.245098,
+        "spinal_edges_nonzero": 967,
+        "spinal_edges_l1": 701.323,
+        "unknown_silence": 0.145038,
+        "prose_silence": 0.45068,
+        "deep_interior_frac": 0.334088,
+        "mean_active_hid": 49.4,
+        "mean_deep_hid": 0.002,
+        "w_sat_127_pct": 0.0267,
+        "bytes_per_sec": 805.3,
+        "wall_sec": 86.93,
+        "counts": {
+          "l1": [
+            27,
+            250
+          ],
+          "l2": [
+            4,
+            276
+          ],
+          "l3": [
+            0,
+            1,
+            46,
+            291
+          ],
+          "l4": [
+            0,
+            1,
+            12,
+            161,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            6,
+            411
+          ],
+          "hijack": [
+            275,
+            1122,
+            1122
+          ],
+          "unk": [
+            19,
+            131
+          ],
+          "repro": 0,
+          "resusc": 385
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.072,
+        "acc_l2": 0.007246,
+        "acc_l3": 0.0,
+        "acc_l4": 0.002407,
+        "late_acc_l1": 0.025862,
+        "late_acc_l2": 0.013514,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.085911,
+        "acc_l3_p2": 0.0,
+        "acc_l4_c1": 0.156438,
+        "acc_l4_p2": 0.038508,
+        "acc_l4_p3": 0.002407,
+        "late_acc_l4_p2": 0.055961,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 204415.5,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.409821,
+        "bigram_hijack_all_rate": 0.409091,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.091603,
+        "prose_silence": 0.297007,
+        "deep_interior_frac": 0.338489,
+        "mean_active_hid": 13.935,
+        "mean_deep_hid": 0.411,
+        "w_sat_127_pct": 0.0263,
+        "bytes_per_sec": 3107.7,
+        "wall_sec": 22.52,
+        "counts": {
+          "l1": [
+            18,
+            250
+          ],
+          "l2": [
+            2,
+            276
+          ],
+          "l3": [
+            0,
+            0,
+            25,
+            291
+          ],
+          "l4": [
+            2,
+            2,
+            32,
+            130,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            23,
+            411
+          ],
+          "hijack": [
+            459,
+            1120,
+            1122
+          ],
+          "unk": [
+            12,
+            131
+          ],
+          "repro": 2,
+          "resusc": 477
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.092,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.103448,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.151203,
+        "acc_l3_p2": 0.006873,
+        "acc_l4_c1": 0.148014,
+        "acc_l4_p2": 0.002407,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.002433,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.226381,
+        "bigram_hijack_all_rate": 0.226381,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.328244,
+        "prose_silence": 0.471697,
+        "deep_interior_frac": 0.33434,
+        "mean_active_hid": 58.097,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 0.4216,
+        "bytes_per_sec": 389.6,
+        "wall_sec": 179.67,
+        "counts": {
+          "l1": [
+            23,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            2,
+            44,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            2,
+            123,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            1,
+            411
+          ],
+          "hijack": [
+            254,
+            1122,
+            1122
+          ],
+          "unk": [
+            43,
+            131
+          ],
+          "repro": 0,
+          "resusc": 315
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_stateless",
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l1": 0.088,
+        "acc_l2": 0.01087,
+        "acc_l3": 0.003436,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.086207,
+        "late_acc_l2": 0.006757,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.219931,
+        "acc_l3_p2": 0.006873,
+        "acc_l4_c1": 0.162455,
+        "acc_l4_p2": 0.013237,
+        "acc_l4_p3": 0.001203,
+        "late_acc_l4_p2": 0.017032,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 3040.3,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.180196,
+        "bigram_hijack_all_rate": 0.180036,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.458015,
+        "prose_silence": 0.50015,
+        "deep_interior_frac": 0.334088,
+        "mean_active_hid": 93.25,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 0.0358,
+        "bytes_per_sec": 301.0,
+        "wall_sec": 232.54,
+        "counts": {
+          "l1": [
+            22,
+            250
+          ],
+          "l2": [
+            3,
+            276
+          ],
+          "l3": [
+            1,
+            2,
+            64,
+            291
+          ],
+          "l4": [
+            0,
+            1,
+            11,
+            135,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            7,
+            411
+          ],
+          "hijack": [
+            202,
+            1121,
+            1122
+          ],
+          "unk": [
+            60,
+            131
+          ],
+          "repro": 0,
+          "resusc": 295
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.168,
+        "acc_l2": 0.003623,
+        "acc_l3": 0.0,
+        "acc_l4": 0.001203,
+        "late_acc_l1": 0.198276,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.19244,
+        "acc_l3_p2": 0.013746,
+        "acc_l4_c1": 0.10349,
+        "acc_l4_p2": 0.018051,
+        "acc_l4_p3": 0.004813,
+        "late_acc_l4_p2": 0.009732,
+        "late_acc_l4_p3": 0.002433,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 102207.8,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.214095,
+        "bigram_hijack_all_rate": 0.213904,
+        "spinal_edges_nonzero": 1074,
+        "spinal_edges_l1": 860.945,
+        "unknown_silence": 0.19084,
+        "prose_silence": 0.500712,
+        "deep_interior_frac": 0.338489,
+        "mean_active_hid": 17.185,
+        "mean_deep_hid": 0.483,
+        "w_sat_127_pct": 0.0142,
+        "bytes_per_sec": 3971.8,
+        "wall_sec": 17.62,
+        "counts": {
+          "l1": [
+            42,
+            250
+          ],
+          "l2": [
+            1,
+            276
+          ],
+          "l3": [
+            0,
+            4,
+            56,
+            291
+          ],
+          "l4": [
+            1,
+            4,
+            15,
+            86,
+            831
+          ],
+          "late_l4": [
+            0,
+            1,
+            4,
+            411
+          ],
+          "hijack": [
+            240,
+            1121,
+            1122
+          ],
+          "unk": [
+            25,
+            131
+          ],
+          "repro": 1,
+          "resusc": 329
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.072,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.060345,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.175258,
+        "acc_l3_p2": 0.020619,
+        "acc_l4_c1": 0.101083,
+        "acc_l4_p2": 0.01083,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.017032,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.226381,
+        "bigram_hijack_all_rate": 0.226381,
+        "spinal_edges_nonzero": 1006,
+        "spinal_edges_l1": 696.094,
+        "unknown_silence": 0.351145,
+        "prose_silence": 0.609542,
+        "deep_interior_frac": 0.33434,
+        "mean_active_hid": 41.285,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 0.0193,
+        "bytes_per_sec": 1131.5,
+        "wall_sec": 61.86,
+        "counts": {
+          "l1": [
+            18,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            6,
+            51,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            9,
+            84,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            7,
+            411
+          ],
+          "hijack": [
+            254,
+            1122,
+            1122
+          ],
+          "unk": [
+            46,
+            131
+          ],
+          "repro": 0,
+          "resusc": 294
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "spinal_somatic",
+        "m1_cortical_eff": false,
+        "somatic_readout": true,
+        "acc_l1": 0.152,
+        "acc_l2": 0.0,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.12931,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.158076,
+        "acc_l3_p2": 0.003436,
+        "acc_l4_c1": 0.12154,
+        "acc_l4_p2": 0.008424,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.004866,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.27451,
+        "bigram_hijack_all_rate": 0.27451,
+        "spinal_edges_nonzero": 1056,
+        "spinal_edges_l1": 789.921,
+        "unknown_silence": 0.19084,
+        "prose_silence": 0.519987,
+        "deep_interior_frac": 0.334088,
+        "mean_active_hid": 52.504,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 0.0105,
+        "bytes_per_sec": 859.5,
+        "wall_sec": 81.45,
+        "counts": {
+          "l1": [
+            38,
+            250
+          ],
+          "l2": [
+            0,
+            276
+          ],
+          "l3": [
+            0,
+            1,
+            46,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            7,
+            101,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            2,
+            411
+          ],
+          "hijack": [
+            308,
+            1122,
+            1122
+          ],
+          "unk": [
+            25,
+            131
+          ],
+          "repro": 0,
+          "resusc": 349
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 4096,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.076,
+        "acc_l2": 0.021739,
+        "acc_l3": 0.0,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.086207,
+        "late_acc_l2": 0.013514,
+        "late_acc_l3": 0.0,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.178694,
+        "acc_l3_p2": 0.003436,
+        "acc_l4_c1": 0.146811,
+        "acc_l4_p2": 0.01444,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.014599,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 0.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.372549,
+        "bigram_hijack_all_rate": 0.372549,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.129771,
+        "prose_silence": 0.34421,
+        "deep_interior_frac": 0.338489,
+        "mean_active_hid": 13.197,
+        "mean_deep_hid": 0.364,
+        "w_sat_127_pct": 0.0559,
+        "bytes_per_sec": 3840.0,
+        "wall_sec": 18.23,
+        "counts": {
+          "l1": [
+            19,
+            250
+          ],
+          "l2": [
+            6,
+            276
+          ],
+          "l3": [
+            0,
+            1,
+            52,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            12,
+            122,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            6,
+            411
+          ],
+          "hijack": [
+            418,
+            1122,
+            1122
+          ],
+          "unk": [
+            17,
+            131
+          ],
+          "repro": 0,
+          "resusc": 468
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 16384,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.104,
+        "acc_l2": 0.018116,
+        "acc_l3": 0.010309,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.137931,
+        "late_acc_l2": 0.006757,
+        "late_acc_l3": 0.013158,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.264605,
+        "acc_l3_p2": 0.120275,
+        "acc_l4_c1": 0.123947,
+        "acc_l4_p2": 0.002407,
+        "acc_l4_p3": 0.0,
+        "late_acc_l4_p2": 0.0,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 9121.0,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.143878,
+        "bigram_hijack_all_rate": 0.143494,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.519084,
+        "prose_silence": 0.543026,
+        "deep_interior_frac": 0.33434,
+        "mean_active_hid": 69.77,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 1.6813,
+        "bytes_per_sec": 262.0,
+        "wall_sec": 267.21,
+        "counts": {
+          "l1": [
+            26,
+            250
+          ],
+          "l2": [
+            5,
+            276
+          ],
+          "l3": [
+            3,
+            35,
+            77,
+            291
+          ],
+          "l4": [
+            0,
+            0,
+            2,
+            103,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            0,
+            411
+          ],
+          "hijack": [
+            161,
+            1119,
+            1122
+          ],
+          "unk": [
+            68,
+            131
+          ],
+          "repro": 0,
+          "resusc": 312
+        }
+      },
+      {
+        "dna": "v17_s3_s101_H32",
+        "H": 32,
+        "N": 65536,
+        "pv_mode": 1,
+        "v19_cc": 0,
+        "mode": "m1_cort_somatic",
+        "m1_cortical_eff": true,
+        "somatic_readout": true,
+        "acc_l1": 0.048,
+        "acc_l2": 0.003623,
+        "acc_l3": 0.006873,
+        "acc_l4": 0.0,
+        "late_acc_l1": 0.034483,
+        "late_acc_l2": 0.0,
+        "late_acc_l3": 0.006579,
+        "late_acc_l4": 0.0,
+        "acc_l3_c1": 0.178694,
+        "acc_l3_p2": 0.04811,
+        "acc_l4_c1": 0.102286,
+        "acc_l4_p2": 0.015644,
+        "acc_l4_p3": 0.002407,
+        "late_acc_l4_p2": 0.017032,
+        "late_acc_l4_p3": 0.0,
+        "l3_x_chance": 6080.7,
+        "l4_x_chance": 0.0,
+        "late_l4_x_chance": 0.0,
+        "bigram_hijack_rate": 0.225893,
+        "bigram_hijack_all_rate": 0.22549,
+        "spinal_edges_nonzero": 0,
+        "spinal_edges_l1": 0.0,
+        "unknown_silence": 0.618321,
+        "prose_silence": 0.523265,
+        "deep_interior_frac": 0.334088,
+        "mean_active_hid": 96.835,
+        "mean_deep_hid": 0.0,
+        "w_sat_127_pct": 0.0465,
+        "bytes_per_sec": 276.0,
+        "wall_sec": 253.59,
+        "counts": {
+          "l1": [
+            12,
+            250
+          ],
+          "l2": [
+            1,
+            276
+          ],
+          "l3": [
+            2,
+            14,
+            52,
+            291
+          ],
+          "l4": [
+            0,
+            2,
+            13,
+            85,
+            831
+          ],
+          "late_l4": [
+            0,
+            0,
+            7,
+            411
+          ],
+          "hijack": [
+            253,
+            1120,
+            1122
+          ],
+          "unk": [
+            81,
+            131
+          ],
+          "repro": 0,
+          "resusc": 276
+        }
+      }
+    ],
+    "saved_brains": {
+      "words_4char_N16384": {
+        "filename": "adult_ift7_ascii96_4char_N16384.brain",
+        "size_mb": 85.68,
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "mode": "m1_cort_stateless",
+        "pv_mode": 1,
+        "m1_cortical_eff": true,
+        "somatic_readout": false,
+        "acc_l3": 0.0,
+        "acc_l4": 0.006017,
+        "late_acc_l4": 0.009732,
+        "late_l4_x_chance": 826614.7,
+        "bigram_hijack_rate": 0.254252,
+        "spinal_edges_nonzero": 0
+      }
+    }
+  },
+  "ift7b_fork_culture": {
+    "meta": {
+      "K_0": 16,
+      "K_A": 16,
+      "K_B": 16,
+      "M_ports": 96,
+      "elapsed_sec": 139.64,
+      "total_wall_sec": 256.13
+    },
+    "arm1_arm2_scaling": [
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 1,
+        "m1_cortical_eff": false,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 2.97,
+        "base_k0_acc": 0.625,
+        "base_trust_calib_acc": 0.555263,
+        "teacher_alpha_A": 0.5,
+        "teacher_alpha_A1": 0.666667,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.5625,
+        "teacher_beta_B1": 0.75,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.53125,
+        "teacher_spoken_frac": 0.84375,
+        "teacher_spoken_precision": 0.629121,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.265625,
+        "arm2_beta_taught_A": 0.1875,
+        "arm2_beta_taught_A1": 0.25,
+        "arm2_alpha_taught_B": 0.25,
+        "arm2_alpha_taught_B1": 0.333333,
+        "arm2_taught_mean": 0.21875,
+        "arm2_own_ret_mean": 0.1875,
+        "arm2_combined_AB_acc": 0.203125,
+        "arm2_combined_AB_gain_pp": -6.25,
+        "arm2_fidelity_ratio": 0.4118,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 1,
+        "m1_cortical_eff": false,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 14.81,
+        "base_k0_acc": 0.6875,
+        "base_trust_calib_acc": 0.573684,
+        "teacher_alpha_A": 0.4375,
+        "teacher_alpha_A1": 0.583333,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.625,
+        "teacher_beta_B1": 0.833333,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.53125,
+        "teacher_spoken_frac": 0.75,
+        "teacher_spoken_precision": 0.708333,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.265625,
+        "arm2_beta_taught_A": 0.0625,
+        "arm2_beta_taught_A1": 0.083333,
+        "arm2_alpha_taught_B": 0.5,
+        "arm2_alpha_taught_B1": 0.666667,
+        "arm2_taught_mean": 0.28125,
+        "arm2_own_ret_mean": 0.03125,
+        "arm2_combined_AB_acc": 0.15625,
+        "arm2_combined_AB_gain_pp": -10.94,
+        "arm2_fidelity_ratio": 0.5294,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": {
+          "peer_truth_acc": 0.0,
+          "liar_poison_acc": 0.25,
+          "own_B_ret": 0.0,
+          "truth_minus_liar": -0.25
+        }
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 1,
+        "m1_cortical_eff": false,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 43.01,
+        "base_k0_acc": 0.6875,
+        "base_trust_calib_acc": 0.621053,
+        "teacher_alpha_A": 0.5,
+        "teacher_alpha_A1": 0.666667,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.625,
+        "teacher_beta_B1": 0.833333,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.5625,
+        "teacher_spoken_frac": 0.75,
+        "teacher_spoken_precision": 0.748252,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.28125,
+        "arm2_beta_taught_A": 0.125,
+        "arm2_beta_taught_A1": 0.166667,
+        "arm2_alpha_taught_B": 0.4375,
+        "arm2_alpha_taught_B1": 0.583333,
+        "arm2_taught_mean": 0.28125,
+        "arm2_own_ret_mean": 0.03125,
+        "arm2_combined_AB_acc": 0.15625,
+        "arm2_combined_AB_gain_pp": -12.5,
+        "arm2_fidelity_ratio": 0.5,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v16_s4_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 1,
+        "m1_cortical_eff": false,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 1.83,
+        "base_k0_acc": 0.125,
+        "base_trust_calib_acc": 0.192105,
+        "teacher_alpha_A": 0.125,
+        "teacher_alpha_A1": 0.166667,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.125,
+        "teacher_beta_B1": 0.166667,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.125,
+        "teacher_spoken_frac": 0.4375,
+        "teacher_spoken_precision": 0.285714,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.0625,
+        "arm2_beta_taught_A": 0.0,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.0,
+        "arm2_alpha_taught_B1": 0.0,
+        "arm2_taught_mean": 0.0,
+        "arm2_own_ret_mean": 0.03125,
+        "arm2_combined_AB_acc": 0.015625,
+        "arm2_combined_AB_gain_pp": -4.69,
+        "arm2_fidelity_ratio": 0.0,
+        "arm2_k0_ret_mean": 0.03125,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v16_s4_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 1,
+        "m1_cortical_eff": false,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 7.85,
+        "base_k0_acc": 0.1875,
+        "base_trust_calib_acc": 0.313158,
+        "teacher_alpha_A": 0.3125,
+        "teacher_alpha_A1": 0.416667,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.4375,
+        "teacher_beta_B1": 0.583333,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.375,
+        "teacher_spoken_frac": 0.5625,
+        "teacher_spoken_precision": 0.675325,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.1875,
+        "arm2_beta_taught_A": 0.0625,
+        "arm2_beta_taught_A1": 0.083333,
+        "arm2_alpha_taught_B": 0.0625,
+        "arm2_alpha_taught_B1": 0.083333,
+        "arm2_taught_mean": 0.0625,
+        "arm2_own_ret_mean": 0.21875,
+        "arm2_combined_AB_acc": 0.140625,
+        "arm2_combined_AB_gain_pp": -4.69,
+        "arm2_fidelity_ratio": 0.1667,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": {
+          "peer_truth_acc": 0.125,
+          "liar_poison_acc": 0.1875,
+          "own_B_ret": 0.25,
+          "truth_minus_liar": -0.0625
+        }
+      },
+      {
+        "dna": "v16_s4_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 1,
+        "m1_cortical_eff": false,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 32.37,
+        "base_k0_acc": 0.3125,
+        "base_trust_calib_acc": 0.468421,
+        "teacher_alpha_A": 0.5625,
+        "teacher_alpha_A1": 0.75,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.625,
+        "teacher_beta_B1": 0.833333,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.59375,
+        "teacher_spoken_frac": 0.75,
+        "teacher_spoken_precision": 0.791667,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.296875,
+        "arm2_beta_taught_A": 0.0625,
+        "arm2_beta_taught_A1": 0.083333,
+        "arm2_alpha_taught_B": 0.125,
+        "arm2_alpha_taught_B1": 0.166667,
+        "arm2_taught_mean": 0.09375,
+        "arm2_own_ret_mean": 0.1875,
+        "arm2_combined_AB_acc": 0.140625,
+        "arm2_combined_AB_gain_pp": -15.62,
+        "arm2_fidelity_ratio": 0.1579,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v19_s4_s101_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 3,
+        "m1_cortical_eff": true,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 1.98,
+        "base_k0_acc": 0.0,
+        "base_trust_calib_acc": 0.115789,
+        "teacher_alpha_A": 0.0,
+        "teacher_alpha_A1": 0.0,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.3125,
+        "teacher_beta_B1": 0.416667,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.15625,
+        "teacher_spoken_frac": 0.34375,
+        "teacher_spoken_precision": 0.3125,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.078125,
+        "arm2_beta_taught_A": 0.0625,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.125,
+        "arm2_alpha_taught_B1": 0.166667,
+        "arm2_taught_mean": 0.09375,
+        "arm2_own_ret_mean": 0.1875,
+        "arm2_combined_AB_acc": 0.140625,
+        "arm2_combined_AB_gain_pp": 6.25,
+        "arm2_fidelity_ratio": 0.6,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v19_s4_s101_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 3,
+        "m1_cortical_eff": true,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 8.76,
+        "base_k0_acc": 0.125,
+        "base_trust_calib_acc": 0.110526,
+        "teacher_alpha_A": 0.0,
+        "teacher_alpha_A1": 0.0,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.1875,
+        "teacher_beta_B1": 0.25,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.09375,
+        "teacher_spoken_frac": 0.21875,
+        "teacher_spoken_precision": 0.25,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.046875,
+        "arm2_beta_taught_A": 0.0,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.0,
+        "arm2_alpha_taught_B1": 0.0,
+        "arm2_taught_mean": 0.0,
+        "arm2_own_ret_mean": 0.125,
+        "arm2_combined_AB_acc": 0.0625,
+        "arm2_combined_AB_gain_pp": 1.56,
+        "arm2_fidelity_ratio": 0.0,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": {
+          "peer_truth_acc": 0.0,
+          "liar_poison_acc": 0.0,
+          "own_B_ret": 0.1875,
+          "truth_minus_liar": 0.0
+        }
+      },
+      {
+        "dna": "v19_s4_s101_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 3,
+        "m1_cortical_eff": true,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 36.2,
+        "base_k0_acc": 0.0625,
+        "base_trust_calib_acc": 0.094737,
+        "teacher_alpha_A": 0.0,
+        "teacher_alpha_A1": 0.0,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.25,
+        "teacher_beta_B1": 0.333333,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.125,
+        "teacher_spoken_frac": 0.375,
+        "teacher_spoken_precision": 0.2,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.0625,
+        "arm2_beta_taught_A": 0.0,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.0,
+        "arm2_alpha_taught_B1": 0.0,
+        "arm2_taught_mean": 0.0,
+        "arm2_own_ret_mean": 0.125,
+        "arm2_combined_AB_acc": 0.0625,
+        "arm2_combined_AB_gain_pp": 0.0,
+        "arm2_fidelity_ratio": 0.0,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v19_s4_s303_H16",
+        "H": 16,
+        "N": 4096,
+        "pv_mode": 3,
+        "m1_cortical_eff": true,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 1.07,
+        "base_k0_acc": 0.0,
+        "base_trust_calib_acc": 0.0,
+        "teacher_alpha_A": 0.0,
+        "teacher_alpha_A1": 0.0,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.0,
+        "teacher_beta_B1": 0.0,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.0,
+        "teacher_spoken_frac": 0.0,
+        "teacher_spoken_precision": 0.0,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.0,
+        "arm2_beta_taught_A": 0.0,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.0,
+        "arm2_alpha_taught_B1": 0.0,
+        "arm2_taught_mean": 0.0,
+        "arm2_own_ret_mean": 0.0,
+        "arm2_combined_AB_acc": 0.0,
+        "arm2_combined_AB_gain_pp": 0.0,
+        "arm2_fidelity_ratio": 0.0,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      },
+      {
+        "dna": "v19_s4_s303_H16",
+        "H": 16,
+        "N": 16384,
+        "pv_mode": 3,
+        "m1_cortical_eff": true,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 4.74,
+        "base_k0_acc": 0.0,
+        "base_trust_calib_acc": 0.0,
+        "teacher_alpha_A": 0.0,
+        "teacher_alpha_A1": 0.0,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.0,
+        "teacher_beta_B1": 0.0,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.0,
+        "teacher_spoken_frac": 0.0,
+        "teacher_spoken_precision": 0.0,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.0,
+        "arm2_beta_taught_A": 0.0,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.0,
+        "arm2_alpha_taught_B1": 0.0,
+        "arm2_taught_mean": 0.0,
+        "arm2_own_ret_mean": 0.0,
+        "arm2_combined_AB_acc": 0.0,
+        "arm2_combined_AB_gain_pp": 0.0,
+        "arm2_fidelity_ratio": 0.0,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": {
+          "peer_truth_acc": 0.0,
+          "liar_poison_acc": 0.0,
+          "own_B_ret": 0.0,
+          "truth_minus_liar": 0.0
+        }
+      },
+      {
+        "dna": "v19_s4_s303_H16",
+        "H": 16,
+        "N": 65536,
+        "pv_mode": 3,
+        "m1_cortical_eff": true,
+        "use_speakers": true,
+        "nvme_262k": false,
+        "fork_ms": 18.79,
+        "base_k0_acc": 0.0,
+        "base_trust_calib_acc": 0.0,
+        "teacher_alpha_A": 0.0,
+        "teacher_alpha_A1": 0.0,
+        "teacher_alpha_A2": 0.0,
+        "teacher_beta_B": 0.0,
+        "teacher_beta_B1": 0.0,
+        "teacher_beta_B2": 0.0,
+        "teacher_mean": 0.0,
+        "teacher_spoken_frac": 0.0,
+        "teacher_spoken_precision": 0.0,
+        "arm1_isolated_cross_acc": 0.0,
+        "arm1_combined_AB_acc": 0.0,
+        "arm2_beta_taught_A": 0.0,
+        "arm2_beta_taught_A1": 0.0,
+        "arm2_alpha_taught_B": 0.0,
+        "arm2_alpha_taught_B1": 0.0,
+        "arm2_taught_mean": 0.0,
+        "arm2_own_ret_mean": 0.0,
+        "arm2_combined_AB_acc": 0.0,
+        "arm2_combined_AB_gain_pp": 0.0,
+        "arm2_fidelity_ratio": 0.0,
+        "arm2_k0_ret_mean": 0.0,
+        "arm3_adversarial": null
+      }
+    ],
+    "arm3_adversarial_ablation": [
+      {
+        "dna": "v16_s3_s101_H16",
+        "N": 16384,
+        "use_speakers": true,
+        "base_trust_calib_acc": 0.573684,
+        "teacher_alpha_A": 0.4375,
+        "clean_peer_taught_A": 0.0625,
+        "peer_truth_acc": 0.0,
+        "liar_poison_acc": 0.25,
+        "own_B_ret": 0.0,
+        "truth_minus_liar": -0.25
+      },
+      {
+        "dna": "v16_s3_s101_H16",
+        "N": 16384,
+        "use_speakers": false,
+        "base_trust_calib_acc": 0.555263,
+        "teacher_alpha_A": 0.5,
+        "clean_peer_taught_A": 0.125,
+        "peer_truth_acc": 0.0625,
+        "liar_poison_acc": 0.125,
+        "own_B_ret": 0.0,
+        "truth_minus_liar": -0.0625
+      },
+      {
+        "dna": "v16_s4_s101_H16",
+        "N": 16384,
+        "use_speakers": true,
+        "base_trust_calib_acc": 0.313158,
+        "teacher_alpha_A": 0.3125,
+        "clean_peer_taught_A": 0.0625,
+        "peer_truth_acc": 0.125,
+        "liar_poison_acc": 0.1875,
+        "own_B_ret": 0.25,
+        "truth_minus_liar": -0.0625
+      },
+      {
+        "dna": "v16_s4_s101_H16",
+        "N": 16384,
+        "use_speakers": false,
+        "base_trust_calib_acc": 0.371053,
+        "teacher_alpha_A": 0.3125,
+        "clean_peer_taught_A": 0.25,
+        "peer_truth_acc": 0.0,
+        "liar_poison_acc": 0.3125,
+        "own_B_ret": 0.1875,
+        "truth_minus_liar": -0.3125
+      },
+      {
+        "dna": "v19_s4_s101_H16",
+        "N": 16384,
+        "use_speakers": true,
+        "base_trust_calib_acc": 0.110526,
+        "teacher_alpha_A": 0.0,
+        "clean_peer_taught_A": 0.0,
+        "peer_truth_acc": 0.0,
+        "liar_poison_acc": 0.0,
+        "own_B_ret": 0.1875,
+        "truth_minus_liar": 0.0
+      },
+      {
+        "dna": "v19_s4_s101_H16",
+        "N": 16384,
+        "use_speakers": false,
+        "base_trust_calib_acc": 0.268421,
+        "teacher_alpha_A": 0.0625,
+        "clean_peer_taught_A": 0.0,
+        "peer_truth_acc": 0.0,
+        "liar_poison_acc": 0.0,
+        "own_B_ret": 0.1875,
+        "truth_minus_liar": 0.0
+      },
+      {
+        "dna": "v19_s4_s303_H16",
+        "N": 16384,
+        "use_speakers": true,
+        "base_trust_calib_acc": 0.0,
+        "teacher_alpha_A": 0.0,
+        "clean_peer_taught_A": 0.0,
+        "peer_truth_acc": 0.0,
+        "liar_poison_acc": 0.0,
+        "own_B_ret": 0.0,
+        "truth_minus_liar": 0.0
+      },
+      {
+        "dna": "v19_s4_s303_H16",
+        "N": 16384,
+        "use_speakers": false,
+        "base_trust_calib_acc": 0.0,
+        "teacher_alpha_A": 0.0,
+        "clean_peer_taught_A": 0.0,
+        "peer_truth_acc": 0.0,
+        "liar_poison_acc": 0.0,
+        "own_B_ret": 0.0,
+        "truth_minus_liar": 0.0
+      }
+    ],
+    "nvme_262k_verification": {
+      "dna": "v16_s3_s101_H16",
+      "H": 16,
+      "N": 262144,
+      "pv_mode": 1,
+      "m1_cortical_eff": false,
+      "use_speakers": true,
+      "nvme_262k": true,
+      "fork_ms": 424.58,
+      "base_k0_acc": 0.625,
+      "base_trust_calib_acc": 0.632509,
+      "teacher_alpha_A": 0.4375,
+      "teacher_alpha_A1": 0.583333,
+      "teacher_alpha_A2": 0.0,
+      "teacher_beta_B": 0.125,
+      "teacher_beta_B1": 0.166667,
+      "teacher_beta_B2": 0.0,
+      "teacher_mean": 0.28125,
+      "teacher_spoken_frac": 0.84375,
+      "teacher_spoken_precision": 0.326923,
+      "arm1_isolated_cross_acc": 0.0,
+      "arm1_combined_AB_acc": 0.140625,
+      "arm2_beta_taught_A": 0.0,
+      "arm2_beta_taught_A1": 0.0,
+      "arm2_alpha_taught_B": 0.0625,
+      "arm2_alpha_taught_B1": 0.083333,
+      "arm2_taught_mean": 0.03125,
+      "arm2_own_ret_mean": 0.15625,
+      "arm2_combined_AB_acc": 0.09375,
+      "arm2_combined_AB_gain_pp": -4.69,
+      "arm2_fidelity_ratio": 0.1111,
+      "arm2_k0_ret_mean": 0.15625,
+      "arm3_adversarial": null
+    },
+    "saved_brains": {
+      "fork_base_N16384": {
+        "filename": "adult_ift7_v16_s4_s101_H16_fork_base_N16384.brain",
+        "size_mb": 79.8
+      },
+      "peer_taught_beta_N16384": {
+        "filename": "adult_ift7_v16_s4_s101_H16_peer_taught_beta_N16384.brain",
+        "size_mb": 82.53
+      }
+    }
+  },
+  "talk_to_brain_v7_demo": {
+    "words_4char_brain": {
+      "static_l4": [
+        0,
+        2,
+        2,
+        2,
+        8
+      ],
+      "static_l4_rows": [
+        {
+          "key": "Au",
+          "exp": "Gold",
+          "got": "a",
+          "exact": false,
+          "p3": false,
+          "p2": false,
+          "c1": false
+        },
+        {
+          "key": "Ag",
+          "exp": "Silv",
+          "got": "ailv",
+          "exact": false,
+          "p3": false,
+          "p2": false,
+          "c1": false
+        },
+        {
+          "key": "Fe",
+          "exp": "Iron",
+          "got": "arol",
+          "exact": false,
+          "p3": false,
+          "p2": false,
+          "c1": false
+        },
+        {
+          "key": "Pb",
+          "exp": "Lead",
+          "got": "Leat",
+          "exact": false,
+          "p3": true,
+          "p2": true,
+          "c1": true
+        },
+        {
+          "key": "Zn",
+          "exp": "Zinc",
+          "got": "",
+          "exact": false,
+          "p3": false,
+          "p2": false,
+          "c1": false
+        },
+        {
+          "key": "Cu",
+          "exp": "Copp",
+          "got": "pp",
+          "exact": false,
+          "p3": false,
+          "p2": false,
+          "c1": false
+        },
+        {
+          "key": "NaCl",
+          "exp": "Salt",
+          "got": "virv",
+          "exact": false,
+          "p3": false,
+          "p2": false,
+          "c1": false
+        },
+        {
+          "key": "H2O",
+          "exp": "Aqua",
+          "got": "Aquu",
+          "exact": false,
+          "p3": true,
+          "p2": true,
+          "c1": true
+        }
+      ],
+      "static_l3": [
+        0,
+        4
+      ],
+      "unseen_silent": [
+        0,
+        3
+      ]
+    },
+    "live_fork_teach": [
+      {
+        "key": "F1",
+        "exp": "7",
+        "fork_ms": 15.2,
+        "alpha_rounds": 9,
+        "alpha_spoke": "7",
+        "beta_pre": "M",
+        "beta_post": "M",
+        "ok": false
+      },
+      {
+        "key": "F2",
+        "exp": "9",
+        "fork_ms": 7.23,
+        "alpha_rounds": 16,
+        "alpha_spoke": "9",
+        "beta_pre": "1",
+        "beta_post": "1",
+        "ok": false
+      },
+      {
+        "key": "F3",
+        "exp": "Q",
+        "fork_ms": 7.11,
+        "alpha_rounds": 16,
+        "alpha_spoke": "5",
+        "beta_pre": "D",
+        "beta_post": "D",
+        "ok": false
+      },
+      {
+        "key": "F4",
+        "exp": "m",
+        "fork_ms": 7.15,
+        "alpha_rounds": 2,
+        "alpha_spoke": "m",
+        "beta_pre": "3",
+        "beta_post": "m",
+        "ok": true
+      }
+    ],
+    "live_fork_teach_score": [
+      1,
+      4
+    ]
+  }
+}

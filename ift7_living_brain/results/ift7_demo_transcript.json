@@ -1,0 +1,139 @@
+{
+  "words_4char_brain": {
+    "static_l4": [
+      0,
+      2,
+      2,
+      2,
+      8
+    ],
+    "static_l4_rows": [
+      {
+        "key": "Au",
+        "exp": "Gold",
+        "got": "a",
+        "exact": false,
+        "p3": false,
+        "p2": false,
+        "c1": false
+      },
+      {
+        "key": "Ag",
+        "exp": "Silv",
+        "got": "ailv",
+        "exact": false,
+        "p3": false,
+        "p2": false,
+        "c1": false
+      },
+      {
+        "key": "Fe",
+        "exp": "Iron",
+        "got": "arol",
+        "exact": false,
+        "p3": false,
+        "p2": false,
+        "c1": false
+      },
+      {
+        "key": "Pb",
+        "exp": "Lead",
+        "got": "Leat",
+        "exact": false,
+        "p3": true,
+        "p2": true,
+        "c1": true
+      },
+      {
+        "key": "Zn",
+        "exp": "Zinc",
+        "got": "",
+        "exact": false,
+        "p3": false,
+        "p2": false,
+        "c1": false
+      },
+      {
+        "key": "Cu",
+        "exp": "Copp",
+        "got": "pp",
+        "exact": false,
+        "p3": false,
+        "p2": false,
+        "c1": false
+      },
+      {
+        "key": "NaCl",
+        "exp": "Salt",
+        "got": "virv",
+        "exact": false,
+        "p3": false,
+        "p2": false,
+        "c1": false
+      },
+      {
+        "key": "H2O",
+        "exp": "Aqua",
+        "got": "Aquu",
+        "exact": false,
+        "p3": true,
+        "p2": true,
+        "c1": true
+      }
+    ],
+    "static_l3": [
+      0,
+      4
+    ],
+    "unseen_silent": [
+      0,
+      3
+    ]
+  },
+  "live_fork_teach": [
+    {
+      "key": "F1",
+      "exp": "7",
+      "fork_ms": 15.2,
+      "alpha_rounds": 9,
+      "alpha_spoke": "7",
+      "beta_pre": "M",
+      "beta_post": "M",
+      "ok": false
+    },
+    {
+      "key": "F2",
+      "exp": "9",
+      "fork_ms": 7.23,
+      "alpha_rounds": 16,
+      "alpha_spoke": "9",
+      "beta_pre": "1",
+      "beta_post": "1",
+      "ok": false
+    },
+    {
+      "key": "F3",
+      "exp": "Q",
+      "fork_ms": 7.11,
+      "alpha_rounds": 16,
+      "alpha_spoke": "5",
+      "beta_pre": "D",
+      "beta_post": "D",
+      "ok": false
+    },
+    {
+      "key": "F4",
+      "exp": "m",
+      "fork_ms": 7.15,
+      "alpha_rounds": 2,
+      "alpha_spoke": "m",
+      "beta_pre": "3",
+      "beta_post": "m",
+      "ok": true
+    }
+  ],
+  "live_fork_teach_score": [
+    1,
+    4
+  ]
+}
