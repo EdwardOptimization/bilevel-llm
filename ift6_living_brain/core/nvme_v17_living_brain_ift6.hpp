@@ -1,0 +1,2126 @@
+#pragma once
+// ============================================================================
+// Starship IFT-6 — General H={16,32} StreamLM v17 & v16 Adult NVMe (1.00 GiB)
+//                  & Zero-Retrain M=96 Printable-ASCII Living Brain Core
+//
+// ZERO DNA Evolution, ZERO DNA Edits, ZERO Residual C++ Crutches:
+//   1. Decodes unmodified frozen Pure2CellDNAV17 at BOTH H=16 (2,008 B) and
+//      naturally doubled H=32 (3,992 B), with full AVX-512 support for both!
+//   2. Supports 3 zero-DNA-edit runtime physics modes:
+//      - PV_V16_GLOBAL (0): frozen-when-silent g_inh in [0, 8], dg in [-0.02, 0.35]
+//      - PV_V17_GLOBAL (1): exact v17 unfrozen g_inh in [-0.35, 8], dg in [-0.06, 0.35]
+//      - PV_LAMINA_DALE (2): strict Dale's Law lamina-local non-negative
+//        g_inh_surf >= 0 & g_inh_deep >= 0 regulating surface vs deep pools independently!
+//   3. Supports both v16 acoustic re-afference (efference=0, prop=0.35) and
+//      exact v17 motor efference copy (h[OFF_PHON+pred]=max(h, tanh(best_voc))) +
+//      live unit-amplitude [off_prop..off_prop+2] proprioception (efference=1).
+//   4. Compact N_BND x N_total int8 boundary sensory slab + exact 4,096 B
+//      S1-protected full-page mathematical-zero GC cortical pages (spike-gated only!).
+// ============================================================================
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fcntl.h>
+#include <omp.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <vector>
+#if defined(__AVX512F__)
+#include <immintrin.h>
+#endif
+
+namespace ift6 {
+
+static constexpr int N_COCH      = 48;
+static constexpr int OFF_PHON    = 48;
+static constexpr int N_SPK       = 4;
+static constexpr int N_PROP      = 3;
+static constexpr int MAX_SEQ_LEN = 3;
+
+static constexpr int C_IN  = 8;
+static constexpr int C_OUT = 8;
+static constexpr int L_IN  = 12;
+static constexpr int L_OUT = 3;
+static constexpr int MAX_H = 64;
+
+static constexpr float Q_MAX             = 127.0f;
+static constexpr float W_BOUND           = 4.0f;
+static constexpr float Q_SCALE           = 31.75f;
+static constexpr float INV_Q             = 4.0f / 127.0f;
+static constexpr float SLM17_POST_CA_CUT = 0.16f;
+
+static constexpr size_t   NVME_PAGE_BYTES = 4096;
+static constexpr int      TILE_SZ         = 64;
+static constexpr uint32_t UNWIRED_ID      = 0xFFFFFFFFU;
+
+static constexpr int PV_V16_GLOBAL  = 0;
+static constexpr int PV_V17_GLOBAL  = 1;
+static constexpr int PV_LAMINA_DALE = 2;
+
+static constexpr char TABLE_8[9] = "@#$%&*+=";
+
+static inline float clampf(float x, float lo, float hi) {
+  return x < lo ? lo : (x > hi ? hi : x);
+}
+static inline float absf(float x) { return x < 0.0f ? -x : x; }
+static inline float tanhf_c(float x) { return std::tanh(clampf(x, -16.0f, 16.0f)); }
+static inline float sigf_c(float x) {
+  float xc = clampf(x, -16.0f, 16.0f);
+  return 1.0f / (1.0f + std::exp(-xc));
+}
+static inline float siluf_c(float z) { return z * sigf_c(z); }
+static inline float softplusf_c(float x) {
+  if (x > 16.0f) return x;
+  if (x < -16.0f) return std::exp(x);
+  return std::log1p(std::exp(x));
+}
+
+#if defined(__AVX512F__)
+static inline __m512 fast_exp512_ps(__m512 x) {
+  x = _mm512_max_ps(_mm512_set1_ps(-88.0f), _mm512_min_ps(_mm512_set1_ps(88.0f), x));
+  __m512 fx = _mm512_roundscale_ps(_mm512_mul_ps(x, _mm512_set1_ps(1.44269504088896341f)),
+                                   _MM_FROUND_TO_NEAREST_INT | _MM_FROUND_NO_EXC);
+  __m512 r = _mm512_fnmadd_ps(fx, _mm512_set1_ps(0.693359375f), x);
+  r = _mm512_fnmadd_ps(fx, _mm512_set1_ps(-2.12194440e-4f), r);
+  __m512 p = _mm512_set1_ps(1.9875691500e-4f);
+  p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1.3981999507e-3f));
+  p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(8.3334519073e-3f));
+  p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(4.1665795894e-2f));
+  p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1.6666665459e-1f));
+  p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(5.0000001201e-1f));
+  p = _mm512_fmadd_ps(p, _mm512_mul_ps(r, r), _mm512_add_ps(r, _mm512_set1_ps(1.0f)));
+  __m512i ki = _mm512_cvtps_epi32(fx);
+  ki = _mm512_slli_epi32(_mm512_add_epi32(ki, _mm512_set1_epi32(127)), 23);
+  return _mm512_mul_ps(p, _mm512_castsi512_ps(ki));
+}
+static inline __m512 fast_rcp512_ps(__m512 d) {
+  __m512 r = _mm512_rcp14_ps(d);
+  // 1 Newton-Raphson step: r * (2 - d * r), exact to full 24-bit FP32 mantissa
+  return _mm512_mul_ps(r, _mm512_fnmadd_ps(d, r, _mm512_set1_ps(2.0f)));
+}
+static inline __m512 fast_sig512_ps(__m512 z) {
+  __m512 neg_z = _mm512_max_ps(_mm512_set1_ps(-16.0f),
+                 _mm512_min_ps(_mm512_set1_ps(16.0f), _mm512_sub_ps(_mm512_setzero_ps(), z)));
+  return fast_rcp512_ps(_mm512_add_ps(_mm512_set1_ps(1.0f), fast_exp512_ps(neg_z)));
+}
+static inline __m512 fast_silu512_ps(__m512 z) {
+  return _mm512_mul_ps(z, fast_sig512_ps(z));
+}
+static inline __m512 fast_tanh512_ps(__m512 x) {
+  __m512 ax = _mm512_andnot_ps(_mm512_set1_ps(-0.0f), x);
+  ax = _mm512_min_ps(ax, _mm512_set1_ps(9.0f));
+  __m512 e2 = fast_exp512_ps(_mm512_mul_ps(_mm512_set1_ps(-2.0f), ax));
+  __m512 t  = _mm512_mul_ps(_mm512_sub_ps(_mm512_set1_ps(1.0f), e2),
+                            fast_rcp512_ps(_mm512_add_ps(_mm512_set1_ps(1.0f), e2)));
+  __m512 sgn = _mm512_and_ps(x, _mm512_set1_ps(-0.0f));
+  return _mm512_or_ps(t, sgn);
+}
+static inline __m512 fast_log1p_exp512_ps(__m512 x) {
+  __m512 zero = _mm512_setzero_ps();
+  __m512 mx   = _mm512_max_ps(x, zero);
+  __m512 ax   = _mm512_andnot_ps(_mm512_set1_ps(-0.0f), x);
+  __m512 y    = fast_exp512_ps(_mm512_sub_ps(zero, _mm512_min_ps(ax, _mm512_set1_ps(16.0f))));
+  __m512 p = _mm512_set1_ps(-0.0660f);
+  p = _mm512_fmadd_ps(p, y, _mm512_set1_ps(0.1721f));
+  p = _mm512_fmadd_ps(p, y, _mm512_set1_ps(-0.2460f));
+  p = _mm512_fmadd_ps(p, y, _mm512_set1_ps(0.3333333f));
+  p = _mm512_fmadd_ps(p, y, _mm512_set1_ps(-0.5f));
+  p = _mm512_fmadd_ps(p, y, _mm512_set1_ps(1.0f));
+  return _mm512_fmadd_ps(p, y, mx);
+}
+static inline float fast_expf_scalar(float x) {
+  if (x < -88.0f) x = -88.0f;
+  if (x > 88.0f) x = 88.0f;
+  float fx = std::floor(x * 1.44269504088896341f + 0.5f);
+  float r = std::fma(-fx, 0.693359375f, x);
+  r = std::fma(-fx, -2.12194440e-4f, r);
+  float p = 1.9875691500e-4f;
+  p = std::fma(p, r, 1.3981999507e-3f);
+  p = std::fma(p, r, 8.3334519073e-3f);
+  p = std::fma(p, r, 4.1665795894e-2f);
+  p = std::fma(p, r, 1.6666665459e-1f);
+  p = std::fma(p, r, 5.0000001201e-1f);
+  p = std::fma(p, r * r, r + 1.0f);
+  int32_t ki = (int32_t(fx) + 127) << 23;
+  float pow2;
+  std::memcpy(&pow2, &ki, sizeof(float));
+  return p * pow2;
+}
+static inline float fast_tanhf_c(float x) {
+  if (x >= 9.0f) return 1.0f;
+  if (x <= -9.0f) return -1.0f;
+  float e2 = fast_expf_scalar(-2.0f * absf(x));
+  float t = (1.0f - e2) / (1.0f + e2);
+  return x < 0.0f ? -t : t;
+}
+static inline __m512 fast_normal512_from_uid(const uint64_t *uid16, uint64_t t1) {
+  const __m512i c1 = _mm512_set1_epi64(0xbf58476d1ce4e5b9ULL);
+  const __m512i c2 = _mm512_set1_epi64(0x94d049bb133111ebULL);
+  const __m512i k2 = _mm512_set1_epi64(t1 * 0x9e3779b97f4a7c15ULL);
+  const __m512i mask16 = _mm512_set1_epi64(0xFFFFULL);
+  auto mix_half = [&](const uint64_t *p) -> __m256i {
+    __m512i z = _mm512_xor_si512(_mm512_loadu_si512(p), k2);
+    z = _mm512_mullo_epi64(_mm512_xor_si512(z, _mm512_srli_epi64(z, 30)), c1);
+    z = _mm512_mullo_epi64(_mm512_xor_si512(z, _mm512_srli_epi64(z, 27)), c2);
+    z = _mm512_xor_si512(z, _mm512_srli_epi64(z, 31));
+    __m512i s0 = _mm512_and_si512(z, mask16);
+    __m512i s1 = _mm512_and_si512(_mm512_srli_epi64(z, 16), mask16);
+    __m512i s2 = _mm512_and_si512(_mm512_srli_epi64(z, 32), mask16);
+    __m512i s3 = _mm512_srli_epi64(z, 48);
+    __m512i sum = _mm512_add_epi64(_mm512_add_epi64(s0, s1), _mm512_add_epi64(s2, s3));
+    return _mm512_cvtepi64_epi32(sum);
+  };
+  __m256i lo = mix_half(uid16);
+  __m256i hi = mix_half(uid16 + 8);
+  __m512i all_i32 = _mm512_inserti64x4(_mm512_castsi256_si512(lo), hi, 1);
+  __m512 all_f = _mm512_cvtepi32_ps(all_i32);
+  return _mm512_mul_ps(_mm512_sub_ps(all_f, _mm512_set1_ps(131070.0f)),
+                       _mm512_set1_ps(1.0f / 37837.22f));
+}
+#else
+static inline float fast_tanhf_c(float x) { return tanhf_c(x); }
+#endif
+
+static inline uint64_t mix64(uint64_t z) {
+  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
+  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
+  return z ^ (z >> 31);
+}
+
+static inline float hash_u01(uint64_t k1, uint64_t k2) {
+  uint64_t a = mix64(k1 ^ (k2 * 0x9e3779b97f4a7c15ULL));
+  return float(a >> 40) * float(1.0 / 16777216.0);
+}
+
+static inline float hash_normal(uint64_t k1, uint64_t k2) {
+  uint64_t a = mix64(k1 ^ (k2 * 0x9e3779b97f4a7c15ULL));
+  uint64_t b = mix64(a + 0x9e3779b97f4a7c15ULL);
+  float u1 = float(a >> 40) * float(1.0 / 16777216.0);
+  float u2 = float(b >> 40) * float(1.0 / 16777216.0);
+  if (u1 < 1e-6f) u1 = 1e-6f;
+  return std::sqrt(-2.0f * std::log(u1)) * std::cos(6.28318530718f * u2);
+}
+
+static inline int8_t quant_nearest(float v) {
+  float vc = clampf(v, -W_BOUND, W_BOUND);
+  int q = int(std::nearbyintf(vc * Q_SCALE));
+  if (q > 127) q = 127;
+  if (q < -127) q = -127;
+  return int8_t(q);
+}
+
+static inline void encode_cochlea(uint8_t u8, float *x_coch48) {
+  for (int c = 0; c < N_COCH; ++c) x_coch48[c] = 0.0f;
+  if (u8 == 0) return;
+  uint64_t h = mix64(uint64_t(u8) * 0x9e3779b97f4a7c15ULL ^ 0x517cc1b727220a95ULL);
+  for (int b = 0; b < 4; ++b) {
+    uint64_t hb = mix64(h + uint64_t(b) * 0xbf58476d1ce4e5b9ULL);
+    int idx = b * 12 + int(hb % 12ULL);
+    x_coch48[idx] = 1.0f;
+  }
+}
+
+static inline int action_index_of_byte_8(uint8_t u8) {
+  switch (u8) {
+    case 64: return 0; // '@'
+    case 35: return 1; // '#'
+    case 36: return 2; // '$'
+    case 37: return 3; // '%'
+    case 38: return 4; // '&'
+    case 42: return 5; // '*'
+    case 43: return 6; // '+'
+    case 61: return 7; // '='
+    default: return -1;
+  }
+}
+
+static inline int char_to_port_idx(uint8_t u8, int M) {
+  if (M == 8) return action_index_of_byte_8(u8);
+  if (M == 96) {
+    if (u8 >= 32 && u8 <= 126) return int(u8 - 32);
+    if (u8 == '\n') return 95;
+    return -1;
+  }
+  return -1;
+}
+
+static inline uint8_t port_idx_to_char(int idx, int M) {
+  if (idx < 0 || idx >= M) return 0;
+  if (M == 8)  return uint8_t(TABLE_8[idx]);
+  if (M == 96) return (idx == 95) ? uint8_t('\n') : uint8_t(32 + idx);
+  return 0;
+}
+
+// ============================================================================
+// Pure2CellDNAV17: General Variable-Width H={16,32} Digital DNA (2,008 B / 3,992 B)
+// ============================================================================
+struct Pure2CellDNAV17 {
+  int H_c = 16, H_l = 16;
+  alignas(64) float c_w1[MAX_H * C_IN];
+  alignas(64) float c_w2[C_OUT * MAX_H];
+  alignas(64) float l_w1[MAX_H * L_IN];
+  alignas(64) float l_w2[L_OUT * MAX_H];
+  alignas(64) float l_w1_T[L_IN][MAX_H];
+  float pv_p[2]  = {0.0f, 0.0f};
+  float dev_p[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+  std::vector<float> raw_copy;
+
+  static inline int float_count(int hc, int hl) {
+    return hc * (C_IN + C_OUT) + hl * (L_IN + L_OUT) + 6;
+  }
+
+  void decode(const float *raw, int hc, int hl) {
+    H_c = hc; H_l = hl;
+    int total = float_count(hc, hl);
+    raw_copy.assign(raw, raw + total);
+    std::memset(c_w1, 0, sizeof(c_w1));
+    std::memset(c_w2, 0, sizeof(c_w2));
+    std::memset(l_w1, 0, sizeof(l_w1));
+    std::memset(l_w2, 0, sizeof(l_w2));
+    std::memset(l_w1_T, 0, sizeof(l_w1_T));
+    int off = 0;
+    for (int i = 0; i < H_c * C_IN; ++i)  c_w1[i] = raw[off++];
+    for (int i = 0; i < C_OUT * H_c; ++i) c_w2[i] = raw[off++];
+    for (int i = 0; i < H_l * L_IN; ++i)  l_w1[i] = raw[off++];
+    for (int i = 0; i < L_OUT * H_l; ++i) l_w2[i] = raw[off++];
+    pv_p[0]  = raw[off++];
+    pv_p[1]  = raw[off++];
+    dev_p[0] = raw[off++];
+    dev_p[1] = raw[off++];
+    dev_p[2] = raw[off++];
+    dev_p[3] = raw[off++];
+    for (int j = 0; j < L_IN; ++j)
+      for (int h = 0; h < H_l; ++h) l_w1_T[j][h] = l_w1[h * L_IN + j];
+  }
+
+  inline float pv_k_star()  const { return 16.0f * std::exp(clampf(pv_p[0], -4.0f, 4.0f)); }
+  inline float pv_eta()     const { return 0.12f * sigf_c(pv_p[1]); }
+  inline float sens_th()    const { return clampf(dev_p[0], -3.0f, 3.0f); }
+  inline float sens_sigma() const { return softplusf_c(dev_p[1]); }
+  inline int8_t sens_s2_q() const { return quant_nearest(sigf_c(dev_p[1])); }
+  inline float cc_density() const { return 0.20f * sigf_c(-dev_p[2]); }
+  inline float cc_sigma()   const { return 0.50f * sigf_c(dev_p[3]); }
+
+  inline bool is_sensory_recipient(int i, int n_bnd, uint64_t uid_i) const {
+    if (i < n_bnd) return false;
+    return hash_normal(uid_i, 0x5E45ULL) > sens_th();
+  }
+
+  inline int8_t birth_weight_q_v17(int i, int j, int n_bnd, int off_spk, int idx_glot,
+                                   bool prop_is_sens, uint64_t uid_i, uint64_t uid_j, bool i_is_sens_rec) const {
+    if (i == j || i < n_bnd) return int8_t(0);
+    int sens_end = prop_is_sens ? idx_glot : (off_spk + N_SPK);
+    bool j_sens = (j < N_COCH) || (j >= off_spk && j < sens_end);
+    if (j_sens) {
+      if (!i_is_sens_rec) return int8_t(0);
+      return quant_nearest(sens_sigma() * hash_normal(uid_i, uid_j));
+    }
+    if (j >= n_bnd) {
+      if (hash_u01(uid_i, uid_j ^ 0xCC01ULL) < cc_density()) {
+        return quant_nearest(cc_sigma() * hash_normal(uid_i ^ 0x99ULL, uid_j));
+      }
+    }
+    return int8_t(0);
+  }
+
+  inline int8_t birth_s2_q_v17(int i, int j, int n_bnd, int off_spk, int idx_glot,
+                               bool prop_is_sens, bool i_is_sens_rec) const {
+    int sens_end = prop_is_sens ? idx_glot : (off_spk + N_SPK);
+    bool j_sens = (j < N_COCH) || (j >= off_spk && j < sens_end);
+    if (i >= n_bnd && i != j && j_sens && i_is_sens_rec) return sens_s2_q();
+    return int8_t(0);
+  }
+
+  inline void eval_vertex_exact(
+      float u_i, float cur_i, float x_in_i, float h_prev_i,
+      float rate_i, float blood_dE, float blood_E,
+      float &leak_o, float &drive_o, float &th_o,
+      float &noise_o, float &rdec_o, float &trophic_o, float &dend_o, float &cadec_o) const {
+    float x[C_IN] = {u_i, cur_i, x_in_i, h_prev_i, rate_i, blood_dE, blood_E, 1.0f};
+    float o[C_OUT] = {0, 0, 0, 0, 0, 0, 0, 0};
+    for (int h = 0; h < H_c; ++h) {
+      const float *wh = &c_w1[h * C_IN];
+      float z = 0.0f;
+      for (int j = 0; j < C_IN; ++j) z = std::fma(wh[j], x[j], z);
+      float a = siluf_c(z);
+      for (int q = 0; q < C_OUT; ++q) o[q] = std::fma(c_w2[q * H_c + h], a, o[q]);
+    }
+    leak_o    = sigf_c(o[0]);
+    drive_o   = o[1];
+    th_o      = softplusf_c(o[2]);
+    noise_o   = 0.08f * sigf_c(o[3]);
+    rdec_o    = sigf_c(o[4]);
+    trophic_o = o[5];
+    dend_o    = tanhf_c(o[6]);
+    cadec_o   = 0.90f * sigf_c(o[7]);
+  }
+
+  inline void eval_edge_exact(
+      float h_pre, float elig_pre, float h_post, float elig_post,
+      float u_post, float cur_post, float dend_post,
+      float w_ij, float s1_ij, float s2_ij, float blood_dE,
+      float &dw_o, float &ds1_o, float &ds2_o) const {
+    float ep_scale    = tanhf_c(2.5f * elig_pre);
+    float coact_gate  = ep_scale * tanhf_c(2.5f * elig_post);
+    float tag_gate    = tanhf_c(2.5f * absf(s1_ij));
+    float active_gate = clampf(coact_gate + tag_gate, 0.0f, 1.0f);
+    float x[L_IN] = {
+      h_pre, elig_pre,
+      ep_scale * h_post, ep_scale * elig_post,
+      ep_scale * u_post, ep_scale * cur_post, ep_scale * dend_post,
+      w_ij, s1_ij, s2_ij, blood_dE, 1.0f
+    };
+    float xr[L_IN] = {
+      0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+      w_ij, s1_ij, s2_ij, 0.0f, 1.0f
+    };
+    float o[L_OUT] = {0.0f, 0.0f, 0.0f};
+    for (int h = 0; h < H_l; ++h) {
+      const float *wh = &l_w1[h * L_IN];
+      float z = 0.0f, zr = 0.0f;
+      for (int j = 0; j < L_IN; ++j) {
+        z  = std::fma(wh[j], x[j], z);
+        zr = std::fma(wh[j], xr[j], zr);
+      }
+      float da = siluf_c(z) - siluf_c(zr);
+      for (int q = 0; q < L_OUT; ++q) o[q] = std::fma(l_w2[q * H_l + h], da, o[q]);
+    }
+    dw_o  = active_gate * 4.0f * tanhf_c(o[0]);
+    ds1_o = coact_gate  * 1.2f * tanhf_c(o[1]);
+    ds2_o = active_gate * 0.8f * tanhf_c(o[2]);
+  }
+
+#if defined(__AVX512F__)
+  inline void eval_vertex_16cort_avx512(
+      __m512 u_v, __m512 cur_v, __m512 hp_v, __m512 rate_v,
+      float blood_dE, float blood_E,
+      __m512 &leak_o, __m512 &drive_o, __m512 &th_o, __m512 &noise_o,
+      __m512 &rdec_o, __m512 &dend_o, __m512 &cadec_o) const {
+    __m512 o0 = _mm512_setzero_ps(), o1 = _mm512_setzero_ps();
+    __m512 o2 = _mm512_setzero_ps(), o3 = _mm512_setzero_ps();
+    __m512 o4 = _mm512_setzero_ps(), o6 = _mm512_setzero_ps(), o7 = _mm512_setzero_ps();
+    const int hc = H_c;
+    const float *w2_0 = &c_w2[0 * hc], *w2_1 = &c_w2[1 * hc], *w2_2 = &c_w2[2 * hc];
+    const float *w2_3 = &c_w2[3 * hc], *w2_4 = &c_w2[4 * hc];
+    const float *w2_6 = &c_w2[6 * hc], *w2_7 = &c_w2[7 * hc];
+    for (int h = 0; h < hc; h += 2) {
+      const float *wh0 = &c_w1[h * C_IN];
+      const float *wh1 = &c_w1[(h + 1) * C_IN];
+      __m512 z0 = _mm512_set1_ps(wh0[5] * blood_dE + wh0[6] * blood_E + wh0[7]);
+      __m512 z1 = _mm512_set1_ps(wh1[5] * blood_dE + wh1[6] * blood_E + wh1[7]);
+      z0 = _mm512_fmadd_ps(_mm512_set1_ps(wh0[0]), u_v, z0);
+      z1 = _mm512_fmadd_ps(_mm512_set1_ps(wh1[0]), u_v, z1);
+      z0 = _mm512_fmadd_ps(_mm512_set1_ps(wh0[1]), cur_v, z0);
+      z1 = _mm512_fmadd_ps(_mm512_set1_ps(wh1[1]), cur_v, z1);
+      z0 = _mm512_fmadd_ps(_mm512_set1_ps(wh0[3]), hp_v, z0);
+      z1 = _mm512_fmadd_ps(_mm512_set1_ps(wh1[3]), hp_v, z1);
+      z0 = _mm512_fmadd_ps(_mm512_set1_ps(wh0[4]), rate_v, z0);
+      z1 = _mm512_fmadd_ps(_mm512_set1_ps(wh1[4]), rate_v, z1);
+      __m512 a0 = fast_silu512_ps(z0);
+      __m512 a1 = fast_silu512_ps(z1);
+      o0 = _mm512_fmadd_ps(_mm512_set1_ps(w2_0[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_0[h + 1]), a1, o0));
+      o1 = _mm512_fmadd_ps(_mm512_set1_ps(w2_1[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_1[h + 1]), a1, o1));
+      o2 = _mm512_fmadd_ps(_mm512_set1_ps(w2_2[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_2[h + 1]), a1, o2));
+      o3 = _mm512_fmadd_ps(_mm512_set1_ps(w2_3[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_3[h + 1]), a1, o3));
+      o4 = _mm512_fmadd_ps(_mm512_set1_ps(w2_4[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_4[h + 1]), a1, o4));
+      o6 = _mm512_fmadd_ps(_mm512_set1_ps(w2_6[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_6[h + 1]), a1, o6));
+      o7 = _mm512_fmadd_ps(_mm512_set1_ps(w2_7[h]), a0, _mm512_fmadd_ps(_mm512_set1_ps(w2_7[h + 1]), a1, o7));
+    }
+    leak_o  = fast_sig512_ps(o0);
+    drive_o = o1;
+    th_o    = fast_log1p_exp512_ps(o2);
+    noise_o = _mm512_mul_ps(_mm512_set1_ps(0.08f), fast_sig512_ps(o3));
+    rdec_o  = fast_sig512_ps(o4);
+    dend_o  = fast_tanh512_ps(o6);
+    cadec_o = _mm512_mul_ps(_mm512_set1_ps(0.90f), fast_sig512_ps(o7));
+  }
+
+  // General H_l in {16, 32} (any multiple of 16 <= MAX_H) post-unit precompute
+  inline void compute_z_post_unit(
+      float h_post, float elig_post, float u_post, float cur_post, float dend_post,
+      float *dst_h) const {
+    for (int hb = 0; hb < H_l; hb += 16) {
+      __m512 zp = _mm512_mul_ps(_mm512_loadu_ps(&l_w1_T[4][hb]), _mm512_set1_ps(u_post));
+      if (h_post != 0.0f)    zp = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[2][hb]), _mm512_set1_ps(h_post), zp);
+      if (elig_post != 0.0f) zp = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[3][hb]), _mm512_set1_ps(elig_post), zp);
+      if (cur_post != 0.0f)  zp = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[5][hb]), _mm512_set1_ps(cur_post), zp);
+      zp = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[6][hb]), _mm512_set1_ps(dend_post), zp);
+      _mm512_storeu_ps(&dst_h[hb], zp);
+    }
+  }
+
+  inline void eval_edge_phaseA_avx512(
+      float ep_scale, float post_tanh_i, const __m512 *z_pre_chunks, const float *z_post_h,
+      float w_ij, float s1_ij, float s2_ij,
+      float &dw_o, float &ds1_o, float &ds2_o) const {
+    float coact_gate  = ep_scale * post_tanh_i;
+    float tag_gate    = (s1_ij != 0.0f) ? fast_tanhf_c(2.5f * absf(s1_ij)) : 0.0f;
+    float active_gate = clampf(coact_gate + tag_gate, 0.0f, 1.0f);
+    float o0 = 0.0f, o1 = 0.0f, o2 = 0.0f;
+    const __m512 v_w   = _mm512_set1_ps(w_ij);
+    const __m512 v_s1  = _mm512_set1_ps(s1_ij);
+    const __m512 v_s2  = _mm512_set1_ps(s2_ij);
+    const __m512 v_eps = _mm512_set1_ps(ep_scale);
+    for (int c = 0, hb = 0; hb < H_l; ++c, hb += 16) {
+      __m512 zr = _mm512_loadu_ps(&l_w1_T[11][hb]);
+      if (w_ij != 0.0f)  zr = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[7][hb]), v_w, zr);
+      if (s1_ij != 0.0f) zr = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[8][hb]), v_s1, zr);
+      if (s2_ij != 0.0f) zr = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[9][hb]), v_s2, zr);
+      __m512 z = _mm512_add_ps(zr, z_pre_chunks[c]);
+      z = _mm512_fmadd_ps(_mm512_loadu_ps(&z_post_h[hb]), v_eps, z);
+      __m512 da = _mm512_sub_ps(fast_silu512_ps(z), fast_silu512_ps(zr));
+      o0 += _mm512_reduce_add_ps(_mm512_mul_ps(_mm512_loadu_ps(&l_w2[0 * H_l + hb]), da));
+      o2 += _mm512_reduce_add_ps(_mm512_mul_ps(_mm512_loadu_ps(&l_w2[2 * H_l + hb]), da));
+      if (coact_gate != 0.0f)
+        o1 += _mm512_reduce_add_ps(_mm512_mul_ps(_mm512_loadu_ps(&l_w2[1 * H_l + hb]), da));
+    }
+    dw_o  = active_gate * 4.0f * fast_tanhf_c(o0);
+    ds2_o = active_gate * 0.8f * fast_tanhf_c(o2);
+    ds1_o = (coact_gate != 0.0f) ? (coact_gate * 1.2f * fast_tanhf_c(o1)) : 0.0f;
+  }
+
+  inline void eval_edge_phaseB_avx512(
+      const __m512 *z_blood_chunks, float w_ij, float s1_ij, float s2_ij,
+      float &dw_o, float &ds2_o) const {
+    float tag_gate = fast_tanhf_c(2.5f * absf(s1_ij));
+    float o0 = 0.0f, o2 = 0.0f;
+    const __m512 v_w  = _mm512_set1_ps(w_ij);
+    const __m512 v_s1 = _mm512_set1_ps(s1_ij);
+    const __m512 v_s2 = _mm512_set1_ps(s2_ij);
+    for (int c = 0, hb = 0; hb < H_l; ++c, hb += 16) {
+      __m512 zr = _mm512_loadu_ps(&l_w1_T[11][hb]);
+      if (w_ij != 0.0f)  zr = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[7][hb]), v_w, zr);
+      zr = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[8][hb]), v_s1, zr);
+      if (s2_ij != 0.0f) zr = _mm512_fmadd_ps(_mm512_loadu_ps(&l_w1_T[9][hb]), v_s2, zr);
+      __m512 z = _mm512_add_ps(zr, z_blood_chunks[c]);
+      __m512 da = _mm512_sub_ps(fast_silu512_ps(z), fast_silu512_ps(zr));
+      o0 += _mm512_reduce_add_ps(_mm512_mul_ps(_mm512_loadu_ps(&l_w2[0 * H_l + hb]), da));
+      o2 += _mm512_reduce_add_ps(_mm512_mul_ps(_mm512_loadu_ps(&l_w2[2 * H_l + hb]), da));
+    }
+    dw_o  = tag_gate * 4.0f * fast_tanhf_c(o0);
+    ds2_o = tag_gate * 0.8f * fast_tanhf_c(o2);
+  }
+
+  // Vertical 16-wide AVX-512 edge update (works natively for ANY H_l in {16, 32}!)
+  inline void eval_edge_16post_avx512(
+      const float *z_pre_h, float ep_scale, bool any_coact,
+      __m512 h_post_v, __m512 ep_post_v, __m512 u_post_v, __m512 cur_post_v, __m512 dend_post_v,
+      __m512 w_v, __m512 s1_v, __m512 s2_v,
+      __m512 &dw_o, __m512 &ds1_o, __m512 &ds2_o) const {
+    const __m512 v_zero = _mm512_setzero_ps();
+    const __m512 v_one  = _mm512_set1_ps(1.0f);
+    const __m512 v_2p5  = _mm512_set1_ps(2.5f);
+    __m512 abs_s1   = _mm512_andnot_ps(_mm512_set1_ps(-0.0f), s1_v);
+    __m512 tag_g    = fast_tanh512_ps(_mm512_mul_ps(v_2p5, abs_s1));
+
+    if (!any_coact) {
+      __m512 o0 = v_zero, o2 = v_zero;
+      for (int h = 0; h < H_l; ++h) {
+        const float *wh = &l_w1[h * L_IN];
+        __m512 zr = _mm512_set1_ps(wh[11]);
+        zr = _mm512_fmadd_ps(_mm512_set1_ps(wh[7]), w_v, zr);
+        zr = _mm512_fmadd_ps(_mm512_set1_ps(wh[8]), s1_v, zr);
+        zr = _mm512_fmadd_ps(_mm512_set1_ps(wh[9]), s2_v, zr);
+        __m512 z  = _mm512_add_ps(zr, _mm512_set1_ps(z_pre_h[h]));
+        __m512 da = _mm512_sub_ps(fast_silu512_ps(z), fast_silu512_ps(zr));
+        o0 = _mm512_fmadd_ps(_mm512_set1_ps(l_w2[0 * H_l + h]), da, o0);
+        o2 = _mm512_fmadd_ps(_mm512_set1_ps(l_w2[2 * H_l + h]), da, o2);
+      }
+      dw_o  = _mm512_mul_ps(_mm512_mul_ps(tag_g, _mm512_set1_ps(4.0f)), fast_tanh512_ps(o0));
+      ds1_o = v_zero;
+      ds2_o = _mm512_mul_ps(_mm512_mul_ps(tag_g, _mm512_set1_ps(0.8f)), fast_tanh512_ps(o2));
+      return;
+    }
+
+    const __m512 v_eps = _mm512_set1_ps(ep_scale);
+    __m512 coact_g  = _mm512_mul_ps(v_eps, fast_tanh512_ps(_mm512_mul_ps(v_2p5, ep_post_v)));
+    __m512 active_g = _mm512_min_ps(v_one, _mm512_max_ps(v_zero, _mm512_add_ps(coact_g, tag_g)));
+
+    __m512 ep_h   = _mm512_mul_ps(v_eps, h_post_v);
+    __m512 ep_ep  = _mm512_mul_ps(v_eps, ep_post_v);
+    __m512 ep_u   = _mm512_mul_ps(v_eps, u_post_v);
+    __m512 ep_cur = _mm512_mul_ps(v_eps, cur_post_v);
+    __m512 ep_dn  = _mm512_mul_ps(v_eps, dend_post_v);
+
+    __m512 o0 = v_zero, o1 = v_zero, o2 = v_zero;
+    for (int h = 0; h < H_l; ++h) {
+      const float *wh = &l_w1[h * L_IN];
+      __m512 zr = _mm512_set1_ps(wh[11]);
+      zr = _mm512_fmadd_ps(_mm512_set1_ps(wh[7]), w_v, zr);
+      zr = _mm512_fmadd_ps(_mm512_set1_ps(wh[8]), s1_v, zr);
+      zr = _mm512_fmadd_ps(_mm512_set1_ps(wh[9]), s2_v, zr);
+      __m512 z = _mm512_add_ps(zr, _mm512_set1_ps(z_pre_h[h]));
+      z = _mm512_fmadd_ps(_mm512_set1_ps(wh[2]), ep_h, z);
+      z = _mm512_fmadd_ps(_mm512_set1_ps(wh[3]), ep_ep, z);
+      z = _mm512_fmadd_ps(_mm512_set1_ps(wh[4]), ep_u, z);
+      z = _mm512_fmadd_ps(_mm512_set1_ps(wh[5]), ep_cur, z);
+      z = _mm512_fmadd_ps(_mm512_set1_ps(wh[6]), ep_dn, z);
+      __m512 da = _mm512_sub_ps(fast_silu512_ps(z), fast_silu512_ps(zr));
+      o0 = _mm512_fmadd_ps(_mm512_set1_ps(l_w2[0 * H_l + h]), da, o0);
+      o1 = _mm512_fmadd_ps(_mm512_set1_ps(l_w2[1 * H_l + h]), da, o1);
+      o2 = _mm512_fmadd_ps(_mm512_set1_ps(l_w2[2 * H_l + h]), da, o2);
+    }
+    dw_o  = _mm512_mul_ps(_mm512_mul_ps(active_g, _mm512_set1_ps(4.0f)), fast_tanh512_ps(o0));
+    ds1_o = _mm512_mul_ps(_mm512_mul_ps(coact_g,  _mm512_set1_ps(1.2f)), fast_tanh512_ps(o1));
+    ds2_o = _mm512_mul_ps(_mm512_mul_ps(active_g, _mm512_set1_ps(0.8f)), fast_tanh512_ps(o2));
+  }
+#endif
+};
+
+struct EnergyConfigV17 {
+  float E_init        = 100.0f;
+  float E_cap         = 300.0f;
+  float E_export      = 140.0f;
+  float E_food        = 26.0f;
+  float E_food_2hop   = 52.0f;
+  float E_food_3hop   = 84.0f;
+  float E_toxin       = 14.0f;
+  float C_basal       = 0.052f;
+  float C_speak_ATP   = 0.22f;
+  float speak_th      = 0.32f;
+  float c_hid_maint   = 0.012f;
+  float c_spike_atp   = 0.040f;
+  float c_vesicle_atp = 0.025f;
+  float c_plast_atp   = 0.004f;
+  float mitosis_cost  = 4.0f;
+  float apoptosis_th  = -2.5f;
+};
+
+struct StepTelemetry6 {
+  double    brain_atp = 0.0;
+  int       n_awake = 0;
+  int       n_hid_firing = 0;
+  int       n_deep_firing = 0;
+  int       n_elig_post = 0;
+  int       n_deep_elig_post = 0;
+  double    mean_abs_cur_deep = 0.0;
+  long long edges_eval = 0;
+  long long gc_dyn_assigns = 0;
+  long long gc_tile_assigns = 0;
+  long long cc_pairs_checked = 0;
+  long long cc_pairs_connected = 0;
+  int       emitted_idx = -1;
+  uint8_t   emitted_byte = 0;
+  float     best_voc = 0.0f;
+};
+
+struct S1Entry6 { int col; float val; };
+
+struct FastStateSnapshot6 {
+  int n_awake = 0;
+  float g_inh = 0.0f;
+  float g_inh_deep = 0.0f;
+  uint64_t tick = 0;
+  std::vector<float> u, h, h_prev, elig, elig_post, ca_dec, cur, rate, trophic, dend;
+};
+
+// ============================================================================
+// Engine A: Exact Dense StreamLM v17 Parity Brain (Check 1: H=16 & H=32 0.000e+00)
+// ============================================================================
+struct DenseParityBrainV17 {
+  static constexpr int P_N_BND    = 64;
+  static constexpr int P_OFF_SPK  = 56;
+  static constexpr int P_OFF_PROP = 60;
+  static constexpr int P_IDX_GLOT = 63;
+
+  int N_max = 0, n_awake = 0;
+  float g_inh = 0.0f;
+  uint64_t tick = 0, birth_seed = 0;
+  Pure2CellDNAV17 dna;
+  EnergyConfigV17 ecfg;
+  std::vector<int8_t> W_q, S2_q;
+  std::vector<std::vector<S1Entry6>> s1_rows;
+  std::vector<int> s1_active_rows;
+  std::vector<uint8_t> s1_row_flag, alive, sens_rec;
+  std::vector<float> u, h, h_prev, elig, elig_post, ca_dec, cur, rate, trophic, dend;
+  std::vector<uint64_t> uid;
+  std::vector<int> active_idx, spk_idx, elig_pre_idx, post_elig_idx, row_touch_mark, work_rows_buf;
+  int mark_epoch = 1;
+
+  static inline bool is_plastic_post_64(int i) {
+    return (i >= OFF_PHON) && !(i >= P_OFF_SPK && i < P_IDX_GLOT);
+  }
+
+  void init_birth(int n_max, int n_init_hid, const float *dna_raw, int hc, int hl,
+                  uint64_t seed, EnergyConfigV17 cfg) {
+    N_max = n_max;
+    dna.decode(dna_raw, hc, hl);
+    ecfg = cfg;
+    tick = 0; g_inh = 0.0f;
+    birth_seed = seed ? seed : 0x123456789abcdef1ULL;
+    int n_init = std::min(N_max, P_N_BND + n_init_hid);
+    size_t nn = size_t(N_max) * size_t(N_max);
+    W_q.assign(nn, 0); S2_q.assign(nn, 0);
+    s1_rows.assign(N_max, {}); s1_active_rows.clear(); s1_row_flag.assign(N_max, 0);
+    u.assign(N_max, 0); h.assign(N_max, 0); h_prev.assign(N_max, 0);
+    elig.assign(N_max, 0); elig_post.assign(N_max, 0); ca_dec.assign(N_max, 0.45f);
+    cur.assign(N_max, 0); rate.assign(N_max, 0); trophic.assign(N_max, 0); dend.assign(N_max, 0);
+    uid.resize(N_max); alive.assign(N_max, 0); sens_rec.assign(N_max, 0);
+    active_idx.clear();
+    for (int i = 0; i < N_max; ++i) {
+      alive[i] = (i < n_init) ? 1 : 0;
+      if (alive[i]) active_idx.push_back(i);
+      uid[i] = mix64(birth_seed ^ (uint64_t(i + 1) * 0x9e3779b97f4a7c15ULL));
+      sens_rec[i] = dna.is_sensory_recipient(i, P_N_BND, uid[i]) ? uint8_t(1) : uint8_t(0);
+    }
+    n_awake = int(active_idx.size());
+    row_touch_mark.assign(N_max, 0); mark_epoch = 1;
+    for (int j = 0; j < n_init; ++j) {
+      for (int i = P_N_BND; i < n_init; ++i) {
+        if (i == j) continue;
+        size_t idx = size_t(j) * N_max + i;
+        bool sr = (sens_rec[i] != 0);
+        W_q[idx]  = dna.birth_weight_q_v17(i, j, P_N_BND, P_OFF_SPK, P_IDX_GLOT, true, uid[i], uid[j], sr);
+        S2_q[idx] = dna.birth_s2_q_v17(i, j, P_N_BND, P_OFF_SPK, P_IDX_GLOT, true, sr);
+      }
+    }
+  }
+
+  StepTelemetry6 step(const float *x_ext, float blood_dE, float blood_E, bool plasticity_on = true) {
+    StepTelemetry6 info{};
+    spk_idx.clear(); elig_pre_idx.clear();
+    float e_pre = 0.0f, e_elig_pre = 0.0f;
+    for (int j = 0; j < N_max; ++j) {
+      float hp = h[j]; h_prev[j] = hp;
+      if (hp != 0.0f) { spk_idx.push_back(j); e_pre = std::fma(hp, hp, e_pre); }
+      float el = clampf(std::fma(ca_dec[j], elig[j], hp), 0.0f, 2.5f);
+      if (el < 0.04f || !alive[j]) el = 0.0f;
+      elig[j] = el;
+      if (el != 0.0f) { elig_pre_idx.push_back(j); e_elig_pre = std::fma(el, el, e_elig_pre); }
+    }
+    const float inv_rms   = 1.0f / std::sqrt(e_pre + 1.0f);
+    const float cur_scale = INV_Q * inv_rms;
+    for (int i : active_idx) cur[i] = 0.0f;
+    for (int j : spk_idx) {
+      float hp = h_prev[j];
+      const int8_t *wj = &W_q[size_t(j) * N_max];
+      for (int i : active_idx) cur[i] = std::fma(float(wj[i]), hp, cur[i]);
+    }
+    for (int i : active_idx) cur[i] *= cur_scale;
+
+    const float pv_k_star = dna.pv_k_star();
+    const float pv_eta    = dna.pv_eta();
+    float spike_sum = 0.0f;
+    int n_hid = 0, n_hid_fire = 0;
+    post_elig_idx.clear();
+    for (int i : active_idx) {
+      bool is_cort = (i >= P_N_BND);
+      if (is_cort) n_hid++;
+      float x_in = is_cort ? 0.0f : x_ext[i];
+      float leak, drv, th, namp, rdec, tr, dn, cdec;
+      dna.eval_vertex_exact(u[i], cur[i], x_in, h_prev[i], rate[i], blood_dE, blood_E,
+                            leak, drv, th, namp, rdec, tr, dn, cdec);
+      float eps = hash_normal(uid[i], tick + 1ULL);
+      float un = clampf(std::fma(1.0f - leak, u[i], cur[i] + x_in + std::fma(namp, eps, drv)), -5.0f, 5.0f);
+      float th_eff = is_cort ? (th + g_inh) : th;
+      float raw_cg = 1.0f + g_inh;
+      float cort_gain = is_cort ? (raw_cg > 0.25f ? raw_cg : 0.25f) : 1.0f;
+      float hn = (un > th_eff) ? tanhf_c((un - th_eff) * cort_gain) : 0.0f;
+      float th_ca = th_eff * sigf_c(-2.0f * dn);
+      float post_ca = (un > th_ca) ? tanhf_c(un - th_ca) : 0.0f;
+      float ep = clampf(std::fma(cdec, elig_post[i], post_ca), 0.0f, 2.5f);
+      if (ep < SLM17_POST_CA_CUT) ep = 0.0f;
+      u[i] = un; h[i] = hn; elig_post[i] = ep; ca_dec[i] = cdec;
+      rate[i] = std::fma(rdec, rate[i], (1.0f - rdec) * hn);
+      trophic[i] = tr; dend[i] = dn;
+      if (hn != 0.0f) { spike_sum += absf(hn); if (is_cort) n_hid_fire++; }
+      if (ep != 0.0f && is_plastic_post_64(i)) post_elig_idx.push_back(i);
+    }
+    // Exact v17 unfrozen PV+ conductance
+    {
+      float dg = clampf(pv_eta * std::log((float(n_hid_fire) + 0.25f * pv_k_star) / (1.25f * pv_k_star)), -0.06f, 0.35f);
+      g_inh = clampf(g_inh + dg, -0.35f, 8.0f);
+    }
+
+    long long edges_eval = 0;
+    if (plasticity_on) {
+      const float mup_dw = 1.0f / std::sqrt(e_elig_pre + 1.0f);
+      work_rows_buf.clear();
+      int em = ++mark_epoch;
+      for (int j : elig_pre_idx) { row_touch_mark[j] = em; work_rows_buf.push_back(j); }
+      for (int j : s1_active_rows) if (row_touch_mark[j] != em) { row_touch_mark[j] = em; work_rows_buf.push_back(j); }
+      std::vector<S1Entry6> next_s1;
+      for (int j : work_rows_buf) {
+        next_s1.clear();
+        float ej = elig[j], hp = h_prev[j];
+        auto &s1r = s1_rows[j];
+        size_t a = 0, na = s1r.size();
+        int b = 0, n_post = int(post_elig_idx.size());
+        bool has_pre = (ej != 0.0f);
+        while (a < na || (has_pre && b < n_post)) {
+          int i = -1; float s1_old = 0.0f;
+          if (a < na && (!has_pre || b >= n_post || s1r[a].col < post_elig_idx[b])) { i = s1r[a].col; s1_old = s1r[a].val; a++; }
+          else if (a < na && has_pre && b < n_post && s1r[a].col == post_elig_idx[b]) { i = s1r[a].col; s1_old = s1r[a].val; a++; b++; }
+          else { i = post_elig_idx[b++]; s1_old = 0.0f; }
+          if (i == j || !alive[i]) continue;
+          size_t idx = size_t(j) * N_max + i;
+          float w_old = float(W_q[idx]) * INV_Q, s2_old = float(S2_q[idx]) * INV_Q;
+          float dw, ds1, ds2;
+          dna.eval_edge_exact(hp, ej, h[i], elig_post[i], u[i], cur[i], dend[i], w_old, s1_old, s2_old, blood_dE, dw, ds1, ds2);
+          W_q[idx] = quant_nearest(w_old + mup_dw * dw);
+          float s1_raw = clampf(std::fma(0.965f, s1_old, ds1), -W_BOUND, W_BOUND);
+          float s1_new = (absf(s1_raw) < 0.04f) ? 0.0f : s1_raw;
+          S2_q[idx] = quant_nearest(s2_old + ds2);
+          if (s1_new != 0.0f) next_s1.push_back({i, s1_new});
+          edges_eval++;
+        }
+        s1r.swap(next_s1);
+        bool ne = !s1r.empty();
+        if (ne && !s1_row_flag[j]) { s1_row_flag[j] = 1; s1_active_rows.push_back(j); }
+        else if (!ne && s1_row_flag[j]) s1_row_flag[j] = 0;
+      }
+    }
+    info.n_awake = n_awake; info.n_hid_firing = n_hid_fire;
+    info.n_elig_post = int(post_elig_idx.size());
+    info.edges_eval = edges_eval;
+    const float hid_frac   = float(n_hid) / float(std::max(1, N_max - P_N_BND));
+    const float mean_spk   = spike_sum / float(std::max(1, n_awake));
+    const float fire_frac  = float(spk_idx.size()) / float(std::max(1, n_awake));
+    const float plast_load = float(edges_eval) / float(std::max(1, n_awake));
+    info.brain_atp = double(ecfg.c_hid_maint * hid_frac
+                          + ecfg.c_spike_atp * mean_spk
+                          + ecfg.c_vesicle_atp * fire_frac
+                          + ecfg.c_plast_atp * plast_load);
+    tick++;
+    return info;
+  }
+};
+
+// ============================================================================
+// Engine B: Exact 4,096 B NVMePageV17<M_PORTS> + Compact Boundary Sensory Slab
+//           Supports H={16,32}, M={8,96}, PV_V16 / PV_V17 / PV_LAMINA_DALE!
+// ============================================================================
+template <int M_PORTS>
+struct PageConfigV17;
+
+template <>
+struct PageConfigV17<8> {
+  static constexpr int BND_MOT_SZ = 16;
+  static constexpr int TILE_CNT   = 32;
+  static constexpr int DYN_CAP    = 380;
+  static constexpr int PAD_BYTES  = 0;
+};
+
+template <>
+struct PageConfigV17<96> {
+  static constexpr int BND_MOT_SZ = 104;
+  static constexpr int TILE_CNT   = 30;
+  static constexpr int DYN_CAP    = 389;
+  static constexpr int PAD_BYTES  = 3;
+};
+
+template <int M_PORTS>
+struct alignas(4096) NVMePageV17 {
+  using Cfg = PageConfigV17<M_PORTS>;
+  static constexpr int BND_MOT_SZ    = Cfg::BND_MOT_SZ;
+  static constexpr int TILE_CNT      = Cfg::TILE_CNT;
+  static constexpr int TILE_SYN      = TILE_CNT * TILE_SZ;
+  static constexpr int DYN_CAP       = Cfg::DYN_CAP;
+  static constexpr int SLOT_TILE_OFF = BND_MOT_SZ;
+  static constexpr int SLOT_DYN_OFF  = BND_MOT_SZ + TILE_SYN;
+
+  int8_t   bnd_w_q[BND_MOT_SZ];
+  uint16_t dyn_count;
+  uint16_t dyn_cursor;
+  uint32_t tile_base[TILE_CNT];
+  int8_t   tile_w_q[TILE_SYN];
+  uint32_t dyn_target[DYN_CAP];
+  int8_t   dyn_w_q[DYN_CAP];
+  uint8_t  pad[Cfg::PAD_BYTES > 0 ? Cfg::PAD_BYTES : 1];
+};
+
+template <>
+struct alignas(4096) NVMePageV17<8> {
+  static constexpr int BND_MOT_SZ    = 16;
+  static constexpr int TILE_CNT      = 32;
+  static constexpr int TILE_SYN      = 32 * TILE_SZ;
+  static constexpr int DYN_CAP       = 380;
+  static constexpr int SLOT_TILE_OFF = BND_MOT_SZ;
+  static constexpr int SLOT_DYN_OFF  = BND_MOT_SZ + TILE_SYN;
+
+  int8_t   bnd_w_q[BND_MOT_SZ];
+  uint16_t dyn_count;
+  uint16_t dyn_cursor;
+  uint32_t tile_base[TILE_CNT];
+  int8_t   tile_w_q[TILE_SYN];
+  uint32_t dyn_target[DYN_CAP];
+  int8_t   dyn_w_q[DYN_CAP];
+};
+
+static_assert(sizeof(NVMePageV17<8>)  == 4096, "NVMePageV17<8> must be exact 4096 B");
+static_assert(sizeof(NVMePageV17<96>) == 4096, "NVMePageV17<96> must be exact 4096 B");
+
+struct SparseSlotState6 {
+  uint16_t slot;
+  int8_t   s2_q;
+  int8_t   pad;
+  float    s1;
+};
+
+struct NVMeStats6 {
+  double w_sat_127_pct = 0.0;
+  double w_nonzero_pct = 0.0;
+  double s2_consol_pct = 0.0;
+  double dyn_captured_pct = 0.0;
+  double gc_free_tile_pct = 0.0;
+  double deep_interior_frac = 0.0;
+};
+
+template <int M_PORTS>
+struct AdultNVMeV17Brain {
+  static constexpr int OFF_SPK  = OFF_PHON + M_PORTS;
+  static constexpr int OFF_PROP = OFF_SPK + N_SPK;
+  static constexpr int IDX_GLOT = OFF_PROP + N_PROP;
+  static constexpr int N_BND    = IDX_GLOT + 1;
+
+  using PageT = NVMePageV17<M_PORTS>;
+  static constexpr int BND_MOT_SZ    = PageT::BND_MOT_SZ;
+  static constexpr int TILE_CNT      = PageT::TILE_CNT;
+  static constexpr int TILE_SYN      = PageT::TILE_SYN;
+  static constexpr int DYN_CAP       = PageT::DYN_CAP;
+  static constexpr int SLOT_TILE_OFF = PageT::SLOT_TILE_OFF;
+  static constexpr int SLOT_DYN_OFF  = PageT::SLOT_DYN_OFF;
+
+  int  N_total = 262144;
+  int  pv_mode = PV_V17_GLOBAL;
+  bool efference_on = true;
+  bool prop_is_sensory = true;
+  bool gc_dynamic_on = true;
+  int  b_turn_per_axon = 4;
+  float g_inh = 0.0f;      // Global g_inh (modes 0/1) OR Surface g_inh (mode 2)
+  float g_inh_deep = 0.0f; // Deep-interior g_inh (mode 2: strict Dale's Law >= 0!)
+  float spine_ca_cutoff = SLM17_POST_CA_CUT;
+  uint64_t tick = 0;
+  uint64_t birth_seed = 0;
+  int  n_deep_cells = 0;
+  Pure2CellDNAV17 dna;
+  EnergyConfigV17 ecfg;
+
+  std::vector<int8_t> sens_w_q;
+  std::vector<int8_t> sens_s2_q;
+  std::vector<std::vector<S1Entry6>> sens_s1_rows;
+
+  int fd = -1;
+  size_t mmap_bytes = 0;
+  PageT *pages = nullptr;
+  bool owned_ram_pages = false;
+
+  std::vector<std::vector<SparseSlotState6>> row_states;
+  std::vector<int> s1_active_rows;
+  std::vector<uint8_t> s1_row_flag;
+  std::vector<uint8_t> sens_rec;
+
+  std::vector<float> u, h, h_prev, elig, elig_post, ca_dec, cur, rate, trophic, dend;
+  std::vector<float> post_elig_tanh, z_post_unit;
+  std::vector<uint64_t> uid;
+  std::vector<int> spk_idx, elig_pre_idx, post_elig_cort_idx, post_elig_all_idx;
+  std::vector<int> row_touch_mark, work_rows_buf;
+  std::vector<std::vector<SparseSlotState6>> thread_next_st;
+  std::vector<std::vector<S1Entry6>> thread_next_s1;
+  std::vector<std::vector<int>> tls_post_cort, tls_spk, tls_el;
+  int mark_epoch = 1;
+
+  ~AdultNVMeV17Brain() { release_pages(); }
+
+  void release_pages() {
+    if (pages && pages != MAP_FAILED) {
+      if (owned_ram_pages) std::free(pages);
+      else { ::msync(pages, mmap_bytes, MS_SYNC); ::munmap(pages, mmap_bytes); }
+      pages = nullptr;
+    }
+    owned_ram_pages = false;
+    if (fd >= 0) { ::close(fd); fd = -1; }
+  }
+
+  static inline bool is_plastic_post(int i) {
+    return (i >= OFF_PHON) && !(i >= OFF_SPK && i < IDX_GLOT);
+  }
+  inline bool is_sensory_pre(int j) const {
+    int sens_end = prop_is_sensory ? IDX_GLOT : (OFF_SPK + N_SPK);
+    return (j < N_COCH) || (j >= OFF_SPK && j < sens_end);
+  }
+
+  bool allocate_pages(const char *nvme_path, int n_total) {
+    release_pages();
+    N_total = n_total;
+    mmap_bytes = size_t(N_total) * NVME_PAGE_BYTES;
+    if (nvme_path && nvme_path[0] != '\0') {
+      fd = ::open(nvme_path, O_CREAT | O_RDWR | O_TRUNC, 0644);
+      if (fd < 0) return false;
+      if (::ftruncate(fd, off_t(mmap_bytes)) != 0) { ::close(fd); fd = -1; return false; }
+      void *ptr = ::mmap(nullptr, mmap_bytes, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+      if (ptr == MAP_FAILED) { ::close(fd); fd = -1; return false; }
+      pages = static_cast<PageT *>(ptr);
+      ::madvise(pages, mmap_bytes, MADV_WILLNEED);
+      owned_ram_pages = false;
+    } else {
+      void *ptr = nullptr;
+      if (::posix_memalign(&ptr, 4096, mmap_bytes) != 0 || !ptr) return false;
+      pages = static_cast<PageT *>(ptr);
+      owned_ram_pages = true;
+    }
+    return true;
+  }
+
+  void alloc_aux_vectors() {
+    sens_w_q.assign(size_t(N_BND) * size_t(N_total), int8_t(0));
+    sens_s2_q.assign(size_t(N_BND) * size_t(N_total), int8_t(0));
+    sens_s1_rows.assign(N_BND, {});
+
+    u.assign(N_total, 0.0f); h.assign(N_total, 0.0f); h_prev.assign(N_total, 0.0f);
+    elig.assign(N_total, 0.0f); elig_post.assign(N_total, 0.0f); ca_dec.assign(N_total, 0.45f);
+    cur.assign(N_total, 0.0f); rate.assign(N_total, 0.0f); trophic.assign(N_total, 0.0f);
+    dend.assign(N_total, 0.0f);
+    post_elig_tanh.assign(N_total, 0.0f);
+    z_post_unit.assign(size_t(N_total) * size_t(std::max(16, dna.H_l)), 0.0f);
+    uid.resize(N_total);
+    sens_rec.assign(N_total, uint8_t(0));
+
+    row_states.assign(N_total, {});
+    s1_active_rows.clear(); s1_row_flag.assign(N_total, 0);
+    spk_idx.reserve(4096); elig_pre_idx.reserve(4096);
+    post_elig_cort_idx.reserve(4096); post_elig_all_idx.reserve(4096);
+    row_touch_mark.assign(N_total, 0); work_rows_buf.reserve(4096);
+    int max_th = std::max(1, omp_get_max_threads());
+    thread_next_st.assign(size_t(max_th), {});
+    thread_next_s1.assign(size_t(max_th), {});
+    tls_post_cort.assign(size_t(max_th), {});
+    tls_spk.assign(size_t(max_th), {});
+    tls_el.assign(size_t(max_th), {});
+    for (int t = 0; t < max_th; ++t) {
+      tls_post_cort[size_t(t)].reserve(512);
+      tls_spk[size_t(t)].reserve(256);
+      tls_el[size_t(t)].reserve(512);
+    }
+    mark_epoch = 1;
+  }
+
+  bool init_adult(const char *nvme_path, int n_total, int pv_m, bool eff_on,
+                  bool dynamic_gc_on, int b_turn,
+                  const float *dna_raw, int hc, int hl, uint64_t seed,
+                  EnergyConfigV17 cfg, float ca_cut = SLM17_POST_CA_CUT) {
+    if (!allocate_pages(nvme_path, n_total)) return false;
+    pv_mode = pv_m;
+    efference_on = eff_on;
+    prop_is_sensory = eff_on;
+    gc_dynamic_on = dynamic_gc_on;
+    b_turn_per_axon = b_turn;
+    spine_ca_cutoff = ca_cut;
+    dna.decode(dna_raw, hc, hl);
+    ecfg = cfg;
+    tick = 0; g_inh = 0.0f; g_inh_deep = 0.0f;
+    birth_seed = seed ? seed : 0x123456789abcdef1ULL;
+
+    alloc_aux_vectors();
+
+    int deep_cnt = 0;
+    #pragma omp parallel for reduction(+:deep_cnt) schedule(static)
+    for (int i = 0; i < N_total; ++i) {
+      uid[i] = mix64(birth_seed ^ (uint64_t(i + 1) * 0x9e3779b97f4a7c15ULL));
+      bool sr = dna.is_sensory_recipient(i, N_BND, uid[i]);
+      sens_rec[i] = sr ? uint8_t(1) : uint8_t(0);
+      if (i >= N_BND && !sr) deep_cnt++;
+    }
+    n_deep_cells = deep_cnt;
+
+    const float sens_sig = dna.sens_sigma();
+    const int8_t s2_birth = dna.sens_s2_q();
+    #pragma omp parallel for schedule(static)
+    for (int j = 0; j < N_BND; ++j) {
+      if (!is_sensory_pre(j)) continue;
+      int8_t *wj  = &sens_w_q[size_t(j) * size_t(N_total)];
+      int8_t *s2j = &sens_s2_q[size_t(j) * size_t(N_total)];
+      for (int i = N_BND; i < N_total; ++i) {
+        if (sens_rec[i]) {
+          wj[i]  = quant_nearest(sens_sig * hash_normal(uid[i], uid[j]));
+          s2j[i] = s2_birth;
+        }
+      }
+    }
+
+    const int n_cort = std::max(TILE_SZ, N_total - N_BND);
+    const int n_cort_tiles = (n_cort + TILE_SZ - 1) / TILE_SZ;
+    const int n_seed_tiles = std::min(n_cort_tiles, (TILE_CNT * 3) / 4);
+    const int n_local_tiles = n_seed_tiles / 2;
+    const int local_span = std::min(n_cort_tiles, 64);
+    const float cc_p_dense = dna.cc_density();
+    const float cc_sig     = dna.cc_sigma();
+    const float seed_syn   = float(std::max(1, n_seed_tiles * TILE_SZ));
+    const float f_cover    = seed_syn / float(n_cort);
+    const float p_in_tile  = std::min(1.0f, cc_p_dense / f_cover);
+    const float cc_sig_eff = cc_sig * std::sqrt(std::max(1.0f, cc_p_dense / f_cover));
+
+    #pragma omp parallel for schedule(static)
+    for (int j = 0; j < N_total; ++j) {
+      PageT &pg = pages[j];
+      std::memset(pg.bnd_w_q, 0, BND_MOT_SZ);
+      std::memset(pg.tile_w_q, 0, TILE_SYN);
+      std::memset(pg.dyn_w_q, 0, DYN_CAP);
+      for (int m = 0; m < TILE_CNT; ++m) pg.tile_base[m] = UNWIRED_ID;
+      for (int s = 0; s < DYN_CAP; ++s) pg.dyn_target[s] = UNWIRED_ID;
+      pg.dyn_count = 0; pg.dyn_cursor = 0;
+      if (j < N_BND) continue;
+
+      uint32_t picked[TILE_CNT]; int np = 0;
+      uint64_t z = mix64(uid[j] ^ 0x517CC1B727220A95ULL);
+      auto try_add = [&](uint32_t base) {
+        for (int k = 0; k < np; ++k) if (picked[k] == base) return false;
+        picked[np++] = base; return true;
+      };
+      int j_tile = (j - N_BND) / TILE_SZ;
+      int anchor = (j_tile - local_span / 2 + n_cort_tiles) % n_cort_tiles;
+      for (int att = 0; att < 256 && np < n_local_tiles; ++att) {
+        z = mix64(z + 0x9e3779b97f4a7c15ULL);
+        int dt = (anchor + int(z % uint64_t(local_span))) % n_cort_tiles;
+        try_add(uint32_t(N_BND + dt * TILE_SZ));
+      }
+      for (int att = 0; att < 512 && np < n_seed_tiles; ++att) {
+        z = mix64(z + 0x9e3779b97f4a7c15ULL);
+        int dt = int(z % uint64_t(n_cort_tiles));
+        try_add(uint32_t(N_BND + dt * TILE_SZ));
+      }
+      if (!gc_dynamic_on) {
+        for (int att = 0; att < 512 && np < TILE_CNT && np < n_cort_tiles; ++att) {
+          z = mix64(z + 0x9e3779b97f4a7c15ULL);
+          int dt = int(z % uint64_t(n_cort_tiles));
+          try_add(uint32_t(N_BND + dt * TILE_SZ));
+        }
+      }
+      for (int m = 0; m < np; ++m) {
+        pg.tile_base[m] = picked[m];
+        if (m < n_seed_tiles) {
+          int base = int(picked[m]);
+          int lim = std::min(TILE_SZ, N_total - base);
+          for (int c = 0; c < lim; ++c) {
+            int i = base + c;
+            if (i == j) continue;
+            if (p_in_tile >= 0.9999f || hash_u01(uid[i], uid[j] ^ 0xCC01ULL) < p_in_tile) {
+              pg.tile_w_q[m * TILE_SZ + c] = quant_nearest(cc_sig_eff * hash_normal(uid[i] ^ 0x99ULL, uid[j]));
+            }
+          }
+        }
+      }
+      if (!gc_dynamic_on) {
+        uint64_t span = uint64_t(n_cort);
+        for (int s = 0; s < DYN_CAP; ++s) {
+          z = mix64(z + 0x9e3779b97f4a7c15ULL);
+          int tgt = N_BND + int(z % span);
+          if (tgt == j) tgt = (tgt + 1 < N_total) ? (tgt + 1) : N_BND;
+          pg.dyn_target[s] = uint32_t(tgt);
+        }
+        pg.dyn_count = DYN_CAP;
+      }
+    }
+    if (!owned_ram_pages && pages) ::msync(pages, mmap_bytes, MS_ASYNC);
+    return true;
+  }
+
+  FastStateSnapshot6 take_fast_snapshot() const {
+    FastStateSnapshot6 s;
+    s.n_awake = N_total; s.g_inh = g_inh; s.g_inh_deep = g_inh_deep; s.tick = tick;
+    s.u = u; s.h = h; s.h_prev = h_prev; s.elig = elig; s.elig_post = elig_post;
+    s.ca_dec = ca_dec; s.cur = cur; s.rate = rate; s.trophic = trophic; s.dend = dend;
+    return s;
+  }
+  void restore_fast_snapshot(const FastStateSnapshot6 &s) {
+    g_inh = s.g_inh; g_inh_deep = s.g_inh_deep; tick = s.tick;
+    u = s.u; h = s.h; h_prev = s.h_prev; elig = s.elig; elig_post = s.elig_post;
+    ca_dec = s.ca_dec; cur = s.cur; rate = s.rate; trophic = s.trophic; dend = s.dend;
+  }
+  void reset_fast_activity_for_probe() {
+    std::fill(u.begin(), u.end(), 0.0f); std::fill(h.begin(), h.end(), 0.0f);
+    std::fill(h_prev.begin(), h_prev.end(), 0.0f); std::fill(elig.begin(), elig.end(), 0.0f);
+    std::fill(elig_post.begin(), elig_post.end(), 0.0f); std::fill(cur.begin(), cur.end(), 0.0f);
+    std::fill(rate.begin(), rate.end(), 0.0f); std::fill(dend.begin(), dend.end(), 0.0f);
+  }
+
+  static inline bool page_contains_target(const PageT &pg, uint32_t target_i) {
+    for (int m = 0; m < TILE_CNT; ++m) {
+      uint32_t b = pg.tile_base[m];
+      if (b != UNWIRED_ID && target_i >= b && target_i < b + uint32_t(TILE_SZ)) return true;
+    }
+    const int dc = int(pg.dyn_count);
+    for (int s = 0; s < dc; ++s)
+      if (pg.dyn_target[s] == target_i) return true;
+    return false;
+  }
+
+  static inline bool slot_has_live_state(const std::vector<SparseSlotState6> &st, int slot_idx) {
+    size_t lo = 0, hi = st.size();
+    while (lo < hi) {
+      size_t mid = (lo + hi) >> 1;
+      if (int(st[mid].slot) < slot_idx) lo = mid + 1;
+      else hi = mid;
+    }
+    return (lo < st.size() && int(st[lo].slot) == slot_idx && (st[lo].s1 != 0.0f || st[lo].s2_q != 0));
+  }
+
+  static inline bool tile_is_mathematical_zero(const PageT &pg, const std::vector<SparseSlotState6> &st, int m) {
+    if (pg.tile_base[m] == UNWIRED_ID) return true;
+    const int8_t *wq = &pg.tile_w_q[m * TILE_SZ];
+    for (int c = 0; c < TILE_SZ; ++c) if (wq[c] != 0) return false;
+    int s_lo = SLOT_TILE_OFF + m * TILE_SZ;
+    int s_hi = s_lo + TILE_SZ;
+    size_t lo = 0, hi = st.size();
+    while (lo < hi) {
+      size_t mid = (lo + hi) >> 1;
+      if (int(st[mid].slot) < s_lo) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo < st.size() && int(st[lo].slot) < s_hi) return false;
+    return true;
+  }
+
+  StepTelemetry6 step(const float *x_ext, float blood_dE, float blood_E,
+                      bool plasticity_on = true, bool measure_deep_cur = false) {
+    StepTelemetry6 info{};
+    const int hl_stride = std::max(16, dna.H_l);
+    const bool use_avx512 = (dna.H_l == 16 || dna.H_l == 32);
+
+    // 1. Shift h -> h_prev, fast presynaptic calcium elig (Parallel AVX-512)
+    spk_idx.clear(); elig_pre_idx.clear();
+    float e_pre = 0.0f, e_elig_pre = 0.0f;
+    if (N_total >= 16384) {
+      const int n_th = std::max(1, omp_get_max_threads());
+      if (int(tls_spk.size()) < n_th) { tls_spk.resize(size_t(n_th)); tls_el.resize(size_t(n_th)); }
+      for (int t = 0; t < n_th; ++t) { tls_spk[size_t(t)].clear(); tls_el[size_t(t)].clear(); }
+      double ep_sum = 0.0, eel_sum = 0.0;
+      #pragma omp parallel reduction(+:ep_sum,eel_sum)
+      {
+        int tid = omp_get_thread_num();
+        auto &lspk = tls_spk[size_t(tid)];
+        auto &lel  = tls_el[size_t(tid)];
+#if defined(__AVX512F__)
+        const __m512 v_zero = _mm512_setzero_ps();
+        const __m512 v_max  = _mm512_set1_ps(2.5f);
+        const __m512 v_cut  = _mm512_set1_ps(0.04f);
+        const int n_vec = N_total & ~15;
+        #pragma omp for schedule(static)
+        for (int j = 0; j < n_vec; j += 16) {
+          __m512 vh = _mm512_loadu_ps(&h[j]);
+          _mm512_storeu_ps(&h_prev[j], vh);
+          __mmask16 m_spk = _mm512_cmp_ps_mask(vh, v_zero, _CMP_NEQ_OQ);
+          __m512 vel = _mm512_fmadd_ps(_mm512_loadu_ps(&ca_dec[j]), _mm512_loadu_ps(&elig[j]), vh);
+          vel = _mm512_min_ps(v_max, _mm512_max_ps(v_zero, vel));
+          __mmask16 m_el = _mm512_cmp_ps_mask(vel, v_cut, _CMP_GE_OQ);
+          vel = _mm512_maskz_mov_ps(m_el, vel);
+          _mm512_storeu_ps(&elig[j], vel);
+          if (m_spk) {
+            uint32_t bits = uint32_t(m_spk);
+            while (bits) { int b = __builtin_ctz(bits); bits &= (bits - 1U); int jj = j + b; float hp = h_prev[jj]; lspk.push_back(jj); ep_sum += double(hp) * double(hp); }
+          }
+          if (m_el) {
+            uint32_t bits = uint32_t(m_el);
+            while (bits) { int b = __builtin_ctz(bits); bits &= (bits - 1U); int jj = j + b; float el = elig[jj]; lel.push_back(jj); eel_sum += double(el) * double(el); }
+          }
+        }
+#else
+        #pragma omp for schedule(static)
+        for (int j = 0; j < N_total; ++j) {
+          float hp = h[j]; h_prev[j] = hp;
+          if (hp != 0.0f) { lspk.push_back(j); ep_sum += double(hp) * double(hp); }
+          float el = clampf(std::fma(ca_dec[j], elig[j], hp), 0.0f, 2.5f);
+          if (el < 0.04f) el = 0.0f;
+          elig[j] = el;
+          if (el != 0.0f) { lel.push_back(j); eel_sum += double(el) * double(el); }
+        }
+#endif
+      }
+      for (int t = 0; t < n_th; ++t) {
+        spk_idx.insert(spk_idx.end(), tls_spk[size_t(t)].begin(), tls_spk[size_t(t)].end());
+        elig_pre_idx.insert(elig_pre_idx.end(), tls_el[size_t(t)].begin(), tls_el[size_t(t)].end());
+      }
+#if defined(__AVX512F__)
+      for (int j = (N_total & ~15); j < N_total; ++j) {
+        float hp = h[j]; h_prev[j] = hp;
+        if (hp != 0.0f) { spk_idx.push_back(j); ep_sum += double(hp) * double(hp); }
+        float el = clampf(std::fma(ca_dec[j], elig[j], hp), 0.0f, 2.5f);
+        if (el < 0.04f) el = 0.0f;
+        elig[j] = el;
+        if (el != 0.0f) { elig_pre_idx.push_back(j); eel_sum += double(el) * double(el); }
+      }
+#endif
+      e_pre = float(ep_sum); e_elig_pre = float(eel_sum);
+    } else {
+      for (int j = 0; j < N_total; ++j) {
+        float hp = h[j]; h_prev[j] = hp;
+        if (hp != 0.0f) { spk_idx.push_back(j); e_pre = std::fma(hp, hp, e_pre); }
+        float el = clampf(std::fma(ca_dec[j], elig[j], hp), 0.0f, 2.5f);
+        if (el < 0.04f) el = 0.0f;
+        elig[j] = el;
+        if (el != 0.0f) { elig_pre_idx.push_back(j); e_elig_pre = std::fma(el, el, e_elig_pre); }
+      }
+    }
+    const float inv_rms = 1.0f / std::sqrt(e_pre + 1.0f);
+    const float cur_scale = INV_Q * inv_rms;
+
+    // 2. Unified Fast AMPA Current (cortical scatter + boundary fused into Phase 3 AVX-512)
+    int bnd_spk[256]; float bnd_hp_q[256]; int n_bnd_spk = 0;
+    const int n_spk = int(spk_idx.size());
+    std::memset(cur.data(), 0, size_t(N_total) * sizeof(float));
+    for (int k = 0; k < n_spk; ++k) {
+      int jj = spk_idx[k];
+      if (jj < N_BND) {
+        if (n_bnd_spk < 256) { bnd_spk[n_bnd_spk] = jj; bnd_hp_q[n_bnd_spk] = h_prev[jj] * cur_scale; n_bnd_spk++; }
+        continue;
+      }
+      float hp_q = h_prev[jj] * cur_scale;
+      const PageT &pg = pages[jj];
+      for (int b = 0; b < BND_MOT_SZ; ++b) {
+        int8_t w = pg.bnd_w_q[b];
+        if (w != 0) cur[OFF_PHON + b] += float(w) * hp_q;
+      }
+      for (int m = 0; m < TILE_CNT; ++m) {
+        uint32_t ub = pg.tile_base[m];
+        if (ub == UNWIRED_ID || int(ub) >= N_total) continue;
+        int base = int(ub);
+        int lim = std::min(TILE_SZ, N_total - base);
+        const int8_t *wq = &pg.tile_w_q[m * TILE_SZ];
+        float *c_dst = &cur[base];
+        #pragma omp simd
+        for (int c = 0; c < lim; ++c) c_dst[c] += float(wq[c]) * hp_q;
+      }
+      const int dc = int(pg.dyn_count);
+      for (int s = 0; s < dc; ++s) {
+        int8_t w = pg.dyn_w_q[s];
+        if (w == 0) continue;
+        uint32_t ti = pg.dyn_target[s];
+        if (ti < uint32_t(N_total)) cur[ti] += float(w) * hp_q;
+      }
+    }
+    for (int k = 0; k < n_bnd_spk; ++k) {
+      const int8_t *wj = &sens_w_q[size_t(bnd_spk[k]) * size_t(N_total)];
+      float hp_q = bnd_hp_q[k];
+      for (int i = 0; i < N_BND; ++i) cur[i] += float(wj[i]) * hp_q;
+    }
+
+    // 3. Homogeneous Soma C_theta (Boundary exact + Cortex 16-wide AVX-512 with FUSED sens_w_q!)
+    const float pv_k_star = dna.pv_k_star();
+    const float pv_eta    = dna.pv_eta();
+    const float raw_cg    = 1.0f + g_inh;
+    const float cort_gain = (raw_cg > 0.25f) ? raw_cg : 0.25f;
+    double spike_sum = 0.0, deep_cur_abs_sum = 0.0;
+    int n_hid_fire = 0, n_deep_fire = 0, n_elig_post = 0, n_deep_ep = 0;
+    post_elig_cort_idx.clear();
+    post_elig_all_idx.clear();
+
+    for (int i = 0; i < N_BND; ++i) {
+      float x_in = x_ext[i], u_old = u[i];
+      float leak, drv, th, namp, rdec, tr, dn, cdec;
+      dna.eval_vertex_exact(u_old, cur[i], x_in, h_prev[i], rate[i], blood_dE, blood_E,
+                            leak, drv, th, namp, rdec, tr, dn, cdec);
+      float eps = hash_normal(uid[i], tick + 1ULL);
+      float un = clampf(std::fma(1.0f - leak, u_old, cur[i] + x_in + std::fma(namp, eps, drv)), -5.0f, 5.0f);
+      float hn = (un > th) ? tanhf_c(un - th) : 0.0f;
+      float th_ca = th * sigf_c(-2.0f * dn);
+      float post_ca = (un > th_ca) ? tanhf_c(un - th_ca) : 0.0f;
+      float ep = clampf(std::fma(cdec, elig_post[i], post_ca), 0.0f, 2.5f);
+      if (ep < spine_ca_cutoff) ep = 0.0f;
+      u[i] = un; h[i] = hn; elig_post[i] = ep; ca_dec[i] = cdec;
+      rate[i] = std::fma(rdec, rate[i], (1.0f - rdec) * hn);
+      trophic[i] = tr; dend[i] = dn;
+      if (hn != 0.0f) spike_sum += double(absf(hn));
+      if (ep != 0.0f && is_plastic_post(i)) {
+        n_elig_post++;
+        post_elig_all_idx.push_back(i);
+#if defined(__AVX512F__)
+        if (plasticity_on && use_avx512) {
+          post_elig_tanh[i] = fast_tanhf_c(2.5f * ep);
+          dna.compute_z_post_unit(hn, ep, un, cur[i], dn, &z_post_unit[size_t(i) * size_t(hl_stride)]);
+        }
+#endif
+      }
+    }
+
+    const int n_cort = std::max(0, N_total - N_BND);
+    const int n_vec_end = N_BND + (n_cort & ~15);
+    const int n_threads = std::max(1, omp_get_max_threads());
+    if (int(tls_post_cort.size()) < n_threads) tls_post_cort.resize(size_t(n_threads));
+    for (int t = 0; t < n_threads; ++t) tls_post_cort[size_t(t)].clear();
+    const bool lamina_mode = (pv_mode == PV_LAMINA_DALE);
+
+    #pragma omp parallel reduction(+:spike_sum,deep_cur_abs_sum,n_hid_fire,n_deep_fire,n_elig_post,n_deep_ep) if (n_cort >= 2048)
+    {
+      int tid = omp_get_thread_num();
+      auto &loc_post = tls_post_cort[size_t(tid)];
+#if defined(__AVX512F__)
+      const __m512 v_one    = _mm512_set1_ps(1.0f);
+      const __m512 v_zero   = _mm512_setzero_ps();
+      const __m512 v_m5     = _mm512_set1_ps(-5.0f);
+      const __m512 v_p5     = _mm512_set1_ps(5.0f);
+      const __m512 v_ginh   = _mm512_set1_ps(g_inh);
+      const __m512 v_gdeep  = _mm512_set1_ps(g_inh_deep);
+      const __m512 v_gain   = _mm512_set1_ps(cort_gain);
+      const __m512 v_m2     = _mm512_set1_ps(-2.0f);
+      const __m512 v_epmx   = _mm512_set1_ps(2.5f);
+      const __m512 v_cacut  = _mm512_set1_ps(spine_ca_cutoff);
+
+      #pragma omp for schedule(static)
+      for (int i = N_BND; i < n_vec_end; i += 16) {
+        __m512 u_old = _mm512_loadu_ps(&u[i]);
+        __m512 cur_v = _mm512_loadu_ps(&cur[i]);
+        for (int k = 0; k < n_bnd_spk; ++k) {
+          const int8_t *wj = &sens_w_q[size_t(bnd_spk[k]) * size_t(N_total) + size_t(i)];
+          __m128i w8  = _mm_loadu_si128(reinterpret_cast<const __m128i *>(wj));
+          __m512  wf  = _mm512_cvtepi32_ps(_mm512_cvtepi8_epi32(w8));
+          cur_v = _mm512_fmadd_ps(wf, _mm512_set1_ps(bnd_hp_q[k]), cur_v);
+        }
+        _mm512_storeu_ps(&cur[i], cur_v);
+        if (measure_deep_cur) {
+          for (int b = 0; b < 16; ++b) if (!sens_rec[i + b]) deep_cur_abs_sum += double(absf(cur[i + b]));
+        }
+        __m512 hp_v  = _mm512_loadu_ps(&h_prev[i]);
+        __m512 rt_v  = _mm512_loadu_ps(&rate[i]);
+        __m512 leak, drv, th, namp, rdec, dn, cdec;
+        dna.eval_vertex_16cort_avx512(u_old, cur_v, hp_v, rt_v, blood_dE, blood_E,
+                                      leak, drv, th, namp, rdec, dn, cdec);
+        __m512 eps = fast_normal512_from_uid(&uid[i], tick + 1ULL);
+        __m512 rhs = _mm512_add_ps(cur_v, _mm512_fmadd_ps(namp, eps, drv));
+        __m512 un  = _mm512_fmadd_ps(_mm512_sub_ps(v_one, leak), u_old, rhs);
+        un = _mm512_min_ps(v_p5, _mm512_max_ps(v_m5, un));
+
+        __m512 v_gi = v_ginh;
+        __m512 v_cg = v_gain;
+        if (lamina_mode) {
+#if defined(__AVX512BW__) && defined(__AVX512VL__)
+          __mmask16 sm = _mm_cmpneq_epi8_mask(_mm_loadu_si128(reinterpret_cast<const __m128i *>(&sens_rec[i])), _mm_setzero_si128());
+#else
+          uint16_t sm_u = 0;
+          for (int b = 0; b < 16; ++b) if (sens_rec[i + b]) sm_u |= uint16_t(1U << b);
+          __mmask16 sm = __mmask16(sm_u);
+#endif
+          v_gi = _mm512_mask_blend_ps(sm, v_gdeep, v_ginh);
+          v_cg = _mm512_add_ps(v_one, v_gi);
+        }
+        __m512 th_eff = _mm512_add_ps(th, v_gi);
+        __mmask16 m_fire = _mm512_cmp_ps_mask(un, th_eff, _CMP_GT_OQ);
+        __m512 hn = v_zero;
+        if (m_fire) {
+          __m512 hn_all = fast_tanh512_ps(_mm512_mul_ps(_mm512_sub_ps(un, th_eff), v_cg));
+          hn = _mm512_maskz_mov_ps(m_fire, hn_all);
+          uint32_t fb = uint32_t(m_fire);
+          n_hid_fire += __builtin_popcount(fb);
+          while (fb) {
+            int b = __builtin_ctz(fb); fb &= (fb - 1U);
+            if (!sens_rec[i + b]) n_deep_fire++;
+          }
+          spike_sum += double(_mm512_reduce_add_ps(hn));
+        }
+
+        __m512 th_ca = _mm512_mul_ps(th_eff, fast_sig512_ps(_mm512_mul_ps(v_m2, dn)));
+        __mmask16 m_ca = _mm512_cmp_ps_mask(un, th_ca, _CMP_GT_OQ);
+        __m512 post_ca = v_zero;
+        if (m_ca) post_ca = _mm512_maskz_mov_ps(m_ca, fast_tanh512_ps(_mm512_sub_ps(un, th_ca)));
+        __m512 ep = _mm512_fmadd_ps(cdec, _mm512_loadu_ps(&elig_post[i]), post_ca);
+        ep = _mm512_min_ps(v_epmx, _mm512_max_ps(v_zero, ep));
+        __mmask16 m_ep = _mm512_cmp_ps_mask(ep, v_cacut, _CMP_GE_OQ);
+        ep = _mm512_maskz_mov_ps(m_ep, ep);
+
+        _mm512_storeu_ps(&u[i], un);
+        _mm512_storeu_ps(&h[i], hn);
+        _mm512_storeu_ps(&elig_post[i], ep);
+        _mm512_storeu_ps(&ca_dec[i], cdec);
+        _mm512_storeu_ps(&rate[i], _mm512_fmadd_ps(rdec, rt_v, _mm512_mul_ps(_mm512_sub_ps(v_one, rdec), hn)));
+        _mm512_storeu_ps(&dend[i], dn);
+
+        if (m_ep) {
+          uint32_t bits = uint32_t(m_ep);
+          while (bits) {
+            int b = __builtin_ctz(bits); bits &= (bits - 1U);
+            int ii = i + b;
+            n_elig_post++;
+            if (!sens_rec[ii]) n_deep_ep++;
+            loc_post.push_back(ii);
+            if (plasticity_on && use_avx512) {
+              post_elig_tanh[ii] = fast_tanhf_c(2.5f * elig_post[ii]);
+              dna.compute_z_post_unit(h[ii], elig_post[ii], u[ii], cur[ii], dend[ii], &z_post_unit[size_t(ii) * size_t(hl_stride)]);
+            }
+          }
+        }
+      }
+#else
+      #pragma omp for schedule(static)
+      for (int i = N_BND; i < n_vec_end; ++i) {
+        float ci = cur[i];
+        for (int k = 0; k < n_bnd_spk; ++k) ci += float(sens_w_q[size_t(bnd_spk[k]) * size_t(N_total) + size_t(i)]) * bnd_hp_q[k];
+        cur[i] = ci;
+        if (measure_deep_cur && !sens_rec[i]) deep_cur_abs_sum += double(absf(ci));
+        float leak, drv, th, namp, rdec, tr, dn, cdec;
+        dna.eval_vertex_exact(u[i], ci, 0.0f, h_prev[i], rate[i], blood_dE, blood_E,
+                              leak, drv, th, namp, rdec, tr, dn, cdec);
+        float eps = hash_normal(uid[i], tick + 1ULL);
+        float un = clampf(std::fma(1.0f - leak, u[i], ci + std::fma(namp, eps, drv)), -5.0f, 5.0f);
+        float gi = (lamina_mode && !sens_rec[i]) ? g_inh_deep : g_inh;
+        float cg = lamina_mode ? (1.0f + gi) : cort_gain;
+        float th_eff = th + gi;
+        float hn = (un > th_eff) ? tanhf_c((un - th_eff) * cg) : 0.0f;
+        float th_ca = th_eff * sigf_c(-2.0f * dn);
+        float post_ca = (un > th_ca) ? tanhf_c(un - th_ca) : 0.0f;
+        float ep = clampf(std::fma(cdec, elig_post[i], post_ca), 0.0f, 2.5f);
+        if (ep < spine_ca_cutoff) ep = 0.0f;
+        u[i] = un; h[i] = hn; elig_post[i] = ep; ca_dec[i] = cdec;
+        rate[i] = std::fma(rdec, rate[i], (1.0f - rdec) * hn);
+        trophic[i] = tr; dend[i] = dn;
+        if (hn != 0.0f) { spike_sum += double(absf(hn)); n_hid_fire++; if (!sens_rec[i]) n_deep_fire++; }
+        if (ep != 0.0f) { n_elig_post++; if (!sens_rec[i]) n_deep_ep++; loc_post.push_back(i); }
+      }
+#endif
+    }
+    for (int i = n_vec_end; i < N_total; ++i) {
+      float ci = cur[i];
+      for (int k = 0; k < n_bnd_spk; ++k) ci += float(sens_w_q[size_t(bnd_spk[k]) * size_t(N_total) + size_t(i)]) * bnd_hp_q[k];
+      cur[i] = ci;
+      if (measure_deep_cur && !sens_rec[i]) deep_cur_abs_sum += double(absf(ci));
+      float leak, drv, th, namp, rdec, tr, dn, cdec;
+      dna.eval_vertex_exact(u[i], ci, 0.0f, h_prev[i], rate[i], blood_dE, blood_E,
+                            leak, drv, th, namp, rdec, tr, dn, cdec);
+      float eps = hash_normal(uid[i], tick + 1ULL);
+      float un = clampf(std::fma(1.0f - leak, u[i], ci + std::fma(namp, eps, drv)), -5.0f, 5.0f);
+      float gi = (lamina_mode && !sens_rec[i]) ? g_inh_deep : g_inh;
+      float cg = lamina_mode ? (1.0f + gi) : cort_gain;
+      float th_eff = th + gi;
+      float hn = (un > th_eff) ? tanhf_c((un - th_eff) * cg) : 0.0f;
+      float th_ca = th_eff * sigf_c(-2.0f * dn);
+      float post_ca = (un > th_ca) ? tanhf_c(un - th_ca) : 0.0f;
+      float ep = clampf(std::fma(cdec, elig_post[i], post_ca), 0.0f, 2.5f);
+      if (ep < spine_ca_cutoff) ep = 0.0f;
+      u[i] = un; h[i] = hn; elig_post[i] = ep; ca_dec[i] = cdec;
+      rate[i] = std::fma(rdec, rate[i], (1.0f - rdec) * hn);
+      trophic[i] = tr; dend[i] = dn;
+      if (hn != 0.0f) { spike_sum += double(absf(hn)); n_hid_fire++; if (!sens_rec[i]) n_deep_fire++; }
+      if (ep != 0.0f) {
+        n_elig_post++;
+        if (!sens_rec[i]) n_deep_ep++;
+        tls_post_cort[0].push_back(i);
+#if defined(__AVX512F__)
+        if (plasticity_on && use_avx512) {
+          post_elig_tanh[i] = fast_tanhf_c(2.5f * ep);
+          dna.compute_z_post_unit(hn, ep, un, ci, dn, &z_post_unit[size_t(i) * size_t(hl_stride)]);
+        }
+#endif
+      }
+    }
+
+    for (int t = 0; t < n_threads; ++t) {
+      post_elig_cort_idx.insert(post_elig_cort_idx.end(), tls_post_cort[size_t(t)].begin(), tls_post_cort[size_t(t)].end());
+    }
+    std::sort(post_elig_cort_idx.begin(), post_elig_cort_idx.end());
+    post_elig_all_idx.insert(post_elig_all_idx.end(), post_elig_cort_idx.begin(), post_elig_cort_idx.end());
+
+    if (measure_deep_cur && n_deep_cells > 0) {
+      info.mean_abs_cur_deep = deep_cur_abs_sum / double(n_deep_cells);
+    }
+
+    // PV+ Homeostatic Update (3 clean zero-DNA-edit runtime modes!)
+    if (pv_mode == PV_V16_GLOBAL) {
+      if (e_pre > 0.0f) {
+        float dg = clampf(pv_eta * std::log((float(n_hid_fire) + 0.25f * pv_k_star) / (1.25f * pv_k_star)), -0.02f, 0.35f);
+        g_inh = clampf(g_inh + dg, 0.0f, 8.0f);
+      }
+    } else if (pv_mode == PV_V17_GLOBAL) {
+      float dg = clampf(pv_eta * std::log((float(n_hid_fire) + 0.25f * pv_k_star) / (1.25f * pv_k_star)), -0.06f, 0.35f);
+      g_inh = clampf(g_inh + dg, -0.35f, 8.0f);
+    } else {
+      // PV_LAMINA_DALE: Strict Dale's Law non-negative lamina-local PV+ (g_inh_surf >= 0, g_inh_deep >= 0)
+      float f_deep = clampf(float(n_deep_cells) / float(std::max(1, n_cort)), 0.05f, 0.95f);
+      float f_surf = 1.0f - f_deep;
+      float ks_surf = std::max(1.0f, pv_k_star * f_surf);
+      float ks_deep = std::max(1.0f, pv_k_star * f_deep);
+      int n_surf_fire = n_hid_fire - n_deep_fire;
+      float dg_s = clampf(pv_eta * std::log((float(n_surf_fire) + 0.25f * ks_surf) / (1.25f * ks_surf)), -0.06f, 0.35f);
+      float dg_d = clampf(pv_eta * std::log((float(n_deep_fire) + 0.25f * ks_deep) / (1.25f * ks_deep)), -0.06f, 0.35f);
+      g_inh      = clampf(g_inh + dg_s, 0.0f, 8.0f);
+      g_inh_deep = clampf(g_inh_deep + dg_d, 0.0f, 8.0f);
+    }
+
+    info.n_hid_firing     = n_hid_fire;
+    info.n_deep_firing    = n_deep_fire;
+    info.n_elig_post      = n_elig_post;
+    info.n_deep_elig_post = n_deep_ep;
+
+    // 3.5. Full-Page Mathematical-Zero GC Dynamic Sparse Contact (strictly spike-gated!)
+    long long gc_dyn = 0, gc_tile = 0, cc_chk = 0, cc_conn = 0;
+    if (plasticity_on && !post_elig_cort_idx.empty()) {
+      const int n_pc = int(post_elig_cort_idx.size());
+      const bool do_probe = ((tick & 15ULL) == 0ULL);
+      for (int jj : elig_pre_idx) {
+        if (jj < N_BND || elig[jj] < spine_ca_cutoff) continue;
+        PageT &pg = pages[jj];
+        if (do_probe) {
+          int lim_p = std::min(n_pc, 16);
+          for (int q = 0; q < lim_p; ++q) {
+            int ii = post_elig_cort_idx[q];
+            if (ii == jj) continue;
+            cc_chk++;
+            if (page_contains_target(pg, uint32_t(ii))) cc_conn++;
+          }
+        }
+        bool axon_fired = (h[jj] > 0.0f || h_prev[jj] > 0.0f);
+        if (gc_dynamic_on && axon_fired && b_turn_per_axon > 0) {
+          int made = 0;
+          uint64_t rng_z = mix64(uid[jj] ^ ((tick + 1ULL) * 0x9e3779b97f4a7c15ULL));
+          int tries = std::min(n_pc, b_turn_per_axon * 3);
+          for (int tr_i = 0; tr_i < tries && made < b_turn_per_axon; ++tr_i) {
+            rng_z = mix64(rng_z + 0x9e3779b97f4a7c15ULL);
+            int ii = post_elig_cort_idx[int(rng_z % uint64_t(n_pc))];
+            if (ii == jj || page_contains_target(pg, uint32_t(ii))) continue;
+            int slot_d = -1;
+            int start = int(pg.dyn_cursor);
+            for (int probe = 0; probe < DYN_CAP; ++probe) {
+              int s = (start + probe) % DYN_CAP;
+              if (pg.dyn_target[s] == UNWIRED_ID) { slot_d = s; break; }
+              if (pg.dyn_w_q[s] == 0 && !slot_has_live_state(row_states[jj], SLOT_DYN_OFF + s)) {
+                slot_d = s; break;
+              }
+            }
+            if (slot_d >= 0) {
+              pg.dyn_target[slot_d] = uint32_t(ii);
+              pg.dyn_w_q[slot_d]    = 0;
+              pg.dyn_cursor = uint16_t((slot_d + 1) % DYN_CAP);
+              if (slot_d + 1 > int(pg.dyn_count)) pg.dyn_count = uint16_t(slot_d + 1);
+              made++; gc_dyn++;
+              continue;
+            }
+            int free_m = -1;
+            for (int m = 0; m < TILE_CNT; ++m) {
+              if (tile_is_mathematical_zero(pg, row_states[jj], m)) { free_m = m; break; }
+            }
+            if (free_m >= 0) {
+              uint32_t aligned_base = uint32_t(N_BND + ((ii - N_BND) / TILE_SZ) * TILE_SZ);
+              pg.tile_base[free_m] = aligned_base;
+              std::memset(&pg.tile_w_q[free_m * TILE_SZ], 0, TILE_SZ);
+              made++; gc_tile++;
+            } else {
+              break;
+            }
+          }
+        }
+      }
+    }
+    info.gc_dyn_assigns     = gc_dyn;
+    info.gc_tile_assigns    = gc_tile;
+    info.cc_pairs_checked   = cc_chk;
+    info.cc_pairs_connected = cc_conn;
+
+    // 4. Online L_phi Plasticity (General H={16,32} AVX-512)
+    long long edges_eval = 0;
+    if (plasticity_on) {
+      const float mup_dw_scale = 1.0f / std::sqrt(e_elig_pre + 1.0f);
+      work_rows_buf.clear();
+      int ep_mark = ++mark_epoch;
+      if (ep_mark > 1000000000) { std::fill(row_touch_mark.begin(), row_touch_mark.end(), 0); ep_mark = mark_epoch = 1; }
+      for (int jj : elig_pre_idx) { if (jj < N_BND) { row_touch_mark[jj] = ep_mark; work_rows_buf.push_back(jj); } }
+      for (int jj : elig_pre_idx) { if (jj >= N_BND) { row_touch_mark[jj] = ep_mark; work_rows_buf.push_back(jj); } }
+      for (int jj : s1_active_rows) {
+        if (row_touch_mark[jj] != ep_mark) { row_touch_mark[jj] = ep_mark; work_rows_buf.push_back(jj); }
+      }
+      const int n_work = int(work_rows_buf.size());
+      const int n_post_all = int(post_elig_all_idx.size());
+      if (int(thread_next_st.size()) < n_threads) thread_next_st.resize(size_t(n_threads));
+      if (int(thread_next_s1.size()) < n_threads) thread_next_s1.resize(size_t(n_threads));
+
+#if defined(__AVX512F__)
+      __m512 z_blood_chunks[4];
+      const int n_hchunks = dna.H_l / 16;
+      if (use_avx512) {
+        const __m512 v_bd = _mm512_set1_ps(blood_dE);
+        for (int c = 0; c < n_hchunks; ++c)
+          z_blood_chunks[c] = _mm512_mul_ps(_mm512_loadu_ps(&dna.l_w1_T[10][c * 16]), v_bd);
+      }
+#endif
+
+      #pragma omp parallel for reduction(+:edges_eval) schedule(dynamic, 1) if (n_work >= 4)
+      for (int wi = 0; wi < n_work; ++wi) {
+        int tid = omp_get_thread_num();
+        int jj = work_rows_buf[wi];
+        float ej = elig[jj], hp = h_prev[jj];
+
+        if (jj < N_BND) {
+          int8_t *wj  = &sens_w_q[size_t(jj) * size_t(N_total)];
+          int8_t *s2j = &sens_s2_q[size_t(jj) * size_t(N_total)];
+          auto &s1r = sens_s1_rows[jj];
+          const size_t na = s1r.size();
+          auto &next_s1 = thread_next_s1[size_t(tid)];
+          next_s1.clear();
+          size_t a = 0; int b = 0;
+          const bool has_pre = (ej != 0.0f);
+          if (!has_pre && hp == 0.0f && blood_dE == 0.0f) {
+            size_t wp = 0;
+            for (size_t k = 0; k < na; ++k) {
+              float s1_new = clampf(0.965f * s1r[k].val, -W_BOUND, W_BOUND);
+              if (absf(s1_new) >= 0.04f) s1r[wp++] = {s1r[k].col, s1_new};
+            }
+            edges_eval += static_cast<long long>(na);
+            s1r.resize(wp);
+            continue;
+          }
+#if defined(__AVX512F__)
+          if (use_avx512 && !has_pre && hp == 0.0f) {
+            size_t wp = 0;
+            for (size_t k = 0; k < na; ++k) {
+              int i = s1r[k].col;
+              if (i == jj || !is_plastic_post(i)) continue;
+              float s1_old = s1r[k].val;
+              float w_old = float(wj[i]) * INV_Q, s2_old = float(s2j[i]) * INV_Q;
+              float dw, ds2;
+              dna.eval_edge_phaseB_avx512(z_blood_chunks, w_old, s1_old, s2_old, dw, ds2);
+              wj[i]  = quant_nearest(w_old + mup_dw_scale * dw);
+              s2j[i] = quant_nearest(s2_old + ds2);
+              float s1_raw = clampf(0.965f * s1_old, -W_BOUND, W_BOUND);
+              if (absf(s1_raw) >= 0.04f) s1r[wp++] = {i, s1_raw};
+              edges_eval++;
+            }
+            s1r.resize(wp);
+            continue;
+          }
+          if (use_avx512) {
+            const float ep_scale_j = has_pre ? fast_tanhf_c(2.5f * ej) : 0.0f;
+            float z_pre_h[MAX_H];
+            for (int hh = 0; hh < dna.H_l; ++hh) {
+              const float *wh = &dna.l_w1[hh * L_IN];
+              z_pre_h[hh] = wh[0] * hp + wh[1] * ej + wh[10] * blood_dE;
+            }
+            alignas(64) int   bi_idx[16];
+            alignas(64) float bi_h[16], bi_ep[16], bi_u[16], bi_cur[16], bi_dn[16];
+            alignas(64) float bi_w[16], bi_s1[16], bi_s2[16];
+            alignas(64) float bo_w[16], bo_s1[16], bo_s2[16];
+            const __m512 v_mup  = _mm512_set1_ps(mup_dw_scale);
+            const __m512 v_dec  = _mm512_set1_ps(0.965f);
+            const __m512 v_wb   = _mm512_set1_ps(W_BOUND);
+            const __m512 v_nwb  = _mm512_set1_ps(-W_BOUND);
+            const __m512 v_qsc  = _mm512_set1_ps(Q_SCALE);
+            int cnt = 0;
+            bool batch_coact = false;
+            auto flush_16 = [&]() {
+              if (cnt == 0) return;
+              for (int k = cnt; k < 16; ++k)
+                bi_h[k] = bi_ep[k] = bi_u[k] = bi_cur[k] = bi_dn[k] = bi_w[k] = bi_s1[k] = bi_s2[k] = 0.0f;
+              __m512 w_v = _mm512_load_ps(bi_w), s1_v = _mm512_load_ps(bi_s1), s2_v = _mm512_load_ps(bi_s2);
+              __m512 dw, ds1, ds2;
+              dna.eval_edge_16post_avx512(
+                  z_pre_h, ep_scale_j, has_pre && batch_coact,
+                  _mm512_load_ps(bi_h), _mm512_load_ps(bi_ep), _mm512_load_ps(bi_u),
+                  _mm512_load_ps(bi_cur), _mm512_load_ps(bi_dn),
+                  w_v, s1_v, s2_v, dw, ds1, ds2);
+              __m512 wn  = _mm512_min_ps(v_wb, _mm512_max_ps(v_nwb, _mm512_fmadd_ps(v_mup, dw, w_v)));
+              __m512 s2n = _mm512_min_ps(v_wb, _mm512_max_ps(v_nwb, _mm512_add_ps(s2_v, ds2)));
+              __m512 s1n = _mm512_min_ps(v_wb, _mm512_max_ps(v_nwb, _mm512_fmadd_ps(v_dec, s1_v, ds1)));
+              __m512 wq  = _mm512_roundscale_ps(_mm512_mul_ps(wn, v_qsc), _MM_FROUND_TO_NEAREST_INT | _MM_FROUND_NO_EXC);
+              __m512 s2q = _mm512_roundscale_ps(_mm512_mul_ps(s2n, v_qsc), _MM_FROUND_TO_NEAREST_INT | _MM_FROUND_NO_EXC);
+              _mm512_store_ps(bo_w, wq); _mm512_store_ps(bo_s2, s2q); _mm512_store_ps(bo_s1, s1n);
+              for (int k = 0; k < cnt; ++k) {
+                int ii = bi_idx[k];
+                int iw = int(bo_w[k]);  if (iw > 127) iw = 127; else if (iw < -127) iw = -127;
+                int is2 = int(bo_s2[k]); if (is2 > 127) is2 = 127; else if (is2 < -127) is2 = -127;
+                wj[ii] = int8_t(iw); s2j[ii] = int8_t(is2);
+                if (absf(bo_s1[k]) >= 0.04f) next_s1.push_back({ii, bo_s1[k]});
+              }
+              edges_eval += cnt; cnt = 0; batch_coact = false;
+            };
+            while (a < na || (has_pre && b < n_post_all)) {
+              int i = -1; float s1_old = 0.0f;
+              if (a < na && (!has_pre || b >= n_post_all || s1r[a].col < post_elig_all_idx[b])) {
+                i = s1r[a].col; s1_old = s1r[a].val; a++;
+              } else if (a < na && has_pre && b < n_post_all && s1r[a].col == post_elig_all_idx[b]) {
+                i = s1r[a].col; s1_old = s1r[a].val; a++; b++;
+              } else {
+                i = post_elig_all_idx[b++]; s1_old = 0.0f;
+              }
+              if (i == jj || !is_plastic_post(i)) continue;
+              bi_idx[cnt] = i;
+              float epi = elig_post[i];
+              if (epi != 0.0f) batch_coact = true;
+              bi_h[cnt] = h[i]; bi_ep[cnt] = epi; bi_u[cnt] = u[i];
+              bi_cur[cnt] = cur[i]; bi_dn[cnt] = dend[i];
+              bi_w[cnt] = float(wj[i]) * INV_Q; bi_s1[cnt] = s1_old; bi_s2[cnt] = float(s2j[i]) * INV_Q;
+              if (++cnt == 16) flush_16();
+            }
+            flush_16();
+            s1r.assign(next_s1.begin(), next_s1.end());
+            continue;
+          }
+#endif
+          while (a < na || (has_pre && b < n_post_all)) {
+            int i = -1; float s1_old = 0.0f;
+            if (a < na && (!has_pre || b >= n_post_all || s1r[a].col < post_elig_all_idx[b])) {
+              i = s1r[a].col; s1_old = s1r[a].val; a++;
+            } else if (a < na && has_pre && b < n_post_all && s1r[a].col == post_elig_all_idx[b]) {
+              i = s1r[a].col; s1_old = s1r[a].val; a++; b++;
+            } else {
+              i = post_elig_all_idx[b++]; s1_old = 0.0f;
+            }
+            if (i == jj || !is_plastic_post(i)) continue;
+            float w_old = float(wj[i]) * INV_Q, s2_old = float(s2j[i]) * INV_Q;
+            float dw, ds1, ds2;
+            dna.eval_edge_exact(hp, ej, h[i], elig_post[i], u[i], cur[i], dend[i], w_old, s1_old, s2_old, blood_dE, dw, ds1, ds2);
+            wj[i] = quant_nearest(w_old + mup_dw_scale * dw);
+            s2j[i] = quant_nearest(s2_old + ds2);
+            float s1_raw = clampf(std::fma(0.965f, s1_old, ds1), -W_BOUND, W_BOUND);
+            if (absf(s1_raw) >= 0.04f) next_s1.push_back({i, s1_raw});
+            edges_eval++;
+          }
+          s1r.assign(next_s1.begin(), next_s1.end());
+          continue;
+        }
+
+        // Cortical presynaptic row jj >= N_BND
+        PageT &pg = pages[jj];
+        auto &st_vec = row_states[jj];
+        const size_t na = st_vec.size();
+
+        auto resolve_slot = [&](int slot, int &out_i, int8_t *&out_w) -> bool {
+          if (slot < SLOT_TILE_OFF) {
+            out_i = OFF_PHON + slot; out_w = &pg.bnd_w_q[slot]; return true;
+          } else if (slot < SLOT_DYN_OFF) {
+            int rel = slot - SLOT_TILE_OFF;
+            int m = rel / TILE_SZ, c = rel % TILE_SZ;
+            uint32_t ub = pg.tile_base[m];
+            if (ub == UNWIRED_ID) return false;
+            out_i = int(ub) + c; out_w = &pg.tile_w_q[rel]; return (out_i < N_total);
+          } else {
+            int s = slot - SLOT_DYN_OFF;
+            if (s >= int(pg.dyn_count) || pg.dyn_target[s] == UNWIRED_ID) return false;
+            out_i = int(pg.dyn_target[s]); out_w = &pg.dyn_w_q[s]; return (out_i < N_total);
+          }
+        };
+
+        if (ej == 0.0f && hp == 0.0f && blood_dE == 0.0f) {
+          size_t wp = 0;
+          for (size_t k = 0; k < na; ++k) {
+            auto e = st_vec[k];
+            if (e.s1 == 0.0f) { st_vec[wp++] = e; continue; }
+            float s1_raw = clampf(0.965f * e.s1, -W_BOUND, W_BOUND);
+            float s1_new = (absf(s1_raw) < 0.04f) ? 0.0f : s1_raw;
+            if (s1_new != 0.0f || e.s2_q != 0) st_vec[wp++] = {e.slot, e.s2_q, 0, s1_new};
+            edges_eval++;
+          }
+          st_vec.resize(wp);
+          continue;
+        }
+#if defined(__AVX512F__)
+        if (use_avx512 && ej == 0.0f && hp == 0.0f) {
+          size_t wp = 0;
+          for (size_t k = 0; k < na; ++k) {
+            auto e = st_vec[k];
+            if (e.s1 == 0.0f) { st_vec[wp++] = e; continue; }
+            int i = -1; int8_t *w_ptr = nullptr;
+            if (!resolve_slot(int(e.slot), i, w_ptr)) continue;
+            if (i == jj || !is_plastic_post(i)) { st_vec[wp++] = e; continue; }
+            float w_old = float(*w_ptr) * INV_Q, s2_old = float(e.s2_q) * INV_Q;
+            float dw, ds2;
+            dna.eval_edge_phaseB_avx512(z_blood_chunks, w_old, e.s1, s2_old, dw, ds2);
+            *w_ptr = quant_nearest(w_old + mup_dw_scale * dw);
+            float s1_raw = clampf(0.965f * e.s1, -W_BOUND, W_BOUND);
+            float s1_new = (absf(s1_raw) < 0.04f) ? 0.0f : s1_raw;
+            int8_t s2_q_new = quant_nearest(s2_old + ds2);
+            if (s1_new != 0.0f || s2_q_new != 0) st_vec[wp++] = {e.slot, s2_q_new, 0, s1_new};
+            edges_eval++;
+          }
+          st_vec.resize(wp);
+          continue;
+        }
+#endif
+        auto &next_st = thread_next_st[size_t(tid)];
+        next_st.clear();
+        size_t a = 0;
+
+        if (ej != 0.0f) {
+#if defined(__AVX512F__)
+          const float ep_scale_j = use_avx512 ? fast_tanhf_c(2.5f * ej) : 0.0f;
+          __m512 z_pre_chunks[4];
+          if (use_avx512) {
+            const __m512 v_hp = _mm512_set1_ps(hp);
+            const __m512 v_ej = _mm512_set1_ps(ej);
+            for (int c = 0; c < n_hchunks; ++c) {
+              __m512 zp = z_blood_chunks[c];
+              if (hp != 0.0f) zp = _mm512_fmadd_ps(_mm512_loadu_ps(&dna.l_w1_T[0][c * 16]), v_hp, zp);
+              zp = _mm512_fmadd_ps(_mm512_loadu_ps(&dna.l_w1_T[1][c * 16]), v_ej, zp);
+              z_pre_chunks[c] = zp;
+            }
+          }
+#endif
+          auto eval_slot = [&](int slot, int i, int8_t *w_ptr) {
+            bool has_entry = (a < na && int(st_vec[a].slot) == slot);
+            float s1_old = has_entry ? st_vec[a].s1 : 0.0f;
+            int8_t s2_q_old = has_entry ? st_vec[a].s2_q : int8_t(0);
+            if (has_entry) a++;
+            bool coact = (elig_post[i] != 0.0f);
+            bool tagged = (s1_old != 0.0f);
+            if ((!coact && !tagged) || i == jj || !is_plastic_post(i)) {
+              if (has_entry) next_st.push_back({uint16_t(slot), s2_q_old, 0, s1_old});
+              return;
+            }
+            float w_old = float(*w_ptr) * INV_Q, s2_old = float(s2_q_old) * INV_Q;
+            float dw, ds1, ds2;
+#if defined(__AVX512F__)
+            if (use_avx512 && coact) {
+              dna.eval_edge_phaseA_avx512(ep_scale_j, post_elig_tanh[i], z_pre_chunks,
+                                          &z_post_unit[size_t(i) * size_t(hl_stride)], w_old, s1_old, s2_old, dw, ds1, ds2);
+            } else
+#endif
+            {
+              dna.eval_edge_exact(hp, ej, h[i], elig_post[i], u[i], cur[i], dend[i], w_old, s1_old, s2_old, blood_dE, dw, ds1, ds2);
+            }
+            *w_ptr = quant_nearest(w_old + mup_dw_scale * dw);
+            float s1_raw = clampf(std::fma(0.965f, s1_old, ds1), -W_BOUND, W_BOUND);
+            float s1_new = (absf(s1_raw) < 0.04f) ? 0.0f : s1_raw;
+            int8_t s2_q_new = quant_nearest(s2_old + ds2);
+            if (s1_new != 0.0f || s2_q_new != 0) next_st.push_back({uint16_t(slot), s2_q_new, 0, s1_new});
+            edges_eval++;
+          };
+
+          for (int b = 0; b < BND_MOT_SZ; ++b) eval_slot(b, OFF_PHON + b, &pg.bnd_w_q[b]);
+          for (int m = 0; m < TILE_CNT; ++m) {
+            uint32_t ub = pg.tile_base[m];
+            int slot_base = SLOT_TILE_OFF + m * TILE_SZ;
+            if (ub == UNWIRED_ID || int(ub) >= N_total) {
+              while (a < na && int(st_vec[a].slot) < slot_base + TILE_SZ) next_st.push_back(st_vec[a++]);
+              continue;
+            }
+            int base = int(ub), lim = std::min(TILE_SZ, N_total - base);
+            for (int c = 0; c < lim; ++c) eval_slot(slot_base + c, base + c, &pg.tile_w_q[m * TILE_SZ + c]);
+            while (a < na && int(st_vec[a].slot) < slot_base + TILE_SZ) next_st.push_back(st_vec[a++]);
+          }
+          const int dc = int(pg.dyn_count);
+          for (int s = 0; s < dc; ++s) {
+            int slot = SLOT_DYN_OFF + s;
+            uint32_t ti = pg.dyn_target[s];
+            if (ti == UNWIRED_ID || int(ti) >= N_total) {
+              while (a < na && int(st_vec[a].slot) <= slot) next_st.push_back(st_vec[a++]);
+              continue;
+            }
+            eval_slot(slot, int(ti), &pg.dyn_w_q[s]);
+          }
+          while (a < na) next_st.push_back(st_vec[a++]);
+        } else {
+          for (size_t k = 0; k < na; ++k) {
+            auto e = st_vec[k];
+            if (e.s1 == 0.0f) { next_st.push_back(e); continue; }
+            int i = -1; int8_t *w_ptr = nullptr;
+            if (!resolve_slot(int(e.slot), i, w_ptr)) continue;
+            if (i == jj || !is_plastic_post(i)) { next_st.push_back(e); continue; }
+            float w_old = float(*w_ptr) * INV_Q, s2_old = float(e.s2_q) * INV_Q;
+            float dw, ds1, ds2;
+            dna.eval_edge_exact(hp, 0.0f, h[i], elig_post[i], u[i], cur[i], dend[i], w_old, e.s1, s2_old, blood_dE, dw, ds1, ds2);
+            *w_ptr = quant_nearest(w_old + mup_dw_scale * dw);
+            float s1_raw = clampf(std::fma(0.965f, e.s1, ds1), -W_BOUND, W_BOUND);
+            float s1_new = (absf(s1_raw) < 0.04f) ? 0.0f : s1_raw;
+            int8_t s2_q_new = quant_nearest(s2_old + ds2);
+            if (s1_new != 0.0f || s2_q_new != 0) next_st.push_back({e.slot, s2_q_new, 0, s1_new});
+            edges_eval++;
+          }
+        }
+        st_vec.assign(next_st.begin(), next_st.end());
+      }
+
+      for (int jj : work_rows_buf) {
+        bool has_s1 = false;
+        if (jj < N_BND) has_s1 = !sens_s1_rows[jj].empty();
+        else { for (const auto &e : row_states[jj]) if (e.s1 != 0.0f) { has_s1 = true; break; } }
+        if (has_s1 && !s1_row_flag[jj]) { s1_row_flag[jj] = 1; s1_active_rows.push_back(jj); }
+        else if (!has_s1 && s1_row_flag[jj]) s1_row_flag[jj] = 0;
+      }
+      if (s1_active_rows.size() > 64) {
+        size_t wp = 0;
+        for (size_t k = 0; k < s1_active_rows.size(); ++k)
+          if (s1_row_flag[s1_active_rows[k]]) s1_active_rows[wp++] = s1_active_rows[k];
+        s1_active_rows.resize(wp);
+      }
+    }
+
+    // Readout motor vocalization + v17 Motor Efference Copy!
+    float glot_gain = 1.0f + h[IDX_GLOT];
+    int pred = 0;
+    float best_voc = cur[OFF_PHON] * glot_gain;
+    for (int a = 1; a < M_PORTS; ++a) {
+      float va = cur[OFF_PHON + a] * glot_gain;
+      if (va > best_voc) { best_voc = va; pred = a; }
+    }
+    bool spoke = (best_voc >= ecfg.speak_th);
+    if (efference_on && spoke) {
+      int m_id = OFF_PHON + pred;
+      float m_spk = tanhf_c(best_voc);
+      if (h[m_id] < m_spk) h[m_id] = m_spk;
+    }
+    info.emitted_idx  = spoke ? pred : -1;
+    info.emitted_byte = spoke ? port_idx_to_char(pred, M_PORTS) : uint8_t(0);
+    info.best_voc     = best_voc;
+
+    info.edges_eval = edges_eval;
+    info.n_awake    = N_total;
+    const double mean_spk   = spike_sum / double(N_total);
+    const double fire_frac  = double(n_spk) / double(N_total);
+    const double plast_load = double(edges_eval) / double(N_total);
+    info.brain_atp = double(ecfg.c_hid_maint)
+                   + double(ecfg.c_spike_atp) * mean_spk
+                   + double(ecfg.c_vesicle_atp) * fire_frac
+                   + double(ecfg.c_plast_atp) * plast_load;
+    tick++;
+    return info;
+  }
+
+  NVMeStats6 measure_stats() const {
+    NVMeStats6 st{};
+    long long tot = 0, w_sat = 0, w_nz = 0, s2_con = 0;
+    long long d_tot = 0, d_cap = 0, t_tot = 0, t_free = 0;
+    int step_j = std::max(1, (N_total - N_BND) / 4096);
+    #pragma omp parallel for reduction(+:tot,w_sat,w_nz,s2_con,d_tot,d_cap,t_tot,t_free) schedule(static)
+    for (int jj = N_BND; jj < N_total; jj += step_j) {
+      const PageT &pg = pages[jj];
+      for (int b = 0; b < BND_MOT_SZ; ++b) {
+        int aw = std::abs(int(pg.bnd_w_q[b]));
+        if (aw == 127) w_sat++;
+        if (aw > 0) w_nz++;
+        tot++;
+      }
+      for (int m = 0; m < TILE_CNT; ++m) {
+        t_tot++;
+        if (tile_is_mathematical_zero(pg, row_states[jj], m)) t_free++;
+        if (pg.tile_base[m] == UNWIRED_ID) continue;
+        const int8_t *wq = &pg.tile_w_q[m * TILE_SZ];
+        for (int c = 0; c < TILE_SZ; ++c) {
+          int aw = std::abs(int(wq[c]));
+          if (aw == 127) w_sat++;
+          if (aw > 0) w_nz++;
+          tot++;
+        }
+      }
+      d_tot += DYN_CAP;
+      for (int s = 0; s < int(pg.dyn_count); ++s) {
+        if (pg.dyn_target[s] == UNWIRED_ID) continue;
+        int aw = std::abs(int(pg.dyn_w_q[s]));
+        if (aw == 127) w_sat++;
+        if (aw > 0) { w_nz++; d_cap++; }
+        tot++;
+      }
+      for (const auto &e : row_states[jj]) if (std::abs(int(e.s2_q)) >= 32) s2_con++;
+    }
+    if (tot > 0) {
+      st.w_sat_127_pct = 100.0 * double(w_sat) / double(tot);
+      st.w_nonzero_pct = 100.0 * double(w_nz) / double(tot);
+      st.s2_consol_pct = 100.0 * double(s2_con) / double(tot);
+    }
+    if (d_tot > 0) st.dyn_captured_pct = 100.0 * double(d_cap) / double(d_tot);
+    if (t_tot > 0) st.gc_free_tile_pct = 100.0 * double(t_free) / double(t_tot);
+    st.deep_interior_frac = double(n_deep_cells) / double(std::max(1, N_total - N_BND));
+    return st;
+  }
+
+  void sync_to_nvme(const char *meta_path) const {
+    if (!owned_ram_pages && pages && pages != MAP_FAILED) ::msync(pages, mmap_bytes, MS_SYNC);
+    if (meta_path && meta_path[0]) {
+      FILE *f = std::fopen(meta_path, "wb");
+      if (f) {
+        uint32_t hdr[10] = {
+          0x49465436U, uint32_t(N_total), uint32_t(M_PORTS),
+          uint32_t(n_deep_cells), uint32_t(pv_mode), uint32_t(efference_on ? 1 : 0),
+          uint32_t(gc_dynamic_on ? 1 : 0), uint32_t(dna.H_c), uint32_t(dna.H_l),
+          uint32_t(dna.raw_copy.size())
+        };
+        std::fwrite(hdr, sizeof(uint32_t), 10, f);
+        std::fwrite(&tick, sizeof(uint64_t), 1, f);
+        std::fwrite(&birth_seed, sizeof(uint64_t), 1, f);
+        std::fwrite(&g_inh, sizeof(float), 1, f);
+        std::fwrite(&g_inh_deep, sizeof(float), 1, f);
+        std::fwrite(&spine_ca_cutoff, sizeof(float), 1, f);
+        std::fwrite(dna.raw_copy.data(), sizeof(float), dna.raw_copy.size(), f);
+        std::fclose(f);
+      }
+    }
+  }
+
+  bool save_checkpoint(const char *path) const {
+    FILE *f = std::fopen(path, "wb");
+    if (!f) return false;
+    uint32_t hdr[12] = {
+      0x42524E36U, 1U,
+      uint32_t(N_total), uint32_t(M_PORTS), uint32_t(n_deep_cells),
+      uint32_t(pv_mode), uint32_t(efference_on ? 1 : 0),
+      uint32_t(gc_dynamic_on ? 1 : 0), uint32_t(b_turn_per_axon),
+      uint32_t(dna.H_c), uint32_t(dna.H_l), uint32_t(dna.raw_copy.size())
+    };
+    std::fwrite(hdr, sizeof(uint32_t), 12, f);
+    std::fwrite(&tick, sizeof(uint64_t), 1, f);
+    std::fwrite(&birth_seed, sizeof(uint64_t), 1, f);
+    std::fwrite(&g_inh, sizeof(float), 1, f);
+    std::fwrite(&g_inh_deep, sizeof(float), 1, f);
+    std::fwrite(&spine_ca_cutoff, sizeof(float), 1, f);
+    std::fwrite(dna.raw_copy.data(), sizeof(float), dna.raw_copy.size(), f);
+    std::fwrite(uid.data(), sizeof(uint64_t), N_total, f);
+    std::fwrite(sens_rec.data(), sizeof(uint8_t), N_total, f);
+    std::fwrite(sens_w_q.data(), sizeof(int8_t), sens_w_q.size(), f);
+    std::fwrite(sens_s2_q.data(), sizeof(int8_t), sens_s2_q.size(), f);
+    std::fwrite(pages, sizeof(PageT), size_t(N_total), f);
+    for (int j = N_BND; j < N_total; ++j) {
+      uint32_t cnt = 0;
+      for (const auto &e : row_states[j]) if (e.s2_q != 0) cnt++;
+      std::fwrite(&cnt, sizeof(uint32_t), 1, f);
+      for (const auto &e : row_states[j]) {
+        if (e.s2_q != 0) {
+          uint16_t sl = e.slot; int8_t sq = e.s2_q;
+          std::fwrite(&sl, sizeof(uint16_t), 1, f);
+          std::fwrite(&sq, sizeof(int8_t), 1, f);
+        }
+      }
+    }
+    std::fclose(f);
+    return true;
+  }
+
+  bool load_checkpoint(const char *path) {
+    FILE *f = std::fopen(path, "rb");
+    if (!f) return false;
+    uint32_t hdr[12] = {0};
+    if (std::fread(hdr, sizeof(uint32_t), 12, f) != 12 || hdr[0] != 0x42524E36U || int(hdr[3]) != M_PORTS) {
+      std::fclose(f); return false;
+    }
+    int n_tot = int(hdr[2]);
+    if (!allocate_pages(nullptr, n_tot)) { std::fclose(f); return false; }
+    n_deep_cells    = int(hdr[4]);
+    pv_mode         = int(hdr[5]);
+    efference_on    = (hdr[6] != 0);
+    prop_is_sensory = efference_on;
+    gc_dynamic_on   = (hdr[7] != 0);
+    b_turn_per_axon = int(hdr[8]);
+    int hc = int(hdr[9]), hl = int(hdr[10]), n_raw = int(hdr[11]);
+    std::vector<float> raw(size_t(n_raw), 0.0f);
+    bool ok = true;
+    ok &= (std::fread(&tick, sizeof(uint64_t), 1, f) == 1);
+    ok &= (std::fread(&birth_seed, sizeof(uint64_t), 1, f) == 1);
+    ok &= (std::fread(&g_inh, sizeof(float), 1, f) == 1);
+    ok &= (std::fread(&g_inh_deep, sizeof(float), 1, f) == 1);
+    ok &= (std::fread(&spine_ca_cutoff, sizeof(float), 1, f) == 1);
+    ok &= (std::fread(raw.data(), sizeof(float), size_t(n_raw), f) == size_t(n_raw));
+    dna.decode(raw.data(), hc, hl);
+    ecfg = EnergyConfigV17{};
+    alloc_aux_vectors();
+
+    ok &= (std::fread(uid.data(), sizeof(uint64_t), N_total, f) == size_t(N_total));
+    ok &= (std::fread(sens_rec.data(), sizeof(uint8_t), N_total, f) == size_t(N_total));
+    ok &= (std::fread(sens_w_q.data(), sizeof(int8_t), sens_w_q.size(), f) == sens_w_q.size());
+    ok &= (std::fread(sens_s2_q.data(), sizeof(int8_t), sens_s2_q.size(), f) == sens_s2_q.size());
+    ok &= (std::fread(pages, sizeof(PageT), size_t(N_total), f) == size_t(N_total));
+    for (int j = N_BND; j < N_total && ok; ++j) {
+      uint32_t cnt = 0;
+      if (std::fread(&cnt, sizeof(uint32_t), 1, f) != 1) { ok = false; break; }
+      if (cnt > 0) {
+        row_states[j].reserve(cnt);
+        for (uint32_t k = 0; k < cnt; ++k) {
+          uint16_t sl = 0; int8_t sq = 0;
+          ok &= (std::fread(&sl, sizeof(uint16_t), 1, f) == 1);
+          ok &= (std::fread(&sq, sizeof(int8_t), 1, f) == 1);
+          row_states[j].push_back({sl, sq, 0, 0.0f});
+        }
+      }
+    }
+    std::fclose(f);
+    return ok;
+  }
+};
+
+} // namespace ift6

@@ -1,0 +1,121 @@
+{
+  "words_3char_brain": {
+    "static_l1": [
+      3,
+      6
+    ],
+    "static_l2": [
+      0,
+      4
+    ],
+    "static_l3": [
+      1,
+      1,
+      3,
+      8
+    ],
+    "static_l3_rows": [
+      {
+        "key": "Au",
+        "exp": "Gol",
+        "got": "Gol",
+        "exact": true,
+        "prefix2": true,
+        "char1": true
+      },
+      {
+        "key": "Ag",
+        "exp": "Sil",
+        "got": "Sol",
+        "exact": false,
+        "prefix2": false,
+        "char1": true
+      },
+      {
+        "key": "Fe",
+        "exp": "Iro",
+        "got": "rol",
+        "exact": false,
+        "prefix2": false,
+        "char1": false
+      },
+      {
+        "key": "Cu",
+        "exp": "Cop",
+        "got": "Gol",
+        "exact": false,
+        "prefix2": false,
+        "char1": false
+      },
+      {
+        "key": "H2",
+        "exp": "Wat",
+        "got": "Pat",
+        "exact": false,
+        "prefix2": false,
+        "char1": false
+      },
+      {
+        "key": "16*7",
+        "exp": "112",
+        "got": "13",
+        "exact": false,
+        "prefix2": false,
+        "char1": true
+      },
+      {
+        "key": "12*9",
+        "exp": "108",
+        "got": "08",
+        "exact": false,
+        "prefix2": false,
+        "char1": false
+      },
+      {
+        "key": "32*4",
+        "exp": "128",
+        "got": "l",
+        "exact": false,
+        "prefix2": false,
+        "char1": false
+      }
+    ],
+    "unseen_silent": [
+      2,
+      3
+    ]
+  },
+  "late_multihop_brain": {
+    "static_postmut_1h": [
+      3,
+      6
+    ],
+    "static_postmut_2hl": [
+      0,
+      6
+    ],
+    "static_postmut_3hl": [
+      0,
+      6
+    ]
+  },
+  "live_teach": {
+    "l1_1char": [
+      2,
+      2
+    ],
+    "l2_2char": [
+      0,
+      2
+    ],
+    "l3_3char": [
+      0,
+      0,
+      3
+    ],
+    "late_grounded_2h": [
+      2,
+      3
+    ]
+  }
+}

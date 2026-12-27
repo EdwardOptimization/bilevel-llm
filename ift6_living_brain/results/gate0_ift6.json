@@ -1,0 +1,121 @@
+{
+  "all_passed": true,
+  "check0_static_anti_crutch": {
+    "passed": true,
+    "code_hits": [],
+    "path_hits": []
+  },
+  "check1_exact_v17_parity": {
+    "passed": true,
+    "n_checks": 6,
+    "max_abs_dfit": 0.0,
+    "max_abs_dg_inh": 0.0,
+    "max_abs_ddeep": 0.0,
+    "checks": [
+      {
+        "dna": "v17_dend_armC_s1_seed303_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 256,
+        "ref_fit": 18.0919,
+        "ift6_fit": 18.0919,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s1_seed303_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 512,
+        "ref_fit": -6.9596,
+        "ift6_fit": -6.9596,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s3_seed303_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -21.8765,
+        "ift6_fit": -21.8765,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s3_seed303_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": -52.2928,
+        "ift6_fit": -52.2928,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -70.5819,
+        "ift6_fit": -70.5819,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": -102.1643,
+        "ift6_fit": -102.1643,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      }
+    ]
+  },
+  "check2_and_3_speed_and_deep_reachability": {
+    "passed": true,
+    "probes": {
+      "v17_s3_s303_H16_global262k": {
+        "H": 16,
+        "pv_mode": 1,
+        "bytes_per_sec": 2217.0,
+        "deep_interior_frac": 0.5228,
+        "mean_abs_cur_deep": 0.02249,
+        "deep_firing_20t": 0,
+        "deep_elig_20t": 0,
+        "g_inh_end": -0.1445,
+        "g_inh_deep_end": 0.0
+      },
+      "v17_s3_s303_H16_lamina262k": {
+        "H": 16,
+        "pv_mode": 2,
+        "bytes_per_sec": 2505.6,
+        "deep_interior_frac": 0.5228,
+        "mean_abs_cur_deep": 0.02193,
+        "deep_firing_20t": 469,
+        "deep_elig_20t": 7686,
+        "g_inh_end": 0.0,
+        "g_inh_deep_end": 0.0
+      },
+      "v17_s3_s101_H32_lamina262k": {
+        "H": 32,
+        "pv_mode": 2,
+        "bytes_per_sec": 1116.5,
+        "deep_interior_frac": 0.3341,
+        "mean_abs_cur_deep": 0.015405,
+        "deep_firing_20t": 53,
+        "deep_elig_20t": 123,
+        "g_inh_end": 1.4827,
+        "g_inh_deep_end": 0.2461
+      }
+    }
+  }
+}
