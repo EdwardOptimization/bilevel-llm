@@ -1,0 +1,100 @@
+{
+  "words_brain": {
+    "static_l1": [
+      1,
+      6
+    ],
+    "static_l2": [
+      3,
+      3,
+      8
+    ],
+    "static_l2_rows": [
+      {
+        "key": "Au",
+        "exp": "Go",
+        "got": "Go",
+        "ok": true,
+        "c1_ok": true
+      },
+      {
+        "key": "Fe",
+        "exp": "Ir",
+        "got": "1",
+        "ok": false,
+        "c1_ok": false
+      },
+      {
+        "key": "Cu",
+        "exp": "Cp",
+        "got": "G6",
+        "ok": false,
+        "c1_ok": false
+      },
+      {
+        "key": "Ag",
+        "exp": "Si",
+        "got": "Si",
+        "ok": true,
+        "c1_ok": true
+      },
+      {
+        "key": "H2",
+        "exp": "Wa",
+        "got": "Wa",
+        "ok": true,
+        "c1_ok": true
+      },
+      {
+        "key": "7+8",
+        "exp": "15",
+        "got": "3",
+        "ok": false,
+        "c1_ok": false
+      },
+      {
+        "key": "6+7",
+        "exp": "13",
+        "got": "3",
+        "ok": false,
+        "c1_ok": false
+      },
+      {
+        "key": "9+5",
+        "exp": "14",
+        "got": "4",
+        "ok": false,
+        "c1_ok": false
+      }
+    ],
+    "unseen_silent": [
+      0,
+      3
+    ]
+  },
+  "multihop_brain": {
+    "static_1h": [
+      5,
+      8
+    ],
+    "static_2h": [
+      1,
+      6
+    ]
+  },
+  "live_teach": {
+    "l1_1char": [
+      1,
+      2
+    ],
+    "l2_2char": [
+      2,
+      2,
+      3
+    ],
+    "multihop_2h": [
+      1,
+      2
+    ]
+  }
+}

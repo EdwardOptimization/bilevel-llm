@@ -1,0 +1,1364 @@
+{
+  "stage": "IFT-5B_ZeroRetrain_ASCII96_VarLenPrefix_MultiHop_And_2Char_Words",
+  "zero_dna_evolution": true,
+  "zero_dna_edits": true,
+  "M_ports": 96,
+  "L1_random_chance": 0.010417,
+  "L2_random_chance": 0.00010851,
+  "T_bytes": 60000,
+  "part_a_multihop_prefix": {
+    "s3_seed101_clean_2char_N4096": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "style": "clean_2char",
+      "N": 4096,
+      "acc_1hop": 0.52695,
+      "acc_2hop": 0.02838,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.55085,
+      "late_acc_2hop": 0.05479,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.52695,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.55085,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 50.6,
+      "late_l1_x_chance": 52.9,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.85185,
+      "prose_silence": 0.95222,
+      "deep_interior_frac": 0.3448,
+      "mean_active_hid": 2.197,
+      "mean_deep_hid": 0.14,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0005,
+      "s2_consol_pct": 0.9429,
+      "cc_coact_hit_rate": 0.5271,
+      "bytes_per_sec": 15614.5,
+      "wall_sec": 3.84,
+      "q1": [
+        352,
+        668
+      ],
+      "q2": [
+        13,
+        458
+      ],
+      "q3": [
+        0,
+        325
+      ],
+      "l1": [
+        352,
+        668
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        138,
+        162
+      ],
+      "repro_total": 6,
+      "resusc_total": 12
+    },
+    "s3_seed101_clean_2char_N16384": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "style": "clean_2char",
+      "N": 16384,
+      "acc_1hop": 0.58683,
+      "acc_2hop": 0.1179,
+      "acc_3hop": 0.01231,
+      "late_acc_1hop": 0.47175,
+      "late_acc_2hop": 0.15525,
+      "late_acc_3hop": 0.00571,
+      "acc_l1": 0.58683,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.47175,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 56.3,
+      "late_l1_x_chance": 45.3,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.77778,
+      "prose_silence": 0.95142,
+      "deep_interior_frac": 0.3539,
+      "mean_active_hid": 6.85,
+      "mean_deep_hid": 1.127,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0001,
+      "s2_consol_pct": 0.3955,
+      "cc_coact_hit_rate": 0.2223,
+      "bytes_per_sec": 10498.1,
+      "wall_sec": 5.72,
+      "q1": [
+        392,
+        668
+      ],
+      "q2": [
+        54,
+        458
+      ],
+      "q3": [
+        4,
+        325
+      ],
+      "l1": [
+        392,
+        668
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        126,
+        162
+      ],
+      "repro_total": 13,
+      "resusc_total": 6
+    },
+    "s3_seed101_clean_2char_N65536": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "style": "clean_2char",
+      "N": 65536,
+      "acc_1hop": 0.59281,
+      "acc_2hop": 0.02183,
+      "acc_3hop": 0.00308,
+      "late_acc_1hop": 0.55367,
+      "late_acc_2hop": 0.00913,
+      "late_acc_3hop": 0.00571,
+      "acc_l1": 0.59281,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.55367,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 56.9,
+      "late_l1_x_chance": 53.2,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.79012,
+      "prose_silence": 0.93539,
+      "deep_interior_frac": 0.3554,
+      "mean_active_hid": 16.64,
+      "mean_deep_hid": 2.673,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0002,
+      "s2_consol_pct": 0.1592,
+      "cc_coact_hit_rate": 0.0835,
+      "bytes_per_sec": 5595.6,
+      "wall_sec": 10.72,
+      "q1": [
+        396,
+        668
+      ],
+      "q2": [
+        10,
+        458
+      ],
+      "q3": [
+        1,
+        325
+      ],
+      "l1": [
+        396,
+        668
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        128,
+        162
+      ],
+      "repro_total": 3,
+      "resusc_total": 14
+    },
+    "s3_seed101_varlen_prefix_N4096": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "style": "varlen_prefix",
+      "N": 4096,
+      "acc_1hop": 0.60942,
+      "acc_2hop": 0.23096,
+      "acc_3hop": 0.3038,
+      "late_acc_1hop": 0.6135,
+      "late_acc_2hop": 0.29524,
+      "late_acc_3hop": 0.31034,
+      "acc_l1": 0.60942,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.6135,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 58.5,
+      "late_l1_x_chance": 58.9,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.875,
+      "prose_silence": 0.90873,
+      "deep_interior_frac": 0.3448,
+      "mean_active_hid": 2.621,
+      "mean_deep_hid": 0.398,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0007,
+      "s2_consol_pct": 0.9687,
+      "cc_coact_hit_rate": 0.585,
+      "bytes_per_sec": 15033.9,
+      "wall_sec": 3.99,
+      "q1": [
+        401,
+        658
+      ],
+      "q2": [
+        91,
+        394
+      ],
+      "q3": [
+        96,
+        316
+      ],
+      "l1": [
+        401,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        112,
+        128
+      ],
+      "repro_total": 75,
+      "resusc_total": 2
+    },
+    "s3_seed101_varlen_prefix_N16384": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "style": "varlen_prefix",
+      "N": 16384,
+      "acc_1hop": 0.73556,
+      "acc_2hop": 0.2335,
+      "acc_3hop": 0.28165,
+      "late_acc_1hop": 0.73926,
+      "late_acc_2hop": 0.2619,
+      "late_acc_3hop": 0.32414,
+      "acc_l1": 0.73556,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.73926,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 70.6,
+      "late_l1_x_chance": 71.0,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.90625,
+      "prose_silence": 0.90068,
+      "deep_interior_frac": 0.3539,
+      "mean_active_hid": 6.518,
+      "mean_deep_hid": 0.968,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0001,
+      "s2_consol_pct": 0.3009,
+      "cc_coact_hit_rate": 0.2216,
+      "bytes_per_sec": 10468.6,
+      "wall_sec": 5.73,
+      "q1": [
+        484,
+        658
+      ],
+      "q2": [
+        92,
+        394
+      ],
+      "q3": [
+        89,
+        316
+      ],
+      "l1": [
+        484,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        116,
+        128
+      ],
+      "repro_total": 76,
+      "resusc_total": 1
+    },
+    "s3_seed101_varlen_prefix_N65536": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "style": "varlen_prefix",
+      "N": 65536,
+      "acc_1hop": 0.74316,
+      "acc_2hop": 0.20305,
+      "acc_3hop": 0.28797,
+      "late_acc_1hop": 0.66564,
+      "late_acc_2hop": 0.17619,
+      "late_acc_3hop": 0.25517,
+      "acc_l1": 0.74316,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.66564,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 71.3,
+      "late_l1_x_chance": 63.9,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.91406,
+      "prose_silence": 0.90208,
+      "deep_interior_frac": 0.3554,
+      "mean_active_hid": 16.495,
+      "mean_deep_hid": 2.927,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0005,
+      "s2_consol_pct": 0.1349,
+      "cc_coact_hit_rate": 0.0916,
+      "bytes_per_sec": 5558.6,
+      "wall_sec": 10.79,
+      "q1": [
+        489,
+        658
+      ],
+      "q2": [
+        80,
+        394
+      ],
+      "q3": [
+        91,
+        316
+      ],
+      "l1": [
+        489,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        117,
+        128
+      ],
+      "repro_total": 68,
+      "resusc_total": 1
+    },
+    "s3_seed202_clean_2char_N4096": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "style": "clean_2char",
+      "N": 4096,
+      "acc_1hop": 0.24551,
+      "acc_2hop": 0.13319,
+      "acc_3hop": 0.12,
+      "late_acc_1hop": 0.18927,
+      "late_acc_2hop": 0.14612,
+      "late_acc_3hop": 0.13714,
+      "acc_l1": 0.24551,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.18927,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 23.6,
+      "late_l1_x_chance": 18.2,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.26543,
+      "prose_silence": 0.57775,
+      "deep_interior_frac": 0.4719,
+      "mean_active_hid": 18.106,
+      "mean_deep_hid": 0.005,
+      "g_inh_final": 1.1987,
+      "w_sat_127_pct": 0.1709,
+      "s2_consol_pct": 2.5812,
+      "cc_coact_hit_rate": 0.8908,
+      "bytes_per_sec": 2173.9,
+      "wall_sec": 27.6,
+      "q1": [
+        164,
+        668
+      ],
+      "q2": [
+        61,
+        458
+      ],
+      "q3": [
+        39,
+        325
+      ],
+      "l1": [
+        164,
+        668
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        43,
+        162
+      ],
+      "repro_total": 0,
+      "resusc_total": 357
+    },
+    "s3_seed202_clean_2char_N16384": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "style": "clean_2char",
+      "N": 16384,
+      "acc_1hop": 0.32635,
+      "acc_2hop": 0.10699,
+      "acc_3hop": 0.16,
+      "late_acc_1hop": 0.24576,
+      "late_acc_2hop": 0.14155,
+      "late_acc_3hop": 0.2,
+      "acc_l1": 0.32635,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.24576,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 31.3,
+      "late_l1_x_chance": 23.6,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.30864,
+      "prose_silence": 0.58819,
+      "deep_interior_frac": 0.4767,
+      "mean_active_hid": 18.445,
+      "mean_deep_hid": 0.006,
+      "g_inh_final": 0.7478,
+      "w_sat_127_pct": 0.0676,
+      "s2_consol_pct": 0.7978,
+      "cc_coact_hit_rate": 0.4431,
+      "bytes_per_sec": 2510.0,
+      "wall_sec": 23.9,
+      "q1": [
+        218,
+        668
+      ],
+      "q2": [
+        49,
+        458
+      ],
+      "q3": [
+        52,
+        325
+      ],
+      "l1": [
+        218,
+        668
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        50,
+        162
+      ],
+      "repro_total": 0,
+      "resusc_total": 298
+    },
+    "s3_seed202_clean_2char_N65536": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "style": "clean_2char",
+      "N": 65536,
+      "acc_1hop": 0.40569,
+      "acc_2hop": 0.1441,
+      "acc_3hop": 0.10769,
+      "late_acc_1hop": 0.32486,
+      "late_acc_2hop": 0.13699,
+      "late_acc_3hop": 0.12,
+      "acc_l1": 0.40569,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.32486,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 38.9,
+      "late_l1_x_chance": 31.2,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.32099,
+      "prose_silence": 0.6077,
+      "deep_interior_frac": 0.4783,
+      "mean_active_hid": 18.854,
+      "mean_deep_hid": 0.416,
+      "g_inh_final": 1.1798,
+      "w_sat_127_pct": 0.0171,
+      "s2_consol_pct": 0.2453,
+      "cc_coact_hit_rate": 0.2862,
+      "bytes_per_sec": 1971.2,
+      "wall_sec": 30.44,
+      "q1": [
+        271,
+        668
+      ],
+      "q2": [
+        66,
+        458
+      ],
+      "q3": [
+        35,
+        325
+      ],
+      "l1": [
+        271,
+        668
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        52,
+        162
+      ],
+      "repro_total": 1,
+      "resusc_total": 264
+    },
+    "s3_seed202_varlen_prefix_N4096": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "style": "varlen_prefix",
+      "N": 4096,
+      "acc_1hop": 0.17781,
+      "acc_2hop": 0.16244,
+      "acc_3hop": 0.13924,
+      "late_acc_1hop": 0.14417,
+      "late_acc_2hop": 0.16667,
+      "late_acc_3hop": 0.11724,
+      "acc_l1": 0.17781,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.14417,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 17.1,
+      "late_l1_x_chance": 13.8,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.16406,
+      "prose_silence": 0.54604,
+      "deep_interior_frac": 0.4719,
+      "mean_active_hid": 13.955,
+      "mean_deep_hid": 0.92,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0584,
+      "s2_consol_pct": 0.8803,
+      "cc_coact_hit_rate": 0.9181,
+      "bytes_per_sec": 2838.5,
+      "wall_sec": 21.14,
+      "q1": [
+        117,
+        658
+      ],
+      "q2": [
+        64,
+        394
+      ],
+      "q3": [
+        44,
+        316
+      ],
+      "l1": [
+        117,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        21,
+        128
+      ],
+      "repro_total": 2,
+      "resusc_total": 375
+    },
+    "s3_seed202_varlen_prefix_N16384": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "style": "varlen_prefix",
+      "N": 16384,
+      "acc_1hop": 0.31915,
+      "acc_2hop": 0.19289,
+      "acc_3hop": 0.18671,
+      "late_acc_1hop": 0.23926,
+      "late_acc_2hop": 0.2,
+      "late_acc_3hop": 0.18621,
+      "acc_l1": 0.31915,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.23926,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 30.6,
+      "late_l1_x_chance": 23.0,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.13281,
+      "prose_silence": 0.50225,
+      "deep_interior_frac": 0.4767,
+      "mean_active_hid": 15.347,
+      "mean_deep_hid": 1.121,
+      "g_inh_final": 0.0874,
+      "w_sat_127_pct": 0.0304,
+      "s2_consol_pct": 0.3857,
+      "cc_coact_hit_rate": 0.5655,
+      "bytes_per_sec": 2711.1,
+      "wall_sec": 22.13,
+      "q1": [
+        210,
+        658
+      ],
+      "q2": [
+        76,
+        394
+      ],
+      "q3": [
+        59,
+        316
+      ],
+      "l1": [
+        210,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        17,
+        128
+      ],
+      "repro_total": 3,
+      "resusc_total": 348
+    },
+    "s3_seed202_varlen_prefix_N65536": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "style": "varlen_prefix",
+      "N": 65536,
+      "acc_1hop": 0.33435,
+      "acc_2hop": 0.17766,
+      "acc_3hop": 0.21519,
+      "late_acc_1hop": 0.26994,
+      "late_acc_2hop": 0.17619,
+      "late_acc_3hop": 0.17931,
+      "acc_l1": 0.33435,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.26994,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 32.1,
+      "late_l1_x_chance": 25.9,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.23438,
+      "prose_silence": 0.54454,
+      "deep_interior_frac": 0.4783,
+      "mean_active_hid": 19.309,
+      "mean_deep_hid": 2.224,
+      "g_inh_final": 0.2912,
+      "w_sat_127_pct": 0.0069,
+      "s2_consol_pct": 0.1355,
+      "cc_coact_hit_rate": 0.352,
+      "bytes_per_sec": 2052.6,
+      "wall_sec": 29.23,
+      "q1": [
+        220,
+        658
+      ],
+      "q2": [
+        70,
+        394
+      ],
+      "q3": [
+        68,
+        316
+      ],
+      "l1": [
+        220,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        30,
+        128
+      ],
+      "repro_total": 8,
+      "resusc_total": 321
+    }
+  },
+  "part_b_2char_words": {
+    "s1_seed101_words_N4096": {
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "N": 4096,
+      "acc_1hop": 0.28307,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.28969,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.4877,
+      "acc_l2": 0.1877,
+      "acc_l2_char1": 0.36705,
+      "late_acc_l1": 0.40517,
+      "late_acc_l2": 0.23457,
+      "late_acc_l2_char1": 0.4321,
+      "l1_x_chance": 46.8,
+      "late_l1_x_chance": 38.9,
+      "l2_x_chance": 1729.8,
+      "late_l2_x_chance": 2161.8,
+      "unknown_silence": 0.74937,
+      "prose_silence": 0.86754,
+      "deep_interior_frac": 0.3557,
+      "mean_active_hid": 9.303,
+      "mean_deep_hid": 0.119,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0,
+      "s2_consol_pct": 6.4703,
+      "cc_coact_hit_rate": 0.6672,
+      "bytes_per_sec": 4820.1,
+      "wall_sec": 12.45,
+      "q1": [
+        398,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        218,
+        447
+      ],
+      "l2": [
+        180,
+        352,
+        959
+      ],
+      "unk": [
+        296,
+        395
+      ],
+      "repro_total": 52,
+      "resusc_total": 25
+    },
+    "s1_seed101_words_N16384": {
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "N": 16384,
+      "acc_1hop": 0.33642,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.31616,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.70694,
+      "acc_l2": 0.16371,
+      "acc_l2_char1": 0.47758,
+      "late_acc_l1": 0.74138,
+      "late_acc_l2": 0.11317,
+      "late_acc_l2_char1": 0.49588,
+      "l1_x_chance": 67.9,
+      "late_l1_x_chance": 71.2,
+      "l2_x_chance": 1508.8,
+      "late_l2_x_chance": 1043.0,
+      "unknown_silence": 0.80506,
+      "prose_silence": 0.84815,
+      "deep_interior_frac": 0.3654,
+      "mean_active_hid": 23.556,
+      "mean_deep_hid": 0.262,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0,
+      "s2_consol_pct": 4.8801,
+      "cc_coact_hit_rate": 0.2502,
+      "bytes_per_sec": 2561.6,
+      "wall_sec": 23.42,
+      "q1": [
+        473,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        316,
+        447
+      ],
+      "l2": [
+        157,
+        458,
+        959
+      ],
+      "unk": [
+        318,
+        395
+      ],
+      "repro_total": 60,
+      "resusc_total": 23
+    },
+    "s1_seed101_words_N65536": {
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "N": 65536,
+      "acc_1hop": 0.38691,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.45125,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.67114,
+      "acc_l2": 0.25443,
+      "acc_l2_char1": 0.43274,
+      "late_acc_l1": 0.68534,
+      "late_acc_l2": 0.33951,
+      "late_acc_l2_char1": 0.50617,
+      "l1_x_chance": 64.4,
+      "late_l1_x_chance": 65.8,
+      "l2_x_chance": 2344.8,
+      "late_l2_x_chance": 3128.9,
+      "unknown_silence": 0.61772,
+      "prose_silence": 0.84015,
+      "deep_interior_frac": 0.3669,
+      "mean_active_hid": 45.26,
+      "mean_deep_hid": 0.394,
+      "g_inh_final": 0.1215,
+      "w_sat_127_pct": 0.0,
+      "s2_consol_pct": 1.725,
+      "cc_coact_hit_rate": 0.0937,
+      "bytes_per_sec": 1463.8,
+      "wall_sec": 40.99,
+      "q1": [
+        544,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        300,
+        447
+      ],
+      "l2": [
+        244,
+        415,
+        959
+      ],
+      "unk": [
+        244,
+        395
+      ],
+      "repro_total": 95,
+      "resusc_total": 7
+    },
+    "s3_seed101_words_N4096": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 4096,
+      "acc_1hop": 0.38336,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.41643,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.61969,
+      "acc_l2": 0.2732,
+      "acc_l2_char1": 0.51512,
+      "late_acc_l1": 0.625,
+      "late_acc_l2": 0.31687,
+      "late_acc_l2_char1": 0.57407,
+      "l1_x_chance": 59.5,
+      "late_l1_x_chance": 60.0,
+      "l2_x_chance": 2517.8,
+      "late_l2_x_chance": 2920.3,
+      "unknown_silence": 0.76203,
+      "prose_silence": 0.84866,
+      "deep_interior_frac": 0.3448,
+      "mean_active_hid": 2.275,
+      "mean_deep_hid": 0.124,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0003,
+      "s2_consol_pct": 1.0529,
+      "cc_coact_hit_rate": 0.5282,
+      "bytes_per_sec": 7867.5,
+      "wall_sec": 7.63,
+      "q1": [
+        539,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        277,
+        447
+      ],
+      "l2": [
+        262,
+        494,
+        959
+      ],
+      "unk": [
+        301,
+        395
+      ],
+      "repro_total": 114,
+      "resusc_total": 6
+    },
+    "s3_seed101_words_N16384": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 16384,
+      "acc_1hop": 0.33926,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.35794,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.57942,
+      "acc_l2": 0.22732,
+      "acc_l2_char1": 0.34411,
+      "late_acc_l1": 0.63362,
+      "late_acc_l2": 0.22634,
+      "late_acc_l2_char1": 0.37449,
+      "l1_x_chance": 55.6,
+      "late_l1_x_chance": 60.8,
+      "l2_x_chance": 2095.0,
+      "late_l2_x_chance": 2085.9,
+      "unknown_silence": 0.77975,
+      "prose_silence": 0.85103,
+      "deep_interior_frac": 0.3539,
+      "mean_active_hid": 6.163,
+      "mean_deep_hid": 0.573,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0001,
+      "s2_consol_pct": 0.3979,
+      "cc_coact_hit_rate": 0.1849,
+      "bytes_per_sec": 6384.2,
+      "wall_sec": 9.4,
+      "q1": [
+        477,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        259,
+        447
+      ],
+      "l2": [
+        218,
+        330,
+        959
+      ],
+      "unk": [
+        308,
+        395
+      ],
+      "repro_total": 88,
+      "resusc_total": 5
+    },
+    "s3_seed101_words_N65536": {
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 65536,
+      "acc_1hop": 0.3357,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.31616,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.5906,
+      "acc_l2": 0.21689,
+      "acc_l2_char1": 0.43796,
+      "late_acc_l1": 0.56897,
+      "late_acc_l2": 0.19547,
+      "late_acc_l2_char1": 0.40123,
+      "l1_x_chance": 56.7,
+      "late_l1_x_chance": 54.6,
+      "l2_x_chance": 1998.9,
+      "late_l2_x_chance": 1801.5,
+      "unknown_silence": 0.79241,
+      "prose_silence": 0.86197,
+      "deep_interior_frac": 0.3554,
+      "mean_active_hid": 16.793,
+      "mean_deep_hid": 1.467,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0003,
+      "s2_consol_pct": 0.2347,
+      "cc_coact_hit_rate": 0.069,
+      "bytes_per_sec": 3116.5,
+      "wall_sec": 19.25,
+      "q1": [
+        472,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        264,
+        447
+      ],
+      "l2": [
+        208,
+        420,
+        959
+      ],
+      "unk": [
+        313,
+        395
+      ],
+      "repro_total": 80,
+      "resusc_total": 4
+    },
+    "s3_seed202_words_N4096": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "N": 4096,
+      "acc_1hop": 0.04481,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.02646,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.10515,
+      "acc_l2": 0.01668,
+      "acc_l2_char1": 0.08863,
+      "late_acc_l1": 0.07328,
+      "late_acc_l2": 0.00412,
+      "late_acc_l2_char1": 0.05967,
+      "l1_x_chance": 10.1,
+      "late_l1_x_chance": 7.0,
+      "l2_x_chance": 153.8,
+      "late_l2_x_chance": 37.9,
+      "unknown_silence": 0.05823,
+      "prose_silence": 0.26612,
+      "deep_interior_frac": 0.4719,
+      "mean_active_hid": 7.46,
+      "mean_deep_hid": 0.101,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0361,
+      "s2_consol_pct": 0.6302,
+      "cc_coact_hit_rate": 0.9142,
+      "bytes_per_sec": 4284.9,
+      "wall_sec": 14.0,
+      "q1": [
+        63,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        47,
+        447
+      ],
+      "l2": [
+        16,
+        85,
+        959
+      ],
+      "unk": [
+        23,
+        395
+      ],
+      "repro_total": 0,
+      "resusc_total": 604
+    },
+    "s3_seed202_words_N16384": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "N": 16384,
+      "acc_1hop": 0.09104,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.05014,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.22595,
+      "acc_l2": 0.02815,
+      "acc_l2_char1": 0.13452,
+      "late_acc_l1": 0.13362,
+      "late_acc_l2": 0.01029,
+      "late_acc_l2_char1": 0.08025,
+      "l1_x_chance": 21.7,
+      "late_l1_x_chance": 12.8,
+      "l2_x_chance": 259.5,
+      "late_l2_x_chance": 94.8,
+      "unknown_silence": 0.07089,
+      "prose_silence": 0.46072,
+      "deep_interior_frac": 0.4767,
+      "mean_active_hid": 18.521,
+      "mean_deep_hid": 0.143,
+      "g_inh_final": 0.5498,
+      "w_sat_127_pct": 0.0518,
+      "s2_consol_pct": 0.5736,
+      "cc_coact_hit_rate": 0.5214,
+      "bytes_per_sec": 2008.7,
+      "wall_sec": 29.87,
+      "q1": [
+        128,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        101,
+        447
+      ],
+      "l2": [
+        27,
+        129,
+        959
+      ],
+      "unk": [
+        28,
+        395
+      ],
+      "repro_total": 0,
+      "resusc_total": 442
+    },
+    "s3_seed202_words_N65536": {
+      "dna": "v16_dend_armC_s3_seed202_H16.bin",
+      "N": 65536,
+      "acc_1hop": 0.11309,
+      "acc_2hop": 0.0,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.08357,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.28188,
+      "acc_l2": 0.03441,
+      "acc_l2_char1": 0.24088,
+      "late_acc_l1": 0.21983,
+      "late_acc_l2": 0.01852,
+      "late_acc_l2_char1": 0.2284,
+      "l1_x_chance": 27.1,
+      "late_l1_x_chance": 21.1,
+      "l2_x_chance": 317.1,
+      "late_l2_x_chance": 170.7,
+      "unknown_silence": 0.08354,
+      "prose_silence": 0.41573,
+      "deep_interior_frac": 0.4783,
+      "mean_active_hid": 19.261,
+      "mean_deep_hid": 0.424,
+      "g_inh_final": 0.983,
+      "w_sat_127_pct": 0.0146,
+      "s2_consol_pct": 0.2047,
+      "cc_coact_hit_rate": 0.263,
+      "bytes_per_sec": 1668.4,
+      "wall_sec": 35.96,
+      "q1": [
+        159,
+        1406
+      ],
+      "q2": [
+        0,
+        0
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        126,
+        447
+      ],
+      "l2": [
+        33,
+        231,
+        959
+      ],
+      "unk": [
+        33,
+        395
+      ],
+      "repro_total": 0,
+      "resusc_total": 414
+    }
+  },
+  "persistent_brains": {
+    "words_N16384": {
+      "file": "adult_v16_ascii96_words_N16384.brain",
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "N": 16384,
+      "acc_1hop": 0.51546,
+      "acc_2hop": 0.03235,
+      "acc_3hop": 0.0,
+      "late_acc_1hop": 0.54469,
+      "late_acc_2hop": 0.0,
+      "late_acc_3hop": 0.0,
+      "acc_l1": 0.78409,
+      "acc_l2": 0.32569,
+      "acc_l2_char1": 0.4805,
+      "late_acc_l1": 0.84768,
+      "late_acc_l2": 0.32367,
+      "late_acc_l2_char1": 0.47826,
+      "l1_x_chance": 75.3,
+      "late_l1_x_chance": 81.4,
+      "l2_x_chance": 3001.5,
+      "late_l2_x_chance": 2983.0,
+      "unknown_silence": 0.76285,
+      "prose_silence": 0.85724,
+      "deep_interior_frac": 0.3654,
+      "mean_active_hid": 23.901,
+      "mean_deep_hid": 0.3,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0,
+      "s2_consol_pct": 6.1997,
+      "cc_coact_hit_rate": 0.2596,
+      "bytes_per_sec": 2542.3,
+      "wall_sec": 31.47,
+      "q1": [
+        767,
+        1488
+      ],
+      "q2": [
+        12,
+        371
+      ],
+      "q3": [
+        0,
+        0
+      ],
+      "l1": [
+        483,
+        616
+      ],
+      "l2": [
+        284,
+        419,
+        872
+      ],
+      "unk": [
+        193,
+        253
+      ],
+      "repro_total": 120,
+      "resusc_total": 8
+    },
+    "multihop_N16384": {
+      "file": "adult_v16_ascii96_multihop_N16384.brain",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 16384,
+      "acc_1hop": 0.73556,
+      "acc_2hop": 0.2335,
+      "acc_3hop": 0.28165,
+      "late_acc_1hop": 0.73926,
+      "late_acc_2hop": 0.2619,
+      "late_acc_3hop": 0.32414,
+      "acc_l1": 0.73556,
+      "acc_l2": 0.0,
+      "acc_l2_char1": 0.0,
+      "late_acc_l1": 0.73926,
+      "late_acc_l2": 0.0,
+      "late_acc_l2_char1": 0.0,
+      "l1_x_chance": 70.6,
+      "late_l1_x_chance": 71.0,
+      "l2_x_chance": 0.0,
+      "late_l2_x_chance": 0.0,
+      "unknown_silence": 0.90625,
+      "prose_silence": 0.90068,
+      "deep_interior_frac": 0.3539,
+      "mean_active_hid": 6.518,
+      "mean_deep_hid": 0.968,
+      "g_inh_final": 0.0,
+      "w_sat_127_pct": 0.0001,
+      "s2_consol_pct": 0.3009,
+      "cc_coact_hit_rate": 0.2216,
+      "bytes_per_sec": 4576.9,
+      "wall_sec": 13.11,
+      "q1": [
+        484,
+        658
+      ],
+      "q2": [
+        92,
+        394
+      ],
+      "q3": [
+        89,
+        316
+      ],
+      "l1": [
+        484,
+        658
+      ],
+      "l2": [
+        0,
+        0,
+        0
+      ],
+      "unk": [
+        116,
+        128
+      ],
+      "repro_total": 76,
+      "resusc_total": 1
+    }
+  },
+  "total_wall_s": 450.0
+}
