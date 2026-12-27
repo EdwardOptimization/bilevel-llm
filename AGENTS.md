@@ -28,7 +28,7 @@ Treat `core/streamlm_v*.hpp` like fundamental physics: **minimal, homogeneous, b
    - Every multi-speaker / contested-trust benchmark (`L4`) MUST pass an automated **Speaker-Blind Recency & Frequency Oracle Gate (`<= 52.0%` accuracy and `<= 0` reproductions)**.
    - Every multi-hop silent-flow benchmark (`L3`) MUST use **matched query-cycle lengths** across `silent_flow`, `rushed_1t`, `rushed_2t`, and `chatter_flood` so window counts cannot confound fitness.
 6. **Mandatory Static Source-Code Anti-Crutch Gate (`tests/test_gate0_v*.py`)**:
-   - Every `test_gate0_v*.py` MUST strip C++ comments from `core/streamlm_v*.hpp` and `experiments/evolve_*.py` and mechanically assert **0 occurrences** of banned crutch tokens (`cur_ff`, `shunt_cc`, `cort_plast_gate`, `assoc_g`, `pre_gain`, `phasic_bnd`, `G_omega`, `softmax`, `attention`, `cross_entropy`, `24.0`, or any local workstation paths / SSH credentials) BEFORE any GPU run starts!
+   - Every `test_gate0_v*.py` MUST strip C++ comments from `core/streamlm_v*.hpp` and `experiments/evolve_*.py` and mechanically assert **0 occurrences** of banned crutch tokens (`cur_ff`, `shunt_cc`, `cort_plast_gate`, `assoc_g`, `pre_gain`, `phasic_bnd`, `cortical_th_scale`, `G_omega`, `softmax`, `attention`, `cross_entropy`, `24.0`, or any local workstation paths / SSH credentials) BEFORE any GPU run starts!
 
 ---
 
@@ -44,6 +44,7 @@ Treat `core/streamlm_v*.hpp` like fundamental physics: **minimal, homogeneous, b
    - `neutral_2x_duplication` exact `0.000000e+00` parity;
    - Live RTX 5080 (`sm_120`) CUDA FP32 <-> CPU FP32/FP64 `6/6` parity verified before evolution.
 3. **Transparent `PRIORS_LEDGER.md` & Federated `wiki/` Sync**:
-   - Every remaining structural prior (such as developmental pool-size threshold `slm_cortical_th_scale(N_hid)` and anatomical boundary port blocks `[0..63]`) MUST be honestly disclosed in `PRIORS_LEDGER.md` and SHA-256-verified via `python3 -IB wiki/tools/wiki.py check`.
-4. **Hardware & Isolation Discipline**:
+   - Every remaining structural prior (such as anatomical boundary port blocks `[0..63]`, after `slm_cortical_th_scale(N_hid)` was eliminated in `v12` and replaced by local `PV+` somatic shunting homeostasis) MUST be honestly disclosed in `PRIORS_LEDGER.md` and SHA-256-verified via `python3 -IB wiki/tools/wiki.py check`.
+4. **Hardware, Isolation & Exploration-Phase Scope Discipline**:
    - Use **ONLY Local `RTX 5080`** (launch multi-minute jobs via `systemd-run --user`); NEVER touch Cloud `RTX 5090` or any Google Colab GPU session.
+   - **Exploration-Phase Mainline Rule (`2026-12-27+`)**: During iterative exploration versions (`v12+`), execute **ONLY mainline `Arm C × 3 seeds (101, 202, 303)`** (pure binaural voice/azimuth + text); reserve full 3-arm (`A, B, C`) grids exclusively for final paper-freeze milestones.
