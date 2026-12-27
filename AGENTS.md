@@ -27,8 +27,12 @@ Treat `core/streamlm_v*.hpp` like fundamental physics: **minimal, homogeneous, b
    - **NEVER** weaken `audit_*.py` or leave order/frequency shortcuts in `symbolic_ecology_*.py`.
    - Every multi-speaker / contested-trust benchmark (`L4`) MUST pass an automated **Speaker-Blind Recency & Frequency Oracle Gate (`<= 52.0%` accuracy and `<= 0` reproductions)**.
    - Every multi-hop silent-flow benchmark (`L3`) MUST use **matched query-cycle lengths** across `silent_flow`, `rushed_1t`, `rushed_2t`, and `chatter_flood` so window counts cannot confound fitness.
-6. **Mandatory Static Source-Code Anti-Crutch Gate (`tests/test_gate0_v*.py`)**:
-   - Every `test_gate0_v*.py` MUST strip C++ comments from `core/streamlm_v*.hpp` and `experiments/evolve_*.py` and mechanically assert **0 occurrences** of banned crutch tokens (`cur_ff`, `shunt_cc`, `cort_plast_gate`, `assoc_g`, `pre_gain`, `phasic_bnd`, `cortical_th_scale`, `G_omega`, `softmax`, `attention`, `cross_entropy`, `24.0`, or any local workstation paths / SSH credentials) BEFORE any GPU run starts!
+6. **Mandatory Preventive Static + Dynamic Anti-Crutch & Roofline Gates (`tests/test_gate0_v*.py`)**:
+   - **`Check 0` (Static Anti-Crutch, Anti-Peeking & Hygiene)**: Strip comments from `core/streamlm_v*.hpp`, `engine/streamlm_v*_gpu.cu`, `experiments/evolve_*.py`, and `experiments/meta_warmup_*.py` and mechanically assert **0 occurrences** of banned crutch tokens (`cur_ff`, `shunt_cc`, `cort_plast_gate`, `assoc_g`, `pre_gain`, `phasic_bnd`, `cortical_th_scale`, `G_omega`, `softmax`, `attention`, `cross_entropy`, `24.0`, or any local workstation paths / SSH credentials) and 0 exam-category peeking tokens inside Stage-A loss/val functions BEFORE any GPU run starts!
+   - **`Check 0b` (Static CUDA SIMT & Occupancy Hygiene)**: On `engine/*.cu`, hard-fail if `GPU_THREADS < 128`, if static `MAX_H` arrays appear inside GPU DNA smem structs instead of dynamic `extern __shared__`, if row-strided `for (int j = tid;` appears in Step-4 plasticity, or if `if (tid == 0)` wraps any `for (... < n_max)` / `for (... < s_n_awake)` node scan inside the per-tick loop!
+   - **`Check 0c` (Static Morphogenesis Anti-Hardcoding)**: On `core/streamlm_v*.hpp`, hard-fail if hardcoded sensory-fraction constants (`0.8`, `0.2`, `32`, `N_hid`), hardcoded `0.65` sensory birth scale, or hardcoded `S2 = 1.0` sensory locks appear instead of evolved `dev_p[0..3]`!
+   - **`Check 8b` (Dynamic GPU Roofline & Straggler Throughput Gate)**: Run a real `pop = 96, B = 8, T = 2200` GPU batch (including noisy/high-activity random mutants!) inside `test_gate0_v*.py` and hard-assert `wall_sec <= 1.50` (`>= 1.1M` brain-ticks/s) BEFORE any training script can launch!
+   - **`Check 12` (Dynamic Deep-Interior Reachability & Symmetry Gate)**: At `dna = 0`, assert `0.25 <= deep_interior_frac <= 0.75` AND `mean(|cur_deep|) > 1e-3` on sensory-free deep interior neurons within 10 ticks at both `N = 192` and `N = 16,384`!
 
 ---
 
