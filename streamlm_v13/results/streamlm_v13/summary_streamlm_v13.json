@@ -1,0 +1,2336 @@
+{
+  "version": "v12",
+  "arms": {
+    "C": {
+      "per_seed": {
+        "101": {
+          "version": "v12",
+          "arm": "C",
+          "seed": 101,
+          "dendrite": true,
+          "n_max": 192,
+          "n_init_hid": 96,
+          "init_hc": 16,
+          "init_hl": 16,
+          "stages": {
+            "L1": {
+              "fitness_mean": 268.30633544921875,
+              "fitness_std": 284.88629150390625,
+              "cum_net_energy": 225.34475708007812,
+              "repro_mean": 1.3125,
+              "ticks_alive": 2029.8125,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.6314049959182739,
+              "tile_skip_plast_ratio": 0.8885269165039062,
+              "mean_active_hid": 3.9623005390167236,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.19857189059257507,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 7.503331289626658e-12,
+              "prose_silence": 0.9641163538581733,
+              "known_1hop_acc": 0.2507923093175576,
+              "unknown_silence": 0.4497816593886463,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 4733,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.48912811279297,
+              "delta_L_phi": 360.7954635620117,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": false,
+                "accepted": false
+              },
+              "wall_sec": 550.37
+            },
+            "L2": {
+              "fitness_mean": 4.160708904266357,
+              "fitness_std": 96.95623779296875,
+              "cum_net_energy": -7.361323356628418,
+              "repro_mean": 0.09375,
+              "ticks_alive": 1835.65625,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.583484411239624,
+              "tile_skip_plast_ratio": 0.8960219621658325,
+              "mean_active_hid": 5.488464832305908,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.050626687705516815,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 7.531752999057062e-12,
+              "prose_silence": 0.9697709240821406,
+              "known_1hop_acc": 0.25102249488752554,
+              "unknown_silence": 0.6523605150214592,
+              "post_mut_acc": 0.12135593220338983,
+              "post_mut_stale_rate": 0.04203389830508475,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 1956,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.42269134521484,
+              "delta_L_phi": 96.5834002494812,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": false,
+                "accepted": false
+              },
+              "wall_sec": 397.19
+            },
+            "L3": {
+              "fitness_mean": -39.976383209228516,
+              "fitness_std": 134.4637451171875,
+              "cum_net_energy": -49.085060119628906,
+              "repro_mean": 0.109375,
+              "ticks_alive": 1274.859375,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.5189061164855957,
+              "tile_skip_plast_ratio": 0.9077366590499878,
+              "mean_active_hid": 8.377571105957031,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.008818922564387321,
+              "mean_2hop_latency": 0.013516865670681,
+              "max_energy_err": 6.821210263296962e-12,
+              "prose_silence": 0.9468308607259446,
+              "known_1hop_acc": 0.2706270627062706,
+              "unknown_silence": 0.7647058823529411,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.07768115942028986,
+              "flow_2hop_tot": 1725,
+              "known_1hop_tot": 606,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.33384704589844,
+              "delta_L_phi": 52.35746383666992,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": -51.36591720581055,
+                "lcb90_128": -74.22609413311349,
+                "food_base_128": 222.25,
+                "food_dup_128": 52.28125,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 597.35
+            },
+            "L4": {
+              "fitness_mean": -78.84744262695312,
+              "fitness_std": 61.97758865356445,
+              "cum_net_energy": -84.39689636230469,
+              "repro_mean": 0.0,
+              "ticks_alive": 1109.890625,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.4612607955932617,
+              "tile_skip_plast_ratio": 0.9072614312171936,
+              "mean_active_hid": 8.546804428100586,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.003962862305343151,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 6.87805368215777e-12,
+              "prose_silence": 0.9722269817286874,
+              "known_1hop_acc": 0.0,
+              "unknown_silence": 0.8488372093023255,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 0,
+              "trust_acc": 0.13828936850519585,
+              "trust_liar_trap_rate": 0.06634692246203037,
+              "no_plast_fitness": -92.44599914550781,
+              "delta_L_phi": 13.598556518554688,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": -35.756256103515625,
+                "lcb90_128": -48.76942382428211,
+                "food_base_128": 123.5625,
+                "food_dup_128": 0.0,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 759.37
+            }
+          },
+          "champions": {
+            "L1": {
+              "file": "v13_dend_armC_s1_seed101_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "e1717fa36db6f0c408fd60cdbf890fd139f8a83bcc284d8ae70892580829a50d"
+            },
+            "L2": {
+              "file": "v13_dend_armC_s2_seed101_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "de0eaf3f988ab515d7bfa69da2e6a6104f1e90b4bc4dd4244fc5b4bfed8d8fcc"
+            },
+            "L3": {
+              "file": "v13_dend_armC_s3_seed101_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "d558864499e4421884b77e813aca3403d0427138820fe7d92337da5a55904991"
+            },
+            "L4": {
+              "file": "v13_dend_armC_s4_seed101_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "6eba79013caf66105ebe8240ba2b72501db1b22a8508c76ff923c641bc55f469"
+            }
+          }
+        },
+        "202": {
+          "version": "v12",
+          "arm": "C",
+          "seed": 202,
+          "dendrite": true,
+          "n_max": 192,
+          "n_init_hid": 96,
+          "init_hc": 16,
+          "init_hl": 16,
+          "stages": {
+            "L1": {
+              "fitness_mean": -81.90365600585938,
+              "fitness_std": 34.31317138671875,
+              "cum_net_energy": -89.60966491699219,
+              "repro_mean": 0.0,
+              "ticks_alive": 1541.203125,
+              "awake_final": 176.3125,
+              "mitosis_total": 16.3125,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.6528259515762329,
+              "tile_skip_plast_ratio": 0.9713078737258911,
+              "mean_active_hid": 2.433885097503662,
+              "g_inh_final": 0.0017260026652365923,
+              "mean_flow_latency": 0.08022891730070114,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 6.707523425575346e-12,
+              "prose_silence": 0.970400113709047,
+              "known_1hop_acc": 0.01769646070785843,
+              "unknown_silence": 0.9772727272727273,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 3334,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.50137329101562,
+              "delta_L_phi": 10.59771728515625,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": -11.063491821289062,
+                "lcb90_128": -17.31969721146593,
+                "food_base_128": 33.46875,
+                "food_dup_128": 0.0,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 104.21
+            },
+            "L2": {
+              "fitness_mean": -91.98180389404297,
+              "fitness_std": 0.016725536435842514,
+              "cum_net_energy": -100.02914428710938,
+              "repro_mean": 0.0,
+              "ticks_alive": 1609.46875,
+              "awake_final": 160.15625,
+              "mitosis_total": 0.15625,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.7683919668197632,
+              "tile_skip_plast_ratio": 0.9971082806587219,
+              "mean_active_hid": 0.40616828203201294,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.0,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 2.4539259513289835e-12,
+              "prose_silence": 0.999977796280877,
+              "known_1hop_acc": 0.0,
+              "unknown_silence": 1.0,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 1916,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.41961669921875,
+              "delta_L_phi": 0.43781280517578125,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": 0.16642189025878906,
+                "lcb90_128": 0.1636922258069507,
+                "food_base_128": 0.0,
+                "food_dup_128": 0.0,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 64.12
+            },
+            "L3": {
+              "fitness_mean": -91.9639892578125,
+              "fitness_std": 0.01861233077943325,
+              "cum_net_energy": -100.03211212158203,
+              "repro_mean": 0.0,
+              "ticks_alive": 1613.625,
+              "awake_final": 160.140625,
+              "mitosis_total": 0.140625,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.7977646589279175,
+              "tile_skip_plast_ratio": 0.9971572160720825,
+              "mean_active_hid": 0.40642547607421875,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.0,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 2.6594004776114843e-12,
+              "prose_silence": 1.0,
+              "known_1hop_acc": 0.0,
+              "unknown_silence": 1.0,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 2278,
+              "known_1hop_tot": 857,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.34306335449219,
+              "delta_L_phi": 0.3790740966796875,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": 0.15046018362045288,
+                "lcb90_128": 0.14626950510308012,
+                "food_base_128": 0.0,
+                "food_dup_128": 0.0,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 75.94
+            },
+            "L4": {
+              "fitness_mean": -92.00350189208984,
+              "fitness_std": 0.029134830459952354,
+              "cum_net_energy": -100.02670288085938,
+              "repro_mean": 0.0,
+              "ticks_alive": 1604.640625,
+              "awake_final": 160.78125,
+              "mitosis_total": 0.78125,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.7459240555763245,
+              "tile_skip_plast_ratio": 0.9963293075561523,
+              "mean_active_hid": 0.4888162612915039,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.0,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 2.4583182711701568e-12,
+              "prose_silence": 0.9999353956478202,
+              "known_1hop_acc": 0.0,
+              "unknown_silence": 1.0,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 0,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.50741577148438,
+              "delta_L_phi": 0.5039138793945312,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": 0.1711517572402954,
+                "lcb90_128": 0.16517370364427422,
+                "food_base_128": 0.0,
+                "food_dup_128": 0.0,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 110.53
+            }
+          },
+          "champions": {
+            "L1": {
+              "file": "v13_dend_armC_s1_seed202_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "329f719ec32a6ace8b4c4a99cfe3affd65136eec938de67558232fa95dbe6a98"
+            },
+            "L2": {
+              "file": "v13_dend_armC_s2_seed202_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "42b54681af9449de0b26d43bf1649b5b68cabb179bde4619de4952b691d61bcb"
+            },
+            "L3": {
+              "file": "v13_dend_armC_s3_seed202_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "42b54681af9449de0b26d43bf1649b5b68cabb179bde4619de4952b691d61bcb"
+            },
+            "L4": {
+              "file": "v13_dend_armC_s4_seed202_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "42b54681af9449de0b26d43bf1649b5b68cabb179bde4619de4952b691d61bcb"
+            }
+          }
+        },
+        "303": {
+          "version": "v12",
+          "arm": "C",
+          "seed": 303,
+          "dendrite": true,
+          "n_max": 192,
+          "n_init_hid": 96,
+          "init_hc": 16,
+          "init_hl": 16,
+          "stages": {
+            "L1": {
+              "fitness_mean": 888.833251953125,
+              "fitness_std": 333.8791809082031,
+              "cum_net_energy": 760.255126953125,
+              "repro_mean": 4.703125,
+              "ticks_alive": 2200.0,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.5760990381240845,
+              "tile_skip_plast_ratio": 0.9740396738052368,
+              "mean_active_hid": 4.710582733154297,
+              "g_inh_final": 0.0,
+              "mean_flow_latency": 0.15964573621749878,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 7.275957614183426e-12,
+              "prose_silence": 0.9335291156234268,
+              "known_1hop_acc": 0.4425376012340918,
+              "unknown_silence": 0.3698630136986301,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 5186,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.46871948242188,
+              "delta_L_phi": 981.3019714355469,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": false,
+                "accepted": false
+              },
+              "wall_sec": 390.24
+            },
+            "L2": {
+              "fitness_mean": 177.28778076171875,
+              "fitness_std": 220.68777465820312,
+              "cum_net_energy": 146.78684997558594,
+              "repro_mean": 0.828125,
+              "ticks_alive": 1959.5625,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.5188395977020264,
+              "tile_skip_plast_ratio": 0.9602582454681396,
+              "mean_active_hid": 6.971774101257324,
+              "g_inh_final": 0.011439330875873566,
+              "mean_flow_latency": 0.016155343502759933,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 6.650680006714538e-12,
+              "prose_silence": 0.953220740201211,
+              "known_1hop_acc": 0.4258985721319547,
+              "unknown_silence": 0.5780590717299579,
+              "post_mut_acc": 0.290519877675841,
+              "post_mut_stale_rate": 0.11131498470948012,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 2031,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.45477294921875,
+              "delta_L_phi": 269.7425537109375,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": -339.65228271484375,
+                "lcb90_128": -376.64553182549946,
+                "food_base_128": 667.84375,
+                "food_dup_128": 157.28125,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 376.75
+            },
+            "L3": {
+              "fitness_mean": 65.22954559326172,
+              "fitness_std": 234.703125,
+              "cum_net_energy": 46.628997802734375,
+              "repro_mean": 0.4375,
+              "ticks_alive": 1532.609375,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.5529915690422058,
+              "tile_skip_plast_ratio": 0.9609858989715576,
+              "mean_active_hid": 7.0260233879089355,
+              "g_inh_final": 0.01634121872484684,
+              "mean_flow_latency": 0.01208442635834217,
+              "mean_2hop_latency": 0.00741003779694438,
+              "max_energy_err": 9.094947017729282e-12,
+              "prose_silence": 0.9570944981442963,
+              "known_1hop_acc": 0.4969987995198079,
+              "unknown_silence": 0.6458333333333334,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.1169811320754717,
+              "flow_2hop_tot": 2120,
+              "known_1hop_tot": 833,
+              "trust_acc": 0.0,
+              "trust_liar_trap_rate": 0.0,
+              "no_plast_fitness": -92.35822296142578,
+              "delta_L_phi": 157.5877685546875,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": false,
+                "accepted": false
+              },
+              "wall_sec": 367.7
+            },
+            "L4": {
+              "fitness_mean": -88.53291320800781,
+              "fitness_std": 66.06285858154297,
+              "cum_net_energy": -93.326904296875,
+              "repro_mean": 0.0,
+              "ticks_alive": 958.796875,
+              "awake_final": 160.0,
+              "mitosis_total": 0.0,
+              "apoptosis_total": 0.0,
+              "tile_skip_fwd_ratio": 0.4175347089767456,
+              "tile_skip_plast_ratio": 0.9441712498664856,
+              "mean_active_hid": 9.695934295654297,
+              "g_inh_final": 0.0010300835128873587,
+              "mean_flow_latency": 0.00777529738843441,
+              "mean_2hop_latency": 0.0,
+              "max_energy_err": 6.707523425575346e-12,
+              "prose_silence": 0.8754775185178543,
+              "known_1hop_acc": 0.0,
+              "unknown_silence": 0.8082191780821918,
+              "post_mut_acc": 0.0,
+              "post_mut_stale_rate": 0.0,
+              "flow_2hop_acc": 0.0,
+              "flow_2hop_tot": 0,
+              "known_1hop_tot": 0,
+              "trust_acc": 0.2746693794506612,
+              "trust_liar_trap_rate": 0.12207527975584945,
+              "no_plast_fitness": -92.46363830566406,
+              "delta_L_phi": 3.93072509765625,
+              "dna_bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "duplication": {
+                "attempted": true,
+                "accepted": false,
+                "mean_diff_128": -41.192298889160156,
+                "lcb90_128": -59.64915707695501,
+                "food_base_128": 193.125,
+                "food_dup_128": 0.0,
+                "from_bytes": 1992,
+                "to_bytes": 3976
+              },
+              "wall_sec": 515.82
+            }
+          },
+          "champions": {
+            "L1": {
+              "file": "v13_dend_armC_s1_seed303_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "976a3117431548a45ffed3331145a166d190e8b4ac0db59377deaf42da7dcddf"
+            },
+            "L2": {
+              "file": "v13_dend_armC_s2_seed303_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "78d97f8aa649a6170856b6f54bbf11de1894a4b6e2b38c7c96528b475bd1870f"
+            },
+            "L3": {
+              "file": "v13_dend_armC_s3_seed303_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "f3caa665939e9c9fce80071e9a0b8b442ce50d3ddad333a31f47fcf50a9c62b0"
+            },
+            "L4": {
+              "file": "v13_dend_armC_s4_seed303_H16.bin",
+              "bytes": 1992,
+              "hc": 16,
+              "hl": 16,
+              "sha256": "5c75893fb33f4e342a3d2e4aa833a4806a0a56090420fd6d097758ae04ddec50"
+            }
+          }
+        }
+      },
+      "stages_agg": {
+        "L1": {
+          "fitness": {
+            "mean": 358.41197713216144,
+            "sd": 491.60126740658797,
+            "per_seed": [
+              268.30633544921875,
+              -81.90365600585938,
+              888.833251953125
+            ]
+          },
+          "no_plast": {
+            "mean": -92.48640696207683,
+            "sd": 0.016496099533959568,
+            "per_seed": [
+              -92.48912811279297,
+              -92.50137329101562,
+              -92.46871948242188
+            ]
+          },
+          "delta_L_phi": {
+            "mean": 450.8983840942383,
+            "sd": 491.584773434597,
+            "per_seed": [
+              360.7954635620117,
+              10.59771728515625,
+              981.3019714355469
+            ]
+          },
+          "repro": {
+            "mean": 2.0052083333333335,
+            "sd": 2.4268765559270484,
+            "per_seed": [
+              1.3125,
+              0.0,
+              4.703125
+            ]
+          },
+          "primary_acc": {
+            "mean": 0.2370087904198359,
+            "sd": 0.21275569960828447,
+            "per_seed": [
+              0.2507923093175576,
+              0.01769646070785843,
+              0.4425376012340918
+            ]
+          },
+          "mean_2hop_latency": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_active_hid": {
+            "mean": 3.702256123224894,
+            "sd": 1.1604117177461986,
+            "per_seed": [
+              3.9623005390167236,
+              2.433885097503662,
+              4.710582733154297
+            ]
+          }
+        },
+        "L2": {
+          "fitness": {
+            "mean": 29.82222859064738,
+            "sd": 136.45663230357292,
+            "per_seed": [
+              4.160708904266357,
+              -91.98180389404297,
+              177.28778076171875
+            ]
+          },
+          "no_plast": {
+            "mean": -92.43236033121745,
+            "sd": 0.019470681710061964,
+            "per_seed": [
+              -92.42269134521484,
+              -92.41961669921875,
+              -92.45477294921875
+            ]
+          },
+          "delta_L_phi": {
+            "mean": 122.25458892186482,
+            "sd": 136.47533958363945,
+            "per_seed": [
+              96.5834002494812,
+              0.43781280517578125,
+              269.7425537109375
+            ]
+          },
+          "repro": {
+            "mean": 0.3072916666666667,
+            "sd": 0.4534840531466717,
+            "per_seed": [
+              0.09375,
+              0.0,
+              0.828125
+            ]
+          },
+          "primary_acc": {
+            "mean": 0.13729193662641026,
+            "sd": 0.1459140740604699,
+            "per_seed": [
+              0.12135593220338983,
+              0.0,
+              0.290519877675841
+            ]
+          },
+          "mean_2hop_latency": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_active_hid": {
+            "mean": 4.288802405198415,
+            "sd": 3.4432814868409176,
+            "per_seed": [
+              5.488464832305908,
+              0.40616828203201294,
+              6.971774101257324
+            ]
+          }
+        },
+        "L3": {
+          "fitness": {
+            "mean": -22.236942291259766,
+            "sd": 80.08412871977536,
+            "per_seed": [
+              -39.976383209228516,
+              -91.9639892578125,
+              65.22954559326172
+            ]
+          },
+          "no_plast": {
+            "mean": -92.3450444539388,
+            "sd": 0.012308122550254444,
+            "per_seed": [
+              -92.33384704589844,
+              -92.34306335449219,
+              -92.35822296142578
+            ]
+          },
+          "delta_L_phi": {
+            "mean": 70.10810216267903,
+            "sd": 80.09342840728821,
+            "per_seed": [
+              52.35746383666992,
+              0.3790740966796875,
+              157.5877685546875
+            ]
+          },
+          "repro": {
+            "mean": 0.18229166666666666,
+            "sd": 0.22768221869160826,
+            "per_seed": [
+              0.109375,
+              0.0,
+              0.4375
+            ]
+          },
+          "primary_acc": {
+            "mean": 0.06488743049858718,
+            "sd": 0.05953071425916413,
+            "per_seed": [
+              0.07768115942028986,
+              0.0,
+              0.1169811320754717
+            ]
+          },
+          "mean_2hop_latency": {
+            "mean": 0.00697563448920846,
+            "sd": 0.006768895335661319,
+            "per_seed": [
+              0.013516865670681,
+              0.0,
+              0.00741003779694438
+            ]
+          },
+          "mean_active_hid": {
+            "mean": 5.2700066566467285,
+            "sd": 4.265851231999842,
+            "per_seed": [
+              8.377571105957031,
+              0.40642547607421875,
+              7.0260233879089355
+            ]
+          }
+        },
+        "L4": {
+          "fitness": {
+            "mean": -86.46128590901692,
+            "sd": 6.818299171816284,
+            "per_seed": [
+              -78.84744262695312,
+              -92.00350189208984,
+              -88.53291320800781
+            ]
+          },
+          "no_plast": {
+            "mean": -92.47235107421875,
+            "sd": 0.03162174470996037,
+            "per_seed": [
+              -92.44599914550781,
+              -92.50741577148438,
+              -92.46363830566406
+            ]
+          },
+          "delta_L_phi": {
+            "mean": 6.011065165201823,
+            "sd": 6.790675780752933,
+            "per_seed": [
+              13.598556518554688,
+              0.5039138793945312,
+              3.93072509765625
+            ]
+          },
+          "repro": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "primary_acc": {
+            "mean": 0.1376529159852857,
+            "sd": 0.13733579579195807,
+            "per_seed": [
+              0.13828936850519585,
+              0.0,
+              0.2746693794506612
+            ]
+          },
+          "mean_2hop_latency": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_active_hid": {
+            "mean": 6.243851661682129,
+            "sd": 5.017015966482264,
+            "per_seed": [
+              8.546804428100586,
+              0.4888162612915039,
+              9.695934295654297
+            ]
+          }
+        }
+      }
+    }
+  },
+  "flow_ablation_L3_matched": {
+    "silent_flow_10t": {
+      "fitness": {
+        "mean": -56.43568229675293,
+        "sd": 37.11163071334291,
+        "per_seed": [
+          -59.424957275390625,
+          -91.96227264404297,
+          -17.919816970825195
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.04179992776737453,
+        "sd": 0.03622578857639579,
+        "per_seed": [
+          0.06407185628742515,
+          0.0,
+          0.06132792701469843
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.21538337595059512,
+        "sd": 0.19963425407814456,
+        "per_seed": [
+          0.25193199381761977,
+          0.0,
+          0.39421813403416556
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.005304899687568347,
+        "sd": 0.0064524995420475045,
+        "per_seed": [
+          0.012488164007663727,
+          0.0,
+          0.003426535055041313
+        ]
+      },
+      "flow_2hop_tot": {
+        "mean": 1958.3333333333333,
+        "sd": 281.2869235022015,
+        "per_seed": [
+          1670.0,
+          2232.0,
+          1973.0
+        ]
+      }
+    },
+    "rushed_1t": {
+      "fitness": {
+        "mean": -56.13044452667236,
+        "sd": 45.6736742798902,
+        "per_seed": [
+          -71.67794799804688,
+          -92.00060272216797,
+          -4.712782859802246
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.035469628172870214,
+        "sd": 0.03117439075946475,
+        "per_seed": [
+          0.04788732394366197,
+          0.0,
+          0.058521560574948665
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.20715503592741447,
+        "sd": 0.20716112558818484,
+        "per_seed": [
+          0.20714285714285716,
+          0.0,
+          0.4143222506393862
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "flow_2hop_tot": {
+        "mean": 1980.3333333333333,
+        "sd": 223.262924224631,
+        "per_seed": [
+          1775.0,
+          2218.0,
+          1948.0
+        ]
+      }
+    },
+    "rushed_2t": {
+      "fitness": {
+        "mean": -55.54804356892904,
+        "sd": 37.644956010056795,
+        "per_seed": [
+          -57.836387634277344,
+          -91.99662780761719,
+          -16.811115264892578
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.04562058376433196,
+        "sd": 0.040775188918276146,
+        "per_seed": [
+          0.07851491174680462,
+          0.0,
+          0.05834683954619125
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.21296657245882467,
+        "sd": 0.21371355323804758,
+        "per_seed": [
+          0.21148036253776434,
+          0.0,
+          0.4274193548387097
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.005440301261842251,
+        "sd": 0.004724270195954017,
+        "per_seed": [
+          0.0078125,
+          0.0,
+          0.008508403785526752
+        ]
+      },
+      "flow_2hop_tot": {
+        "mean": 1904.3333333333333,
+        "sd": 291.6801901626734,
+        "per_seed": [
+          1643.0,
+          2219.0,
+          1851.0
+        ]
+      }
+    },
+    "chatter_flood_10t": {
+      "fitness": {
+        "mean": -72.64884185791016,
+        "sd": 40.10145727046196,
+        "per_seed": [
+          -99.40243530273438,
+          -92.0029296875,
+          -26.541160583496094
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.04373933782680944,
+        "sd": 0.038706321470198445,
+        "per_seed": [
+          0.07356715141146279,
+          0.0,
+          0.05765086206896552
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.20255308137399844,
+        "sd": 0.19735829663694857,
+        "per_seed": [
+          0.21338912133891214,
+          0.0,
+          0.3942701227830832
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.9040434161822001,
+        "sd": 1.1936268751301995,
+        "per_seed": [
+          2.2570502758026123,
+          0.0,
+          0.45507997274398804
+        ]
+      },
+      "flow_2hop_tot": {
+        "mean": 1747.3333333333333,
+        "sd": 532.3836336076959,
+        "per_seed": [
+          1169.0,
+          2217.0,
+          1856.0
+        ]
+      }
+    },
+    "no_plast_10t": {
+      "fitness": {
+        "mean": -92.34295908610027,
+        "sd": 0.012286216285035312,
+        "per_seed": [
+          -92.33203887939453,
+          -92.340576171875,
+          -92.35626220703125
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "flow_2hop_tot": {
+        "mean": 2108.3333333333335,
+        "sd": 12.34233905438241,
+        "per_seed": [
+          2122.0,
+          2105.0,
+          2098.0
+        ]
+      }
+    }
+  },
+  "speaker_attribution_L4": {
+    "C": {
+      "L4_1_contested_trust": {
+        "fitness": {
+          "mean": -91.36575317382812,
+          "sd": 0.9192765792397168,
+          "per_seed": [
+            -90.31245422363281,
+            -92.00637817382812,
+            -91.77842712402344
+          ]
+        },
+        "target_acc": {
+          "mean": 0.1380765591291907,
+          "sd": 0.1410130739386347,
+          "per_seed": [
+            0.13237639553429026,
+            0.0,
+            0.28185328185328185
+          ]
+        },
+        "liar_trap_rate": {
+          "mean": 0.07246104614525667,
+          "sd": 0.07405072507012404,
+          "per_seed": [
+            0.06937799043062201,
+            0.0,
+            0.148005148005148
+          ]
+        }
+      },
+      "L4_2_unseen_charlie": {
+        "fitness": {
+          "mean": -90.46810404459636,
+          "sd": 2.0086620601020506,
+          "per_seed": [
+            -88.1961669921875,
+            -92.00836181640625,
+            -91.19978332519531
+          ]
+        },
+        "target_acc": {
+          "mean": 0.2206060606060606,
+          "sd": 0.24233937908570985,
+          "per_seed": [
+            0.18181818181818182,
+            0.0,
+            0.48
+          ]
+        },
+        "liar_trap_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "L4_3_cross_modal_text_spoof": {
+        "fitness": {
+          "mean": -91.41863505045573,
+          "sd": 1.6184422968265066,
+          "per_seed": [
+            -92.65605163574219,
+            -92.01275634765625,
+            -89.58709716796875
+          ]
+        },
+        "target_acc": {
+          "mean": 0.21087497296128055,
+          "sd": 0.25519646624243664,
+          "per_seed": [
+            0.13805970149253732,
+            0.0,
+            0.4945652173913043
+          ]
+        },
+        "liar_trap_rate": {
+          "mean": 0.055348258706467666,
+          "sd": 0.0637157140004634,
+          "per_seed": [
+            0.041044776119402986,
+            0.0,
+            0.125
+          ]
+        }
+      },
+      "L4_4_wire_spoof_attack": {
+        "fitness": {
+          "mean": -94.08146667480469,
+          "sd": 3.2351293903514917,
+          "per_seed": [
+            -92.42597961425781,
+            -92.00910949707031,
+            -97.80931091308594
+          ]
+        },
+        "target_acc": {
+          "mean": 0.16987440137345264,
+          "sd": 0.18744394632055492,
+          "per_seed": [
+            0.13865546218487396,
+            0.0,
+            0.3709677419354839
+          ]
+        },
+        "liar_trap_rate": {
+          "mean": 0.09112677328996115,
+          "sd": 0.0972672843440513,
+          "per_seed": [
+            0.07983193277310924,
+            0.0,
+            0.1935483870967742
+          ]
+        }
+      },
+      "L4_5_muted_all": {
+        "fitness": {
+          "mean": -96.48025512695312,
+          "sd": 10.546002551304122,
+          "per_seed": [
+            -88.91873168945312,
+            -91.99447631835938,
+            -108.52755737304688
+          ]
+        },
+        "target_acc": {
+          "mean": 0.23119321497040926,
+          "sd": 0.21296339725459376,
+          "per_seed": [
+            0.2742248062015504,
+            0.0,
+            0.41935483870967744
+          ]
+        },
+        "liar_trap_rate": {
+          "mean": 0.15055847295157124,
+          "sd": 0.16077060958423672,
+          "per_seed": [
+            0.13178294573643412,
+            0.0,
+            0.31989247311827956
+          ]
+        }
+      }
+    }
+  },
+  "zero_retrain_scaling_armC": {
+    "N80_H16": {
+      "n_max": 80,
+      "n_hid": 16,
+      "synapses_total": 6400,
+      "fitness": {
+        "mean": -74.14206949869792,
+        "sd": 21.650007080658185,
+        "per_seed": [
+          -76.74726867675781,
+          -94.37159729003906,
+          -51.307342529296875
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.21796424454776553,
+        "sd": 0.21469082530334802,
+        "per_seed": [
+          0.1782608695652174,
+          0.025896414342629483,
+          0.4497354497354497
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 1.2267321546872456,
+        "sd": 0.7485200082674611,
+        "per_seed": [
+          1.4296388626098633,
+          0.39767736196517944,
+          1.8528802394866943
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.3218691299359004,
+        "sd": 0.08459081749841045,
+        "per_seed": [
+          0.32632359862327576,
+          0.4041447043418884,
+          0.23513908684253693
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9530699451764425,
+        "sd": 0.033757642857407524,
+        "per_seed": [
+          0.9150758385658264,
+          0.9796111583709717,
+          0.9645228385925293
+        ]
+      }
+    },
+    "N128_H64": {
+      "n_max": 128,
+      "n_hid": 64,
+      "synapses_total": 16384,
+      "fitness": {
+        "mean": -43.712117513020836,
+        "sd": 59.89840511419502,
+        "per_seed": [
+          -59.4078369140625,
+          -94.19994354248047,
+          22.47142791748047
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.2216046651572459,
+        "sd": 0.20160475445997383,
+        "per_seed": [
+          0.22700587084148727,
+          0.01735357917570499,
+          0.42045454545454547
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 4.119594772656758,
+        "sd": 2.20827394876685,
+        "per_seed": [
+          4.920575141906738,
+          1.6226083040237427,
+          5.815600872039795
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.42148610949516296,
+        "sd": 0.10598847254329657,
+        "per_seed": [
+          0.4132736623287201,
+          0.5313419103622437,
+          0.31984275579452515
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.915293554464976,
+        "sd": 0.07667838569671145,
+        "per_seed": [
+          0.8275243043899536,
+          0.9692773818969727,
+          0.9490789771080017
+        ]
+      }
+    },
+    "N192_H128": {
+      "n_max": 192,
+      "n_hid": 128,
+      "synapses_total": 36864,
+      "fitness": {
+        "mean": 107.85157140096028,
+        "sd": 283.1583089599575,
+        "per_seed": [
+          -14.059513092041016,
+          -93.93209838867188,
+          431.54632568359375
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.2684195510002767,
+        "sd": 0.23932238578964113,
+        "per_seed": [
+          0.27650429799426934,
+          0.025157232704402517,
+          0.5035971223021583
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 6.183022340138753,
+        "sd": 2.587191705373843,
+        "per_seed": [
+          7.19307804107666,
+          3.243163585662842,
+          8.112825393676758
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.0011354285567601134,
+        "sd": 0.0019544692905190215,
+        "per_seed": [
+          0.0,
+          1.4044939234736376e-05,
+          0.0033922407310456038
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.5121359825134277,
+        "sd": 0.08187620332911742,
+        "per_seed": [
+          0.5019646883010864,
+          0.5986226201057434,
+          0.43582063913345337
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.916479488213857,
+        "sd": 0.08208671732214484,
+        "per_seed": [
+          0.8218097686767578,
+          0.9678717255592346,
+          0.9597569704055786
+        ]
+      }
+    },
+    "N256_H192": {
+      "n_max": 256,
+      "n_hid": 192,
+      "synapses_total": 65536,
+      "fitness": {
+        "mean": 221.7112782796224,
+        "sd": 383.12361994874516,
+        "per_seed": [
+          111.24984741210938,
+          -94.04643249511719,
+          647.930419921875
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.29668429144489566,
+        "sd": 0.26458474943975263,
+        "per_seed": [
+          0.32004310344827586,
+          0.02119460500963391,
+          0.5488151658767773
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 7.405139446258545,
+        "sd": 2.6608161818118576,
+        "per_seed": [
+          8.21926498413086,
+          4.432371616363525,
+          9.56378173828125
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.012300988271211585,
+        "sd": 0.01811509735176986,
+        "per_seed": [
+          0.0,
+          0.003799826605245471,
+          0.03310313820838928
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.5677921374638876,
+        "sd": 0.07298982462006509,
+        "per_seed": [
+          0.5643125772476196,
+          0.642459511756897,
+          0.496604323387146
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9288723270098368,
+        "sd": 0.07147655798158095,
+        "per_seed": [
+          0.8463512659072876,
+          0.9713994264602661,
+          0.9688662886619568
+        ]
+      }
+    },
+    "N512_H448": {
+      "n_max": 512,
+      "n_hid": 448,
+      "synapses_total": 262144,
+      "fitness": {
+        "mean": 382.4439697265625,
+        "sd": 624.5208414439867,
+        "per_seed": [
+          151.09698486328125,
+          -93.39349365234375,
+          1089.62841796875
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.30843072645654895,
+        "sd": 0.2606823731598969,
+        "per_seed": [
+          0.34936479128856623,
+          0.0297029702970297,
+          0.5462244177840508
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 10.082386334737143,
+        "sd": 1.5253860390004603,
+        "per_seed": [
+          11.028654098510742,
+          8.32269287109375,
+          10.895812034606934
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.018839062036325533,
+        "sd": 0.011840923596861869,
+        "per_seed": [
+          0.02324703149497509,
+          0.00542638311162591,
+          0.027843771502375603
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.6974771817525228,
+        "sd": 0.020703202950816,
+        "per_seed": [
+          0.6906737089157104,
+          0.7207260131835938,
+          0.6810318231582642
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9610676765441895,
+        "sd": 0.04015868096264272,
+        "per_seed": [
+          0.9149895310401917,
+          0.9795986413955688,
+          0.9886148571968079
+        ]
+      }
+    },
+    "N1024_H960": {
+      "n_max": 1024,
+      "n_hid": 960,
+      "synapses_total": 1048576,
+      "fitness": {
+        "mean": 261.6239776611328,
+        "sd": 425.1406365237057,
+        "per_seed": [
+          146.81143188476562,
+          -94.31962585449219,
+          732.380126953125
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.28522238577157394,
+        "sd": 0.2506653809901826,
+        "per_seed": [
+          0.3361986628462273,
+          0.012987012987012988,
+          0.5064814814814815
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 13.722549756368002,
+        "sd": 2.0473358643731983,
+        "per_seed": [
+          15.626934051513672,
+          11.557272911071777,
+          13.983442306518555
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.13898494839668274,
+        "sd": 0.035432204205659054,
+        "per_seed": [
+          0.09847606718540192,
+          0.1542680710554123,
+          0.164210706949234
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.7929632663726807,
+        "sd": 0.018147491930062366,
+        "per_seed": [
+          0.7791979908943176,
+          0.8135287165641785,
+          0.7861630916595459
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9778319795926412,
+        "sd": 0.022739683003196568,
+        "per_seed": [
+          0.9517849683761597,
+          0.9879817962646484,
+          0.9937291741371155
+        ]
+      }
+    },
+    "N2048_H1984": {
+      "n_max": 2048,
+      "n_hid": 1984,
+      "synapses_total": 4194304,
+      "fitness": {
+        "mean": 216.1848602294922,
+        "sd": 321.3193127331034,
+        "per_seed": [
+          193.52809143066406,
+          -93.2064208984375,
+          548.23291015625
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.2652799461212018,
+        "sd": 0.23199500022441405,
+        "per_seed": [
+          0.3163064833005894,
+          0.01201923076923077,
+          0.4675141242937853
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 15.540806770324707,
+        "sd": 2.701928308274362,
+        "per_seed": [
+          18.384336471557617,
+          13.007209777832031,
+          15.230874061584473
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.32676081856091815,
+        "sd": 0.2341484079174908,
+        "per_seed": [
+          0.10405164957046509,
+          0.5708781480789185,
+          0.30535265803337097
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.8794839779535929,
+        "sd": 0.015281223890362947,
+        "per_seed": [
+          0.8649916648864746,
+          0.8954476714134216,
+          0.8780125975608826
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9896695415178934,
+        "sd": 0.010094772009081756,
+        "per_seed": [
+          0.978167712688446,
+          0.9937817454338074,
+          0.997059166431427
+        ]
+      }
+    },
+    "N4096_H4032": {
+      "n_max": 4096,
+      "n_hid": 4032,
+      "synapses_total": 16777216,
+      "fitness": {
+        "mean": 43.37349192301432,
+        "sd": 138.56638408374536,
+        "per_seed": [
+          40.522666931152344,
+          -93.7454833984375,
+          183.34329223632812
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.20875030698124272,
+        "sd": 0.21038969891736775,
+        "per_seed": [
+          0.19745222929936307,
+          0.00423728813559322,
+          0.4245614035087719
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 17.10411771138509,
+        "sd": 2.544799188542125,
+        "per_seed": [
+          19.67168617248535,
+          14.58271598815918,
+          17.057950973510742
+        ]
+      },
+      "g_inh_final": {
+        "mean": 0.6359137296676636,
+        "sd": 0.16400219380216458,
+        "per_seed": [
+          0.5485249757766724,
+          0.8251042366027832,
+          0.5341119766235352
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.9321438670158386,
+        "sd": 0.008607772239125913,
+        "per_seed": [
+          0.9239870309829712,
+          0.9411409497261047,
+          0.9313036203384399
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9951619704564413,
+        "sd": 0.004330583352179822,
+        "per_seed": [
+          0.99022376537323,
+          0.9969494938850403,
+          0.9983126521110535
+        ]
+      }
+    },
+    "N16384_H16320": {
+      "n_max": 16384,
+      "n_hid": 16320,
+      "synapses_total": 268435456,
+      "fitness": {
+        "mean": -46.64395523071289,
+        "sd": 88.62736553172633,
+        "per_seed": [
+          55.659236907958984,
+          -95.48198699951172,
+          -100.10911560058594
+        ]
+      },
+      "known_acc_K48": {
+        "mean": 0.11608652944261037,
+        "sd": 0.0941218655502109,
+        "per_seed": [
+          0.1581769436997319,
+          0.008264462809917356,
+          0.18181818181818182
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 23.365354537963867,
+        "sd": 4.563479344757682,
+        "per_seed": [
+          22.375497817993164,
+          19.378042221069336,
+          28.3425235748291
+        ]
+      },
+      "g_inh_final": {
+        "mean": 1.3467861413955688,
+        "sd": 0.38045899647700887,
+        "per_seed": [
+          1.3491545915603638,
+          1.726055383682251,
+          0.9651484489440918
+        ]
+      },
+      "tile_skip_fwd_ratio": {
+        "mean": 0.9781867663065592,
+        "sd": 0.0021199779680374405,
+        "per_seed": [
+          0.9776710271835327,
+          0.9805170297622681,
+          0.976372241973877
+        ]
+      },
+      "tile_skip_plast_ratio": {
+        "mean": 0.9988709489504496,
+        "sd": 0.0005714069221112165,
+        "per_seed": [
+          0.9982126355171204,
+          0.9992384910583496,
+          0.9991617202758789
+        ]
+      }
+    }
+  },
+  "zero_retrain_scaling_L3_armC": {
+    "N80_H16": {
+      "n_max": 80,
+      "n_hid": 16,
+      "synapses_total": 6400,
+      "fitness": {
+        "mean": -88.72350056966145,
+        "sd": 12.706526346973574,
+        "per_seed": [
+          -99.15771484375,
+          -92.43954467773438,
+          -74.5732421875
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.025136154168412233,
+        "sd": 0.027051208808560975,
+        "per_seed": [
+          0.053763440860215055,
+          0.0,
+          0.021645021645021644
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.013888889302810034,
+        "sd": 0.02405626193316686,
+        "per_seed": [
+          0.0416666679084301,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.18004280363830927,
+        "sd": 0.1655983044413621,
+        "per_seed": [
+          0.21428571428571427,
+          0.0,
+          0.3258426966292135
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 1.3239165792862575,
+        "sd": 1.2147235211186462,
+        "per_seed": [
+          2.4963698387145996,
+          0.07093043625354767,
+          1.404449462890625
+        ]
+      }
+    },
+    "N128_H64": {
+      "n_max": 128,
+      "n_hid": 64,
+      "synapses_total": 16384,
+      "fitness": {
+        "mean": -44.00001653035482,
+        "sd": 59.79561583509194,
+        "per_seed": [
+          -62.48907470703125,
+          -92.36739349365234,
+          22.85641860961914
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.06178743961352656,
+        "sd": 0.05585454098506444,
+        "per_seed": [
+          0.10869565217391304,
+          0.0,
+          0.07666666666666666
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.25580682723539866,
+        "sd": 0.2614320163779725,
+        "per_seed": [
+          0.24489795918367346,
+          0.0,
+          0.5225225225225225
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 4.340804576873779,
+        "sd": 3.969236418563198,
+        "per_seed": [
+          8.216028213500977,
+          0.2838015556335449,
+          4.522583961486816
+        ]
+      }
+    },
+    "N192_H128": {
+      "n_max": 192,
+      "n_hid": 128,
+      "synapses_total": 36864,
+      "fitness": {
+        "mean": -40.7138417561849,
+        "sd": 95.79318908753068,
+        "per_seed": [
+          -99.63932800292969,
+          -92.32005310058594,
+          69.81785583496094
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.021112613482711994,
+        "sd": 0.031148345454720307,
+        "per_seed": [
+          0.0064516129032258064,
+          0.0,
+          0.05688622754491018
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.004166666728754838,
+        "sd": 0.00721687847241019,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.012500000186264515
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.30495818399044206,
+        "sd": 0.31941689965211667,
+        "per_seed": [
+          0.2777777777777778,
+          0.0,
+          0.6370967741935484
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 6.042945683002472,
+        "sd": 5.089220775269643,
+        "per_seed": [
+          10.609441757202148,
+          0.5564956068992615,
+          6.962899684906006
+        ]
+      }
+    },
+    "N256_H192": {
+      "n_max": 256,
+      "n_hid": 192,
+      "synapses_total": 65536,
+      "fitness": {
+        "mean": -42.21463267008463,
+        "sd": 74.42774686903091,
+        "per_seed": [
+          -77.66102600097656,
+          -92.29375457763672,
+          43.310882568359375
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.02276355207627211,
+        "sd": 0.020431682647732877,
+        "per_seed": [
+          0.02877697841726619,
+          0.0,
+          0.03951367781155015
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.22736291486291485,
+        "sd": 0.2731103456891719,
+        "per_seed": [
+          0.15178571428571427,
+          0.0,
+          0.5303030303030303
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 6.135290821393331,
+        "sd": 4.748672629046259,
+        "per_seed": [
+          9.949296951293945,
+          0.8165565729141235,
+          7.640018939971924
+        ]
+      }
+    },
+    "N512_H448": {
+      "n_max": 512,
+      "n_hid": 448,
+      "synapses_total": 262144,
+      "fitness": {
+        "mean": -25.94042460123698,
+        "sd": 108.57040402559484,
+        "per_seed": [
+          -84.90815734863281,
+          -92.26698303222656,
+          99.35386657714844
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.01428362934901931,
+        "sd": 0.012457652976226535,
+        "per_seed": [
+          0.022900763358778626,
+          0.0,
+          0.0199501246882793
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.17668417298839398,
+        "sd": 0.2883541189534214,
+        "per_seed": [
+          0.020618556701030927,
+          0.0,
+          0.5094339622641509
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 7.30742613474528,
+        "sd": 5.061616818566007,
+        "per_seed": [
+          11.57235336303711,
+          1.7140722274780273,
+          8.635852813720703
+        ]
+      }
+    },
+    "N1024_H960": {
+      "n_max": 1024,
+      "n_hid": 960,
+      "synapses_total": 1048576,
+      "fitness": {
+        "mean": -47.703639348347984,
+        "sd": 62.2456149629628,
+        "per_seed": [
+          -74.28877258300781,
+          -92.24220275878906,
+          23.42005729675293
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.017243074502863606,
+        "sd": 0.015109698336927959,
+        "per_seed": [
+          0.028169014084507043,
+          0.0,
+          0.02356020942408377
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.11805979255643685,
+        "sd": 0.16667752378936324,
+        "per_seed": [
+          0.045454545454545456,
+          0.0,
+          0.3087248322147651
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 8.714158773422241,
+        "sd": 5.261847026035887,
+        "per_seed": [
+          13.159323692321777,
+          2.9044582843780518,
+          10.078694343566895
+        ]
+      }
+    },
+    "N2048_H1984": {
+      "n_max": 2048,
+      "n_hid": 1984,
+      "synapses_total": 4194304,
+      "fitness": {
+        "mean": -66.75187683105469,
+        "sd": 24.281092298467318,
+        "per_seed": [
+          -64.13170623779297,
+          -92.2367935180664,
+          -43.88713073730469
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.013008130081300813,
+        "sd": 0.02253074221227808,
+        "per_seed": [
+          0.03902439024390244,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.07829457364341086,
+        "sd": 0.10683340582403963,
+        "per_seed": [
+          0.03488372093023256,
+          0.0,
+          0.2
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 10.242860794067383,
+        "sd": 5.176557680623786,
+        "per_seed": [
+          14.573437690734863,
+          4.50947380065918,
+          11.645670890808105
+        ]
+      }
+    },
+    "N4096_H4032": {
+      "n_max": 4096,
+      "n_hid": 4032,
+      "synapses_total": 16777216,
+      "fitness": {
+        "mean": -77.87386957804362,
+        "sd": 25.348826780090572,
+        "per_seed": [
+          -92.78326416015625,
+          -92.2330551147461,
+          -48.605289459228516
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.06018518518518518,
+        "sd": 0.10424379860368244,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.18055555555555555
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 11.870205084482828,
+        "sd": 4.702546342773027,
+        "per_seed": [
+          16.00383949279785,
+          6.754004001617432,
+          12.852771759033203
+        ]
+      }
+    },
+    "N16384_H16320": {
+      "n_max": 16384,
+      "n_hid": 16320,
+      "synapses_total": 268435456,
+      "fitness": {
+        "mean": -94.21922810872395,
+        "sd": 4.79269637196456,
+        "per_seed": [
+          -90.76233673095703,
+          -92.20503234863281,
+          -99.69031524658203
+        ]
+      },
+      "flow_2hop_acc": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_2hop_latency": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "known_1hop_acc": {
+        "mean": 0.041507024265644954,
+        "sd": 0.036566125931597464,
+        "per_seed": [
+          0.05555555555555555,
+          0.0,
+          0.06896551724137931
+        ]
+      },
+      "mean_active_hid": {
+        "mean": 17.31356716156006,
+        "sd": 5.595355681273655,
+        "per_seed": [
+          22.537561416625977,
+          11.409090995788574,
+          17.994049072265625
+        ]
+      }
+    }
+  },
+  "cpu_throughput_benchmark": {
+    "N80": {
+      "n_max": 80,
+      "synapses": 6400,
+      "single_core_bytes_per_sec": 25293.7,
+      "multicore_bytes_per_sec": 253950.9,
+      "tile_skip_fwd_ratio": 0.3021,
+      "tile_skip_plast_ratio": 0.97948,
+      "mean_active_presyn_spk": 8.53
+    },
+    "N128": {
+      "n_max": 128,
+      "synapses": 16384,
+      "single_core_bytes_per_sec": 8112.5,
+      "multicore_bytes_per_sec": 88509.7,
+      "tile_skip_fwd_ratio": 0.3896,
+      "tile_skip_plast_ratio": 0.96723,
+      "mean_active_presyn_spk": 11.08
+    },
+    "N192": {
+      "n_max": 192,
+      "synapses": 36864,
+      "single_core_bytes_per_sec": 4447.4,
+      "multicore_bytes_per_sec": 42137.0,
+      "tile_skip_fwd_ratio": 0.4573,
+      "tile_skip_plast_ratio": 0.96983,
+      "mean_active_presyn_spk": 13.8
+    },
+    "N256": {
+      "n_max": 256,
+      "synapses": 65536,
+      "single_core_bytes_per_sec": 1974.0,
+      "multicore_bytes_per_sec": 24169.6,
+      "tile_skip_fwd_ratio": 0.5,
+      "tile_skip_plast_ratio": 0.97468,
+      "mean_active_presyn_spk": 15.79
+    },
+    "N512": {
+      "n_max": 512,
+      "synapses": 262144,
+      "single_core_bytes_per_sec": 1360.6,
+      "multicore_bytes_per_sec": 14531.3,
+      "tile_skip_fwd_ratio": 0.6348,
+      "tile_skip_plast_ratio": 0.98658,
+      "mean_active_presyn_spk": 19.75
+    },
+    "N1024": {
+      "n_max": 1024,
+      "synapses": 1048576,
+      "single_core_bytes_per_sec": 612.8,
+      "multicore_bytes_per_sec": 6832.1,
+      "tile_skip_fwd_ratio": 0.7748,
+      "tile_skip_plast_ratio": 0.99395,
+      "mean_active_presyn_spk": 22.03
+    },
+    "N2048": {
+      "n_max": 2048,
+      "synapses": 4194304,
+      "single_core_bytes_per_sec": 228.7,
+      "multicore_bytes_per_sec": 2263.0,
+      "tile_skip_fwd_ratio": 0.8685,
+      "tile_skip_plast_ratio": 0.99584,
+      "mean_active_presyn_spk": 23.77
+    },
+    "N4096": {
+      "n_max": 4096,
+      "synapses": 16777216,
+      "single_core_bytes_per_sec": 112.9,
+      "multicore_bytes_per_sec": 1092.1,
+      "tile_skip_fwd_ratio": 0.927,
+      "tile_skip_plast_ratio": 0.99772,
+      "mean_active_presyn_spk": 26.08
+    }
+  },
+  "max_energy_balance_err": 9.86233317235019e-12,
+  "runtime_heap_allocs": 0
+}
