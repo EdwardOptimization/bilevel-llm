@@ -1,0 +1,16 @@
+{
+  "version": "StreamLM v22",
+  "branch": "research/v22-pure-bitter-lesson-vector-soma",
+  "anchor_baseline": "v16",
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Pure single-variable generalization of clean StreamLM v16 (0e61c70) expanding per-neuron unnamed intracellular state u_i from R^1 (2,008 B @ H=16) to R^4 (u[4*N_max], 2,584 B @ H=16) via a branchless K=SLM22_U_DIM loop with exact fan-in muP scaling sqrt(8/(7+K)). Zero extra control-flow branches (77 <= 77), zero extra float literals (66 <= 66), and bit-exact 0.000e+00 parity with StreamLM v16 when SLM22_U_DIM=1. Phase-0 diagnostics cleanly settled Axis S (S_pure pop=384 2/2 Silent Stone -> Stage-A germination required) and Axis M (coch_only=1 blocked by S_8 motor-port permutation symmetry).",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 66, 0 banned crutches, 0 artificial cue tokens or breath gaps), Gate-2 (pre-registered scaling rungs), Check 14 exact 0.000e+00 v16 parity at u_dim=1, and measure blind N=80->4,096->16,384 scaling + Exam 5 100k marathon + Exam 6 natural compositional generalization directly against locked clean v16 anchor (+644.51 @ 4k, +409.95 @ 16k)."
+}

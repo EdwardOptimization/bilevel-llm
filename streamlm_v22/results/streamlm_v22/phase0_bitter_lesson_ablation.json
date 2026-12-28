@@ -1,0 +1,458 @@
+{
+  "budget_per_seed_sec": 120.0,
+  "budget_per_arm_sec": 240.0,
+  "seeds": [
+    101,
+    202
+  ],
+  "arms": {
+    "A0_S_bilevel_M_v16_U_scalar1": {
+      "config": {
+        "name": "A0_S_bilevel_M_v16_U_scalar1",
+        "search": "bilevel",
+        "coch_only": 0,
+        "u_dim": 1
+      },
+      "dna_bytes": 2008,
+      "mean": {
+        "L1_256_fit": -85.28,
+        "L1_4096_fit": -94.365,
+        "scaling_slope_per_2x": -2.275,
+        "L1_256_seq1": 0.0155,
+        "L1_256_seq2": 0.0013,
+        "L1_256_prs": 0.9886,
+        "L1_4096_actH": 11.255,
+        "L1_256_deep": 0.5639,
+        "L2_fit": -92.07,
+        "L2_mut_acc": 0.0,
+        "L2_seq2": 0.0,
+        "L2_comp": 0.0,
+        "Exam6_fit": -92.07,
+        "Exam6_atomic": 0.0,
+        "Exam6_comp_zeroshot": 0.0,
+        "L3_fit": -94.66,
+        "L3_dL_phi": 0.005,
+        "L3_2hF": 0.0,
+        "L3_2hL": 0.0,
+        "L3_3hF": 0.0,
+        "L3_3hL": 0.0
+      },
+      "seeds": {
+        "101": {
+          "init_info": {
+            "screen_tested": 3,
+            "bptt_steps": 80,
+            "stageA_sec": 80.76,
+            "best_metab": -763.15
+          },
+          "gens_s1_s2_s3": [
+            127,
+            80,
+            138
+          ],
+          "train_sec": 120.18,
+          "eval_sec": 3.75,
+          "metrics": {
+            "L1_256_fit": -92.07,
+            "L1_256_repro": 0.0,
+            "L1_256_seq1": 0.0,
+            "L1_256_seq2": 0.0,
+            "L1_256_prs": 1.0,
+            "L1_256_actH": 0.52,
+            "L1_256_deep": 0.5848,
+            "L1_4096_fit": -92.33,
+            "L1_4096_repro": 0.0,
+            "L1_4096_seq1": 0.0,
+            "L1_4096_actH": 5.67,
+            "scaling_slope_per_2x": -0.07,
+            "L2_fit": -92.07,
+            "L2_mut_acc": 0.0,
+            "L2_seq2": 0.0,
+            "L2_comp": 0.0,
+            "Exam6_fit": -92.07,
+            "Exam6_atomic": 0.0,
+            "Exam6_comp_zeroshot": 0.0,
+            "L3_fit": -94.66,
+            "L3_dL_phi": -0.01,
+            "L3_2hF": 0.0,
+            "L3_2hL": 0.0,
+            "L3_3hF": 0.0,
+            "L3_3hL": 0.0,
+            "morph_s1": {
+              "pv_p0": 0.12133168429136276,
+              "pv_p1": 0.1675078272819519,
+              "pv_k_star": 18.06398914577627,
+              "pv_eta": 0.06501351749305846,
+              "dev_p0_sens_th": 0.22939226031303406,
+              "dev_p1_sens_scale": 0.04652583971619606,
+              "dev_p2_cc_sparsity": 0.13526056706905365,
+              "dev_p3_cc_scale": -0.23068632185459137,
+              "deep_interior_frac_phi": 0.5907179744122183,
+              "sens_sigma": 0.7166806577369044,
+              "cc_density": 0.09324726385451186,
+              "cc_sigma": 0.22129141044573136
+            }
+          }
+        },
+        "202": {
+          "init_info": {
+            "screen_tested": 4,
+            "bptt_steps": 70,
+            "stageA_sec": 81.2,
+            "best_metab": -424.34
+          },
+          "gens_s1_s2_s3": [
+            8,
+            52,
+            138
+          ],
+          "train_sec": 121.26,
+          "eval_sec": 20.78,
+          "metrics": {
+            "L1_256_fit": -78.49,
+            "L1_256_repro": 0.0,
+            "L1_256_seq1": 0.0311,
+            "L1_256_seq2": 0.0025,
+            "L1_256_prs": 0.9771,
+            "L1_256_actH": 3.0,
+            "L1_256_deep": 0.543,
+            "L1_4096_fit": -96.4,
+            "L1_4096_repro": 0.0,
+            "L1_4096_seq1": 0.0143,
+            "L1_4096_actH": 16.84,
+            "scaling_slope_per_2x": -4.48,
+            "L2_fit": -92.07,
+            "L2_mut_acc": 0.0,
+            "L2_seq2": 0.0,
+            "L2_comp": 0.0,
+            "Exam6_fit": -92.07,
+            "Exam6_atomic": 0.0,
+            "Exam6_comp_zeroshot": 0.0,
+            "L3_fit": -94.66,
+            "L3_dL_phi": 0.02,
+            "L3_2hF": 0.0,
+            "L3_2hL": 0.0,
+            "L3_3hF": 0.0,
+            "L3_3hL": 0.0,
+            "morph_s1": {
+              "pv_p0": 0.04563510790467262,
+              "pv_p1": -0.029571140184998512,
+              "pv_k_star": 16.747078583675084,
+              "pv_eta": 0.059112930435178755,
+              "dev_p0_sens_th": 0.10352066159248352,
+              "dev_p1_sens_scale": -0.005468436982482672,
+              "dev_p2_cc_sparsity": 0.06445305794477463,
+              "dev_p3_cc_scale": -0.02912110835313797,
+              "deep_interior_frac_phi": 0.5412251239950232,
+              "sens_sigma": 0.6904167000394255,
+              "cc_density": 0.09677846226733239,
+              "cc_sigma": 0.24636011868231691
+            }
+          }
+        }
+      }
+    },
+    "A1_S_pure_M_v16_U_scalar1": {
+      "config": {
+        "name": "A1_S_pure_M_v16_U_scalar1",
+        "search": "pure",
+        "coch_only": 0,
+        "u_dim": 1
+      },
+      "dna_bytes": 2008,
+      "mean": {
+        "L1_256_fit": -91.955,
+        "L1_4096_fit": -92.225,
+        "scaling_slope_per_2x": -0.065,
+        "L1_256_seq1": 0.0,
+        "L1_256_seq2": 0.0,
+        "L1_256_prs": 1.0,
+        "L1_4096_actH": 0.365,
+        "L1_256_deep": 0.4999,
+        "L2_fit": -91.955,
+        "L2_mut_acc": 0.0,
+        "L2_seq2": 0.0,
+        "L2_comp": 0.0,
+        "Exam6_fit": -91.965,
+        "Exam6_atomic": 0.0,
+        "Exam6_comp_zeroshot": 0.0,
+        "L3_fit": -94.595,
+        "L3_dL_phi": 0.0,
+        "L3_2hF": 0.0,
+        "L3_2hL": 0.0,
+        "L3_3hF": 0.0,
+        "L3_3hL": 0.0
+      },
+      "seeds": {
+        "101": {
+          "init_info": {
+            "soup_draws": 4096,
+            "soup_alive_strict": 64,
+            "soup_best_fit": -95.62,
+            "soup_best_food": 21.4,
+            "soup_best_prs": 0.92,
+            "soup_sec": 11.85
+          },
+          "gens_s1_s2_s3": [
+            178,
+            104,
+            171
+          ],
+          "train_sec": 120.51,
+          "eval_sec": 3.29,
+          "metrics": {
+            "L1_256_fit": -91.94,
+            "L1_256_repro": 0.0,
+            "L1_256_seq1": 0.0,
+            "L1_256_seq2": 0.0,
+            "L1_256_prs": 1.0,
+            "L1_256_actH": 0.0,
+            "L1_256_deep": 0.565,
+            "L1_4096_fit": -92.22,
+            "L1_4096_repro": 0.0,
+            "L1_4096_seq1": 0.0,
+            "L1_4096_actH": 0.0,
+            "scaling_slope_per_2x": -0.07,
+            "L2_fit": -91.94,
+            "L2_mut_acc": 0.0,
+            "L2_seq2": 0.0,
+            "L2_comp": 0.0,
+            "Exam6_fit": -91.94,
+            "Exam6_atomic": 0.0,
+            "Exam6_comp_zeroshot": 0.0,
+            "L3_fit": -94.57,
+            "L3_dL_phi": 0.0,
+            "L3_2hF": 0.0,
+            "L3_2hL": 0.0,
+            "L3_3hF": 0.0,
+            "L3_3hL": 0.0,
+            "morph_s1": {
+              "pv_p0": 0.1896226853132248,
+              "pv_p1": -0.1365440934896469,
+              "pv_k_star": 19.340694657463885,
+              "pv_eta": 0.05591002977065811,
+              "dev_p0_sens_th": 0.18245084583759308,
+              "dev_p1_sens_scale": -0.13732370734214783,
+              "dev_p2_cc_sparsity": -0.08300776034593582,
+              "dev_p3_cc_scale": -0.154839888215065,
+              "deep_interior_frac_phi": 0.5723855369190858,
+              "sens_sigma": 0.6268407021188238,
+              "cc_density": 0.10414800654402848,
+              "cc_sigma": 0.23068359176378256
+            }
+          }
+        },
+        "202": {
+          "init_info": {
+            "soup_draws": 4096,
+            "soup_alive_strict": 49,
+            "soup_best_fit": -95.93,
+            "soup_best_food": 16.6,
+            "soup_best_prs": 0.915,
+            "soup_sec": 11.84
+          },
+          "gens_s1_s2_s3": [
+            171,
+            103,
+            159
+          ],
+          "train_sec": 120.57,
+          "eval_sec": 3.31,
+          "metrics": {
+            "L1_256_fit": -91.97,
+            "L1_256_repro": 0.0,
+            "L1_256_seq1": 0.0,
+            "L1_256_seq2": 0.0,
+            "L1_256_prs": 1.0,
+            "L1_256_actH": 0.03,
+            "L1_256_deep": 0.4348,
+            "L1_4096_fit": -92.23,
+            "L1_4096_repro": 0.0,
+            "L1_4096_seq1": 0.0,
+            "L1_4096_actH": 0.73,
+            "scaling_slope_per_2x": -0.06,
+            "L2_fit": -91.97,
+            "L2_mut_acc": 0.0,
+            "L2_seq2": 0.0,
+            "L2_comp": 0.0,
+            "Exam6_fit": -91.99,
+            "Exam6_atomic": 0.0,
+            "Exam6_comp_zeroshot": 0.0,
+            "L3_fit": -94.62,
+            "L3_dL_phi": 0.0,
+            "L3_2hF": 0.0,
+            "L3_2hL": 0.0,
+            "L3_3hF": 0.0,
+            "L3_3hL": 0.0,
+            "morph_s1": {
+              "pv_p0": -0.5929586291313171,
+              "pv_p1": -0.28335216641426086,
+              "pv_k_star": 8.843034554221472,
+              "pv_eta": 0.051555856814651115,
+              "dev_p0_sens_th": -0.16805805265903473,
+              "dev_p1_sens_scale": 0.04962901026010513,
+              "dev_p2_cc_sparsity": 0.14688850939273834,
+              "dev_p3_cc_scale": 0.11514917761087418,
+              "deep_interior_frac_phi": 0.4332688045244309,
+              "sens_sigma": 0.7182695339309462,
+              "cc_density": 0.09266875152043878,
+              "cc_sigma": 0.2643777640807497
+            }
+          }
+        }
+      }
+    },
+    "A2_S_bilevel_M_coch_direct_U1": {
+      "config": {
+        "name": "A2_S_bilevel_M_coch_direct_U1",
+        "search": "bilevel",
+        "coch_only": 1,
+        "u_dim": 1
+      },
+      "dna_bytes": 2008,
+      "mean": {
+        "L1_256_fit": -92.105,
+        "L1_4096_fit": -92.65,
+        "scaling_slope_per_2x": -0.135,
+        "L1_256_seq1": 0.0,
+        "L1_256_seq2": 0.0,
+        "L1_256_prs": 1.0,
+        "L1_4096_actH": 8.2,
+        "L1_256_deep": 0.525,
+        "L2_fit": -92.11,
+        "L2_mut_acc": 0.0,
+        "L2_seq2": 0.0,
+        "L2_comp": 0.0,
+        "Exam6_fit": -92.105,
+        "Exam6_atomic": 0.0,
+        "Exam6_comp_zeroshot": 0.0,
+        "L3_fit": -94.665,
+        "L3_dL_phi": -0.005,
+        "L3_2hF": 0.0,
+        "L3_2hL": 0.0,
+        "L3_3hF": 0.0,
+        "L3_3hL": 0.0
+      },
+      "seeds": {
+        "101": {
+          "init_info": {
+            "screen_tested": 4,
+            "bptt_steps": 75,
+            "stageA_sec": 80.91,
+            "best_metab": -758.95
+          },
+          "gens_s1_s2_s3": [
+            151,
+            82,
+            135
+          ],
+          "train_sec": 120.17,
+          "eval_sec": 6.4,
+          "metrics": {
+            "L1_256_fit": -92.14,
+            "L1_256_repro": 0.0,
+            "L1_256_seq1": 0.0,
+            "L1_256_seq2": 0.0,
+            "L1_256_prs": 1.0,
+            "L1_256_actH": 1.05,
+            "L1_256_deep": 0.5758,
+            "L1_4096_fit": -92.97,
+            "L1_4096_repro": 0.0,
+            "L1_4096_seq1": 0.0,
+            "L1_4096_actH": 12.89,
+            "scaling_slope_per_2x": -0.21,
+            "L2_fit": -92.13,
+            "L2_mut_acc": 0.0,
+            "L2_seq2": 0.0,
+            "L2_comp": 0.0,
+            "Exam6_fit": -92.13,
+            "Exam6_atomic": 0.0,
+            "Exam6_comp_zeroshot": 0.0,
+            "L3_fit": -94.66,
+            "L3_dL_phi": -0.03,
+            "L3_2hF": 0.0,
+            "L3_2hL": 0.0,
+            "L3_3hF": 0.0,
+            "L3_3hL": 0.0,
+            "morph_s1": {
+              "pv_p0": 0.09084556996822357,
+              "pv_p1": 0.1649763137102127,
+              "pv_k_star": 17.52159801425348,
+              "pv_eta": 0.06493809440322902,
+              "dev_p0_sens_th": 0.20634880661964417,
+              "dev_p1_sens_scale": 0.046119529753923416,
+              "dev_p2_cc_sparsity": 0.1401015669107437,
+              "dev_p3_cc_scale": -0.22703330218791962,
+              "deep_interior_frac_phi": 0.5817407716985713,
+              "sens_sigma": 0.716472798254922,
+              "cc_density": 0.09300635744359033,
+              "cc_sigma": 0.22174211042117123
+            }
+          }
+        },
+        "202": {
+          "init_info": {
+            "screen_tested": 4,
+            "bptt_steps": 75,
+            "stageA_sec": 81.11,
+            "best_metab": -759.86
+          },
+          "gens_s1_s2_s3": [
+            134,
+            82,
+            132
+          ],
+          "train_sec": 120.26,
+          "eval_sec": 3.95,
+          "metrics": {
+            "L1_256_fit": -92.07,
+            "L1_256_repro": 0.0,
+            "L1_256_seq1": 0.0,
+            "L1_256_seq2": 0.0,
+            "L1_256_prs": 1.0,
+            "L1_256_actH": 0.2,
+            "L1_256_deep": 0.4742,
+            "L1_4096_fit": -92.33,
+            "L1_4096_repro": 0.0,
+            "L1_4096_seq1": 0.0,
+            "L1_4096_actH": 3.51,
+            "scaling_slope_per_2x": -0.06,
+            "L2_fit": -92.09,
+            "L2_mut_acc": 0.0,
+            "L2_seq2": 0.0,
+            "L2_comp": 0.0,
+            "Exam6_fit": -92.08,
+            "Exam6_atomic": 0.0,
+            "Exam6_comp_zeroshot": 0.0,
+            "L3_fit": -94.67,
+            "L3_dL_phi": 0.02,
+            "L3_2hF": 0.0,
+            "L3_2hL": 0.0,
+            "L3_3hF": 0.0,
+            "L3_3hL": 0.0,
+            "morph_s1": {
+              "pv_p0": -0.17815297842025757,
+              "pv_p1": -0.1837340146303177,
+              "pv_k_star": 13.3890303864273,
+              "pv_eta": 0.05450343371135554,
+              "dev_p0_sens_th": -0.07973197847604752,
+              "dev_p1_sens_scale": 0.052097637206315994,
+              "dev_p2_cc_sparsity": 0.11236834526062012,
+              "dev_p3_cc_scale": 0.2972307801246643,
+              "deep_interior_frac_phi": 0.46822521263186956,
+              "sens_sigma": 0.7195352312772028,
+              "cc_density": 0.09438748709521877,
+              "cc_sigma": 0.28688270942337296
+            }
+          }
+        }
+      }
+    }
+  },
+  "phase0_stop_loss_summary": {
+    "status": "settled_axes_S_and_M_switched_to_single_variable_U_vec4",
+    "axis_S_finding": "S_pure (4,096-draw GPU soup + ~175 gens x pop=384 CUDA Sep-CMA-ES with 0->1 toxin ramp, ~67k rollouts/seed) collapsed 2/2 into -92.0 Silent Stone ridge (seed101=-91.9, seed202=-92.0) because muting jumps +160 pts (-250 -> -92) in 1 gen; directional Stage-A embryo germination is mathematically required.",
+    "axis_M_finding": "M_coch_direct (coch_only=1, x_ext[48..55]=0 from W=0 birth) stayed at -92.1 (0.0%) on 2/2 seeds due to exact S_8 (8!=40,320) motor-port permutation symmetry during passive blood_dE=0 reading.",
+    "positive_control_audit": "A0 was invalidated by truncated 3-4 zygote x 10-step screen, discarded AdamW state, 70-80 BPTT steps, wall-clock Stage-B cutoff (8 S1 gens on living seed202 vs 127 gens on dead seed101), and bundled v17 motor writeback. Reverted v22 to 100% pure single-variable v16 generalization along SLM22_U_DIM: 1 -> 4 with exact 0.000e+00 v16 parity at u_dim=1."
+  }
+}
