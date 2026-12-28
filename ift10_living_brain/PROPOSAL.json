@@ -1,0 +1,41 @@
+{
+  "experiment": "Starship IFT-10: Unfiltered 3-Seed Head-to-Head of StreamLM v22 (Vector Soma K=4, 2,584 B) vs StreamLM v16 (Scalar Soma K=1, 2,008 B) on M=96 Printable-ASCII Working Memory, Compositional 2-Factor, 3/4-Char Words & 1.00 GiB NVMe",
+  "branch": "research/ift10-v22-vecsoma-working-memory-ascii",
+  "anchor_baseline": "v16",
+  "ift_anchor_baseline": "ift9",
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Generalize per-neuron intracellular soma state from scalar u_i in R^1 (StreamLM v16, 2,008 B) to homogeneous vector u_i in R^4 (StreamLM v22, 2,584 B) via a clean template parameter U_DIM in {1, 4} under strict single-pool non-negative g_inh >= 0 (0 new branches, 0 new float literals, 0 port-ID edge bans, 0 DNA edits, 0 weight copying).",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=4096",
+    "N=16384",
+    "N=65536",
+    "N=262144"
+  ],
+  "frozen_genomes": {
+    "v16_K1_2008B": [
+      "v16_dend_armC_s1_seed101_H16.bin",
+      "v16_dend_armC_s1_seed202_H16.bin",
+      "v16_dend_armC_s1_seed303_H16.bin",
+      "v16_dend_armC_s3_seed101_H16.bin",
+      "v16_dend_armC_s3_seed202_H16.bin",
+      "v16_dend_armC_s3_seed303_H16.bin"
+    ],
+    "v22_K4_2584B": [
+      "v22_dend_armC_s1_seed101_H16.bin",
+      "v22_dend_armC_s1_seed202_H16.bin",
+      "v22_dend_armC_s1_seed303_H16.bin",
+      "v22_dend_armC_s3_seed101_H16.bin",
+      "v22_dend_armC_s3_seed202_H16.bin",
+      "v22_dend_armC_s3_seed303_H16.bin"
+    ]
+  },
+  "anchor_metrics": {
+    "v16_N4096_fit": 644.51,
+    "v16_N16384_fit": 409.95,
+    "v22_10t_silent_flow_delta": "+179.4 (-38.9 -> +140.5)",
+    "v22_N4096_3hL_pct": 26.1,
+    "v16_N4096_3hL_pct": 5.6
+  }
+}

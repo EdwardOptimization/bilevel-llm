@@ -1,0 +1,155 @@
+{
+  "all_passed": true,
+  "check0_bl_gate_manifest_privacy": {
+    "passed": true,
+    "bl_gate_ok": true,
+    "dna_manifest_verified": 12,
+    "code_hits": [],
+    "path_hits": []
+  },
+  "check1_exact_v16_and_v22_parity": {
+    "passed": true,
+    "n_checks": 8,
+    "max_abs_dfit": 0.0,
+    "max_abs_dg_inh": 0.0,
+    "max_abs_ddeep": 0.0,
+    "checks": [
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 256,
+        "ref_fit": 236.0895,
+        "ift10_fit": 236.0895,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s1_seed202_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 512,
+        "ref_fit": 100.3179,
+        "ift10_fit": 100.3179,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -102.8017,
+        "ift10_fit": -102.8017,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s3_seed303_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": -45.1522,
+        "ift10_fit": -45.1522,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v22",
+        "u_dim": 4,
+        "dna": "v22_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 256,
+        "ref_fit": 146.8325,
+        "ift10_fit": 146.8325,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v22",
+        "u_dim": 4,
+        "dna": "v22_dend_armC_s1_seed202_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 512,
+        "ref_fit": -33.6376,
+        "ift10_fit": -33.6376,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v22",
+        "u_dim": 4,
+        "dna": "v22_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -43.2754,
+        "ift10_fit": -43.2754,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v22",
+        "u_dim": 4,
+        "dna": "v22_dend_armC_s3_seed303_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": 66.381,
+        "ift10_fit": 66.381,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      }
+    ]
+  },
+  "check2_nvme_262k_v22": {
+    "passed": true,
+    "probes": {
+      "v22_s3_s101_K4_262k": {
+        "u_dim": 4,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 1601.4,
+        "fork_ms": 328.84,
+        "g_inh_end": 1.9856,
+        "deep_interior_frac": 0.4192
+      },
+      "v22_s1_s101_K4_262k": {
+        "u_dim": 4,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 936.7,
+        "fork_ms": 266.07,
+        "g_inh_end": 1.8642,
+        "deep_interior_frac": 0.4268
+      },
+      "v16_s3_s101_K1_262k": {
+        "u_dim": 1,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 784.4,
+        "fork_ms": 370.9,
+        "g_inh_end": 1.7754,
+        "deep_interior_frac": 0.3563
+      }
+    }
+  }
+}
