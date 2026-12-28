@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v28",
+  "branch": "research/v28-nonsaturating-crib-seamless-weaning",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Non-Saturating L=1 Crib & Seamless L>=2 Weaning Pure-Darwinian Phylogeny (Zero Live Stage-A Meta-BPTT) preserving StreamLM v26/v27's exact core complexity (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 argmax, 0 softmax, symmetric signed elig_post in [-2.5, +2.5]) and bit-for-bit identical adult (ramp=1.0) Stage 1..4 physics and P0-1/P0-3/P0-8/P1-9 red-team gates: (1) Enforces single-syllable L=1 Stage-0 stream generation (max_seq_len=1) and replaces the saturating 4-tick purity*a_cap term with 1/4-tick-normalized non-saturating 0.28*purity*a_cap (4.25x linear reward margin from 21% blob to 90% single-muscle selectivity) plus intra-Stage-0 gentle dissonance weaning (E_toxin = 5.0 * max(0, (r-0.20)/0.80), C_speak_ATP = 0.04 + 0.08*r) so Stage-0 germinates 100% toxin-free at r<=0.20 then crushes multi-muscle blobs before handing off to Stage 1; (2) Closes the Stage-1 L>=2 dissonance weaning cliff by scaling raw_d and L>=2 extra_babble_loss by ramp r (seamless r: 0.35 -> 1.00 across 0..60% of Stage 1, 100.000% bit-for-bit identical to v26/v27 at adult ramp=1.0); (3) Schedules Stage-0 HoF at r=1.0 from g>=60% and Stage-1 adult HoF from g>=50% with Silent-Stone hijack guard.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches=77 <= 77, floats=62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act, 0 v_hit/dE_contrast/th_w_std), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json: 2 SM waves = 168 blocks, stressed max_wL1_1k >= 15,000, <= 2,200 ms/gen, mean GPU power >= 110 W, est 3-seed <= 50 min), 20/20 Gate-0 (incl. expanded Check 6c: Stage-0 r=0 Sel1H > 2.5*Blob5 & Win1/8 > Stone > Chat, Stage-0 r=1 Blob5 < Stone & Sel1H > +500, Stage-1 L=2 d_rate(r=0.35) < 6.0 & d_rate(r=1.0) == 14.4), 8/8 sm_120 CUDA parity (incl. stage=0 at r=0.7, 0 spills), mandatory 2-seed Phase-0 takeoff gate (seed=101 & seed=202 Stage 0 [80g] -> Stage 1 [90g, ramp=1.0]: BOTH val_HoF > +10.0 AND blind FP64 known_1hop_chord_dom >= 25.0% with dL_phi > +20.0), and full 3-seed blind audit beating [BL-Gate-3] (v16 anchor)."
+}
