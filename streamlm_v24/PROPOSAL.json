@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v24",
+  "branch": "research/v24-firstshot-relational-edgeswap",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Zero changes to core/streamlm_v24.hpp or core/symbolic_ecology_v24.hpp vs verified Route-B v23 (37b43bf; u_dim=4, 2,584 B @ H=16, exact 0.000e+00 v16 parity at u_dim=1). Single-variable natural ecology upgrade: eliminated Stage-3 multi-query RL trial-and-error shortcut (strict max_queries_per_binding == 1 across 16 character-disjoint 2hF/2hL/3hF/3hL chains, uniform 8-action targets, and mid-stream critical-edge rebinding > q_i m_1 -> 1 query -> > q_i m_2 -> 1 query), restored Stage-2 100% pure post-mutation override (0% WIN_COMP_2FAC dilution), and added Exam 7 forked 1st-shot zero-feedback paired critical-edge swap (W_A vs W_B vs W_mask vs W_RL4 + sub-threshold Delta_cur_swap SNR across N=256, 1024, 4096).",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 66, 0 banned crutches), Gate-2 (Route-B track cleanly separated from single-scale v16), Gate-0 18/18 (incl. Check 7b max_queries_per_binding == 1, Check 14 exact 0.000e+00 v16 parity @ u_dim=1, Exam-7 blood_dE == 0.0), 7/7 sm_120 CUDA parity, BL-Gate-3 vs locked v16 (+644.51 @ 4k, +409.95 @ 16k), and Exam-7 1st-shot zero-feedback Delta_swap / D_joint / sub-threshold Delta_cur_swap(N) scaling vs IFT-11A baseline (~0 pp)."
+}

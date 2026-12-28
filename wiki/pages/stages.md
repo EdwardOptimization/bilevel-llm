@@ -20,7 +20,7 @@
 |---|---|---|---|
 | **`L1`** | **变跨度 1-Hop 接地关联与散文静默** | 78%+ 真实未见 `wiki_test` 自然散文背景流中穿插变跨度（`v11`: `gap = 1..4` 拍，阻断 1 拍瞬时脉冲捷径）键值查询；胡乱开口扣 `C_speak_ATP` 与毒伤 | `Known 1-Hop Acc`、`Unk Silence`、`Prose Silence`、`[NO_PLAST]` 对照差 $\Delta L_\phi$ 与真实块跳过率 |
 | **`L2`** | **非平稳突变信念覆写（Post-Mutation Overwrite）** | 生命中途已有实体/规则的利害关系发生反转，固守旧记忆即连续中毒掉血 | `Post-Mut Acc`（快速抑制失效突触并写入新关联）与旧无冲突记忆保留率 |
-| **`L3`** | **等周期多跳心流指针组合（`flow_2hop`, `P > D`）** | 间接指针链（`D → act`、`P > D`）相隔多拍呈现，查询 `? P` 后进入最多 10 拍静默心流思考期；`v11` 审计对 `rushed_1t`/`rushed_2t`/`chatter_flood_10t` 补齐严格等周期散文，保证窗口数 100% 一致（Gate-0 Check 7 锁死） | `flow_2hop_acc`、`mean_2hop_latency`、等周期 `silent_flow_10t` vs `rushed_1t` / `chatter_flood_10t` / `no_plast_10t` 因果消融 |
+| **`L3`** | **等周期多跳心流指针组合（`flow_2hop`, `P > D`）与 `v24` 首次零反馈关键边翻转（`Exam 7`）** | 间接指针链（`D → act`、`P > D`）相隔多拍呈现，查询 `? P` 后进入最多 10 拍静默心流思考期；`v11` 审计对 `rushed_1t`/`rushed_2t`/`chatter_flood_10t` 补齐严格等周期散文（Gate-0 Check 7 锁死）；`v24` 进一步封死多次带奖提问试错捷径（`max_queries_per_binding == 1` + 关键边中途改绑 + `Exam 7` 分叉 `blood_dE == 0` 检验），并证伪了共存不枯竭 `1-hop` 觅食下的单次多跳压力 | `flow_2hop_acc`、`mean_2hop_latency`、等周期 `silent_flow_10t` vs `rushed_1t` / `chatter_flood_10t` / `no_plast_10t` 因果消融、`Exam 7` `1st-shot` / `Δ_swap` / `SNR_swap` |
 | **`L4`** | **严格零泄漏多说话人冲突信任甄别（`L4.1..L4.5`）** | `v11` 修复 `v10` 刷新顺序泄漏：所有冲突陈述与周期刷新严格 `50/50` 随机排序，并由 Gate-0 Check 6 强制校验 256 流 Speaker-Blind Recency Oracle 满足 `contested_acc <= 52.0%`、净食量 `< 0`、`repro < 0.05/流` | `Contested Trust Acc`、`Liar Trap Rate`、`Unseen Charlie`、跨模态文本伪造 `L4_3`、线缆伪造 `L4_4`、全静音底线 `L4_5` 及正交三臂对照 |
 
 ### 正交说话人主体分辨三臂实验（`v11` 彻底消除 `Arm C` 文本混杂）
@@ -35,7 +35,7 @@
 
 冻结演化出的同一份 `.bin` 数字 DNA，零重训部署至 **`N_max ∈ {80, 128, 192, 256, 512, 1024, 2048, 4096, 16384}`**（突触规模从 `6.4K` 扩至 `268.4M`，`1,020×` 隐藏容量，且 `v12+` 零全局 `N_hid` 读取），并强制区分两条不可混算的选育轨道：
 - **单尺度选育轨道（`N_evol = [256]`，如 `v16` / `v22`）**：全部演化仅在 `N <= 256` 进行，`N >= 512` 均为盲外推；
-- **Route-B 多尺度涌现轨道（`n_evol_rungs = [256, 1024]` → `blind_extrapolation_rungs = [2048, 4096, 16384]`，如 `v23`）**：在 `N = 256` 与 `N = 1,024` 联合演化激活 `g_inh > 0` 稳态选压，仅将 `N >= 2,048` 计为严格分布外盲外推（`PROPOSAL.json`、`summary_*.json` 与 Wiki 均显式分栏记账）。
+- **Route-B 多尺度涌现轨道（`n_evol_rungs = [256, 1024]` → `blind_extrapolation_rungs = [2048, 4096, 16384]`，如 `v23` / `v24`）**：在 `N = 256` 与 `N = 1,024` 联合演化激活 `g_inh > 0` 稳态选压，仅将 `N >= 2,048` 计为严格分布外盲外推（`PROPOSAL.json`、`summary_*.json` 与 Wiki 均显式分栏记账；`v23` 保持 Route-B 扩容纪录 `+955.07 @ 4k / +527.06 @ 16k`，`v24` 亦通过 `[BL-Gate-3]` 达 `+812.9 @ 2k / +673.1 @ 4k / +404.4 @ 16k`）。
 
 全程记录：
 1. 高负载（`K = 48..512` 并发规律）下的适应度、繁育数、首次/二次接触少样本准确率与突变覆写率；
