@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v27",
+  "branch": "research/v27-pure-darwinian-crib-phylogeny",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Pure-Darwinian Stage-0 Toxin-Free Purity-Gated First-Words Nursery & Smooth Stage-1 Weaning (Zero Live Stage-A Meta-BPTT) preserving StreamLM v26's exact core complexity (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 argmax, 0 softmax, symmetric signed elig_post in [-2.5, +2.5]) and bit-for-bit identical adult (ramp=1.0) Stage 1..4 physics and P0-1/P0-3/P0-8/P1-9 red-team gates: (1) Retired first-order Stage-A Meta-BPTT from live evolution after v26 falsified its Lyapunov gradient explosions without target-label peeking, initializing directly on Stage 0 via a 4,096-genome pure-max(fitness) dual-scale (N=256 + N=1,024) GPU Primordial Soup and evolving 100% natively on 2-wave (168 blocks) sm_120 CUDA Sep-CMA-ES; (2) Added Stage 0 Toxin-Free Purity-Gated First-Words Nursery (E_food=38, E_toxin=0, purity=a_hit/(a_sum+0.12), C_speak_ATP=0.05+0.09*r, terminal window settlement, identical L1 1-hop sensory distribution) analogous to StreamDNA v9.4's toxin-free S1 tidepool; (3) Fixed the Stage 1 floor_1 weaning clamp (E_toxin=12*r, floor_1=0.25*e_base*r) so dissonance smoothly ramps 0.0 -> 12.0 while keeping adult ramp=1.0 100.000% identical to v26.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act, 0 v_hit/dE_contrast/th_w_std), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json: 2 SM waves = 168 blocks, stressed max_wL1_1k >= 15,000, <= 2,200 ms/gen, mean GPU power >= 110 W, est 3-seed <= 50 min), 20/20 Gate-0 (incl. Check 6b P0-1 Probing Oracle <20% & repro==0, Check 6c Stage-0 purity monotonicity, Check 7 P0-8/P1-9, Check 9 _COMPILED_STEP_STE q_alpha=1.0 <-> C++17 parity), 8/8 sm_120 CUDA parity (incl. Stage 0, 0 spills), mandatory 2-seed Phase-0 takeoff gate (seed=101 & seed=202 Stage 0 -> Stage 1 ramp=1.0: BOTH val_HoF > +10.0 AND blind FP64 known_1hop_chord_dom >= 25.0% with dL_phi > +20.0), and full 3-seed blind audit beating [BL-Gate-3] (v16 anchor)."
+}

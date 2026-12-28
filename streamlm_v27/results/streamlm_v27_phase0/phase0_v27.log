@@ -1,0 +1,40 @@
+[Phase-0 v27] Start 2026-12-29T02:59:33+08:00 | python=/home/quyaonan/miniforge3/bin/python3
+=== Phase-0 v27 Arm-C seed=101 (S0[65] -> S1[85]) ===
+    [Primordial Soup v27 S0 Arm-C seed=101 H=16 (4,096->12 dual-scale, 40.97s)] best_founder_r0=+2446.9 (256=+2876.1, 1k=+2017.6) | food0=2593.2 | val_HoF(r=1)=+1990.5 (256=+2421.9, 1k=+1559.2) | 1h_dom=20.3%
+    [v27 S0 Arm-C seed=101 H=16] gen=  0/65 (r=0.00) | screen=+3098.6 | c256=+2997.8 | c1k=+2090.3 | val_HoF=+2025.8 (256=+2481.5, 1k=+1570.0, g1k=4.82) | 1h_dom=20.5% | deep=61.4% | sig=0.064 | 7.0s
+    [v27 S0 Arm-C seed=101 H=16] gen= 15/65 (r=0.23) | screen=+2416.8 | c256=+2919.5 | c1k=+1961.6 | val_HoF=+2068.0 (256=+2574.5, 1k=+1561.5, g1k=4.73) | 1h_dom=20.6% | deep=67.3% | sig=0.056 | 72.8s
+    [v27 S0 Arm-C seed=101 H=16] gen= 30/65 (r=0.47) | screen=+2743.3 | c256=+2625.6 | c1k=+1673.4 | val_HoF=+2068.0 (256=+2574.5, 1k=+1561.5, g1k=4.73) | 1h_dom=20.6% | deep=67.3% | sig=0.052 | 131.2s
+    [v27 S0 Arm-C seed=101 H=16] gen= 45/65 (r=0.70) | screen=+2749.7 | c256=+2517.6 | c1k=+1651.4 | val_HoF=+2068.0 (256=+2574.5, 1k=+1561.5, g1k=4.73) | 1h_dom=20.6% | deep=67.3% | sig=0.050 | 186.0s
+    [v27 S0 Arm-C seed=101 H=16] gen= 60/65 (r=0.94) | screen=+2808.4 | c256=+2381.7 | c1k=+1372.6 | val_HoF=+2068.0 (256=+2574.5, 1k=+1561.5, g1k=4.73) | 1h_dom=20.6% | deep=67.3% | sig=0.049 | 229.0s
+    [v27 S0 Arm-C seed=101 H=16] gen= 64/65 (r=1.00) | screen=+2636.7 | c256=+2800.1 | c1k=+1529.3 | val_HoF=+2068.0 (256=+2574.5, 1k=+1561.5, g1k=4.73) | 1h_dom=20.6% | deep=67.3% | sig=0.048 | 240.1s
+  ==> [BLIND FP64 v27 S0 Arm-C seed=101 (2584 B)] Fit=+2466.66 | [NO_PLAST]=-89.69 | dL_phi=+2556.35 | Repro=14.08 | nurs=(0.0%, dom=0.0%) | 1h_dom=20.9% | L1/2/3=(0%/0%/0%) | mut=0.0% | 2hF/L=(0.0%/0.0%) | trust=0.0% | clamp=0.0e+00 | actH=14.0 (gInh=4.39) | prS=94.3%
+    [v27 S1 Arm-C seed=101 H=16] gen=  0/85 (r=0.05) | screen= -348.9 | c256= -314.5 | c1k= -312.7 | val_HoF= -378.2 (256=-376.0, 1k=-380.5, g1k=4.84) | 1h_dom=12.7% | deep=67.3% | sig=0.035 | 0.7s
+    [v27 S1 Arm-C seed=101 H=16] gen= 15/85 (r=0.35) | screen=  -91.4 | c256=  -91.4 | c1k=  -91.6 | val_HoF= -378.2 (256=-376.0, 1k=-380.5, g1k=4.84) | 1h_dom=12.7% | deep=67.3% | sig=0.031 | 7.7s
+    [v27 S1 Arm-C seed=101 H=16] gen= 30/85 (r=0.66) | screen=  -91.7 | c256=  -91.7 | c1k=  -91.9 | val_HoF= -378.2 (256=-376.0, 1k=-380.5, g1k=4.84) | 1h_dom=12.7% | deep=67.3% | sig=0.030 | 10.5s
+    [v27 S1 Arm-C seed=101 H=16] gen= 45/85 (r=0.96) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=72.2% | sig=0.029 | 13.5s
+    [v27 S1 Arm-C seed=101 H=16] gen= 60/85 (r=1.00) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=72.2% | sig=0.029 | 16.4s
+    [v27 S1 Arm-C seed=101 H=16] gen= 75/85 (r=1.00) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=72.2% | sig=0.029 | 19.3s
+    [v27 S1 Arm-C seed=101 H=16] gen= 84/85 (r=1.00) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=72.2% | sig=0.029 | 21.0s
+  ==> [BLIND FP64 v27 S1 Arm-C seed=101 (2584 B)] Fit=-91.94 | [NO_PLAST]=-91.94 | dL_phi=+0.00 | Repro=0.00 | nurs=(0.0%, dom=0.0%) | 1h_dom=0.0% | L1/2/3=(0%/0%/0%) | mut=0.0% | 2hF/L=(0.0%/0.0%) | trust=0.0% | clamp=0.0e+00 | actH=0.0 (gInh=0.00) | prS=100.0%
+[Phase-0 Probe v27 Done] Saved phase0_v27_armC_seed101.json | S0(val_HoF=+2068.00, blind_Fit=+2466.66, 1h_dom=20.9%, dL=+2556.35) -> S1_adult(val_HoF=-92.08, blind_Fit=-91.94, 1h_dom=0.0%, dL=+0.00) | clamp=0.0e+00 | th_m=0.712 th_c=0.712 W_coch(diag=+0.000, off=+0.000) W_cortM_L1=0.0
+=== Phase-0 v27 Arm-C seed=202 (S0[65] -> S1[85]) ===
+    [Primordial Soup v27 S0 Arm-C seed=202 H=16 (4,096->12 dual-scale, 41.22s)] best_founder_r0=+2264.9 (256=+2779.6, 1k=+1750.3) | food0=2784.1 | val_HoF(r=1)=+2102.5 (256=+2710.0, 1k=+1494.9) | 1h_dom=21.7%
+    [v27 S0 Arm-C seed=202 H=16] gen=  0/65 (r=0.00) | screen=+2837.9 | c256=+2875.3 | c1k=+1917.7 | val_HoF=+2112.6 (256=+2718.8, 1k=+1506.5, g1k=0.54) | 1h_dom=21.6% | deep=44.0% | sig=0.064 | 5.4s
+    [v27 S0 Arm-C seed=202 H=16] gen= 15/65 (r=0.23) | screen=+3088.3 | c256=+2807.1 | c1k=+1843.7 | val_HoF=+2161.6 (256=+2600.8, 1k=+1722.3, g1k=3.15) | 1h_dom=22.4% | deep=51.7% | sig=0.056 | 53.9s
+    [v27 S0 Arm-C seed=202 H=16] gen= 30/65 (r=0.47) | screen=+2970.1 | c256=+3004.9 | c1k=+1659.9 | val_HoF=+2191.8 (256=+2738.4, 1k=+1645.2, g1k=2.47) | 1h_dom=21.7% | deep=45.2% | sig=0.052 | 79.5s
+    [v27 S0 Arm-C seed=202 H=16] gen= 45/65 (r=0.70) | screen=+2691.6 | c256=+2630.1 | c1k=+1728.3 | val_HoF=+2196.5 (256=+2790.2, 1k=+1602.8, g1k=2.34) | 1h_dom=22.0% | deep=54.8% | sig=0.050 | 100.7s
+    [v27 S0 Arm-C seed=202 H=16] gen= 60/65 (r=0.94) | screen=+2610.3 | c256=+2802.4 | c1k=+1623.3 | val_HoF=+2196.5 (256=+2790.2, 1k=+1602.8, g1k=2.34) | 1h_dom=22.0% | deep=54.8% | sig=0.049 | 120.1s
+    [v27 S0 Arm-C seed=202 H=16] gen= 64/65 (r=1.00) | screen=+2505.7 | c256=+2524.9 | c1k=+1504.7 | val_HoF=+2196.5 (256=+2790.2, 1k=+1602.8, g1k=2.34) | 1h_dom=22.0% | deep=54.8% | sig=0.048 | 124.9s
+  ==> [BLIND FP64 v27 S0 Arm-C seed=202 (2584 B)] Fit=+2546.38 | [NO_PLAST]=-77.65 | dL_phi=+2624.03 | Repro=14.59 | nurs=(0.0%, dom=0.0%) | 1h_dom=20.7% | L1/2/3=(0%/0%/0%) | mut=0.0% | 2hF/L=(0.0%/0.0%) | trust=0.0% | clamp=0.0e+00 | actH=10.4 (gInh=1.32) | prS=94.3%
+    [v27 S1 Arm-C seed=202 H=16] gen=  0/85 (r=0.05) | screen= -217.3 | c256= -266.8 | c1k= -224.3 | val_HoF= -398.4 (256=-321.4, 1k=-475.4, g1k=1.53) | 1h_dom=15.5% | deep=54.8% | sig=0.035 | 0.4s
+    [v27 S1 Arm-C seed=202 H=16] gen= 15/85 (r=0.35) | screen=  -91.4 | c256=  -91.4 | c1k=  -91.6 | val_HoF= -398.4 (256=-321.4, 1k=-475.4, g1k=1.53) | 1h_dom=15.5% | deep=54.8% | sig=0.031 | 4.6s
+    [v27 S1 Arm-C seed=202 H=16] gen= 30/85 (r=0.66) | screen=  -91.7 | c256=  -91.7 | c1k=  -91.9 | val_HoF= -398.4 (256=-321.4, 1k=-475.4, g1k=1.53) | 1h_dom=15.5% | deep=54.8% | sig=0.029 | 7.3s
+    [v27 S1 Arm-C seed=202 H=16] gen= 45/85 (r=0.96) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=59.8% | sig=0.028 | 10.5s
+    [v27 S1 Arm-C seed=202 H=16] gen= 60/85 (r=1.00) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=59.8% | sig=0.027 | 13.9s
+    [v27 S1 Arm-C seed=202 H=16] gen= 75/85 (r=1.00) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=59.8% | sig=0.027 | 17.4s
+    [v27 S1 Arm-C seed=202 H=16] gen= 84/85 (r=1.00) | screen=  -91.9 | c256=  -91.9 | c1k=  -92.2 | val_HoF=  -92.1 (256= -91.9, 1k= -92.2, g1k=0.00) | 1h_dom=0.0% | deep=59.8% | sig=0.027 | 19.5s
+  ==> [BLIND FP64 v27 S1 Arm-C seed=202 (2584 B)] Fit=-91.94 | [NO_PLAST]=-91.94 | dL_phi=+0.00 | Repro=0.00 | nurs=(0.0%, dom=0.0%) | 1h_dom=0.0% | L1/2/3=(0%/0%/0%) | mut=0.0% | 2hF/L=(0.0%/0.0%) | trust=0.0% | clamp=0.0e+00 | actH=0.0 (gInh=0.00) | prS=100.0%
+[Phase-0 Probe v27 Done] Saved phase0_v27_armC_seed202.json | S0(val_HoF=+2196.50, blind_Fit=+2546.38, 1h_dom=20.7%, dL=+2624.03) -> S1_adult(val_HoF=-92.08, blind_Fit=-91.94, 1h_dom=0.0%, dL=+0.00) | clamp=0.0e+00 | th_m=0.868 th_c=0.868 W_coch(diag=+0.000, off=+0.000) W_cortM_L1=0.0
+[Phase-0 v27] Done 2026-12-29T03:08:01+08:00 rc=0
+AGENT ID                              STATUS        MESSAGE                                              
+af5d35e8-c736-4ee3-87de-47b6e0a6513d  queued        The agent is idle, so your message starts a turn now.
