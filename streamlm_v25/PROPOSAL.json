@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v25",
+  "branch": "research/v25-continuous-chord-zero-argmax",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Pure single-variable scaffold subtraction (v25a) with negative C++ complexity delta (branches=77<=77, floats=62<=66): (1) Deleted external discrete argmax/softmax action selector (pred_act/best_act) across C++, CUDA, and Stage-A in favor of graded post-soma vocal-fold muscle transducer a_m = (u[OFF_PHON+m,0] > ecfg.speak_th) ? tanh((u[OFF_PHON+m,0] - ecfg.speak_th) * max(0, 1+h[IDX_GLOT])) : 0 during silence (u8==0), shared-air acoustic superposition y_air = min(1.5, sum_m a_m psi_{pi(m)}), continuous chord proprioception, and exact-conserving continuous resonance/dissonance energy; (2) Subtracted the one-sided [0, 2.5] positivity lock on post_ca/elig_post via symmetric signed deadzone spine Ca2+ (elig_post in [-2.5, 2.5], |elig_post| in coact_gate, signed elig_post to L_phi, zero hand-written h_i - rate_i), keeping tabula-rasa zero birth weights onto motor boundary [48..55]. Reversible baseline scaffold explicitly retained for single-variable isolation (to be subtracted in v26 after Phase-0 falsified simultaneous 3-scaffold removal): v16..v24 listening rehearsal drive on [48..55] when u8!=0 (clamp_scale=1.0, pi=id; strictly 0.0 during all query/silence ticks u8==0).",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 66, 0 banned crutches), Gate-4A (shared tools.streamlm_harness, zero pred_act/best_act/softmax), Gate-4B (fresh PERF_RECEIPT.json: 2 SM waves = 168 blocks, stressed max_wL1_1k >= 15,000, <= 2,200 ms/gen, mean GPU power >= 110 W), 18/18 Gate-0 (incl. zero query-time motor clamp, perm_phon consistency, Check 8b GPU roofline, Check 9 PyTorch<->C++17 parity), 7/7 sm_120 CUDA parity (0 spills), and mandatory 2-min Phase-0 takeoff gate (seed=101 hard Stage-A food >= 100 and 20-gen S1 val_HoF > -20, known_1hop_chord_dom >= 22%) before full 3-seed launch."
+}
