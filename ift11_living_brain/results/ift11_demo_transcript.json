@@ -1,0 +1,169 @@
+{
+  "brain_info": {
+    "brain_file": "adult_ift11_pure_cochlea_M8_N16384.brain",
+    "pure_cochlea_mode": true,
+    "allow_listening_motor_clamp": 0,
+    "N_total": 16384,
+    "M_ports": 8,
+    "U_dim": 4,
+    "H_c": 16,
+    "H_l": 16,
+    "deep_interior_frac": 0.493,
+    "g_inh": 0.552,
+    "w_sat_127_pct": 0.0,
+    "tick": 6548,
+    "pi_motor_to_sym": [
+      6,
+      0,
+      1,
+      4,
+      3,
+      7,
+      2,
+      5
+    ]
+  },
+  "max_abs_listen_motor_clamp": 0.0,
+  "transcript": [
+    {
+      "probe": "Fact_0",
+      "expected_sym": 0,
+      "expected_char": "@",
+      "spoken_sym": 7,
+      "spoken_char": "=",
+      "exact_match": false,
+      "peak_voc": 0.6362,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_1",
+      "expected_sym": 1,
+      "expected_char": "#",
+      "spoken_sym": 4,
+      "spoken_char": "&",
+      "exact_match": false,
+      "peak_voc": 0.5643,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_2",
+      "expected_sym": 2,
+      "expected_char": "$",
+      "spoken_sym": 1,
+      "spoken_char": "#",
+      "exact_match": false,
+      "peak_voc": 0.435,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_3",
+      "expected_sym": 3,
+      "expected_char": "%",
+      "spoken_sym": 3,
+      "spoken_char": "%",
+      "exact_match": true,
+      "peak_voc": 0.356,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_4",
+      "expected_sym": 4,
+      "expected_char": "&",
+      "spoken_sym": 0,
+      "spoken_char": "@",
+      "exact_match": false,
+      "peak_voc": 0.7453,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_5",
+      "expected_sym": 5,
+      "expected_char": "*",
+      "spoken_sym": 6,
+      "spoken_char": "+",
+      "exact_match": false,
+      "peak_voc": 0.3746,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_6",
+      "expected_sym": 6,
+      "expected_char": "+",
+      "spoken_sym": 6,
+      "spoken_char": "+",
+      "exact_match": true,
+      "peak_voc": 1.4593,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Fact_7",
+      "expected_sym": 7,
+      "expected_char": "=",
+      "spoken_sym": 7,
+      "spoken_char": "=",
+      "exact_match": true,
+      "peak_voc": 1.2601,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Echo_0",
+      "expected_sym": 0,
+      "expected_char": "@",
+      "spoken_sym": 6,
+      "spoken_char": "+",
+      "exact_match": false,
+      "peak_voc": 0.4554,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Echo_1",
+      "expected_sym": 1,
+      "expected_char": "#",
+      "spoken_sym": 4,
+      "spoken_char": "&",
+      "exact_match": false,
+      "peak_voc": 0.5085,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Echo_2",
+      "expected_sym": 2,
+      "expected_char": "$",
+      "spoken_sym": 7,
+      "spoken_char": "=",
+      "exact_match": false,
+      "peak_voc": 0.7195,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Echo_3",
+      "expected_sym": 3,
+      "expected_char": "%",
+      "spoken_sym": 2,
+      "spoken_char": "$",
+      "exact_match": false,
+      "peak_voc": 0.3846,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Unseen_0",
+      "expected_sym": -1,
+      "expected_char": "",
+      "spoken_sym": 0,
+      "spoken_char": "@",
+      "exact_match": false,
+      "peak_voc": 0.9503,
+      "max_abs_listen_motor_clamp": 0.0
+    },
+    {
+      "probe": "Unseen_1",
+      "expected_sym": -1,
+      "expected_char": "",
+      "spoken_sym": 2,
+      "spoken_char": "$",
+      "exact_match": false,
+      "peak_voc": 1.6463,
+      "max_abs_listen_motor_clamp": 0.0
+    }
+  ]
+}

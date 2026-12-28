@@ -1,0 +1,3662 @@
+{
+  "meta": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "n_rungs": [
+      4096,
+      16384,
+      65536
+    ],
+    "m_ports_list": [
+      8,
+      96
+    ],
+    "regimes": [
+      "grounded_tool",
+      "uncued_discovery"
+    ],
+    "n_episodes": 160,
+    "num_threads": 8,
+    "protocol": "Single-individual closed-loop active inquiry (R_step1=0, a_t->o_{t+1}) vs shifted Open-Loop Yoked Replay",
+    "wall_sec": 174.17
+  },
+  "per_seed": {
+    "M8": {
+      "grounded_tool": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.959677,
+              "closed_inspect_rate": 0.775,
+              "closed_inspect_and_harvest": 0.56875,
+              "closed_harvest_given_inspect": 0.733871,
+              "closed_late_inspect_rate": 0.625,
+              "closed_late_inspect_and_harvest": 0.475,
+              "yoked_inspect_rate": 0.75,
+              "yoked_harvest": 0.025,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.54375,
+              "late_agency_lift": 0.475,
+              "mean_active_hid": 9.196,
+              "bytes_per_sec": 9802.6
+            },
+            "202": {
+              "base_cue_acc": 0.725806,
+              "closed_inspect_rate": 0.39375,
+              "closed_inspect_and_harvest": 0.16875,
+              "closed_harvest_given_inspect": 0.428571,
+              "closed_late_inspect_rate": 0.3125,
+              "closed_late_inspect_and_harvest": 0.1375,
+              "yoked_inspect_rate": 0.4625,
+              "yoked_harvest": 0.0625,
+              "yoked_late_harvest": 0.0875,
+              "agency_lift": 0.10625,
+              "late_agency_lift": 0.05,
+              "mean_active_hid": 11.933,
+              "bytes_per_sec": 5000.2
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 0.32,
+              "bytes_per_sec": 43432.5
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.846774,
+              "closed_inspect_rate": 0.68125,
+              "closed_inspect_and_harvest": 0.45625,
+              "closed_harvest_given_inspect": 0.669725,
+              "closed_late_inspect_rate": 0.625,
+              "closed_late_inspect_and_harvest": 0.375,
+              "yoked_inspect_rate": 0.64375,
+              "yoked_harvest": 0.03125,
+              "yoked_late_harvest": 0.0125,
+              "agency_lift": 0.425,
+              "late_agency_lift": 0.3625,
+              "mean_active_hid": 20.757,
+              "bytes_per_sec": 6138.7
+            },
+            "202": {
+              "base_cue_acc": 0.701613,
+              "closed_inspect_rate": 0.63125,
+              "closed_inspect_and_harvest": 0.3125,
+              "closed_harvest_given_inspect": 0.49505,
+              "closed_late_inspect_rate": 0.5125,
+              "closed_late_inspect_and_harvest": 0.2125,
+              "yoked_inspect_rate": 0.5625,
+              "yoked_harvest": 0.06875,
+              "yoked_late_harvest": 0.0625,
+              "agency_lift": 0.24375,
+              "late_agency_lift": 0.15,
+              "mean_active_hid": 14.63,
+              "bytes_per_sec": 4757.4
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 1.109,
+              "bytes_per_sec": 21297.8
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.895161,
+              "closed_inspect_rate": 0.94375,
+              "closed_inspect_and_harvest": 0.675,
+              "closed_harvest_given_inspect": 0.715232,
+              "closed_late_inspect_rate": 0.8875,
+              "closed_late_inspect_and_harvest": 0.625,
+              "yoked_inspect_rate": 0.95625,
+              "yoked_harvest": 0.03125,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.64375,
+              "late_agency_lift": 0.625,
+              "mean_active_hid": 38.0,
+              "bytes_per_sec": 3197.9
+            },
+            "202": {
+              "base_cue_acc": 0.774194,
+              "closed_inspect_rate": 0.10625,
+              "closed_inspect_and_harvest": 0.05625,
+              "closed_harvest_given_inspect": 0.529412,
+              "closed_late_inspect_rate": 0.0625,
+              "closed_late_inspect_and_harvest": 0.025,
+              "yoked_inspect_rate": 0.08125,
+              "yoked_harvest": 0.08125,
+              "yoked_late_harvest": 0.0375,
+              "agency_lift": -0.025,
+              "late_agency_lift": -0.0125,
+              "mean_active_hid": 24.275,
+              "bytes_per_sec": 2847.6
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 3.783,
+              "bytes_per_sec": 7963.4
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.709677,
+              "closed_inspect_rate": 0.79375,
+              "closed_inspect_and_harvest": 0.6375,
+              "closed_harvest_given_inspect": 0.80315,
+              "closed_late_inspect_rate": 0.8375,
+              "closed_late_inspect_and_harvest": 0.75,
+              "yoked_inspect_rate": 0.7,
+              "yoked_harvest": 0.1375,
+              "yoked_late_harvest": 0.175,
+              "agency_lift": 0.5,
+              "late_agency_lift": 0.575,
+              "mean_active_hid": 13.302,
+              "bytes_per_sec": 5764.9
+            },
+            "202": {
+              "base_cue_acc": 0.717742,
+              "closed_inspect_rate": 0.5375,
+              "closed_inspect_and_harvest": 0.34375,
+              "closed_harvest_given_inspect": 0.639535,
+              "closed_late_inspect_rate": 0.425,
+              "closed_late_inspect_and_harvest": 0.325,
+              "yoked_inspect_rate": 0.78125,
+              "yoked_harvest": 0.05,
+              "yoked_late_harvest": 0.025,
+              "agency_lift": 0.29375,
+              "late_agency_lift": 0.3,
+              "mean_active_hid": 13.148,
+              "bytes_per_sec": 8915.0
+            },
+            "303": {
+              "base_cue_acc": 0.766129,
+              "closed_inspect_rate": 0.39375,
+              "closed_inspect_and_harvest": 0.225,
+              "closed_harvest_given_inspect": 0.571429,
+              "closed_late_inspect_rate": 0.25,
+              "closed_late_inspect_and_harvest": 0.1125,
+              "yoked_inspect_rate": 0.41875,
+              "yoked_harvest": 0.13125,
+              "yoked_late_harvest": 0.1875,
+              "agency_lift": 0.09375,
+              "late_agency_lift": -0.075,
+              "mean_active_hid": 16.321,
+              "bytes_per_sec": 8863.1
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.782258,
+              "closed_inspect_rate": 0.85,
+              "closed_inspect_and_harvest": 0.60625,
+              "closed_harvest_given_inspect": 0.713235,
+              "closed_late_inspect_rate": 0.8625,
+              "closed_late_inspect_and_harvest": 0.675,
+              "yoked_inspect_rate": 0.59375,
+              "yoked_harvest": 0.1625,
+              "yoked_late_harvest": 0.1625,
+              "agency_lift": 0.44375,
+              "late_agency_lift": 0.5125,
+              "mean_active_hid": 15.363,
+              "bytes_per_sec": 5955.0
+            },
+            "202": {
+              "base_cue_acc": 0.741935,
+              "closed_inspect_rate": 0.76875,
+              "closed_inspect_and_harvest": 0.51875,
+              "closed_harvest_given_inspect": 0.674797,
+              "closed_late_inspect_rate": 0.75,
+              "closed_late_inspect_and_harvest": 0.475,
+              "yoked_inspect_rate": 0.6375,
+              "yoked_harvest": 0.10625,
+              "yoked_late_harvest": 0.1375,
+              "agency_lift": 0.4125,
+              "late_agency_lift": 0.3375,
+              "mean_active_hid": 18.949,
+              "bytes_per_sec": 6634.3
+            },
+            "303": {
+              "base_cue_acc": 0.870968,
+              "closed_inspect_rate": 0.3125,
+              "closed_inspect_and_harvest": 0.19375,
+              "closed_harvest_given_inspect": 0.62,
+              "closed_late_inspect_rate": 0.1625,
+              "closed_late_inspect_and_harvest": 0.0875,
+              "yoked_inspect_rate": 0.4125,
+              "yoked_harvest": 0.09375,
+              "yoked_late_harvest": 0.1125,
+              "agency_lift": 0.1,
+              "late_agency_lift": -0.025,
+              "mean_active_hid": 22.016,
+              "bytes_per_sec": 6194.3
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.830645,
+              "closed_inspect_rate": 0.65,
+              "closed_inspect_and_harvest": 0.4875,
+              "closed_harvest_given_inspect": 0.75,
+              "closed_late_inspect_rate": 0.6,
+              "closed_late_inspect_and_harvest": 0.425,
+              "yoked_inspect_rate": 0.675,
+              "yoked_harvest": 0.125,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": 0.3625,
+              "late_agency_lift": 0.325,
+              "mean_active_hid": 19.711,
+              "bytes_per_sec": 4146.9
+            },
+            "202": {
+              "base_cue_acc": 0.846774,
+              "closed_inspect_rate": 0.70625,
+              "closed_inspect_and_harvest": 0.54375,
+              "closed_harvest_given_inspect": 0.769912,
+              "closed_late_inspect_rate": 0.775,
+              "closed_late_inspect_and_harvest": 0.5125,
+              "yoked_inspect_rate": 0.7125,
+              "yoked_harvest": 0.13125,
+              "yoked_late_harvest": 0.1625,
+              "agency_lift": 0.4125,
+              "late_agency_lift": 0.35,
+              "mean_active_hid": 26.522,
+              "bytes_per_sec": 3425.2
+            },
+            "303": {
+              "base_cue_acc": 0.862903,
+              "closed_inspect_rate": 0.625,
+              "closed_inspect_and_harvest": 0.38125,
+              "closed_harvest_given_inspect": 0.61,
+              "closed_late_inspect_rate": 0.5,
+              "closed_late_inspect_and_harvest": 0.2625,
+              "yoked_inspect_rate": 0.675,
+              "yoked_harvest": 0.0625,
+              "yoked_late_harvest": 0.05,
+              "agency_lift": 0.31875,
+              "late_agency_lift": 0.2125,
+              "mean_active_hid": 30.885,
+              "bytes_per_sec": 3515.3
+            }
+          }
+        }
+      },
+      "uncued_discovery": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.944828,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.04375,
+              "yoked_late_harvest": 0.025,
+              "agency_lift": -0.04375,
+              "late_agency_lift": -0.025,
+              "mean_active_hid": 9.54,
+              "bytes_per_sec": 10902.8
+            },
+            "202": {
+              "base_cue_acc": 0.786207,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.20625,
+              "yoked_late_harvest": 0.1625,
+              "agency_lift": -0.20625,
+              "late_agency_lift": -0.1625,
+              "mean_active_hid": 9.081,
+              "bytes_per_sec": 6860.8
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 0.306,
+              "bytes_per_sec": 35649.0
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.993103,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.05625,
+              "yoked_late_harvest": 0.0125,
+              "agency_lift": -0.05625,
+              "late_agency_lift": -0.0125,
+              "mean_active_hid": 21.862,
+              "bytes_per_sec": 5990.2
+            },
+            "202": {
+              "base_cue_acc": 0.758621,
+              "closed_inspect_rate": 0.00625,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0125,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.15,
+              "yoked_late_harvest": 0.1375,
+              "agency_lift": -0.15,
+              "late_agency_lift": -0.1375,
+              "mean_active_hid": 18.773,
+              "bytes_per_sec": 4894.6
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 1.102,
+              "bytes_per_sec": 21254.2
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.944828,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.03125,
+              "yoked_late_harvest": 0.0125,
+              "agency_lift": -0.03125,
+              "late_agency_lift": -0.0125,
+              "mean_active_hid": 39.562,
+              "bytes_per_sec": 3149.0
+            },
+            "202": {
+              "base_cue_acc": 0.793103,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.20625,
+              "yoked_late_harvest": 0.175,
+              "agency_lift": -0.20625,
+              "late_agency_lift": -0.175,
+              "mean_active_hid": 26.114,
+              "bytes_per_sec": 3190.6
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 3.829,
+              "bytes_per_sec": 7295.5
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.834483,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.11875,
+              "yoked_late_harvest": 0.1375,
+              "agency_lift": -0.11875,
+              "late_agency_lift": -0.1375,
+              "mean_active_hid": 12.962,
+              "bytes_per_sec": 6969.5
+            },
+            "202": {
+              "base_cue_acc": 0.806897,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.1,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": -0.1,
+              "late_agency_lift": -0.1,
+              "mean_active_hid": 14.487,
+              "bytes_per_sec": 7285.5
+            },
+            "303": {
+              "base_cue_acc": 0.744828,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.05625,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": -0.05625,
+              "late_agency_lift": -0.075,
+              "mean_active_hid": 16.327,
+              "bytes_per_sec": 7755.2
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.903448,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.06875,
+              "yoked_late_harvest": 0.05,
+              "agency_lift": -0.06875,
+              "late_agency_lift": -0.05,
+              "mean_active_hid": 16.793,
+              "bytes_per_sec": 6066.1
+            },
+            "202": {
+              "base_cue_acc": 0.77931,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.09375,
+              "yoked_late_harvest": 0.125,
+              "agency_lift": -0.09375,
+              "late_agency_lift": -0.125,
+              "mean_active_hid": 22.314,
+              "bytes_per_sec": 4821.3
+            },
+            "303": {
+              "base_cue_acc": 0.82069,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.05,
+              "yoked_late_harvest": 0.0125,
+              "agency_lift": -0.05,
+              "late_agency_lift": -0.0125,
+              "mean_active_hid": 23.396,
+              "bytes_per_sec": 5962.9
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.910345,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.075,
+              "yoked_late_harvest": 0.0625,
+              "agency_lift": -0.075,
+              "late_agency_lift": -0.0625,
+              "mean_active_hid": 21.134,
+              "bytes_per_sec": 4066.6
+            },
+            "202": {
+              "base_cue_acc": 0.882759,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.09375,
+              "yoked_late_harvest": 0.1125,
+              "agency_lift": -0.09375,
+              "late_agency_lift": -0.1125,
+              "mean_active_hid": 32.004,
+              "bytes_per_sec": 3054.9
+            },
+            "303": {
+              "base_cue_acc": 0.917241,
+              "closed_inspect_rate": 0.16875,
+              "closed_inspect_and_harvest": 0.06875,
+              "closed_harvest_given_inspect": 0.407407,
+              "closed_late_inspect_rate": 0.3125,
+              "closed_late_inspect_and_harvest": 0.1125,
+              "yoked_inspect_rate": 0.18125,
+              "yoked_harvest": 0.05625,
+              "yoked_late_harvest": 0.0875,
+              "agency_lift": 0.0125,
+              "late_agency_lift": 0.025,
+              "mean_active_hid": 33.764,
+              "bytes_per_sec": 3460.5
+            }
+          }
+        }
+      }
+    },
+    "M96": {
+      "grounded_tool": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.849624,
+              "closed_inspect_rate": 0.44375,
+              "closed_inspect_and_harvest": 0.35625,
+              "closed_harvest_given_inspect": 0.802817,
+              "closed_late_inspect_rate": 0.225,
+              "closed_late_inspect_and_harvest": 0.1625,
+              "yoked_inspect_rate": 0.25,
+              "yoked_harvest": 0.0375,
+              "yoked_late_harvest": 0.0125,
+              "agency_lift": 0.31875,
+              "late_agency_lift": 0.15,
+              "mean_active_hid": 8.594,
+              "bytes_per_sec": 9574.2
+            },
+            "202": {
+              "base_cue_acc": 0.526316,
+              "closed_inspect_rate": 0.5,
+              "closed_inspect_and_harvest": 0.09375,
+              "closed_harvest_given_inspect": 0.1875,
+              "closed_late_inspect_rate": 0.4375,
+              "closed_late_inspect_and_harvest": 0.1125,
+              "yoked_inspect_rate": 0.4125,
+              "yoked_harvest": 0.075,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": 0.01875,
+              "late_agency_lift": 0.0375,
+              "mean_active_hid": 9.175,
+              "bytes_per_sec": 5358.4
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 0.295,
+              "bytes_per_sec": 22251.1
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.917293,
+              "closed_inspect_rate": 0.71875,
+              "closed_inspect_and_harvest": 0.675,
+              "closed_harvest_given_inspect": 0.93913,
+              "closed_late_inspect_rate": 0.575,
+              "closed_late_inspect_and_harvest": 0.5375,
+              "yoked_inspect_rate": 0.49375,
+              "yoked_harvest": 0.05625,
+              "yoked_late_harvest": 0.025,
+              "agency_lift": 0.61875,
+              "late_agency_lift": 0.5125,
+              "mean_active_hid": 20.254,
+              "bytes_per_sec": 6026.8
+            },
+            "202": {
+              "base_cue_acc": 0.473684,
+              "closed_inspect_rate": 0.2375,
+              "closed_inspect_and_harvest": 0.13125,
+              "closed_harvest_given_inspect": 0.552632,
+              "closed_late_inspect_rate": 0.0625,
+              "closed_late_inspect_and_harvest": 0.0375,
+              "yoked_inspect_rate": 0.375,
+              "yoked_harvest": 0.0625,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.06875,
+              "late_agency_lift": 0.0375,
+              "mean_active_hid": 14.003,
+              "bytes_per_sec": 5115.8
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 0.995,
+              "bytes_per_sec": 16343.8
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.842105,
+              "closed_inspect_rate": 0.78125,
+              "closed_inspect_and_harvest": 0.78125,
+              "closed_harvest_given_inspect": 1.0,
+              "closed_late_inspect_rate": 0.6125,
+              "closed_late_inspect_and_harvest": 0.6125,
+              "yoked_inspect_rate": 0.575,
+              "yoked_harvest": 0.0125,
+              "yoked_late_harvest": 0.0125,
+              "agency_lift": 0.76875,
+              "late_agency_lift": 0.6,
+              "mean_active_hid": 38.81,
+              "bytes_per_sec": 2989.1
+            },
+            "202": {
+              "base_cue_acc": 0.56391,
+              "closed_inspect_rate": 0.50625,
+              "closed_inspect_and_harvest": 0.1,
+              "closed_harvest_given_inspect": 0.197531,
+              "closed_late_inspect_rate": 0.425,
+              "closed_late_inspect_and_harvest": 0.05,
+              "yoked_inspect_rate": 0.4,
+              "yoked_harvest": 0.0375,
+              "yoked_late_harvest": 0.0625,
+              "agency_lift": 0.0625,
+              "late_agency_lift": -0.0125,
+              "mean_active_hid": 24.003,
+              "bytes_per_sec": 2540.1
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 3.393,
+              "bytes_per_sec": 6943.0
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.804511,
+              "closed_inspect_rate": 0.8125,
+              "closed_inspect_and_harvest": 0.64375,
+              "closed_harvest_given_inspect": 0.792308,
+              "closed_late_inspect_rate": 0.9,
+              "closed_late_inspect_and_harvest": 0.7,
+              "yoked_inspect_rate": 0.3125,
+              "yoked_harvest": 0.11875,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": 0.525,
+              "late_agency_lift": 0.6,
+              "mean_active_hid": 12.868,
+              "bytes_per_sec": 5452.9
+            },
+            "202": {
+              "base_cue_acc": 0.706767,
+              "closed_inspect_rate": 0.475,
+              "closed_inspect_and_harvest": 0.29375,
+              "closed_harvest_given_inspect": 0.618421,
+              "closed_late_inspect_rate": 0.4875,
+              "closed_late_inspect_and_harvest": 0.325,
+              "yoked_inspect_rate": 0.775,
+              "yoked_harvest": 0.09375,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": 0.2,
+              "late_agency_lift": 0.225,
+              "mean_active_hid": 11.213,
+              "bytes_per_sec": 8877.6
+            },
+            "303": {
+              "base_cue_acc": 0.736842,
+              "closed_inspect_rate": 0.61875,
+              "closed_inspect_and_harvest": 0.0625,
+              "closed_harvest_given_inspect": 0.10101,
+              "closed_late_inspect_rate": 0.575,
+              "closed_late_inspect_and_harvest": 0.05,
+              "yoked_inspect_rate": 0.56875,
+              "yoked_harvest": 0.0625,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": 0.0,
+              "late_agency_lift": -0.025,
+              "mean_active_hid": 16.073,
+              "bytes_per_sec": 6819.5
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.729323,
+              "closed_inspect_rate": 0.53125,
+              "closed_inspect_and_harvest": 0.38125,
+              "closed_harvest_given_inspect": 0.717647,
+              "closed_late_inspect_rate": 0.4875,
+              "closed_late_inspect_and_harvest": 0.3,
+              "yoked_inspect_rate": 0.50625,
+              "yoked_harvest": 0.125,
+              "yoked_late_harvest": 0.0875,
+              "agency_lift": 0.25625,
+              "late_agency_lift": 0.2125,
+              "mean_active_hid": 14.429,
+              "bytes_per_sec": 5756.6
+            },
+            "202": {
+              "base_cue_acc": 0.691729,
+              "closed_inspect_rate": 0.6625,
+              "closed_inspect_and_harvest": 0.4625,
+              "closed_harvest_given_inspect": 0.698113,
+              "closed_late_inspect_rate": 0.5625,
+              "closed_late_inspect_and_harvest": 0.35,
+              "yoked_inspect_rate": 0.9,
+              "yoked_harvest": 0.06875,
+              "yoked_late_harvest": 0.0375,
+              "agency_lift": 0.39375,
+              "late_agency_lift": 0.3125,
+              "mean_active_hid": 18.51,
+              "bytes_per_sec": 5953.3
+            },
+            "303": {
+              "base_cue_acc": 0.849624,
+              "closed_inspect_rate": 0.65,
+              "closed_inspect_and_harvest": 0.25625,
+              "closed_harvest_given_inspect": 0.394231,
+              "closed_late_inspect_rate": 0.55,
+              "closed_late_inspect_and_harvest": 0.175,
+              "yoked_inspect_rate": 0.49375,
+              "yoked_harvest": 0.0875,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": 0.16875,
+              "late_agency_lift": 0.1,
+              "mean_active_hid": 22.056,
+              "bytes_per_sec": 5274.0
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.804511,
+              "closed_inspect_rate": 0.825,
+              "closed_inspect_and_harvest": 0.80625,
+              "closed_harvest_given_inspect": 0.977273,
+              "closed_late_inspect_rate": 0.6625,
+              "closed_late_inspect_and_harvest": 0.6375,
+              "yoked_inspect_rate": 0.64375,
+              "yoked_harvest": 0.175,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": 0.63125,
+              "late_agency_lift": 0.5375,
+              "mean_active_hid": 19.288,
+              "bytes_per_sec": 3119.2
+            },
+            "202": {
+              "base_cue_acc": 0.781955,
+              "closed_inspect_rate": 0.58125,
+              "closed_inspect_and_harvest": 0.3625,
+              "closed_harvest_given_inspect": 0.623656,
+              "closed_late_inspect_rate": 0.4375,
+              "closed_late_inspect_and_harvest": 0.2875,
+              "yoked_inspect_rate": 0.925,
+              "yoked_harvest": 0.1,
+              "yoked_late_harvest": 0.0625,
+              "agency_lift": 0.2625,
+              "late_agency_lift": 0.225,
+              "mean_active_hid": 27.269,
+              "bytes_per_sec": 2814.5
+            },
+            "303": {
+              "base_cue_acc": 0.864662,
+              "closed_inspect_rate": 0.79375,
+              "closed_inspect_and_harvest": 0.3,
+              "closed_harvest_given_inspect": 0.377953,
+              "closed_late_inspect_rate": 0.85,
+              "closed_late_inspect_and_harvest": 0.1375,
+              "yoked_inspect_rate": 0.68125,
+              "yoked_harvest": 0.1125,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": 0.1875,
+              "late_agency_lift": 0.0625,
+              "mean_active_hid": 27.734,
+              "bytes_per_sec": 3190.3
+            }
+          }
+        }
+      },
+      "uncued_discovery": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.945736,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.01875,
+              "yoked_late_harvest": 0.0375,
+              "agency_lift": -0.01875,
+              "late_agency_lift": -0.0375,
+              "mean_active_hid": 8.666,
+              "bytes_per_sec": 8204.6
+            },
+            "202": {
+              "base_cue_acc": 0.534884,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.15,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": -0.15,
+              "late_agency_lift": -0.1,
+              "mean_active_hid": 10.157,
+              "bytes_per_sec": 4649.2
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 0.291,
+              "bytes_per_sec": 23407.9
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.953488,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.025,
+              "yoked_late_harvest": 0.0375,
+              "agency_lift": -0.025,
+              "late_agency_lift": -0.0375,
+              "mean_active_hid": 20.722,
+              "bytes_per_sec": 5859.1
+            },
+            "202": {
+              "base_cue_acc": 0.72093,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.14375,
+              "yoked_late_harvest": 0.2,
+              "agency_lift": -0.14375,
+              "late_agency_lift": -0.2,
+              "mean_active_hid": 18.393,
+              "bytes_per_sec": 3838.2
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 1.064,
+              "bytes_per_sec": 15405.4
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.891473,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0125,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": -0.0125,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 41.653,
+              "bytes_per_sec": 2851.9
+            },
+            "202": {
+              "base_cue_acc": 0.620155,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.1125,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": -0.1125,
+              "late_agency_lift": -0.1,
+              "mean_active_hid": 22.8,
+              "bytes_per_sec": 2363.5
+            },
+            "303": {
+              "base_cue_acc": 0.0,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0,
+              "yoked_late_harvest": 0.0,
+              "agency_lift": 0.0,
+              "late_agency_lift": 0.0,
+              "mean_active_hid": 3.619,
+              "bytes_per_sec": 7238.4
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_cue_acc": 0.945736,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.11875,
+              "yoked_late_harvest": 0.1375,
+              "agency_lift": -0.11875,
+              "late_agency_lift": -0.1375,
+              "mean_active_hid": 12.733,
+              "bytes_per_sec": 5137.5
+            },
+            "202": {
+              "base_cue_acc": 0.751938,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.1375,
+              "yoked_late_harvest": 0.1375,
+              "agency_lift": -0.1375,
+              "late_agency_lift": -0.1375,
+              "mean_active_hid": 12.768,
+              "bytes_per_sec": 6508.9
+            },
+            "303": {
+              "base_cue_acc": 0.627907,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0625,
+              "yoked_late_harvest": 0.1,
+              "agency_lift": -0.0625,
+              "late_agency_lift": -0.1,
+              "mean_active_hid": 16.253,
+              "bytes_per_sec": 4788.4
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_cue_acc": 0.930233,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.08125,
+              "yoked_late_harvest": 0.125,
+              "agency_lift": -0.08125,
+              "late_agency_lift": -0.125,
+              "mean_active_hid": 15.761,
+              "bytes_per_sec": 4907.3
+            },
+            "202": {
+              "base_cue_acc": 0.449612,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.0875,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": -0.0875,
+              "late_agency_lift": -0.075,
+              "mean_active_hid": 20.916,
+              "bytes_per_sec": 5008.6
+            },
+            "303": {
+              "base_cue_acc": 0.821705,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.03125,
+              "yoked_late_harvest": 0.05,
+              "agency_lift": -0.03125,
+              "late_agency_lift": -0.05,
+              "mean_active_hid": 20.933,
+              "bytes_per_sec": 4094.1
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_cue_acc": 0.922481,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.10625,
+              "yoked_late_harvest": 0.125,
+              "agency_lift": -0.10625,
+              "late_agency_lift": -0.125,
+              "mean_active_hid": 21.058,
+              "bytes_per_sec": 3491.4
+            },
+            "202": {
+              "base_cue_acc": 0.550388,
+              "closed_inspect_rate": 0.0125,
+              "closed_inspect_and_harvest": 0.0125,
+              "closed_harvest_given_inspect": 1.0,
+              "closed_late_inspect_rate": 0.025,
+              "closed_late_inspect_and_harvest": 0.025,
+              "yoked_inspect_rate": 0.0125,
+              "yoked_harvest": 0.01875,
+              "yoked_late_harvest": 0.0375,
+              "agency_lift": -0.00625,
+              "late_agency_lift": -0.0125,
+              "mean_active_hid": 31.489,
+              "bytes_per_sec": 2773.9
+            },
+            "303": {
+              "base_cue_acc": 0.953488,
+              "closed_inspect_rate": 0.0,
+              "closed_inspect_and_harvest": 0.0,
+              "closed_harvest_given_inspect": 0.0,
+              "closed_late_inspect_rate": 0.0,
+              "closed_late_inspect_and_harvest": 0.0,
+              "yoked_inspect_rate": 0.0,
+              "yoked_harvest": 0.05625,
+              "yoked_late_harvest": 0.075,
+              "agency_lift": -0.05625,
+              "late_agency_lift": -0.075,
+              "mean_active_hid": 27.281,
+              "bytes_per_sec": 3067.9
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "M8": {
+      "grounded_tool": {
+        "v16": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.561828,
+              "se": 0.288913,
+              "n": 3,
+              "values": [
+                0.959677,
+                0.725806,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.389583,
+              "se": 0.223733,
+              "n": 3,
+              "values": [
+                0.775,
+                0.39375,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.245833,
+              "se": 0.168647,
+              "n": 3,
+              "values": [
+                0.56875,
+                0.16875,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.387481,
+              "se": 0.212844,
+              "n": 3,
+              "values": [
+                0.733871,
+                0.428571,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.204167,
+              "se": 0.141114,
+              "n": 3,
+              "values": [
+                0.475,
+                0.1375,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.404167,
+              "se": 0.218462,
+              "n": 3,
+              "values": [
+                0.75,
+                0.4625,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.029167,
+              "se": 0.018162,
+              "n": 3,
+              "values": [
+                0.025,
+                0.0625,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.029167,
+              "se": 0.029167,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0875,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.216667,
+              "se": 0.166393,
+              "n": 3,
+              "values": [
+                0.54375,
+                0.10625,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.175,
+              "se": 0.150693,
+              "n": 3,
+              "values": [
+                0.475,
+                0.05,
+                0.0
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.516129,
+              "se": 0.261445,
+              "n": 3,
+              "values": [
+                0.846774,
+                0.701613,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.4375,
+              "se": 0.219226,
+              "n": 3,
+              "values": [
+                0.68125,
+                0.63125,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.25625,
+              "se": 0.134677,
+              "n": 3,
+              "values": [
+                0.45625,
+                0.3125,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.388258,
+              "se": 0.200571,
+              "n": 3,
+              "values": [
+                0.669725,
+                0.49505,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.195833,
+              "se": 0.108573,
+              "n": 3,
+              "values": [
+                0.375,
+                0.2125,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.402083,
+              "se": 0.202405,
+              "n": 3,
+              "values": [
+                0.64375,
+                0.5625,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.033333,
+              "se": 0.019874,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.06875,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.025,
+              "se": 0.019094,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.0625,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.222917,
+              "se": 0.123128,
+              "n": 3,
+              "values": [
+                0.425,
+                0.24375,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.170833,
+              "se": 0.105162,
+              "n": 3,
+              "values": [
+                0.3625,
+                0.15,
+                0.0
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.556452,
+              "se": 0.280409,
+              "n": 3,
+              "values": [
+                0.895161,
+                0.774194,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.35,
+              "se": 0.298455,
+              "n": 3,
+              "values": [
+                0.94375,
+                0.10625,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.24375,
+              "se": 0.216236,
+              "n": 3,
+              "values": [
+                0.675,
+                0.05625,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.414881,
+              "se": 0.214264,
+              "n": 3,
+              "values": [
+                0.715232,
+                0.529412,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.216667,
+              "se": 0.204294,
+              "n": 3,
+              "values": [
+                0.625,
+                0.025,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.345833,
+              "se": 0.306108,
+              "n": 3,
+              "values": [
+                0.95625,
+                0.08125,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.0375,
+              "se": 0.023662,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.08125,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.0125,
+              "se": 0.0125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0375,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.20625,
+              "se": 0.218869,
+              "n": 3,
+              "values": [
+                0.64375,
+                -0.025,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.204167,
+              "se": 0.210448,
+              "n": 3,
+              "values": [
+                0.625,
+                -0.0125,
+                0.0
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.731183,
+              "se": 0.017628,
+              "n": 3,
+              "values": [
+                0.709677,
+                0.717742,
+                0.766129
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.575,
+              "se": 0.116982,
+              "n": 3,
+              "values": [
+                0.79375,
+                0.5375,
+                0.39375
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.402083,
+              "se": 0.122598,
+              "n": 3,
+              "values": [
+                0.6375,
+                0.34375,
+                0.225
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.671371,
+              "se": 0.06876,
+              "n": 3,
+              "values": [
+                0.80315,
+                0.639535,
+                0.571429
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.395833,
+              "se": 0.187407,
+              "n": 3,
+              "values": [
+                0.75,
+                0.325,
+                0.1125
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.633333,
+              "se": 0.109825,
+              "n": 3,
+              "values": [
+                0.7,
+                0.78125,
+                0.41875
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.10625,
+              "se": 0.028183,
+              "n": 3,
+              "values": [
+                0.1375,
+                0.05,
+                0.13125
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.129167,
+              "se": 0.052208,
+              "n": 3,
+              "values": [
+                0.175,
+                0.025,
+                0.1875
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.295833,
+              "se": 0.117279,
+              "n": 3,
+              "values": [
+                0.5,
+                0.29375,
+                0.09375
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.266667,
+              "se": 0.188378,
+              "n": 3,
+              "values": [
+                0.575,
+                0.3,
+                -0.075
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.798387,
+              "se": 0.038112,
+              "n": 3,
+              "values": [
+                0.782258,
+                0.741935,
+                0.870968
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.64375,
+              "se": 0.167278,
+              "n": 3,
+              "values": [
+                0.85,
+                0.76875,
+                0.3125
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.439583,
+              "se": 0.125485,
+              "n": 3,
+              "values": [
+                0.60625,
+                0.51875,
+                0.19375
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.669344,
+              "se": 0.027052,
+              "n": 3,
+              "values": [
+                0.713235,
+                0.674797,
+                0.62
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.4125,
+              "se": 0.172452,
+              "n": 3,
+              "values": [
+                0.675,
+                0.475,
+                0.0875
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.547917,
+              "se": 0.068876,
+              "n": 3,
+              "values": [
+                0.59375,
+                0.6375,
+                0.4125
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.120833,
+              "se": 0.021144,
+              "n": 3,
+              "values": [
+                0.1625,
+                0.10625,
+                0.09375
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.1375,
+              "se": 0.014434,
+              "n": 3,
+              "values": [
+                0.1625,
+                0.1375,
+                0.1125
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.31875,
+              "se": 0.109746,
+              "n": 3,
+              "values": [
+                0.44375,
+                0.4125,
+                0.1
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.275,
+              "se": 0.158278,
+              "n": 3,
+              "values": [
+                0.5125,
+                0.3375,
+                -0.025
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.846774,
+              "se": 0.009312,
+              "n": 3,
+              "values": [
+                0.830645,
+                0.846774,
+                0.862903
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.660417,
+              "se": 0.024026,
+              "n": 3,
+              "values": [
+                0.65,
+                0.70625,
+                0.625
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.470833,
+              "se": 0.047644,
+              "n": 3,
+              "values": [
+                0.4875,
+                0.54375,
+                0.38125
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.709971,
+              "se": 0.050315,
+              "n": 3,
+              "values": [
+                0.75,
+                0.769912,
+                0.61
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.4,
+              "se": 0.073243,
+              "n": 3,
+              "values": [
+                0.425,
+                0.5125,
+                0.2625
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.6875,
+              "se": 0.0125,
+              "n": 3,
+              "values": [
+                0.675,
+                0.7125,
+                0.675
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.10625,
+              "se": 0.021949,
+              "n": 3,
+              "values": [
+                0.125,
+                0.13125,
+                0.0625
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.104167,
+              "se": 0.032543,
+              "n": 3,
+              "values": [
+                0.1,
+                0.1625,
+                0.05
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.364583,
+              "se": 0.027083,
+              "n": 3,
+              "values": [
+                0.3625,
+                0.4125,
+                0.31875
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.295833,
+              "se": 0.042287,
+              "n": 3,
+              "values": [
+                0.325,
+                0.35,
+                0.2125
+              ]
+            }
+          }
+        }
+      },
+      "uncued_discovery": {
+        "v16": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.577012,
+              "se": 0.292117,
+              "n": 3,
+              "values": [
+                0.944828,
+                0.786207,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.083333,
+              "se": 0.062743,
+              "n": 3,
+              "values": [
+                0.04375,
+                0.20625,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.0625,
+              "se": 0.050518,
+              "n": 3,
+              "values": [
+                0.025,
+                0.1625,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.083333,
+              "se": 0.062743,
+              "n": 3,
+              "values": [
+                -0.04375,
+                -0.20625,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.0625,
+              "se": 0.050518,
+              "n": 3,
+              "values": [
+                -0.025,
+                -0.1625,
+                0.0
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.583908,
+              "se": 0.299698,
+              "n": 3,
+              "values": [
+                0.993103,
+                0.758621,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.002083,
+              "se": 0.002083,
+              "n": 3,
+              "values": [
+                0.0,
+                0.00625,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.06875,
+              "se": 0.04375,
+              "n": 3,
+              "values": [
+                0.05625,
+                0.15,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.05,
+              "se": 0.043899,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.1375,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.06875,
+              "se": 0.04375,
+              "n": 3,
+              "values": [
+                -0.05625,
+                -0.15,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.05,
+              "se": 0.043899,
+              "n": 3,
+              "values": [
+                -0.0125,
+                -0.1375,
+                0.0
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.57931,
+              "se": 0.292948,
+              "n": 3,
+              "values": [
+                0.944828,
+                0.793103,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.079167,
+              "se": 0.064179,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.20625,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.0625,
+              "se": 0.056366,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.175,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.079167,
+              "se": 0.064179,
+              "n": 3,
+              "values": [
+                -0.03125,
+                -0.20625,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.0625,
+              "se": 0.056366,
+              "n": 3,
+              "values": [
+                -0.0125,
+                -0.175,
+                0.0
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.795403,
+              "se": 0.026512,
+              "n": 3,
+              "values": [
+                0.834483,
+                0.806897,
+                0.744828
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.091667,
+              "se": 0.018517,
+              "n": 3,
+              "values": [
+                0.11875,
+                0.1,
+                0.05625
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.104167,
+              "se": 0.018162,
+              "n": 3,
+              "values": [
+                0.1375,
+                0.1,
+                0.075
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.091667,
+              "se": 0.018517,
+              "n": 3,
+              "values": [
+                -0.11875,
+                -0.1,
+                -0.05625
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.104167,
+              "se": 0.018162,
+              "n": 3,
+              "values": [
+                -0.1375,
+                -0.1,
+                -0.075
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.834483,
+              "se": 0.036493,
+              "n": 3,
+              "values": [
+                0.903448,
+                0.77931,
+                0.82069
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.070833,
+              "se": 0.012672,
+              "n": 3,
+              "values": [
+                0.06875,
+                0.09375,
+                0.05
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.0625,
+              "se": 0.033072,
+              "n": 3,
+              "values": [
+                0.05,
+                0.125,
+                0.0125
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.070833,
+              "se": 0.012672,
+              "n": 3,
+              "values": [
+                -0.06875,
+                -0.09375,
+                -0.05
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.0625,
+              "se": 0.033072,
+              "n": 3,
+              "values": [
+                -0.05,
+                -0.125,
+                -0.0125
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.903448,
+              "se": 0.010534,
+              "n": 3,
+              "values": [
+                0.910345,
+                0.882759,
+                0.917241
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.05625,
+              "se": 0.05625,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.16875
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.022917,
+              "se": 0.022917,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.06875
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.135802,
+              "se": 0.135802,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.407407
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0375,
+              "se": 0.0375,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.1125
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.060417,
+              "se": 0.060417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.18125
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.075,
+              "se": 0.010825,
+              "n": 3,
+              "values": [
+                0.075,
+                0.09375,
+                0.05625
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.0875,
+              "se": 0.014434,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.1125,
+                0.0875
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.052083,
+              "se": 0.032742,
+              "n": 3,
+              "values": [
+                -0.075,
+                -0.09375,
+                0.0125
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.05,
+              "se": 0.040182,
+              "n": 3,
+              "values": [
+                -0.0625,
+                -0.1125,
+                0.025
+              ]
+            }
+          }
+        }
+      }
+    },
+    "M96": {
+      "grounded_tool": {
+        "v16": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.458647,
+              "se": 0.247588,
+              "n": 3,
+              "values": [
+                0.849624,
+                0.526316,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.314583,
+              "se": 0.158128,
+              "n": 3,
+              "values": [
+                0.44375,
+                0.5,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.15,
+              "se": 0.106617,
+              "n": 3,
+              "values": [
+                0.35625,
+                0.09375,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.330106,
+              "se": 0.242474,
+              "n": 3,
+              "values": [
+                0.802817,
+                0.1875,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.091667,
+              "se": 0.048052,
+              "n": 3,
+              "values": [
+                0.1625,
+                0.1125,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.220833,
+              "se": 0.119968,
+              "n": 3,
+              "values": [
+                0.25,
+                0.4125,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.0375,
+              "se": 0.021651,
+              "n": 3,
+              "values": [
+                0.0375,
+                0.075,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.029167,
+              "se": 0.023199,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.075,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.1125,
+              "se": 0.103267,
+              "n": 3,
+              "values": [
+                0.31875,
+                0.01875,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.0625,
+              "se": 0.045069,
+              "n": 3,
+              "values": [
+                0.15,
+                0.0375,
+                0.0
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.463659,
+              "se": 0.264847,
+              "n": 3,
+              "values": [
+                0.917293,
+                0.473684,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.31875,
+              "se": 0.211425,
+              "n": 3,
+              "values": [
+                0.71875,
+                0.2375,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.26875,
+              "se": 0.206628,
+              "n": 3,
+              "values": [
+                0.675,
+                0.13125,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.497254,
+              "se": 0.272514,
+              "n": 3,
+              "values": [
+                0.93913,
+                0.552632,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.191667,
+              "se": 0.173255,
+              "n": 3,
+              "values": [
+                0.5375,
+                0.0375,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.289583,
+              "se": 0.148794,
+              "n": 3,
+              "values": [
+                0.49375,
+                0.375,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.039583,
+              "se": 0.019874,
+              "n": 3,
+              "values": [
+                0.05625,
+                0.0625,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.008333,
+              "se": 0.008333,
+              "n": 3,
+              "values": [
+                0.025,
+                0.0,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.229167,
+              "se": 0.1958,
+              "n": 3,
+              "values": [
+                0.61875,
+                0.06875,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.183333,
+              "se": 0.164939,
+              "n": 3,
+              "values": [
+                0.5125,
+                0.0375,
+                0.0
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.468672,
+              "se": 0.247715,
+              "n": 3,
+              "values": [
+                0.842105,
+                0.56391,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.429167,
+              "se": 0.228797,
+              "n": 3,
+              "values": [
+                0.78125,
+                0.50625,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.29375,
+              "se": 0.245453,
+              "n": 3,
+              "values": [
+                0.78125,
+                0.1,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.399177,
+              "se": 0.305775,
+              "n": 3,
+              "values": [
+                1.0,
+                0.197531,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.220833,
+              "se": 0.196365,
+              "n": 3,
+              "values": [
+                0.6125,
+                0.05,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.325,
+              "se": 0.170171,
+              "n": 3,
+              "values": [
+                0.575,
+                0.4,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.016667,
+              "se": 0.011024,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.0375,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.025,
+              "se": 0.019094,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.0625,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.277083,
+              "se": 0.246495,
+              "n": 3,
+              "values": [
+                0.76875,
+                0.0625,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.195833,
+              "se": 0.202116,
+              "n": 3,
+              "values": [
+                0.6,
+                -0.0125,
+                0.0
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.749373,
+              "se": 0.028904,
+              "n": 3,
+              "values": [
+                0.804511,
+                0.706767,
+                0.736842
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.635417,
+              "se": 0.097784,
+              "n": 3,
+              "values": [
+                0.8125,
+                0.475,
+                0.61875
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.333333,
+              "se": 0.168956,
+              "n": 3,
+              "values": [
+                0.64375,
+                0.29375,
+                0.0625
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.503913,
+              "se": 0.207611,
+              "n": 3,
+              "values": [
+                0.792308,
+                0.618421,
+                0.10101
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.358333,
+              "se": 0.188378,
+              "n": 3,
+              "values": [
+                0.7,
+                0.325,
+                0.05
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.552083,
+              "se": 0.133772,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.775,
+                0.56875
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.091667,
+              "se": 0.016271,
+              "n": 3,
+              "values": [
+                0.11875,
+                0.09375,
+                0.0625
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.091667,
+              "se": 0.008333,
+              "n": 3,
+              "values": [
+                0.1,
+                0.1,
+                0.075
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.241667,
+              "se": 0.15298,
+              "n": 3,
+              "values": [
+                0.525,
+                0.2,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.266667,
+              "se": 0.181621,
+              "n": 3,
+              "values": [
+                0.6,
+                0.225,
+                -0.025
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.756892,
+              "se": 0.047619,
+              "n": 3,
+              "values": [
+                0.729323,
+                0.691729,
+                0.849624
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.614583,
+              "se": 0.041823,
+              "n": 3,
+              "values": [
+                0.53125,
+                0.6625,
+                0.65
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.366667,
+              "se": 0.059984,
+              "n": 3,
+              "values": [
+                0.38125,
+                0.4625,
+                0.25625
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.60333,
+              "se": 0.104702,
+              "n": 3,
+              "values": [
+                0.717647,
+                0.698113,
+                0.394231
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.275,
+              "se": 0.052042,
+              "n": 3,
+              "values": [
+                0.3,
+                0.35,
+                0.175
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.633333,
+              "se": 0.133382,
+              "n": 3,
+              "values": [
+                0.50625,
+                0.9,
+                0.49375
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.09375,
+              "se": 0.016536,
+              "n": 3,
+              "values": [
+                0.125,
+                0.06875,
+                0.0875
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.066667,
+              "se": 0.015023,
+              "n": 3,
+              "values": [
+                0.0875,
+                0.0375,
+                0.075
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.272917,
+              "se": 0.065484,
+              "n": 3,
+              "values": [
+                0.25625,
+                0.39375,
+                0.16875
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.208333,
+              "se": 0.061379,
+              "n": 3,
+              "values": [
+                0.2125,
+                0.3125,
+                0.1
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.817043,
+              "se": 0.024684,
+              "n": 3,
+              "values": [
+                0.804511,
+                0.781955,
+                0.864662
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.733333,
+              "se": 0.076575,
+              "n": 3,
+              "values": [
+                0.825,
+                0.58125,
+                0.79375
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.489583,
+              "se": 0.159358,
+              "n": 3,
+              "values": [
+                0.80625,
+                0.3625,
+                0.3
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.659627,
+              "se": 0.173941,
+              "n": 3,
+              "values": [
+                0.977273,
+                0.623656,
+                0.377953
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.354167,
+              "se": 0.148137,
+              "n": 3,
+              "values": [
+                0.6375,
+                0.2875,
+                0.1375
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.75,
+              "se": 0.088167,
+              "n": 3,
+              "values": [
+                0.64375,
+                0.925,
+                0.68125
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.129167,
+              "se": 0.023199,
+              "n": 3,
+              "values": [
+                0.175,
+                0.1,
+                0.1125
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.079167,
+              "se": 0.011024,
+              "n": 3,
+              "values": [
+                0.1,
+                0.0625,
+                0.075
+              ]
+            },
+            "agency_lift": {
+              "mean": 0.360417,
+              "se": 0.137137,
+              "n": 3,
+              "values": [
+                0.63125,
+                0.2625,
+                0.1875
+              ]
+            },
+            "late_agency_lift": {
+              "mean": 0.275,
+              "se": 0.139381,
+              "n": 3,
+              "values": [
+                0.5375,
+                0.225,
+                0.0625
+              ]
+            }
+          }
+        }
+      },
+      "uncued_discovery": {
+        "v16": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.49354,
+              "se": 0.273792,
+              "n": 3,
+              "values": [
+                0.945736,
+                0.534884,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.05625,
+              "se": 0.047186,
+              "n": 3,
+              "values": [
+                0.01875,
+                0.15,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.045833,
+              "se": 0.029167,
+              "n": 3,
+              "values": [
+                0.0375,
+                0.1,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.05625,
+              "se": 0.047186,
+              "n": 3,
+              "values": [
+                -0.01875,
+                -0.15,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.045833,
+              "se": 0.029167,
+              "n": 3,
+              "values": [
+                -0.0375,
+                -0.1,
+                0.0
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.558139,
+              "se": 0.287031,
+              "n": 3,
+              "values": [
+                0.953488,
+                0.72093,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.05625,
+              "se": 0.044341,
+              "n": 3,
+              "values": [
+                0.025,
+                0.14375,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.079167,
+              "se": 0.061379,
+              "n": 3,
+              "values": [
+                0.0375,
+                0.2,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.05625,
+              "se": 0.044341,
+              "n": 3,
+              "values": [
+                -0.025,
+                -0.14375,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.079167,
+              "se": 0.061379,
+              "n": 3,
+              "values": [
+                -0.0375,
+                -0.2,
+                0.0
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.503876,
+              "se": 0.263832,
+              "n": 3,
+              "values": [
+                0.891473,
+                0.620155,
+                0.0
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.041667,
+              "se": 0.0356,
+              "n": 3,
+              "values": [
+                0.0125,
+                0.1125,
+                0.0
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.033333,
+              "se": 0.033333,
+              "n": 3,
+              "values": [
+                0.0,
+                0.1,
+                0.0
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.041667,
+              "se": 0.0356,
+              "n": 3,
+              "values": [
+                -0.0125,
+                -0.1125,
+                0.0
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.033333,
+              "se": 0.033333,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.1,
+                0.0
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_cue_acc": {
+              "mean": 0.775194,
+              "se": 0.092483,
+              "n": 3,
+              "values": [
+                0.945736,
+                0.751938,
+                0.627907
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.10625,
+              "se": 0.022535,
+              "n": 3,
+              "values": [
+                0.11875,
+                0.1375,
+                0.0625
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.125,
+              "se": 0.0125,
+              "n": 3,
+              "values": [
+                0.1375,
+                0.1375,
+                0.1
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.10625,
+              "se": 0.022535,
+              "n": 3,
+              "values": [
+                -0.11875,
+                -0.1375,
+                -0.0625
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.125,
+              "se": 0.0125,
+              "n": 3,
+              "values": [
+                -0.1375,
+                -0.1375,
+                -0.1
+              ]
+            }
+          },
+          "N16384": {
+            "base_cue_acc": {
+              "mean": 0.73385,
+              "se": 0.145531,
+              "n": 3,
+              "values": [
+                0.930233,
+                0.449612,
+                0.821705
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.066667,
+              "se": 0.0178,
+              "n": 3,
+              "values": [
+                0.08125,
+                0.0875,
+                0.03125
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.083333,
+              "se": 0.022048,
+              "n": 3,
+              "values": [
+                0.125,
+                0.075,
+                0.05
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.066667,
+              "se": 0.0178,
+              "n": 3,
+              "values": [
+                -0.08125,
+                -0.0875,
+                -0.03125
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.083333,
+              "se": 0.022048,
+              "n": 3,
+              "values": [
+                -0.125,
+                -0.075,
+                -0.05
+              ]
+            }
+          },
+          "N65536": {
+            "base_cue_acc": {
+              "mean": 0.808786,
+              "se": 0.129509,
+              "n": 3,
+              "values": [
+                0.922481,
+                0.550388,
+                0.953488
+              ]
+            },
+            "closed_inspect_rate": {
+              "mean": 0.004167,
+              "se": 0.004167,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0125,
+                0.0
+              ]
+            },
+            "closed_inspect_and_harvest": {
+              "mean": 0.004167,
+              "se": 0.004167,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0125,
+                0.0
+              ]
+            },
+            "closed_harvest_given_inspect": {
+              "mean": 0.333333,
+              "se": 0.333333,
+              "n": 3,
+              "values": [
+                0.0,
+                1.0,
+                0.0
+              ]
+            },
+            "closed_late_inspect_and_harvest": {
+              "mean": 0.008333,
+              "se": 0.008333,
+              "n": 3,
+              "values": [
+                0.0,
+                0.025,
+                0.0
+              ]
+            },
+            "yoked_inspect_rate": {
+              "mean": 0.004167,
+              "se": 0.004167,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0125,
+                0.0
+              ]
+            },
+            "yoked_harvest": {
+              "mean": 0.060417,
+              "se": 0.025345,
+              "n": 3,
+              "values": [
+                0.10625,
+                0.01875,
+                0.05625
+              ]
+            },
+            "yoked_late_harvest": {
+              "mean": 0.079167,
+              "se": 0.025345,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0375,
+                0.075
+              ]
+            },
+            "agency_lift": {
+              "mean": -0.05625,
+              "se": 0.028868,
+              "n": 3,
+              "values": [
+                -0.10625,
+                -0.00625,
+                -0.05625
+              ]
+            },
+            "late_agency_lift": {
+              "mean": -0.070833,
+              "se": 0.032543,
+              "n": 3,
+              "values": [
+                -0.125,
+                -0.0125,
+                -0.075
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

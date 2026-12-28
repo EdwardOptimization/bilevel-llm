@@ -1,0 +1,16 @@
+{
+  "experiment": "Starship IFT-11: Single-Individual Cognitive Baseline Audit — First-Shot Zero-Feedback Critical-Edge Swap (D), Pure-Cochlea Babbling & 1:1 Echo Schooling, and Closed-Loop Active Inquiry",
+  "version": "ift11",
+  "change_category": "natural_ecology_pressure",
+  "anchor_baseline": "v16",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [4096, 16384, 65536],
+  "removed_or_generalized": "Removed repeated-query multi-hop RL trial-and-error shortcut via strict 1st-shot zero-feedback critical-edge swap D, tested removing external listening motor-port clamping via vocal babbling + 1:1 teacher-learner echo schooling, and added single-individual closed-loop active inquiry (a_t -> o_{t+1}) vs open-loop yoked replay.",
+  "hypothesis": "Strict 1st-shot zero-feedback paired critical-edge swap separates genuine relational pointer propagation from repeated-query RL trial-and-error; removing external listening motor clamping (allow_listening_motor_clamp=0) exposes reliance on motor-clamp shortcuts versus pure-cochlea babbling + 1:1 echo schooling; and closed-loop active inquiry (a_t -> o_{t+1}) tests instrumental two-step agency against an open-loop yoked replay control.",
+  "falsification_criteria": [
+    "If 1st-shot zero-feedback multi-hop accuracy equals pointer-omitted control W_mask or directional edge-swap contrast Delta_swap <= 0 across unfiltered 3 seeds, genuine 1st-shot relational propagation is NOT_PROVEN.",
+    "If pure-cochlea (allow_listening_motor_clamp=0) nursery imitation and 1:1 echo schooling fail to exceed blind chance under random motor permutation pi in S_M, pure-cochlea self-calibration is NOT_PROVEN on unmodified frozen v16/v22 DNA.",
+    "If closed-loop active inspect-and-harvest rate fails to exceed open-loop yoked replay across unfiltered 3 seeds, closed-loop instrumental agency is NOT_PROVEN on unmodified frozen v16/v22 DNA."
+  ]
+}

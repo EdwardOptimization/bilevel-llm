@@ -1,0 +1,7292 @@
+{
+  "meta": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "n_rungs": [
+      4096,
+      16384,
+      65536
+    ],
+    "m_ports_list": [
+      8,
+      96
+    ],
+    "modes": [
+      "2hF",
+      "2hL",
+      "3hF",
+      "3hL"
+    ],
+    "num_threads": 8,
+    "n_probes_per_run": 16,
+    "protocol": "Strict 1st-shot zero-feedback (blood_dE=0, max 1 query/entity) paired critical-edge swap W_A vs W_B vs W_mask vs W_RL4",
+    "wall_sec": 362.19
+  },
+  "per_seed": {
+    "M8": {
+      "2hF": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.906404,
+              "acc_1st_pooled": 0.21875,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.21875,
+              "delta_swap": 0.0,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 8.194,
+              "bytes_per_sec": 9630.4
+            },
+            "202": {
+              "base_1hop_acc": 0.536946,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.15625,
+              "delta_swap": -0.125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.25,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 0.8125,
+              "mean_active_hid": 18.441,
+              "bytes_per_sec": 2777.2
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.199,
+              "bytes_per_sec": 36038.1
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.842365,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.1875,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.3125,
+              "mean_active_hid": 17.294,
+              "bytes_per_sec": 6813.9
+            },
+            "202": {
+              "base_1hop_acc": 0.586207,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.48,
+              "bytes_per_sec": 2932.6
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.754,
+              "bytes_per_sec": 25476.9
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.832512,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.1875,
+              "mean_active_hid": 32.572,
+              "bytes_per_sec": 3277.8
+            },
+            "202": {
+              "base_1hop_acc": 0.492611,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.75,
+              "mean_active_hid": 21.669,
+              "bytes_per_sec": 2573.5
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 2.587,
+              "bytes_per_sec": 7453.1
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.46798,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.4375,
+              "mean_active_hid": 14.955,
+              "bytes_per_sec": 4135.8
+            },
+            "202": {
+              "base_1hop_acc": 0.615764,
+              "acc_1st_pooled": 0.21875,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.15625,
+              "delta_swap": 0.0625,
+              "d_joint": 0.125,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 17.301,
+              "bytes_per_sec": 3715.9
+            },
+            "303": {
+              "base_1hop_acc": 0.655172,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.826,
+              "bytes_per_sec": 3575.8
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.576355,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.4375,
+              "mean_active_hid": 16.728,
+              "bytes_per_sec": 4915.0
+            },
+            "202": {
+              "base_1hop_acc": 0.581281,
+              "acc_1st_pooled": 0.15625,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.125,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.3125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 22.942,
+              "bytes_per_sec": 4099.2
+            },
+            "303": {
+              "base_1hop_acc": 0.669951,
+              "acc_1st_pooled": 0.21875,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.1875,
+              "delta_swap": 0.125,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 20.483,
+              "bytes_per_sec": 3706.2
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.674877,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.625,
+              "mean_active_hid": 19.852,
+              "bytes_per_sec": 3134.3
+            },
+            "202": {
+              "base_1hop_acc": 0.674877,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 32.407,
+              "bytes_per_sec": 2602.1
+            },
+            "303": {
+              "base_1hop_acc": 0.773399,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 24.379,
+              "bytes_per_sec": 2877.8
+            }
+          }
+        }
+      },
+      "2hL": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.75,
+              "mean_active_hid": 9.852,
+              "bytes_per_sec": 10508.7
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.8125,
+              "mean_active_hid": 18.345,
+              "bytes_per_sec": 3058.8
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.266,
+              "bytes_per_sec": 34625.4
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.3125,
+              "mean_active_hid": 20.444,
+              "bytes_per_sec": 5408.4
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.15625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.75,
+              "mean_active_hid": 19.003,
+              "bytes_per_sec": 3291.0
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.977,
+              "bytes_per_sec": 19853.9
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.25,
+              "mean_active_hid": 32.414,
+              "bytes_per_sec": 3062.8
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 0.8125,
+              "mean_active_hid": 20.244,
+              "bytes_per_sec": 2476.8
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 3.35,
+              "bytes_per_sec": 7443.8
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.625,
+              "mean_active_hid": 15.037,
+              "bytes_per_sec": 4769.5
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 17.641,
+              "bytes_per_sec": 4510.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.15625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.892,
+              "bytes_per_sec": 3676.9
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 17.35,
+              "bytes_per_sec": 5722.6
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": -0.125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.1875,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 23.48,
+              "bytes_per_sec": 4539.0
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.15625,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 21.249,
+              "bytes_per_sec": 4231.3
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 22.322,
+              "bytes_per_sec": 3219.6
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 29.519,
+              "bytes_per_sec": 2777.9
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 24.96,
+              "bytes_per_sec": 3295.5
+            }
+          }
+        }
+      },
+      "3hF": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.88835,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.21875,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.4375,
+              "mean_active_hid": 8.471,
+              "bytes_per_sec": 8739.3
+            },
+            "202": {
+              "base_1hop_acc": 0.587379,
+              "acc_1st_pooled": 0.1875,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 18.579,
+              "bytes_per_sec": 2507.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.235,
+              "bytes_per_sec": 38574.7
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.820388,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.25,
+              "mean_active_hid": 18.358,
+              "bytes_per_sec": 7680.7
+            },
+            "202": {
+              "base_1hop_acc": 0.68932,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 19.398,
+              "bytes_per_sec": 3186.5
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.819,
+              "bytes_per_sec": 22217.0
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.917476,
+              "acc_1st_pooled": 0.15625,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 0.3125,
+              "mean_active_hid": 31.81,
+              "bytes_per_sec": 3744.4
+            },
+            "202": {
+              "base_1hop_acc": 0.635922,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 20.892,
+              "bytes_per_sec": 2619.7
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 2.797,
+              "bytes_per_sec": 8524.9
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.480583,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.5625,
+              "mean_active_hid": 14.409,
+              "bytes_per_sec": 5287.3
+            },
+            "202": {
+              "base_1hop_acc": 0.631068,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.1875,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 15.578,
+              "bytes_per_sec": 4891.0
+            },
+            "303": {
+              "base_1hop_acc": 0.597087,
+              "acc_1st_pooled": 0.1875,
+              "acc_1st_A": 0.25,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.1875,
+              "delta_swap": 0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.37,
+              "bytes_per_sec": 3649.6
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.543689,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 16.396,
+              "bytes_per_sec": 5526.8
+            },
+            "202": {
+              "base_1hop_acc": 0.582524,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.15625,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 21.211,
+              "bytes_per_sec": 4864.7
+            },
+            "303": {
+              "base_1hop_acc": 0.68932,
+              "acc_1st_pooled": 0.15625,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 20.932,
+              "bytes_per_sec": 3765.0
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.703883,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 21.991,
+              "bytes_per_sec": 3336.2
+            },
+            "202": {
+              "base_1hop_acc": 0.723301,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.1875,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 30.699,
+              "bytes_per_sec": 2855.1
+            },
+            "303": {
+              "base_1hop_acc": 0.786408,
+              "acc_1st_pooled": 0.21875,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.15625,
+              "delta_swap": 0.125,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 25.888,
+              "bytes_per_sec": 3271.2
+            }
+          }
+        }
+      },
+      "3hL": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.15625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 10.333,
+              "bytes_per_sec": 9292.1
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.15625,
+              "acc_1st_A": 0.25,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 18.389,
+              "bytes_per_sec": 2769.9
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.27,
+              "bytes_per_sec": 29943.0
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.3125,
+              "mean_active_hid": 20.956,
+              "bytes_per_sec": 5943.7
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.875,
+              "mean_active_hid": 18.932,
+              "bytes_per_sec": 3069.4
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.992,
+              "bytes_per_sec": 22361.2
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.4375,
+              "mean_active_hid": 32.916,
+              "bytes_per_sec": 3381.8
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.8125,
+              "mean_active_hid": 19.916,
+              "bytes_per_sec": 2617.1
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 3.48,
+              "bytes_per_sec": 8654.9
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.3125,
+              "rl4_lift": 0.3125,
+              "speak_rate_A": 0.3125,
+              "mean_active_hid": 15.38,
+              "bytes_per_sec": 5204.4
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.15625,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 17.451,
+              "bytes_per_sec": 4587.9
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.15625,
+              "delta_swap": -0.15625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.38,
+              "bytes_per_sec": 4039.3
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.125,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 0.375,
+              "mean_active_hid": 18.108,
+              "bytes_per_sec": 5543.2
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.25,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 22.846,
+              "bytes_per_sec": 4405.2
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.15625,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 21.434,
+              "bytes_per_sec": 4783.8
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 24.837,
+              "bytes_per_sec": 3862.9
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.21875,
+              "acc_1st_A": 0.3125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.09375,
+              "d_joint": 0.125,
+              "rl4_q1_acc": 0.25,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 30.669,
+              "bytes_per_sec": 2744.9
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.25,
+              "rl4_lift": 0.1875,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 25.717,
+              "bytes_per_sec": 3532.4
+            }
+          }
+        }
+      }
+    },
+    "M96": {
+      "2hF": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.303571,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.25,
+              "mean_active_hid": 4.708,
+              "bytes_per_sec": 13562.0
+            },
+            "202": {
+              "base_1hop_acc": 0.458333,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 18.724,
+              "bytes_per_sec": 2406.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.179,
+              "bytes_per_sec": 27249.4
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.285714,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 11.999,
+              "bytes_per_sec": 8630.3
+            },
+            "202": {
+              "base_1hop_acc": 0.285714,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 19.646,
+              "bytes_per_sec": 2897.5
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.653,
+              "bytes_per_sec": 16723.3
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.178571,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0625,
+              "mean_active_hid": 28.691,
+              "bytes_per_sec": 3851.3
+            },
+            "202": {
+              "base_1hop_acc": 0.309524,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.875,
+              "mean_active_hid": 21.788,
+              "bytes_per_sec": 2586.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 2.137,
+              "bytes_per_sec": 7699.2
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.261905,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.1875,
+              "speak_rate_A": 0.75,
+              "mean_active_hid": 14.365,
+              "bytes_per_sec": 4396.1
+            },
+            "202": {
+              "base_1hop_acc": 0.357143,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 12.072,
+              "bytes_per_sec": 7089.7
+            },
+            "303": {
+              "base_1hop_acc": 0.315476,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.178,
+              "bytes_per_sec": 3713.8
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.178571,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 15.673,
+              "bytes_per_sec": 4745.7
+            },
+            "202": {
+              "base_1hop_acc": 0.315476,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.125,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 22.699,
+              "bytes_per_sec": 5305.2
+            },
+            "303": {
+              "base_1hop_acc": 0.327381,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.09375,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 20.306,
+              "bytes_per_sec": 3915.8
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.154762,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 20.585,
+              "bytes_per_sec": 3312.2
+            },
+            "202": {
+              "base_1hop_acc": 0.190476,
+              "acc_1st_pooled": 0.1875,
+              "acc_1st_A": 0.1875,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.15625,
+              "d_joint": 0.125,
+              "rl4_q1_acc": 0.1875,
+              "rl4_q4_acc": 0.1875,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.875,
+              "mean_active_hid": 30.621,
+              "bytes_per_sec": 3134.6
+            },
+            "303": {
+              "base_1hop_acc": 0.244048,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 24.628,
+              "bytes_per_sec": 3141.8
+            }
+          }
+        }
+      },
+      "2hL": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 6.708,
+              "bytes_per_sec": 11079.2
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 18.589,
+              "bytes_per_sec": 2861.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.229,
+              "bytes_per_sec": 24746.8
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 16.079,
+              "bytes_per_sec": 8449.5
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.277,
+              "bytes_per_sec": 3124.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.854,
+              "bytes_per_sec": 17456.8
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 33.876,
+              "bytes_per_sec": 3833.3
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.15625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.625,
+              "mean_active_hid": 20.122,
+              "bytes_per_sec": 2575.3
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 3.084,
+              "bytes_per_sec": 6943.0
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 14.665,
+              "bytes_per_sec": 5119.8
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 15.639,
+              "bytes_per_sec": 7073.2
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.25,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.382,
+              "bytes_per_sec": 4300.0
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.375,
+              "mean_active_hid": 17.533,
+              "bytes_per_sec": 5450.1
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.625,
+              "mean_active_hid": 25.665,
+              "bytes_per_sec": 4725.2
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 21.475,
+              "bytes_per_sec": 4660.0
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.125,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.125,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 24.393,
+              "bytes_per_sec": 3586.2
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.8125,
+              "mean_active_hid": 33.598,
+              "bytes_per_sec": 2823.9
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 26.426,
+              "bytes_per_sec": 3436.4
+            }
+          }
+        }
+      },
+      "3hF": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.28125,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.375,
+              "mean_active_hid": 5.525,
+              "bytes_per_sec": 12475.6
+            },
+            "202": {
+              "base_1hop_acc": 0.328125,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 18.594,
+              "bytes_per_sec": 2379.4
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.215,
+              "bytes_per_sec": 23319.1
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.166667,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.375,
+              "mean_active_hid": 13.151,
+              "bytes_per_sec": 7612.2
+            },
+            "202": {
+              "base_1hop_acc": 0.260417,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.642,
+              "bytes_per_sec": 2894.4
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.779,
+              "bytes_per_sec": 14105.9
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.098958,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.25,
+              "mean_active_hid": 30.07,
+              "bytes_per_sec": 3550.2
+            },
+            "202": {
+              "base_1hop_acc": 0.213542,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 0.875,
+              "mean_active_hid": 21.792,
+              "bytes_per_sec": 2419.0
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 2.689,
+              "bytes_per_sec": 7493.8
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.296875,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.5,
+              "mean_active_hid": 14.243,
+              "bytes_per_sec": 3947.9
+            },
+            "202": {
+              "base_1hop_acc": 0.302083,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 13.498,
+              "bytes_per_sec": 6601.9
+            },
+            "303": {
+              "base_1hop_acc": 0.260417,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.205,
+              "bytes_per_sec": 3695.6
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.161458,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.5,
+              "mean_active_hid": 15.684,
+              "bytes_per_sec": 4787.8
+            },
+            "202": {
+              "base_1hop_acc": 0.125,
+              "acc_1st_pooled": 0.125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 20.758,
+              "bytes_per_sec": 5332.7
+            },
+            "303": {
+              "base_1hop_acc": 0.322917,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 20.535,
+              "bytes_per_sec": 3955.8
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.1875,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 19.906,
+              "bytes_per_sec": 3437.5
+            },
+            "202": {
+              "base_1hop_acc": 0.21875,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 28.38,
+              "bytes_per_sec": 3084.2
+            },
+            "303": {
+              "base_1hop_acc": 0.239583,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 23.718,
+              "bytes_per_sec": 2994.3
+            }
+          }
+        }
+      },
+      "3hL": {
+        "v16": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.1875,
+              "mean_active_hid": 7.443,
+              "bytes_per_sec": 10801.2
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.125,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 18.579,
+              "bytes_per_sec": 2888.7
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.239,
+              "bytes_per_sec": 21966.9
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.03125,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0625,
+              "mean_active_hid": 16.731,
+              "bytes_per_sec": 7887.2
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.5,
+              "mean_active_hid": 19.049,
+              "bytes_per_sec": 2928.9
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 0.894,
+              "bytes_per_sec": 19094.3
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.3125,
+              "mean_active_hid": 32.28,
+              "bytes_per_sec": 3894.5
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.5,
+              "mean_active_hid": 20.017,
+              "bytes_per_sec": 2467.4
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.0,
+              "mean_active_hid": 3.239,
+              "bytes_per_sec": 7231.3
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0,
+              "acc_mask": 0.0,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": -0.0625,
+              "speak_rate_A": 0.5625,
+              "mean_active_hid": 14.45,
+              "bytes_per_sec": 4296.3
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.03125,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 15.375,
+              "bytes_per_sec": 5720.8
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.0625,
+              "delta_swap": -0.09375,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 19.055,
+              "bytes_per_sec": 4126.0
+            }
+          },
+          "N16384": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.6875,
+              "mean_active_hid": 16.656,
+              "bytes_per_sec": 5321.7
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.0625,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0625,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0625,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 23.861,
+              "bytes_per_sec": 4816.7
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0625,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 20.797,
+              "bytes_per_sec": 4171.7
+            }
+          },
+          "N65536": {
+            "101": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.03125,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.0625,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.75,
+              "mean_active_hid": 22.227,
+              "bytes_per_sec": 3524.5
+            },
+            "202": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.09375,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.1875,
+              "acc_mask": 0.09375,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0,
+              "rl4_q4_acc": 0.0,
+              "rl4_lift": 0.0,
+              "speak_rate_A": 0.9375,
+              "mean_active_hid": 32.744,
+              "bytes_per_sec": 2674.7
+            },
+            "303": {
+              "base_1hop_acc": 0.0,
+              "acc_1st_pooled": 0.0625,
+              "acc_1st_A": 0.0,
+              "acc_1st_B": 0.125,
+              "acc_mask": 0.03125,
+              "delta_swap": 0.0625,
+              "d_joint": 0.0,
+              "rl4_q1_acc": 0.0625,
+              "rl4_q4_acc": 0.125,
+              "rl4_lift": 0.0625,
+              "speak_rate_A": 1.0,
+              "mean_active_hid": 25.01,
+              "bytes_per_sec": 3156.7
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "M8": {
+      "2hF": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.481117,
+              "se": 0.263141,
+              "n": 3,
+              "values": [
+                0.906404,
+                0.536946,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.068307,
+              "n": 3,
+              "values": [
+                0.21875,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.125,
+              "se": 0.065052,
+              "n": 3,
+              "values": [
+                0.21875,
+                0.15625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.072169,
+              "n": 3,
+              "values": [
+                0.125,
+                0.25,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.5,
+              "se": 0.252591,
+              "n": 3,
+              "values": [
+                0.6875,
+                0.8125,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 8.944667,
+              "se": 5.279371,
+              "n": 3,
+              "values": [
+                8.194,
+                18.441,
+                0.199
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.476191,
+              "se": 0.249314,
+              "n": 3,
+              "values": [
+                0.842365,
+                0.586207,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.09375,
+              "se": 0.054127,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.09375,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                -0.03125,
+                -0.09375,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.072169,
+              "n": 3,
+              "values": [
+                0.125,
+                -0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.4375,
+              "se": 0.295363,
+              "n": 3,
+              "values": [
+                0.3125,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 12.509333,
+              "se": 5.911445,
+              "n": 3,
+              "values": [
+                17.294,
+                19.48,
+                0.754
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.441708,
+              "se": 0.241669,
+              "n": 3,
+              "values": [
+                0.832512,
+                0.492611,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.0625,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.3125,
+              "se": 0.225347,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.75,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.942667,
+              "se": 8.762605,
+              "n": 3,
+              "values": [
+                32.572,
+                21.669,
+                2.587
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.579639,
+              "se": 0.056977,
+              "n": 3,
+              "values": [
+                0.46798,
+                0.615764,
+                0.655172
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.135417,
+              "se": 0.045405,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.21875,
+                0.125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.125,
+                0.15625,
+                0.09375
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.020833,
+              "se": 0.045405,
+              "n": 3,
+              "values": [
+                -0.09375,
+                0.0625,
+                -0.03125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.0,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.125
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.125
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.8125,
+              "se": 0.1875,
+              "n": 3,
+              "values": [
+                0.4375,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 17.360667,
+              "se": 1.406453,
+              "n": 3,
+              "values": [
+                14.955,
+                17.301,
+                19.826
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.609196,
+              "se": 0.030411,
+              "n": 3,
+              "values": [
+                0.576355,
+                0.581281,
+                0.669951
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.135417,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.15625,
+                0.21875
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.145833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.1875
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.010417,
+              "se": 0.057998,
+              "n": 3,
+              "values": [
+                -0.03125,
+                -0.0625,
+                0.125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0625
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.0,
+                0.1875,
+                0.1875
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.1875,
+              "se": 0.072169,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.3125,
+                0.1875
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.8125,
+              "se": 0.1875,
+              "n": 3,
+              "values": [
+                0.4375,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 20.051,
+              "se": 1.806785,
+              "n": 3,
+              "values": [
+                16.728,
+                22.942,
+                20.483
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.707718,
+              "se": 0.032841,
+              "n": 3,
+              "values": [
+                0.674877,
+                0.674877,
+                0.773399
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.03125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.072917,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.09375
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                -0.125,
+                0.0625,
+                -0.125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.0,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                -0.0625
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.875,
+              "se": 0.125,
+              "n": 3,
+              "values": [
+                0.625,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 25.546,
+              "se": 3.670986,
+              "n": 3,
+              "values": [
+                19.852,
+                32.407,
+                24.379
+              ]
+            }
+          }
+        }
+      },
+      "2hL": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.072917,
+              "se": 0.037558,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.072917,
+              "se": 0.037558,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.125,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.520833,
+              "se": 0.261041,
+              "n": 3,
+              "values": [
+                0.75,
+                0.8125,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 9.487667,
+              "se": 5.222136,
+              "n": 3,
+              "values": [
+                9.852,
+                18.345,
+                0.266
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.0625,
+              "se": 0.047735,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.15625,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.03125,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.0,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                -0.03125,
+                0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.354167,
+              "se": 0.217506,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.75,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 13.474667,
+              "se": 6.262664,
+              "n": 3,
+              "values": [
+                20.444,
+                19.003,
+                0.977
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.072169,
+              "n": 3,
+              "values": [
+                0.125,
+                -0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.354167,
+              "se": 0.240262,
+              "n": 3,
+              "values": [
+                0.25,
+                0.8125,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.669333,
+              "se": 8.426915,
+              "n": 3,
+              "values": [
+                32.414,
+                20.244,
+                3.35
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.104167,
+              "se": 0.037558,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.125,
+                0.15625
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.104167,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.1875
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.208333,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.125,
+                0.25,
+                0.25
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.104167,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.0625
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.854167,
+              "se": 0.115995,
+              "n": 3,
+              "values": [
+                0.625,
+                0.9375,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 17.523333,
+              "se": 1.402752,
+              "n": 3,
+              "values": [
+                15.037,
+                17.641,
+                19.892
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.0625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.135417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.15625
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.072917,
+              "se": 0.037558,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.125,
+                -0.09375
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.104167,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.125
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.1875,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.25,
+                0.125
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.1875,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.958333,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.9375,
+                1.0,
+                0.9375
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 20.693,
+              "se": 1.791282,
+              "n": 3,
+              "values": [
+                17.35,
+                23.48,
+                21.249
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.09375,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.09375,
+                0.125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.114583,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.125,
+                0.125
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.0,
+                -0.03125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.125
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.1875,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.1875,
+                0.1875
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0625,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0625
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.895833,
+              "se": 0.104167,
+              "n": 3,
+              "values": [
+                0.6875,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 25.600333,
+              "se": 2.10212,
+              "n": 3,
+              "values": [
+                22.322,
+                29.519,
+                24.96
+              ]
+            }
+          }
+        }
+      },
+      "3hF": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.49191,
+              "se": 0.260849,
+              "n": 3,
+              "values": [
+                0.88835,
+                0.587379,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.104167,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.125,
+                0.1875,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.104167,
+              "se": 0.063362,
+              "n": 3,
+              "values": [
+                0.21875,
+                0.09375,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.479167,
+              "se": 0.289426,
+              "n": 3,
+              "values": [
+                0.4375,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 9.095,
+              "se": 5.30464,
+              "n": 3,
+              "values": [
+                8.471,
+                18.579,
+                0.235
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.503236,
+              "se": 0.254447,
+              "n": 3,
+              "values": [
+                0.820388,
+                0.68932,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.020833,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0625,
+                -0.125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.395833,
+              "se": 0.280284,
+              "n": 3,
+              "values": [
+                0.25,
+                0.9375,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 12.858333,
+              "se": 6.027149,
+              "n": 3,
+              "values": [
+                18.358,
+                19.398,
+                0.819
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.517799,
+              "se": 0.271358,
+              "n": 3,
+              "values": [
+                0.917476,
+                0.635922,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.045405,
+              "n": 3,
+              "values": [
+                0.15625,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.0625,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.09375,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.104167,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.125,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.333333,
+              "se": 0.198737,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.6875,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.499667,
+              "se": 8.460319,
+              "n": 3,
+              "values": [
+                31.81,
+                20.892,
+                2.797
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.569579,
+              "se": 0.045567,
+              "n": 3,
+              "values": [
+                0.480583,
+                0.631068,
+                0.597087
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.125,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.1875
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.135417,
+              "se": 0.052083,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.1875,
+                0.1875
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.09375
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.104167,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.125
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.104167,
+              "se": 0.075116,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.25,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.072169,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                -0.125
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.854167,
+              "se": 0.145833,
+              "n": 3,
+              "values": [
+                0.5625,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 16.452333,
+              "se": 1.497356,
+              "n": 3,
+              "values": [
+                14.409,
+                15.578,
+                19.37
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.605178,
+              "se": 0.043539,
+              "n": 3,
+              "values": [
+                0.543689,
+                0.582524,
+                0.68932
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.125,
+                0.09375,
+                0.15625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.114583,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.15625,
+                0.125
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.03125,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.03125,
+                -0.03125,
+                -0.09375
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.104167,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.1875
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.1875
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.895833,
+              "se": 0.104167,
+              "n": 3,
+              "values": [
+                0.6875,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 19.513,
+              "se": 1.56058,
+              "n": 3,
+              "values": [
+                16.396,
+                21.211,
+                20.932
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.737864,
+              "se": 0.024911,
+              "n": 3,
+              "values": [
+                0.703883,
+                0.723301,
+                0.786408
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.135417,
+              "se": 0.045405,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.21875
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.125,
+              "se": 0.047735,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.1875,
+                0.15625
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.125,
+                -0.0625,
+                0.125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0625
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.1875
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.125,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.1875
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 1.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 26.192667,
+              "se": 2.518394,
+              "n": 3,
+              "values": [
+                21.991,
+                30.699,
+                25.888
+              ]
+            }
+          }
+        }
+      },
+      "3hL": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.045405,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.15625,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.09375,
+              "se": 0.047735,
+              "n": 3,
+              "values": [
+                0.15625,
+                0.125,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.125,
+              "se": 0.072169,
+              "n": 3,
+              "values": [
+                0.25,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.541667,
+              "se": 0.280284,
+              "n": 3,
+              "values": [
+                0.6875,
+                0.9375,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 9.664,
+              "se": 5.24119,
+              "n": 3,
+              "values": [
+                10.333,
+                18.389,
+                0.27
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.052083,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.09375,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.395833,
+              "se": 0.256004,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.875,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 13.626667,
+              "se": 6.344295,
+              "n": 3,
+              "values": [
+                20.956,
+                18.932,
+                0.992
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.052083,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.052083,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.09375,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                -0.03125,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.416667,
+              "se": 0.23478,
+              "n": 3,
+              "values": [
+                0.4375,
+                0.8125,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.770667,
+              "se": 8.516716,
+              "n": 3,
+              "values": [
+                32.916,
+                19.916,
+                3.48
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.072917,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.125,
+                0.0625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.145833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.125,
+                0.15625,
+                0.15625
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.052083,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                -0.03125,
+                0.03125,
+                -0.15625
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.229167,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.1875,
+                0.1875
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.166667,
+              "se": 0.075116,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.0625,
+                0.125
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.770833,
+              "se": 0.229167,
+              "n": 3,
+              "values": [
+                0.3125,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 17.403667,
+              "se": 1.154943,
+              "n": 3,
+              "values": [
+                15.38,
+                17.451,
+                19.38
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.125,
+                0.15625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.125,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.125
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.0,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                -0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.125,
+                0.125,
+                0.125
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.104167,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.125
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.791667,
+              "se": 0.208333,
+              "n": 3,
+              "values": [
+                0.375,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 20.796,
+              "se": 1.404451,
+              "n": 3,
+              "values": [
+                18.108,
+                22.846,
+                21.434
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.135417,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.21875,
+                0.09375
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.09375,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.09375,
+                0.09375
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.0,
+              "se": 0.047735,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.09375,
+                -0.03125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.25,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.229167,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.25,
+                0.25
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.104167,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0,
+                0.1875
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 1.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 27.074333,
+              "se": 1.815197,
+              "n": 3,
+              "values": [
+                24.837,
+                30.669,
+                25.717
+              ]
+            }
+          }
+        }
+      }
+    },
+    "M96": {
+      "2hF": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.253968,
+              "se": 0.134614,
+              "n": 3,
+              "values": [
+                0.303571,
+                0.458333,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.395833,
+              "se": 0.280284,
+              "n": 3,
+              "values": [
+                0.25,
+                0.9375,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 7.870333,
+              "se": 5.5821,
+              "n": 3,
+              "values": [
+                4.708,
+                18.724,
+                0.179
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.190476,
+              "se": 0.095238,
+              "n": 3,
+              "values": [
+                0.285714,
+                0.285714,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.3125,
+              "se": 0.3125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.9375,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 10.766,
+              "se": 5.517358,
+              "n": 3,
+              "values": [
+                11.999,
+                19.646,
+                0.653
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.162698,
+              "se": 0.089704,
+              "n": 3,
+              "values": [
+                0.178571,
+                0.309524,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.09375,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.3125,
+              "se": 0.281828,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.875,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 17.538667,
+              "se": 7.954482,
+              "n": 3,
+              "values": [
+                28.691,
+                21.788,
+                2.137
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.311508,
+              "se": 0.027564,
+              "n": 3,
+              "values": [
+                0.261905,
+                0.357143,
+                0.315476
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.020833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.03125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0625
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.052083,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                -0.03125,
+                -0.03125,
+                -0.09375
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.125,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.104167,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                -0.1875,
+                -0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.916667,
+              "se": 0.083333,
+              "n": 3,
+              "values": [
+                0.75,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 15.205,
+              "se": 2.093881,
+              "n": 3,
+              "values": [
+                14.365,
+                12.072,
+                19.178
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.273809,
+              "se": 0.047743,
+              "n": 3,
+              "values": [
+                0.178571,
+                0.315476,
+                0.327381
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.125,
+                0.09375
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.0625,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.09375
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.010417,
+              "se": 0.057998,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.125,
+                -0.03125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                -0.0625,
+                -0.125,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 1.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 19.559333,
+              "se": 2.062305,
+              "n": 3,
+              "values": [
+                15.673,
+                22.699,
+                20.306
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.196429,
+              "se": 0.025946,
+              "n": 3,
+              "values": [
+                0.154762,
+                0.190476,
+                0.244048
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.083333,
+              "se": 0.052083,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.1875,
+                0.03125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.03125,
+                0.03125
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.03125,
+              "se": 0.065052,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.15625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                0.0,
+                0.1875,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.05512,
+              "n": 3,
+              "values": [
+                0.0,
+                0.1875,
+                0.0625
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0625
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.9375,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.9375,
+                0.875,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 25.278,
+              "se": 2.915316,
+              "n": 3,
+              "values": [
+                20.585,
+                30.621,
+                24.628
+              ]
+            }
+          }
+        }
+      },
+      "2hL": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.020833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.5625,
+              "se": 0.295363,
+              "n": 3,
+              "values": [
+                0.6875,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 8.508667,
+              "se": 5.376002,
+              "n": 3,
+              "values": [
+                6.708,
+                18.589,
+                0.229
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.333333,
+              "se": 0.333333,
+              "n": 3,
+              "values": [
+                0.0,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 12.07,
+              "se": 5.683479,
+              "n": 3,
+              "values": [
+                16.079,
+                19.277,
+                0.854
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.052083,
+              "se": 0.052083,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.15625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.208333,
+              "se": 0.208333,
+              "n": 3,
+              "values": [
+                0.0,
+                0.625,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 19.027333,
+              "se": 8.90572,
+              "n": 3,
+              "values": [
+                33.876,
+                20.122,
+                3.084
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.072917,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.03125,
+                0.125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0625
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0,
+                0.09375
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0625,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.0625
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.895833,
+              "se": 0.104167,
+              "n": 3,
+              "values": [
+                0.6875,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 16.562,
+              "se": 1.437761,
+              "n": 3,
+              "values": [
+                14.665,
+                15.639,
+                19.382
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.020833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.03125
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.03125,
+                -0.0625,
+                -0.0625
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.083333,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.125
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.083333,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.125
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.666667,
+              "se": 0.181621,
+              "n": 3,
+              "values": [
+                0.375,
+                0.625,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 21.557667,
+              "se": 2.34787,
+              "n": 3,
+              "values": [
+                17.533,
+                25.665,
+                21.475
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.072917,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.09375,
+                0.0625,
+                0.0625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.072917,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.09375
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.037558,
+              "n": 3,
+              "values": [
+                0.09375,
+                -0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                -0.125,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.9375,
+              "se": 0.0625,
+              "n": 3,
+              "values": [
+                1.0,
+                0.8125,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 28.139,
+              "se": 2.79188,
+              "n": 3,
+              "values": [
+                24.393,
+                33.598,
+                26.426
+              ]
+            }
+          }
+        }
+      },
+      "3hF": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.203125,
+              "se": 0.10246,
+              "n": 3,
+              "values": [
+                0.28125,
+                0.328125,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.458333,
+              "se": 0.291667,
+              "n": 3,
+              "values": [
+                0.375,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 8.111333,
+              "se": 5.460884,
+              "n": 3,
+              "values": [
+                5.525,
+                18.594,
+                0.215
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.142361,
+              "se": 0.076152,
+              "n": 3,
+              "values": [
+                0.166667,
+                0.260417,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                -0.03125,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.458333,
+              "se": 0.291667,
+              "n": 3,
+              "values": [
+                0.375,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 11.190667,
+              "se": 5.532792,
+              "n": 3,
+              "values": [
+                13.151,
+                19.642,
+                0.779
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.104167,
+              "se": 0.061699,
+              "n": 3,
+              "values": [
+                0.098958,
+                0.213542,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.020833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                -0.03125,
+                -0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": -0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.375,
+              "se": 0.260208,
+              "n": 3,
+              "values": [
+                0.25,
+                0.875,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.183667,
+              "se": 8.107504,
+              "n": 3,
+              "values": [
+                30.07,
+                21.792,
+                2.689
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.286458,
+              "se": 0.013107,
+              "n": 3,
+              "values": [
+                0.296875,
+                0.302083,
+                0.260417
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.052083,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.03125
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0625
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0625,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.125,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.8125,
+              "se": 0.157288,
+              "n": 3,
+              "values": [
+                0.5,
+                0.9375,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 15.648667,
+              "se": 1.791125,
+              "n": 3,
+              "values": [
+                14.243,
+                13.498,
+                19.205
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.203125,
+              "se": 0.060814,
+              "n": 3,
+              "values": [
+                0.161458,
+                0.125,
+                0.322917
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.09375,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.125,
+                0.09375
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.0625,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.03125,
+                0.125
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.020833,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.125,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                -0.0625
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.833333,
+              "se": 0.166667,
+              "n": 3,
+              "values": [
+                0.5,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.992333,
+              "se": 1.655419,
+              "n": 3,
+              "values": [
+                15.684,
+                20.758,
+                20.535
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.215278,
+              "se": 0.015135,
+              "n": 3,
+              "values": [
+                0.1875,
+                0.21875,
+                0.239583
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.072917,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.09375
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.072917,
+              "se": 0.037558,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.125
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                -0.03125
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0625
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.895833,
+              "se": 0.104167,
+              "n": 3,
+              "values": [
+                0.6875,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 24.001333,
+              "se": 2.450332,
+              "n": 3,
+              "values": [
+                19.906,
+                28.38,
+                23.718
+              ]
+            }
+          }
+        }
+      },
+      "3hL": {
+        "v16": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.395833,
+              "se": 0.306894,
+              "n": 3,
+              "values": [
+                0.1875,
+                1.0,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 8.753667,
+              "se": 5.334707,
+              "n": 3,
+              "values": [
+                7.443,
+                18.579,
+                0.239
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                -0.03125,
+                0.0,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.1875,
+              "se": 0.157288,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.5,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 12.224667,
+              "se": 5.704714,
+              "n": 3,
+              "values": [
+                16.731,
+                19.049,
+                0.894
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.010417,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.0,
+                0.03125,
+                0.0
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.03125,
+              "se": 0.03125,
+              "n": 3,
+              "values": [
+                0.0,
+                0.09375,
+                0.0
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.0,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                -0.03125,
+                0.03125,
+                0.0
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.270833,
+              "se": 0.145833,
+              "n": 3,
+              "values": [
+                0.3125,
+                0.5,
+                0.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 18.512,
+              "se": 8.417119,
+              "n": 3,
+              "values": [
+                32.28,
+                20.017,
+                3.239
+              ]
+            }
+          }
+        },
+        "v22": {
+          "N4096": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.03125,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.03125,
+                0.03125
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0625
+              ]
+            },
+            "delta_swap": {
+              "mean": -0.041667,
+              "se": 0.02756,
+              "n": 3,
+              "values": [
+                0.0,
+                -0.03125,
+                -0.09375
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0625,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.0,
+              "se": 0.036084,
+              "n": 3,
+              "values": [
+                -0.0625,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.833333,
+              "se": 0.136613,
+              "n": 3,
+              "values": [
+                0.5625,
+                0.9375,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 16.293333,
+              "se": 1.406415,
+              "n": 3,
+              "values": [
+                14.45,
+                15.375,
+                19.055
+              ]
+            }
+          },
+          "N16384": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.0625,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.0625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.041667,
+              "se": 0.010417,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.0625,
+                0.03125
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0625
+              ]
+            },
+            "d_joint": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.895833,
+              "se": 0.104167,
+              "n": 3,
+              "values": [
+                0.6875,
+                1.0,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 20.438,
+              "se": 2.087636,
+              "n": 3,
+              "values": [
+                16.656,
+                23.861,
+                20.797
+              ]
+            }
+          },
+          "N65536": {
+            "base_1hop_acc": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "acc_1st_pooled": {
+              "mean": 0.0625,
+              "se": 0.018042,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.0625
+              ]
+            },
+            "acc_mask": {
+              "mean": 0.052083,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.03125,
+                0.09375,
+                0.03125
+              ]
+            },
+            "delta_swap": {
+              "mean": 0.041667,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0625,
+                0.0625
+              ]
+            },
+            "d_joint": {
+              "mean": 0.0,
+              "se": 0.0,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "rl4_q1_acc": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0625
+              ]
+            },
+            "rl4_q4_acc": {
+              "mean": 0.041667,
+              "se": 0.041667,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.125
+              ]
+            },
+            "rl4_lift": {
+              "mean": 0.020833,
+              "se": 0.020833,
+              "n": 3,
+              "values": [
+                0.0,
+                0.0,
+                0.0625
+              ]
+            },
+            "speak_rate_A": {
+              "mean": 0.895833,
+              "se": 0.075116,
+              "n": 3,
+              "values": [
+                0.75,
+                0.9375,
+                1.0
+              ]
+            },
+            "mean_active_hid": {
+              "mean": 26.660333,
+              "se": 3.146136,
+              "n": 3,
+              "values": [
+                22.227,
+                32.744,
+                25.01
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "invariants": {
+    "max_abs_exam_blood_dE": 0.0,
+    "max_exam_queries_per_entity": 1
+  }
+}
