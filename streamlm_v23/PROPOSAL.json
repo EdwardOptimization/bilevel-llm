@@ -1,0 +1,20 @@
+{
+  "version": "StreamLM v23",
+  "branch": "research/v23-multiscale-darwinian-vector-soma",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Zero functional changes to core/streamlm_v23.hpp vs v22 (u_dim=4 vector soma, 2,584 B @ H=16, branches=77<=77, floats=66<=66, exact 0.000e+00 v16 parity at u_dim=1). Upgrades outer Darwinian search from fixed N=256 (where g_inh==0.000 left pv_p & dev_p blind to high-N homeostasis) to Route-B Multi-Scale Darwinian Selection (n_evol_rungs=[256, 1024] joint GPU confirmation in Stage-A Val and Stage-B Sep-CMA-ES; blind_extrapolation_rungs=[2048, 4096, 16384]), plus 20% natural zero-crutch 2-entity compositional exposure in Stage 2 only (Stage 1 unchanged).",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 66, 0 banned crutches, 0 artificial cue tokens or breath gaps), Gate-2 (pre-registered scaling rungs), Check 14 exact 0.000e+00 v16 parity at u_dim=1, 7/7 CUDA parity including N=1,024 GPU vs CPU64, and beat locked clean v16 anchor (+644.51 @ 4k, +409.95 @ 16k, N_evol=[256]) on 3-seed unfiltered blind extrapolation L1(K=48) scaling (blind_extrapolation_rungs=[2048, 4096, 16384]) via BL-Gate-3 audit-verdict."
+}
