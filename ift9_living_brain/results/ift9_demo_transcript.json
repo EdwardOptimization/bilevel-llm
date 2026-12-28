@@ -1,0 +1,466 @@
+{
+  "brain_file": "adult_ift9_v16_s4_gen3_ratchet_N16384.brain",
+  "base_brain_file": "adult_ift9_v16_s4_base_N16384.brain",
+  "info": {
+    "N": 16384,
+    "M": 96,
+    "H": 16,
+    "g_inh": 0.0,
+    "tick": 94936
+  },
+  "reload_probes": {
+    "gen1_ancestral_16": {
+      "ok": 1,
+      "tot": 16,
+      "acc": 0.0625,
+      "rows": [
+        {
+          "key": "A0",
+          "expected": "1",
+          "got": "N",
+          "peak_voc": 0.893,
+          "ok": false
+        },
+        {
+          "key": "A1",
+          "expected": "2",
+          "got": "P",
+          "peak_voc": 0.896,
+          "ok": false
+        },
+        {
+          "key": "A2",
+          "expected": "3",
+          "got": "3",
+          "peak_voc": 1.438,
+          "ok": true
+        },
+        {
+          "key": "A3",
+          "expected": "4",
+          "got": "",
+          "peak_voc": 0.013,
+          "ok": false
+        },
+        {
+          "key": "A4",
+          "expected": "5",
+          "got": "S",
+          "peak_voc": 1.682,
+          "ok": false
+        },
+        {
+          "key": "A5",
+          "expected": "6",
+          "got": "T",
+          "peak_voc": 0.722,
+          "ok": false
+        },
+        {
+          "key": "A6",
+          "expected": "7",
+          "got": "P",
+          "peak_voc": 0.819,
+          "ok": false
+        },
+        {
+          "key": "A7",
+          "expected": "8",
+          "got": "3",
+          "peak_voc": 1.658,
+          "ok": false
+        },
+        {
+          "key": "B0",
+          "expected": "a",
+          "got": "N",
+          "peak_voc": 1.074,
+          "ok": false
+        },
+        {
+          "key": "B1",
+          "expected": "b",
+          "got": "P",
+          "peak_voc": 0.584,
+          "ok": false
+        },
+        {
+          "key": "B2",
+          "expected": "c",
+          "got": "Q",
+          "peak_voc": 2.13,
+          "ok": false
+        },
+        {
+          "key": "B3",
+          "expected": "d",
+          "got": "",
+          "peak_voc": 0.064,
+          "ok": false
+        },
+        {
+          "key": "B4",
+          "expected": "e",
+          "got": "S",
+          "peak_voc": 2.466,
+          "ok": false
+        },
+        {
+          "key": "B5",
+          "expected": "f",
+          "got": "T",
+          "peak_voc": 1.007,
+          "ok": false
+        },
+        {
+          "key": "B6",
+          "expected": "g",
+          "got": "P",
+          "peak_voc": 0.695,
+          "ok": false
+        },
+        {
+          "key": "B7",
+          "expected": "h",
+          "got": "",
+          "peak_voc": 0.23,
+          "ok": false
+        }
+      ]
+    },
+    "gen2_inherited_16": {
+      "ok": 1,
+      "tot": 16,
+      "acc": 0.0625,
+      "rows": [
+        {
+          "key": "C0",
+          "expected": "i",
+          "got": "N",
+          "peak_voc": 1.285,
+          "ok": false
+        },
+        {
+          "key": "C1",
+          "expected": "j",
+          "got": "P",
+          "peak_voc": 0.625,
+          "ok": false
+        },
+        {
+          "key": "C2",
+          "expected": "k",
+          "got": "Q",
+          "peak_voc": 1.5,
+          "ok": false
+        },
+        {
+          "key": "C3",
+          "expected": "m",
+          "got": "",
+          "peak_voc": 0.013,
+          "ok": false
+        },
+        {
+          "key": "C4",
+          "expected": "n",
+          "got": "S",
+          "peak_voc": 0.869,
+          "ok": false
+        },
+        {
+          "key": "C5",
+          "expected": "p",
+          "got": "T",
+          "peak_voc": 0.966,
+          "ok": false
+        },
+        {
+          "key": "C6",
+          "expected": "q",
+          "got": "P",
+          "peak_voc": 0.616,
+          "ok": false
+        },
+        {
+          "key": "C7",
+          "expected": "r",
+          "got": "3",
+          "peak_voc": 0.96,
+          "ok": false
+        },
+        {
+          "key": "D0",
+          "expected": "s",
+          "got": "N",
+          "peak_voc": 0.493,
+          "ok": false
+        },
+        {
+          "key": "D1",
+          "expected": "t",
+          "got": "P",
+          "peak_voc": 0.473,
+          "ok": false
+        },
+        {
+          "key": "D2",
+          "expected": "u",
+          "got": "Q",
+          "peak_voc": 1.957,
+          "ok": false
+        },
+        {
+          "key": "D3",
+          "expected": "v",
+          "got": "",
+          "peak_voc": 0.013,
+          "ok": false
+        },
+        {
+          "key": "D4",
+          "expected": "w",
+          "got": "S",
+          "peak_voc": 1.831,
+          "ok": false
+        },
+        {
+          "key": "D5",
+          "expected": "x",
+          "got": "x",
+          "peak_voc": 0.649,
+          "ok": true
+        },
+        {
+          "key": "D6",
+          "expected": "y",
+          "got": "P",
+          "peak_voc": 0.465,
+          "ok": false
+        },
+        {
+          "key": "D7",
+          "expected": "z",
+          "got": "3",
+          "peak_voc": 0.832,
+          "ok": false
+        }
+      ]
+    },
+    "gen3_current_16": {
+      "ok": 4,
+      "tot": 16,
+      "acc": 0.25,
+      "rows": [
+        {
+          "key": "E0",
+          "expected": "N",
+          "got": "",
+          "peak_voc": 0.103,
+          "ok": false
+        },
+        {
+          "key": "E1",
+          "expected": "P",
+          "got": "",
+          "peak_voc": 0.055,
+          "ok": false
+        },
+        {
+          "key": "E2",
+          "expected": "Q",
+          "got": "Q",
+          "peak_voc": 0.34,
+          "ok": true
+        },
+        {
+          "key": "E3",
+          "expected": "R",
+          "got": "",
+          "peak_voc": 0.019,
+          "ok": false
+        },
+        {
+          "key": "E4",
+          "expected": "S",
+          "got": "S",
+          "peak_voc": 0.813,
+          "ok": true
+        },
+        {
+          "key": "E5",
+          "expected": "T",
+          "got": "T",
+          "peak_voc": 0.487,
+          "ok": true
+        },
+        {
+          "key": "E6",
+          "expected": "U",
+          "got": "",
+          "peak_voc": 0.175,
+          "ok": false
+        },
+        {
+          "key": "E7",
+          "expected": "V",
+          "got": "",
+          "peak_voc": 0.047,
+          "ok": false
+        },
+        {
+          "key": "F0",
+          "expected": "W",
+          "got": "N",
+          "peak_voc": 1.063,
+          "ok": false
+        },
+        {
+          "key": "F1",
+          "expected": "X",
+          "got": "X",
+          "peak_voc": 1.077,
+          "ok": true
+        },
+        {
+          "key": "F2",
+          "expected": "Y",
+          "got": "Q",
+          "peak_voc": 2.084,
+          "ok": false
+        },
+        {
+          "key": "F3",
+          "expected": "Z",
+          "got": "",
+          "peak_voc": 0.003,
+          "ok": false
+        },
+        {
+          "key": "F4",
+          "expected": "9",
+          "got": "S",
+          "peak_voc": 1.813,
+          "ok": false
+        },
+        {
+          "key": "F5",
+          "expected": "0",
+          "got": "T",
+          "peak_voc": 1.185,
+          "ok": false
+        },
+        {
+          "key": "F6",
+          "expected": "!",
+          "got": "P",
+          "peak_voc": 0.497,
+          "ok": false
+        },
+        {
+          "key": "F7",
+          "expected": "@",
+          "got": "3",
+          "peak_voc": 0.889,
+          "ok": false
+        }
+      ]
+    },
+    "unseen_silence_6": {
+      "ok": 3,
+      "tot": 6,
+      "acc": 0.5,
+      "rows": [
+        {
+          "key": "Z9",
+          "expected": "",
+          "got": "",
+          "peak_voc": 0.172,
+          "ok": true
+        },
+        {
+          "key": "Q7",
+          "expected": "",
+          "got": "3",
+          "peak_voc": 0.523,
+          "ok": false
+        },
+        {
+          "key": "W8",
+          "expected": "",
+          "got": "",
+          "peak_voc": 0.114,
+          "ok": true
+        },
+        {
+          "key": "V6",
+          "expected": "",
+          "got": "3",
+          "peak_voc": 0.392,
+          "ok": false
+        },
+        {
+          "key": "U4",
+          "expected": "",
+          "got": "S",
+          "peak_voc": 2.123,
+          "ok": false
+        },
+        {
+          "key": "H9",
+          "expected": "",
+          "got": "",
+          "peak_voc": 0.113,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "total_gen1_to_3_ok_of_48": 6,
+  "live_ratchet": {
+    "fork_ms": 18.29,
+    "alpha_spoken": [
+      [
+        "X1",
+        "3"
+      ],
+      [
+        "X2",
+        "7"
+      ]
+    ],
+    "beta_spoken": [
+      [
+        "Y1",
+        "m"
+      ],
+      [
+        "Y2",
+        "p"
+      ],
+      [
+        "Y3",
+        "r"
+      ]
+    ],
+    "post_alpha": {
+      "X1": "m",
+      "X2": "7",
+      "X3": "r",
+      "Y1": "m",
+      "Y2": "",
+      "Y3": ""
+    },
+    "post_beta": {
+      "X1": "D",
+      "X2": "D",
+      "X3": "D",
+      "Y1": "m",
+      "Y2": "p",
+      "Y3": "D"
+    },
+    "alpha_ok": 2,
+    "beta_ok": 2,
+    "total": 6
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "experiment": "Starship IFT-9: Pure StreamLM v16 (g_inh >= 0) Multi-Seed 3-Generation Tomasello Cultural Ratchet & Confound-Isolated 2-Honest-Quorum Liar Defense",
+  "branch": "research/ift9-v16-cultural-ratchet-quorum",
+  "anchor_baseline": "v16",
+  "ift_anchor_baseline": "ift8",
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Zero C++ core changes vs pure StreamLM v16 (core_branch_delta=0, core_float_delta=0, strict single-pool g_inh >= 0, zero DNA edits, zero weight copying); scale multi-seed statistical evaluation (n=5 @ 4k..65k, n=3 @ 262k NVMe) across a 3-generation Tomasello cultural ratchet (48 cumulative ASCII facts) and confound-isolated Matched-SNR + 2-Honest-vs-1-Liar quorum ecological pressures.",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=4096",
+    "N=16384",
+    "N=65536",
+    "N=262144"
+  ],
+  "frozen_genomes": [
+    "v16_dend_armC_s1_seed101_H16.bin",
+    "v16_dend_armC_s3_seed101_H16.bin",
+    "v16_dend_armC_s4_seed101_H16.bin"
+  ],
+  "anchor_metrics": {
+    "v16_N4096_fit": 644.51,
+    "v16_N16384_fit": 409.95,
+    "ift8_262k_n1_peer_taught": 0.375,
+    "ift8_262k_n1_net_vs_max_facts": 0.50,
+    "ift8b_passive_liar_truth_minus_liar_pp": "<= 0.0"
+  }
+}

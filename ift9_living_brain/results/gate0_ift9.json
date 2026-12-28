@@ -1,0 +1,106 @@
+{
+  "all_passed": true,
+  "check0_bl_gate_and_privacy": {
+    "passed": true,
+    "bl_gate_ok": true,
+    "zero_core_diff_vs_ift8": true,
+    "code_hits": [],
+    "path_hits": []
+  },
+  "check1_exact_v16_parity": {
+    "passed": true,
+    "n_checks": 6,
+    "max_abs_dfit": 0.0,
+    "max_abs_dg_inh": 0.0,
+    "max_abs_ddeep": 0.0,
+    "checks": [
+      {
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 256,
+        "ref_fit": 27.7183,
+        "ift9_fit": 27.7183,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 512,
+        "ref_fit": 136.3202,
+        "ift9_fit": 136.3202,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -55.4177,
+        "ift9_fit": -55.4177,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": -104.1854,
+        "ift9_fit": -104.1854,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "stage": 4,
+        "n_max": 256,
+        "ref_fit": -39.9986,
+        "ift9_fit": -39.9986,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "stage": 4,
+        "n_max": 512,
+        "ref_fit": -40.7551,
+        "ift9_fit": -40.7551,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      }
+    ]
+  },
+  "check2_nvme_262k_speed_and_fork": {
+    "passed": true,
+    "probes": {
+      "v16_s4_s101_H16_262k": {
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 729.1,
+        "fork_ms": 394.06,
+        "g_inh_end": 1.1713,
+        "deep_interior_frac": 0.3568
+      },
+      "v16_s3_s101_H16_262k": {
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 912.0,
+        "fork_ms": 313.49,
+        "g_inh_end": 1.8104,
+        "deep_interior_frac": 0.3552
+      }
+    }
+  }
+}
