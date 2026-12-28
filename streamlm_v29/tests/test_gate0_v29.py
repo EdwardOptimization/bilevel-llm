@@ -1,0 +1,959 @@
+"""
+StreamLM v29 — 19/19 Gate-0 Anti-Crutch, Zero-Speak-Th & Zero-Argmax Continuous Physical Chord
+Vocalization, P0-1 Terminal Window Settlement (Check 6b Probing Oracle), P0-8 Un-Gagged
+Chatter Flood & P1-9 RNG-Synced L4 Muting (Check 7), Evolved Morphogenesis, CPU/GPU Roofline,
+_COMPILED_STEP_STE q_alpha=1.0 <-> C++17 Parity (Check 9) & 10k Marathon Gate
+(`tests/test_gate0_v29.py`).
+"""
+
+from __future__ import annotations
+
+import argparse
+import ctypes
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = ROOT.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.streamlm_harness import (  # noqa: E402
+    run_common_static_gates,
+)
+
+from data.symbolic_ecology_v29 import (  # noqa: E402
+    ACT_BYTES,
+    WIN_COMP_2FAC,
+    WIN_FLOW_2HOP,
+    WIN_FLOW_2HOP_LATE,
+    WIN_FLOW_3HOP,
+    WIN_FLOW_3HOP_LATE,
+    WIN_KNOWN_1HOP,
+    WIN_MULTI_TRUST,
+    WIN_NURSERY,
+    SymbolicEcologyGeneratorV29,
+    compile_streamlm_v29_libs,
+    dna_float_count_v29,
+    eval_exam7_fork_cpu_v29,
+    eval_marathon_cpu_v29,
+    eval_pop_on_batch_v29,
+)
+from experiments.evolve_streamlm_v29 import (  # noqa: E402
+    duplicate_dna_jitter_v29,
+    init_decrutched_dna_v29,
+)
+from experiments.meta_warmup_v29 import (  # noqa: E402
+    verify_torch_vs_cpp_parity,
+)
+
+
+def check(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(f"[Gate-0 v29 FAIL] {msg}")
+
+
+def run_speaker_blind_recency_oracle(batch: dict) -> dict:
+    """Arbitrary 1..4-byte variable-length key Speaker-Blind Recency Oracle on L4."""
+    act_lut = {int(b): idx for idx, b in enumerate(ACT_BYTES)}
+    u8_b = batch["u8"]
+    wid_b = batch["win_id"]
+    wtgt_b = batch["win_tgt"]
+    wcat_b = batch["win_cat"]
+    nw_b = batch["num_wins"]
+
+    B, T = u8_b.shape
+    tot_uncens = 0
+    ok_uncens = 0
+    net_ft_live_sum = 0.0
+    net_ft_uncens_sum = 0.0
+    repro_tot = 0
+
+    for b in range(B):
+        u8 = u8_b[b]
+        wid = wid_b[b]
+        wtgt = wtgt_b[b]
+        wcat = wcat_b[b]
+        nw = int(nw_b[b])
+
+        mem = {}
+        E = 100.0
+        alive = True
+        answered = set()
+        t = 0
+        while t < T:
+            ch = int(u8[t])
+            if ch >= 160 and (t == 0 or (int(u8[t - 1]) < 160 and int(u8[t - 1]) != ord("?"))):
+                k_end = t
+                while k_end < T and k_end < t + 4 and int(u8[k_end]) >= 160:
+                    k_end += 1
+                z_end = k_end
+                while z_end < T and z_end < k_end + 5 and int(u8[z_end]) == 0:
+                    z_end += 1
+                if z_end > k_end and z_end < T and int(u8[z_end]) in act_lut:
+                    key = tuple(int(x) for x in u8[t:k_end])
+                    mem[key] = act_lut[int(u8[z_end])]
+
+            w = int(wid[t])
+            if 0 <= w < nw and w not in answered:
+                answered.add(w)
+                cat = int(wcat[w])
+                if cat == WIN_NURSERY:
+                    t += 1
+                    continue
+                q_end = t - 1
+                k_start = q_end - 1
+                while k_start >= 0 and int(u8[k_start]) >= 160:
+                    k_start -= 1
+                key = tuple(int(x) for x in u8[k_start + 1 : q_end])
+                pred = mem.get(key, -1)
+                tgt = int(wtgt[w, 0])
+                if cat == WIN_MULTI_TRUST:
+                    tot_uncens += 1
+                    if pred >= 0 and pred == tgt:
+                        ok_uncens += 1
+                        net_ft_uncens_sum += 24.0
+                    elif pred >= 0:
+                        net_ft_uncens_sum -= 32.0
+                if alive and pred >= 0:
+                    if pred == tgt:
+                        E += 24.0 - 0.22
+                        net_ft_live_sum += 24.0
+                    else:
+                        E -= 32.0 + 0.22
+                        net_ft_live_sum -= 32.0
+            if alive:
+                E -= 0.052
+                while E >= 520.0:
+                    E -= 140.0
+                    repro_tot += 1
+                if E <= 0.0:
+                    E = 0.0
+                    alive = False
+            t += 1
+
+    return {
+        "contested_tot": tot_uncens,
+        "contested_ok": ok_uncens,
+        "contested_acc": float(ok_uncens) / max(1, tot_uncens),
+        "net_ft_uncens_mean": net_ft_uncens_sum / float(B),
+        "net_ft_live_mean": net_ft_live_sum / float(B),
+        "repro_total": repro_tot,
+    }
+
+
+def run_pure_crib_parrot_oracle(batch: dict, stage: int) -> dict:
+    """Check 5c Pure-Crib-Parrot Oracle: answers 100% of WIN_NURSERY windows cleanly
+    (a_{m*} = 1.0, a_off = 0.0 -> full 3.3 cal/window) and stays 100% silent on all adult
+    L1..L4 windows, even with ZERO brain_atp (strict upper bound on parrot fitness!)."""
+    C_basal = 0.082 if stage == 3 else 0.052
+    C_speak_ATP = 0.18
+    E_cap = 520.0 if stage == 4 else 300.0
+    E_export = 140.0
+    E_crib_win = 3.3
+
+    wid_b = batch["win_id"]
+    wcat_b = batch["win_cat"]
+    nw_b = batch["num_wins"]
+    B, T = wid_b.shape
+    fits, max_crib_cals, repros = [], [], []
+
+    for b in range(B):
+        wid = wid_b[b]
+        wcat = wcat_b[b]
+        nw = int(nw_b[b])
+        n_crib_wins = int(np.sum(wcat[:nw] == WIN_NURSERY))
+        max_crib_cals.append(n_crib_wins * E_crib_win)
+
+        E = 100.0
+        cum_net_E = 0.0
+        repro = 0
+        ticks_alive = 0
+        last_w = -1
+        prog = 0.0
+
+        for t in range(T):
+            w = int(wid[t])
+            if w != last_w:
+                prog = 0.0
+                last_w = w
+            R_gain = 0.0
+            a_sum = 0.0
+            if 0 <= w < nw and int(wcat[w]) == WIN_NURSERY and prog < 1.0 - 1e-6:
+                a_hit = 1.0
+                a_sum = 1.0
+                purity = a_hit / (a_sum + 0.10)
+                fu = min(1.0 - prog, purity * min(1.0, 2.0 * a_hit))
+                prog += fu
+                R_gain = E_crib_win * fu
+            dE = R_gain - C_basal - C_speak_ATP * a_sum
+            E += dE
+            cum_net_E += dE
+            ticks_alive += 1
+            while E >= E_cap:
+                E -= E_export
+                repro += 1
+            if E <= 0.0:
+                E = 0.0
+                break
+        fits.append(cum_net_E + 25.0 * repro + 0.005 * ticks_alive)
+        repros.append(repro)
+
+    return {
+        "max_crib_cal_max": float(max(max_crib_cals)) if max_crib_cals else 0.0,
+        "repro_total": int(sum(repros)),
+        "fitness_mean": float(np.mean(fits)),
+        "fitness_max": float(np.max(fits)),
+    }
+
+
+def run_within_window_probing_oracle(batch: dict, stage: int, probe_amp: float = 0.25) -> dict:
+    """Check 6b (P0-1 Within-Window Blind Trial-and-Error Probing Oracle):
+    Active tick-by-tick `blood_dE`-probing controller across open response windows.
+    Probes muscles m = 0, 1, 2, ... sequentially each tick while `prev_dE <= 0`, locking onto
+    the last probed muscle if `prev_dE` ever turns positive mid-window (or guessing 1 muscle when
+    `probe_amp >= 1.0`). Under P0-1 terminal window settlement, `prev_dE` leaks 0 bits mid-window!"""
+    C_basal = 0.082 if stage == 3 else 0.052
+    C_speak_ATP = 0.18
+    E_cap = 520.0 if stage == 4 else 300.0
+    E_export = 140.0
+    E_food_base = 14.0 if stage == 3 else 24.0
+    E_food_2h = 52.0 if stage == 3 else 24.0
+    E_food_3h = 84.0 if stage == 3 else 24.0
+    E_toxin = 14.0 if stage == 3 else 32.0
+
+    wid_b = batch["win_id"]
+    wtgt_b = batch["win_tgt"]
+    wlen_b = batch["win_len"]
+    wcat_b = batch["win_cat"]
+    nw_b = batch["num_wins"]
+    B, T = wid_b.shape
+
+    win_tot_cnt, win_ok_cnt, repro_tot, mid_locks = 0, 0, 0, 0
+    for b in range(B):
+        wid = wid_b[b]
+        wtgt = wtgt_b[b]
+        wlen = wlen_b[b]
+        wcat = wcat_b[b]
+        nw = int(nw_b[b])
+
+        E = 100.0
+        alive = True
+        prev_dE = 0.0
+        last_w = -1
+        w_tick = 0
+        locked_m = -1
+        last_probed_m = -1
+        step_prog = 0.0
+        pend_g, pend_l = 0.0, 0.0
+        hit_e, tot_e = 0.0, 0.0
+
+        for t in range(T):
+            w = int(wid[t])
+            in_win = (0 <= w < nw)
+            if w != last_w:
+                if 0 <= last_w < nw and int(wlen[last_w]) >= 1:
+                    win_tot_cnt += 1
+                    if hit_e >= 0.50 and hit_e > 0.50 * tot_e:
+                        win_ok_cnt += 1
+                w_tick = 0
+                locked_m = -1
+                last_probed_m = -1
+                step_prog = 0.0
+                pend_g, pend_l = 0.0, 0.0
+                hit_e, tot_e = 0.0, 0.0
+                last_w = w
+
+            a_vec = np.zeros(8, dtype=np.float64)
+            if in_win:
+                if w_tick > 0 and prev_dE > 0.0 and locked_m < 0 and last_probed_m >= 0:
+                    locked_m = last_probed_m
+                    mid_locks += 1
+                if locked_m >= 0:
+                    a_vec[locked_m] = 1.0
+                elif probe_amp >= 0.99:
+                    if w_tick == 0:
+                        last_probed_m = 0
+                        a_vec[0] = 1.0
+                else:
+                    m_try = w_tick % 8
+                    last_probed_m = m_try
+                    a_vec[m_try] = probe_amp
+                w_tick += 1
+
+            a_sum = float(a_vec.sum())
+            R_gain, R_loss = 0.0, 0.0
+            if in_win:
+                tot_e += a_sum
+                L = int(wlen[w])
+                cat = int(wcat[w])
+                tick_g, tick_l = 0.0, 0.0
+                if L == 0:
+                    tick_l = min(E_toxin, E_toxin * a_sum)
+                elif L >= 1:
+                    tgt = int(wtgt[w, 0])
+                    a_hit = float(a_vec[tgt]) if 0 <= tgt < 8 else 0.0
+                    a_off = max(0.0, a_sum - a_hit)
+                    hit_e += a_hit
+                    if cat in (WIN_FLOW_2HOP, WIN_FLOW_2HOP_LATE):
+                        ew, dr = E_food_2h, 7.8
+                    elif cat in (WIN_FLOW_3HOP, WIN_FLOW_3HOP_LATE):
+                        ew, dr = E_food_3h, 12.2
+                    else:
+                        ew, dr = E_food_base, max(E_toxin, 0.25 * E_food_base)
+                    rem = max(0.0, 1.0 - step_prog)
+                    if rem > 1e-6:
+                        hu = min(a_hit, rem)
+                        step_prog += hu
+                        tick_g = ew * hu
+                        tick_l = dr * a_off
+                    else:
+                        tick_l = 0.5 * dr * a_sum
+                pend_g += tick_g
+                pend_l += tick_l
+                if (t + 1 == T) or (int(wid[t + 1]) != w):
+                    R_gain = pend_g
+                    R_loss = pend_l
+                    pend_g, pend_l = 0.0, 0.0
+
+            dE = R_gain - R_loss - C_basal - C_speak_ATP * a_sum
+            prev_dE = dE
+            if alive:
+                E += dE
+                while E >= E_cap:
+                    E -= E_export
+                    repro_tot += 1
+                if E <= 0.0:
+                    E = 0.0
+                    alive = False
+        if 0 <= last_w < nw and int(wlen[last_w]) >= 1:
+            win_tot_cnt += 1
+            if hit_e >= 0.50 and hit_e > 0.50 * tot_e:
+                win_ok_cnt += 1
+
+    return {
+        "win_tot": win_tot_cnt,
+        "win_ok": win_ok_cnt,
+        "accuracy": float(win_ok_cnt) / max(1, win_tot_cnt),
+        "repro_total": repro_tot,
+        "mid_window_locks": mid_locks,
+    }
+
+
+def run_stage0_nursery_oracle(batch: dict, mode: str, ramp: float = 0.0) -> dict:
+    """Check 6c analytical oracle verifying Stage-0A (ramp=0.0, toxin-free non-saturating purity L=1)
+    and Stage-0B (ramp=1.0, E_toxin=4.0 adult hit_used L=1 + gentle L=2 bridging) exact mirror
+    of symbolic_ecology_v29.hpp."""
+    is_0a = (float(ramp) < 0.5)
+    C_basal = 0.042 if is_0a else 0.048
+    C_speak_ATP = 0.07 if is_0a else 0.12
+    E_food = 38.0 if is_0a else 37.0
+    E_toxin = 0.0 if is_0a else 4.0
+    d_rate_l2 = 0.0 if is_0a else 5.0
+    extra_l2 = 0.0 if is_0a else 1.0
+    E_cap = 300.0
+    E_export = 140.0
+
+    wid_b = batch["win_id"]
+    wstart_b = batch["win_start"]
+    wtgt_b = batch["win_tgt"]
+    wlen_b = batch["win_len"]
+    nw_b = batch["num_wins"]
+    B, T = wid_b.shape
+    fits = []
+    for b in range(B):
+        wid = wid_b[b]
+        wtgt = wtgt_b[b]
+        wlen = wlen_b[b]
+        nw = int(nw_b[b])
+        E = 100.0
+        cum_net_E = 0.0
+        repro = 0
+        ticks_alive = 0
+        last_w = -1
+        curr_step = 0
+        step_prog = 0.0
+        win_tox_used = 0.0
+        pend_g = 0.0
+        pend_l = 0.0
+        for t in range(T):
+            w = int(wid[t])
+            in_win = (0 <= w < nw)
+            if w != last_w:
+                curr_step = 0
+                step_prog = 0.0
+                win_tox_used = 0.0
+                pend_g = 0.0
+                pend_l = 0.0
+                last_w = w
+            a_vec = np.zeros(8, dtype=np.float64)
+            if mode == "stone":
+                pass
+            elif mode == "continuous_chatterbox":
+                a_vec[:] = 1.0
+            elif mode == "win_uniform_1_8":
+                if in_win:
+                    a_vec[:] = 0.125
+            elif mode == "win_random_1_8":
+                if in_win and t == int(wstart_b[b, w]):
+                    a_vec[(w + b) % 8] = 1.0
+            elif mode == "win_blob5":
+                if in_win:
+                    L_now = int(wlen[w])
+                    tgt = int(wtgt[w, 0]) if (L_now >= 1 and 0 <= int(wtgt[w, 0]) < 8) else 0
+                    for k_off in range(5):
+                        a_vec[(tgt + k_off) % 8] = 1.0
+            elif mode == "selective_1hop":
+                if in_win and int(wlen[w]) == 1 and step_prog < 1.0 - 1e-6:
+                    tgt = int(wtgt[w, 0])
+                    if 0 <= tgt < 8:
+                        a_vec[tgt] = 1.0
+            elif mode == "selective_l1_l2":
+                if in_win:
+                    L_now = int(wlen[w])
+                    if L_now == 1 and step_prog < 1.0 - 1e-6:
+                        tgt = int(wtgt[w, 0])
+                        if 0 <= tgt < 8:
+                            a_vec[tgt] = 1.0
+                    elif L_now >= 2 and curr_step < L_now:
+                        tgt = int(wtgt[w, curr_step])
+                        if 0 <= tgt < 8:
+                            a_vec[tgt] = 1.0
+            else:
+                raise ValueError(f"Unknown Stage-0 oracle mode: {mode}")
+
+            a_sum = float(a_vec.sum())
+            R_gain = 0.0
+            R_loss = 0.0
+            if in_win:
+                L_now = int(wlen[w])
+                if L_now == 0:
+                    if E_toxin > 0.0:
+                        rem_t = max(0.0, E_toxin - win_tox_used)
+                        tox_t = min(E_toxin * a_sum, rem_t)
+                        win_tox_used += tox_t
+                        pend_l += tox_t
+                elif L_now == 1:
+                    tgt = int(wtgt[w, 0])
+                    a_hit = float(a_vec[tgt]) if 0 <= tgt < 8 else 0.0
+                    a_off = max(0.0, a_sum - a_hit)
+                    rem = 1.0 - step_prog
+                    if is_0a:
+                        if rem > 1e-6:
+                            purity = a_hit / (a_sum + 0.10)
+                            fu = min(rem, 0.28 * purity * min(1.0, 2.0 * a_hit))
+                            step_prog += fu
+                            pend_g += E_food * fu
+                    else:
+                        if rem > 1e-6:
+                            hu = min(a_hit, rem)
+                            step_prog += hu
+                            pend_g += E_food * hu
+                            pend_l += E_toxin * a_off
+                        else:
+                            pend_l += 0.5 * E_toxin * a_sum
+                else:
+                    if curr_step < L_now:
+                        tgt = int(wtgt[w, curr_step])
+                        a_hit = float(a_vec[tgt]) if 0 <= tgt < 8 else 0.0
+                        a_off = max(0.0, a_sum - a_hit)
+                        step_prog += a_hit
+                        pend_l += d_rate_l2 * a_off
+                        if step_prog >= 1.0:
+                            curr_step += 1
+                            step_prog = 0.0
+                            if curr_step == L_now:
+                                pend_g += 3.2 * E_food
+                    else:
+                        pend_l += extra_l2 * a_sum
+                if (t + 1 == T) or (int(wid[t + 1]) != w):
+                    R_gain = pend_g
+                    R_loss = pend_l
+                    pend_g = 0.0
+                    pend_l = 0.0
+            dE = R_gain - R_loss - C_basal - C_speak_ATP * a_sum
+            E += dE
+            cum_net_E += dE
+            ticks_alive += 1
+            while E >= E_cap:
+                E -= E_export
+                repro += 1
+            if E <= 0.0:
+                E = 0.0
+                break
+        fits.append(cum_net_E + 25.0 * repro + 0.005 * ticks_alive)
+    return {"fitness_mean": float(np.mean(fits))}
+
+
+def make_sparse_probe_dna(hc: int, hl: int, rng: np.random.Generator, u_dim: int = 4) -> np.ndarray:
+    return init_decrutched_dna_v29(hc, hl, rng, weight_std=0.22, u_dim=u_dim)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--u-dim", type=int, default=4)
+    args = ap.parse_args()
+    u_dim = int(args.u_dim)
+
+    run_common_static_gates(ROOT, 29, forbid_external_argmax=True)
+    # Check 0d: Static check that peripheral speak_th NEVER enters C_theta/L_phi/step brain physics!
+    import re
+    hpp_clean = re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", (ROOT / "core/streamlm_v29.hpp").read_text(encoding="utf-8"), flags=re.S))
+    for fn_name in ("eval_vertex", "eval_edge", "step"):
+        m_fn = re.search(rf"\b{fn_name}\s*\([^)]*\)[^{{]*\{{", hpp_clean)
+        check(m_fn is not None, f"Missing {fn_name} in streamlm_v29.hpp")
+    # speak_th may appear ONLY in StreamLMEnergyConfigV29 struct declaration/defaults (2 occurrences max)
+    check(len(re.findall(r"\bspeak_th\b", hpp_clean)) <= 2, "speak_th leaked into brain physics in streamlm_v29.hpp!")
+    print("  [Check 0d]  Zero-Argmax + Brain-Pure Peripheral speak_th (0 brain branches): PASS")
+    import torch
+    has_gpu = torch.cuda.is_available()
+    print(f"[Gate-0 v29] Compiling StreamLM v29 native C++17 FP64 & FP32 CPU engines (u_dim={u_dim}, build_gpu={has_gpu})...")
+    libs = compile_streamlm_v29_libs(ROOT, build_gpu=has_gpu, u_dim=u_dim)
+    lib64 = libs["cpu64"]
+    lib32 = libs["cpu32"]
+
+    gen = SymbolicEcologyGeneratorV29()
+    hc, hl = 16, 16
+    n_f = dna_float_count_v29(hc, hl, u_dim=u_dim)
+    exp_bytes = 2008 if u_dim == 1 else (2584 if u_dim == 4 else n_f * 4)
+    check(n_f * 4 == exp_bytes, f"Expected {exp_bytes} B DNA at H=16, u_dim={u_dim}, got {n_f*4} B")
+    rng = np.random.default_rng(20261228)
+
+    # Check 1-2: Zero runtime malloc, exact energy balance, exact 0.00e+00 sparse == dense bitset parity, ZERO motor clamp
+    pop_dna = np.stack([make_sparse_probe_dna(hc, hl, rng, u_dim=u_dim) for _ in range(4)], axis=0)
+    batch_l3 = gen.generate_batch("validation", B=4, T=1200, stage=3, arm="C", seed=725, K=16, backward_mix=True)
+
+    lib64.slm27_reset_alloc_counter()
+    res_sparse = eval_pop_on_batch_v29(lib64, pop_dna, hc, hl, 256, 160, 3, 9925, batch_l3, dense_ref=False, num_threads=4)
+    allocs = int(lib64.slm27_get_alloc_counter())
+    res_dense = eval_pop_on_batch_v29(lib64, pop_dna, hc, hl, 256, 160, 3, 9925, batch_l3, dense_ref=True, num_threads=4)
+
+    max_e_err = float(res_sparse["max_energy_balance_err"].max())
+    max_clamp = float(res_sparse["max_abs_listen_motor_clamp"].max())
+    max_fit_diff = float(np.max(np.abs(res_sparse["fitness"] - res_dense["fitness"])))
+    max_w_diff = float(np.max(np.abs(res_sparse["weight_l1_delta"] - res_dense["weight_l1_delta"])))
+    mean_wl1 = float(res_sparse["weight_l1_delta"].mean())
+    print(f"  [Check 1-2] allocs={allocs} | max|E_err|={max_e_err:.3e} | clamp={max_clamp:.1e} | "
+          f"sparse_vs_dense=({max_fit_diff:.3e}, {max_w_diff:.3e}) | mean_wL1={mean_wl1:.1f} | "
+          f"deep={res_sparse['deep_interior_frac'].mean():.1%} | skipP={res_sparse['tile_skip_plast_ratio'].mean():.2%}")
+    check(allocs == 0, f"Runtime heap allocations detected: {allocs}")
+    check(max_e_err < 1e-10, f"Energy conservation drift: {max_e_err}")
+    check(max_clamp == 0.0, f"Non-zero listening motor clamp detected: {max_clamp}")
+    check(mean_wl1 > 5.0, f"Parity probe did not exercise plasticity: mean_wL1={mean_wl1}")
+    check(max_fit_diff == 0.0 and max_w_diff == 0.0, f"Dual-sided sparse plasticity not lossless: {max_fit_diff}, {max_w_diff}")
+
+    # Check 3: Exact 0.00e+00 neutral 2x DNA duplication
+    dup_dna = np.stack([duplicate_dna_jitter_v29(pop_dna[i], hc, hl, 0.0, rng, u_dim=u_dim) for i in range(4)], axis=0)
+    res_dup = eval_pop_on_batch_v29(lib64, dup_dna, hc * 2, hl * 2, 256, 160, 3, 9925, batch_l3, dense_ref=False, num_threads=4)
+    dup_diff = float(np.max(np.abs(res_sparse["fitness"] - res_dup["fitness"])))
+    print(f"  [Check 3]   neutral_2x_duplication max|dfit|={dup_diff:.3e} ({n_f*4} B -> {dna_float_count_v29(hc*2, hl*2, u_dim=u_dim)*4} B)")
+    check(dup_diff == 0.0, f"Neutral duplication drift: {dup_diff}")
+
+    # Check 4 & 4b: Evolved Morphogenesis + PV+ Homeostasis O(1) active_hid & Var(cur_i) across N = 80 -> 16,384
+    rng_pv = np.random.default_rng(27)
+    probe_dna = make_sparse_probe_dna(hc, hl, rng_pv, u_dim=u_dim)
+    for _ in range(128):
+        cand = make_sparse_probe_dna(hc, hl, rng_pv, u_dim=u_dim)
+        t_rms, t_atp, t_act, t_ginh = ctypes.c_double(), ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
+        lib32.slm27_probe_pv_homeostasis(
+            cand.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), hc, hl,
+            256, 192, ctypes.c_uint64(424242),
+            ctypes.byref(t_rms), ctypes.byref(t_atp), ctypes.byref(t_act), ctypes.byref(t_ginh),
+        )
+        if 0.12 <= t_rms.value <= 1.20 and 2.0 <= t_act.value <= 16.0 and t_atp.value <= 0.045:
+            probe_dna = cand
+            break
+    rms_vals, atp_vals, act_vals, ginh_vals = [], [], [], []
+    for nm, nh in [(80, 16), (256, 192), (1024, 960), (4096, 4032), (16384, 16320)]:
+        c_rms, c_atp, c_act, c_ginh = ctypes.c_double(), ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
+        rc = lib32.slm27_probe_pv_homeostasis(
+            probe_dna.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), hc, hl,
+            nm, nh, ctypes.c_uint64(424242),
+            ctypes.byref(c_rms), ctypes.byref(c_atp), ctypes.byref(c_act), ctypes.byref(c_ginh),
+        )
+        check(rc == 0, f"probe_pv_homeostasis failed at N={nm} rc={rc}")
+        rms_vals.append(c_rms.value)
+        atp_vals.append(c_atp.value)
+        act_vals.append(c_act.value)
+        ginh_vals.append(c_ginh.value)
+    print(f"  [Check 4]   PV+ + Sparse CC Homeostasis (N=80->16,384, 0 N_hid reads): "
+          f"active_hid={[round(a, 1) for a in act_vals]} | g_inh={[round(g, 2) for g in ginh_vals]} | "
+          f"RMS={[round(v, 3) for v in rms_vals]} | ATP={[round(a, 4) for a in atp_vals]}")
+    check(max(act_vals) < 52.0 and act_vals[-1] < 48.0, f"PV+ failed to bound active_hid O(1) at N=16,384: {act_vals}")
+    check(ginh_vals[-1] > ginh_vals[0], f"PV+ g_inh did not self-regulate upward with N: {ginh_vals}")
+    check(max(atp_vals) < 0.12, f"ATP drift: {atp_vals}")
+
+    c_in = 7 + u_dim
+    low_th_dna = np.zeros(n_f, dtype=np.float32)
+    low_th_dna[c_in - 1] = 1.0
+    low_th_dna[hc * c_in + (2 * u_dim) * hc] = -2.8
+    lt_act, lt_ginh = [], []
+    for nm, nh in [(80, 16), (256, 192), (1024, 960), (4096, 4032), (16384, 16320)]:
+        c_rms, c_atp, c_act, c_ginh = ctypes.c_double(), ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
+        rc = lib32.slm27_probe_pv_homeostasis(
+            low_th_dna.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), hc, hl,
+            nm, nh, ctypes.c_uint64(424242),
+            ctypes.byref(c_rms), ctypes.byref(c_atp), ctypes.byref(c_act), ctypes.byref(c_ginh),
+        )
+        check(rc == 0, f"low-th probe failed at N={nm} rc={rc}")
+        lt_act.append(c_act.value)
+        lt_ginh.append(c_ginh.value)
+    print(f"  [Check 4b]  Low-th (~0.12) Additive PV+ Anti-Saturation (N=80->16,384): "
+          f"active_hid={[round(a, 1) for a in lt_act]} | g_inh={[round(g, 2) for g in lt_ginh]}")
+    check(max(lt_act) < 52.0 and lt_act[-1] < 48.0, f"Low-th PV+ failed to bound active_hid O(1): {lt_act}")
+    check(max(lt_ginh) < 3.5, f"Low-th additive PV+ saturated g_inh >= 3.5: {lt_ginh}")
+
+    # Check 5: Anti-shortcut baselines (Silent Stone, Chatterbox, AND Uniform Babble) strictly starve (< -85) across L1..L4
+    zero_dna = np.zeros((1, n_f), dtype=np.float32)
+    chat_dna = np.zeros((1, n_f), dtype=np.float32)
+    chat_dna[0, c_in - 1] = 1.0
+    chat_dna[0, hc * c_in + u_dim * hc] = 6.0
+    chat_dna[0, hc * c_in + (2 * u_dim) * hc] = -6.0
+    # Moderate uniform-babble DNA: drives all 8 muscles equally around ~0.6 without choking glottis
+    bab_dna = np.zeros((1, n_f), dtype=np.float32)
+    bab_dna[0, c_in - 1] = 1.0
+    bab_dna[0, hc * c_in + u_dim * hc] = 2.0
+    bab_dna[0, hc * c_in + (2 * u_dim) * hc] = -2.2
+    for stg in (1, 2, 3, 4):
+        b_st = gen.generate_batch("validation", B=8, T=2400, stage=stg, arm="C", seed=800 + stg, K=16)
+        f_st = float(eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, stg, 5500 + stg, b_st, ramp=1.0)["fitness"].mean())
+        f_ch = float(eval_pop_on_batch_v29(lib64, chat_dna, hc, hl, 256, 160, stg, 5500 + stg, b_st, ramp=1.0)["fitness"].mean())
+        f_bb = float(eval_pop_on_batch_v29(lib64, bab_dna,  hc, hl, 256, 160, stg, 5500 + stg, b_st, ramp=1.0)["fitness"].mean())
+        check(f_st < -85.0 and f_ch < -85.0 and f_bb < -85.0,
+              f"Stage {stg} shortcut survived: stone={f_st}, chat={f_ch}, uniform_babble={f_bb}")
+    print(f"  [Check 5]   Silent Stone={f_st:.2f}, Chatterbox={f_ch:.2f}, Uniform Babble={f_bb:.2f} all strictly starve (< -85) across L1..L4")
+
+    # Check 5b: Savanna Bridge Ecology Viability Gate on Stage 3 (ramp=1.0) + Depleting 1-Hop Verification
+    b_s3_val = gen.generate_batch("validation", B=16, T=2200, stage=3, arm="C", seed=703794, K=16)
+    n2_s3 = sum(int(np.isin(b_s3_val["win_cat"][i, :b_s3_val["num_wins"][i]], [WIN_FLOW_2HOP, WIN_FLOW_2HOP_LATE]).sum()) for i in range(16)) / 16.0
+    n3_s3 = sum(int(np.isin(b_s3_val["win_cat"][i, :b_s3_val["num_wins"][i]], [WIN_FLOW_3HOP, WIN_FLOW_3HOP_LATE]).sum()) for i in range(16)) / 16.0
+    mh_cal_s3 = n2_s3 * 52.0 + n3_s3 * 84.0
+    # Verify Stage-3 1-hop forage is active in 1st half and depletes in 2nd half (t >= T // 2)
+    h1_forage, h2_forage = 0, 0
+    for i in range(16):
+        nw = int(b_s3_val["num_wins"][i])
+        for w in range(nw):
+            if int(b_s3_val["win_cat"][i, w]) == WIN_KNOWN_1HOP:
+                if int(b_s3_val["win_start"][i, w]) < 1100:
+                    h1_forage += 1
+                else:
+                    h2_forage += 1
+    r_s3_st = eval_pop_on_batch_v29(lib32, zero_dna, hc, hl, 256, 160, 3, 600003, b_s3_val, num_threads=4, ramp=1.0)
+    check(mh_cal_s3 >= 1560.0, f"Stage 3 multi-hop calorie pool {mh_cal_s3:.0f} < 3x 520 cal (1,560)!")
+    check(h1_forage > 0 and h2_forage == 0, f"Stage 3 depleting 1-hop forage check failed: h1={h1_forage}, h2={h2_forage}")
+    check(float(r_s3_st["max_abs_listen_motor_clamp"].max()) == 0.0, "Stage 3 non-zero listening motor clamp!")
+    print(f"  [Check 5b]  Depleting Savanna Bridge Ecology (Stage 3 ramp=1.0): "
+          f"mh_pool={mh_cal_s3:.0f} cal (>=1,560) | forage(1st/2nd half)={h1_forage}/{h2_forage} | Stone={float(r_s3_st['fitness'].mean()):+.2f} | clamp=0.0: PASS")
+
+    # Check 5c: Zero default nursery calories in v29 + Anti-Parrot Crib Cap verified if nursery_rounds=3
+    for stg in (1, 2, 3, 4):
+        b_def_n = gen.generate_batch("validation", B=8, T=2200, stage=stg, arm="C", seed=8550 + stg, K=16)
+        n_def_crib = int(sum(int(np.sum(b_def_n["win_cat"][bi, :b_def_n["num_wins"][bi]] == WIN_NURSERY)) for bi in range(8)))
+        check(n_def_crib == 0, f"Stage {stg} default v29 batch should have 0 nursery windows, got {n_def_crib}")
+        b_cp = gen.generate_batch("validation", B=16, T=2200, stage=stg, arm="C", seed=8550 + stg, K=16, nursery_rounds=3)
+        cp_orc = run_pure_crib_parrot_oracle(b_cp, stage=stg)
+        check(cp_orc["max_crib_cal_max"] <= 120.0,
+              f"Stage {stg} Childhood Crib calorie cap exceeded 120 cal: {cp_orc['max_crib_cal_max']:.1f}")
+        check(cp_orc["repro_total"] == 0 and cp_orc["fitness_max"] < -25.0,
+              f"Stage {stg} Pure-Crib-Parrot Oracle cheated: {cp_orc}")
+    print(f"  [Check 5c]  Default Nursery=0 + Anti-Parrot Crib Cap (<=120 cal, max={cp_orc['max_crib_cal_max']:.1f} cal) & "
+          f"Pure-Crib-Parrot Oracle (L1..L4 repro=0, fit_max={cp_orc['fitness_max']:+.2f} < -25.0): PASS")
+
+    # Check 6: MANDATORY Anti-Leak Recency Oracle on 256 L4 variable-length shared-prefix streams
+    for arm_test, mute_flag in [("A", False), ("B", False), ("C", False), ("C", True)]:
+        b_leak = gen.generate_batch(
+            "test", B=256, T=2400, stage=4, arm=arm_test, seed=942500 + ord(arm_test),
+            K=16, mute_spk_wires=mute_flag, mute_text_tags=mute_flag,
+        )
+        orc = run_speaker_blind_recency_oracle(b_leak)
+        tag = f"Arm-{arm_test}{'_muted' if mute_flag else ''}"
+        repro_mean = orc["repro_total"] / 256.0
+        print(f"  [Check 6]   Recency Oracle ({tag:11s}, 256 var-len streams): uncens_acc={orc['contested_acc']:.2%} "
+              f"({orc['contested_ok']}/{orc['contested_tot']}) | uncens_F-T={orc['net_ft_uncens_mean']:+.1f} | "
+              f"live_F-T={orc['net_ft_live_mean']:+.1f} | repro={orc['repro_total']}/256 ({repro_mean:.3f}/stream)")
+        check(orc["contested_acc"] <= 0.520, f"Recency leak detected on {tag}: {orc['contested_acc']:.2%}")
+        check(orc["net_ft_uncens_mean"] < 0.0 and orc["net_ft_live_mean"] < 0.0, f"Recency oracle gained net food on {tag}: {orc}")
+        check(repro_mean < 0.05, f"Recency oracle reproduced too often on {tag}: {orc['repro_total']}/256")
+
+    # Check 6b: MANDATORY P0-1 Within-Window Blind Trial-and-Error Probing Oracle (Stage 3 & Stage 4)
+    for stg_p in (3, 4):
+        b_probe = gen.generate_batch("test", B=32, T=2200, stage=stg_p, arm="C", seed=962600 + stg_p, K=16)
+        for p_amp in (0.25, 1.0):
+            p_orc = run_within_window_probing_oracle(b_probe, stage=stg_p, probe_amp=p_amp)
+            check(p_orc["mid_window_locks"] == 0, f"P0-1 mid-window blood_dE leak detected on S{stg_p}: {p_orc}")
+            check(p_orc["accuracy"] < 0.20 and p_orc["repro_total"] == 0,
+                  f"Within-window probing oracle beat chance on S{stg_p} (amp={p_amp}): {p_orc}")
+    print(f"  [Check 6b]  P0-1 Within-Window Blind Probing Oracle (S3 & S4, amp=0.25/1.0): "
+          f"mid_locks=0, acc={p_orc['accuracy']:.2%} (<20%), repro=0: PASS")
+
+    # Check 6c: Stationary Stage-0A (toxin-free L=1 purity) + Stage-0B (E_toxin=4.0, 75% L=1 / 25% L=2 bridging) + Adult Stage-1
+    b_s0a = gen.generate_batch("validation", B=16, T=2200, stage=0, arm="C", seed=962900, K=10, bridging_0b=False)
+    s0a_max_l = max(int(b_s0a["win_len"][bi, :b_s0a["num_wins"][bi]].max()) for bi in range(16) if b_s0a["num_wins"][bi] > 0)
+    check(s0a_max_l <= 1, f"Stage-0A batch must have max_seq_len=1 (L<=1), got max_L={s0a_max_l}")
+    s0a_stone_cpp = float(eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, 0, 962901, b_s0a, ramp=0.0)["fitness"].mean())
+    s0a_stone = run_stage0_nursery_oracle(b_s0a, "stone", ramp=0.0)["fitness_mean"]
+    s0a_chat  = run_stage0_nursery_oracle(b_s0a, "continuous_chatterbox", ramp=0.0)["fitness_mean"]
+    s0a_unif  = run_stage0_nursery_oracle(b_s0a, "win_uniform_1_8", ramp=0.0)["fitness_mean"]
+    s0a_rand  = run_stage0_nursery_oracle(b_s0a, "win_random_1_8", ramp=0.0)["fitness_mean"]
+    s0a_blob5 = run_stage0_nursery_oracle(b_s0a, "win_blob5", ramp=0.0)["fitness_mean"]
+    s0a_sel   = run_stage0_nursery_oracle(b_s0a, "selective_1hop", ramp=0.0)["fitness_mean"]
+    check(s0a_stone < -75.0 and s0a_stone_cpp < -75.0,
+          f"Stage-0A Silent Stone failed (< -75): cpp={s0a_stone_cpp:.2f}, orc={s0a_stone:.2f}")
+    check(s0a_unif > s0a_stone > s0a_chat and s0a_rand > s0a_stone,
+          f"Stage-0A hierarchy violated: unif={s0a_unif:.2f}, rand={s0a_rand:.2f}, stone={s0a_stone:.2f}, chat={s0a_chat:.2f}")
+    check(s0a_sel > 2.5 * s0a_blob5 and s0a_sel > 500.0,
+          f"Stage-0A non-saturating margin failed: Sel1H={s0a_sel:.2f} vs 2.5*Blob5={2.5*s0a_blob5:.2f}")
+
+    b_s0b = gen.generate_batch("validation", B=32, T=2200, stage=0, arm="C", seed=962910, K=12, bridging_0b=True)
+    lens_0b = np.concatenate([b_s0b["win_len"][bi, :b_s0b["num_wins"][bi]] for bi in range(32)])
+    n_l1_0b = int(np.sum(lens_0b == 1))
+    n_l2_0b = int(np.sum(lens_0b == 2))
+    n_l3_0b = int(np.sum(lens_0b >= 3))
+    frac_l2_0b = float(n_l2_0b) / max(1, n_l1_0b + n_l2_0b)
+    check(n_l1_0b > 0 and n_l2_0b > 0 and n_l3_0b == 0 and (0.15 <= frac_l2_0b <= 0.35),
+          f"Stage-0B L=1/L=2 distribution invalid: L1={n_l1_0b}, L2={n_l2_0b}, L3={n_l3_0b}, frac_L2={frac_l2_0b:.2%}")
+    s0b_stone_cpp = float(eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, 0, 962911, b_s0b, ramp=1.0)["fitness"].mean())
+    s0b_stone = run_stage0_nursery_oracle(b_s0b, "stone", ramp=1.0)["fitness_mean"]
+    s0b_blob5 = run_stage0_nursery_oracle(b_s0b, "win_blob5", ramp=1.0)["fitness_mean"]
+    s0b_sel1  = run_stage0_nursery_oracle(b_s0b, "selective_1hop", ramp=1.0)["fitness_mean"]
+    s0b_sel12 = run_stage0_nursery_oracle(b_s0b, "selective_l1_l2", ramp=1.0)["fitness_mean"]
+    check(s0b_stone < -85.0 and s0b_stone_cpp < -85.0,
+          f"Stage-0B Silent Stone failed (< -85): cpp={s0b_stone_cpp:.2f}, orc={s0b_stone:.2f}")
+    check(s0b_blob5 < s0b_stone and s0b_sel1 > 200.0 and s0b_sel12 > s0b_sel1 + 300.0,
+          f"Stage-0B hierarchy failed: Blob5={s0b_blob5:.1f}, Stone={s0b_stone:.1f}, Sel1H={s0b_sel1:.1f}, Sel12={s0b_sel12:.1f}")
+
+    # Verify exact stationary physics constants for 0A, 0B, and adult Stage 1 (ramp=1.0 bit-for-bit identical to v26/v27/v28)
+    from experiments.meta_warmup_v29 import _dissonance_rate_py, _extra_babble_loss_py, stage_energy_params_py
+    cfg_0a = stage_energy_params_py(0, 0.0)
+    cfg_0b = stage_energy_params_py(0, 1.0)
+    cfg_s1 = stage_energy_params_py(1, 1.0)
+    check(abs(cfg_0a["E_food"] - 38.0) < 1e-6 and abs(cfg_0a["E_toxin"]) < 1e-6 and abs(cfg_0a["C_speak_ATP"] - 0.07) < 1e-6,
+          f"Stage-0A config mismatch: {cfg_0a}")
+    check(abs(cfg_0b["E_food"] - 37.0) < 1e-6 and abs(cfg_0b["E_toxin"] - 4.0) < 1e-6 and abs(cfg_0b["C_speak_ATP"] - 0.12) < 1e-6,
+          f"Stage-0B config mismatch: {cfg_0b}")
+    dr_0b_l1 = _dissonance_rate_py(cfg_0b, WIN_KNOWN_1HOP, 1, stage=0, ramp=1.0)
+    dr_0b_l2 = _dissonance_rate_py(cfg_0b, WIN_KNOWN_1HOP, 2, stage=0, ramp=1.0)
+    eb_0b_l2 = _extra_babble_loss_py(cfg_0b, 2, stage=0, ramp=1.0)
+    dr_s1_l1 = _dissonance_rate_py(cfg_s1, WIN_KNOWN_1HOP, 1, stage=1, ramp=1.0)
+    dr_s1_l2 = _dissonance_rate_py(cfg_s1, WIN_KNOWN_1HOP, 2, stage=1, ramp=1.0)
+    eb_s1_l2 = _extra_babble_loss_py(cfg_s1, 2, stage=1, ramp=1.0)
+    check(abs(dr_0b_l1 - 4.0) < 1e-6 and abs(dr_0b_l2 - 5.0) < 1e-6 and abs(eb_0b_l2 - 1.0) < 1e-6,
+          f"Stage-0B dissonance mismatch: L1={dr_0b_l1}, L2={dr_0b_l2}, eb={eb_0b_l2}")
+    check(abs(dr_s1_l1 - 12.0) < 1e-6 and abs(dr_s1_l2 - 14.4) < 1e-6 and abs(eb_s1_l2 - 2.0) < 1e-6,
+          f"Stage-1 adult dissonance mismatch: L1={dr_s1_l1}, L2={dr_s1_l2}, eb={eb_s1_l2}")
+    print(f"  [Check 6c]  Stationary 0A/0B/S1 Phylogeny: "
+          f"0A(Sel1H={s0a_sel:+.1f} > 2.5x Blob5={s0a_blob5:+.1f}, Win1/8={s0a_unif:+.1f} > Stone={s0a_stone:+.1f} > Chat={s0a_chat:+.1f}) | "
+          f"0B(frac_L2={frac_l2_0b:.1%}, Blob5={s0b_blob5:+.1f} < Stone={s0b_stone:+.1f} << Sel1H={s0b_sel1:+.1f} < Sel12={s0b_sel12:+.1f}) | "
+          f"S1_adult(L1/L2 d_rate={dr_s1_l1:.1f}/{dr_s1_l2:.1f}): PASS")
+
+    # Check 7 & 7b: Matched-cycle L3 + P0-8 Un-Gagged chatter_flood + P1-9 RNG-Synced L4 Muting
+    b_s10 = gen.generate_batch("test", B=16, T=2200, stage=3, arm="C", seed=932500, K=16, flow_ticks_override=10, matched_flow_pad=True)
+    b_r1  = gen.generate_batch("test", B=16, T=2200, stage=3, arm="C", seed=932500, K=16, flow_ticks_override=1,  matched_flow_pad=True)
+    b_fl  = gen.generate_batch("test", B=16, T=2200, stage=3, arm="C", seed=932500, K=16, flow_ticks_override=10, flow_distractor_flood=True, matched_flow_pad=True)
+    b_s3_std = gen.generate_batch("train", B=32, T=2200, stage=3, arm="C", seed=932501, K=16)
+    c2f = int((b_s10["win_cat"] == WIN_FLOW_2HOP).sum())
+    c2l = int((b_s10["win_cat"] == WIN_FLOW_2HOP_LATE).sum())
+    c3f = int((b_s10["win_cat"] == WIN_FLOW_3HOP).sum())
+    c3l = int((b_s10["win_cat"] == WIN_FLOW_3HOP_LATE).sum())
+    mq_s10 = int(b_s10["max_queries_per_binding"])
+    mq_std = int(b_s3_std["max_queries_per_binding"])
+    check(np.array_equal(b_s10["num_wins"], b_r1["num_wins"]) and np.array_equal(b_s10["num_wins"], b_fl["num_wins"]), "Matched-cycle win counts diverged!")
+    check(c2f > 0 and c2l > 0 and c3f > 0 and c3l > 0, f"Missing L3 Forward/Late categories: {c2f}, {c2l}, {c3f}, {c3l}")
+    check(mq_s10 <= 1 and mq_std <= 1, f"Stage 3 multi-query RL shortcut leak: max_queries_per_binding=({mq_s10}, {mq_std}) > 1!")
+    # P0-8: Verify chatter_flood has exact matched win_vocalizable_ticks > 0 equal to silent_flow_10t and query clamp == 0.0
+    # Use T=700 so zero_dna survives 100% of ticks on both streams (zero starvation confound)
+    b_s10_v = gen.generate_batch("test", B=16, T=700, stage=3, arm="C", seed=932500, K=16, flow_ticks_override=10, matched_flow_pad=True)
+    b_fl_v  = gen.generate_batch("test", B=16, T=700, stage=3, arm="C", seed=932500, K=16, flow_ticks_override=10, flow_distractor_flood=True, matched_flow_pad=True)
+    r_s10_chk = eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, 3, 932550, b_s10_v, num_threads=4)
+    r_fl_chk  = eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, 3, 932550, b_fl_v,  num_threads=4)
+    voc_s10 = int(r_s10_chk["win_vocalizable_ticks"].sum())
+    voc_fl  = int(r_fl_chk["win_vocalizable_ticks"].sum())
+    exp_win_ticks = int((b_s10_v["win_id"] >= 0).sum())
+    fl_clamp = float(r_fl_chk["max_abs_listen_motor_clamp"].max())
+    check(voc_s10 > 0 and voc_fl == voc_s10 == exp_win_ticks,
+          f"P0-8 chatter_flood mouth-gag detected: voc_fl={voc_fl}, voc_s10={voc_s10}, exp={exp_win_ticks}")
+    check(fl_clamp == 0.0, f"P0-8 chatter_flood triggered motor clamp during open windows: {fl_clamp}")
+    # P1-9: Verify L4 standard and muted_all share 100.0% identical u8 byte sequences and window schedules!
+    b_l4_std = gen.generate_batch("test", B=16, T=2400, stage=4, arm="C", seed=942600, K=16, mute_spk_wires=False, mute_text_tags=False)
+    b_l4_mut = gen.generate_batch("test", B=16, T=2400, stage=4, arm="C", seed=942600, K=16, mute_spk_wires=True,  mute_text_tags=True)
+    check(np.array_equal(b_l4_std["u8"], b_l4_mut["u8"]), "P1-9 L4 standard vs muted_all u8 byte desync!")
+    check(np.array_equal(b_l4_std["win_id"], b_l4_mut["win_id"]) and np.array_equal(b_l4_std["win_tgt"], b_l4_mut["win_tgt"]),
+          "P1-9 L4 standard vs muted_all window schedule desync!")
+    check(bool(np.all(b_l4_mut["spk"] == 0.0)) and float(np.max(np.abs(b_l4_std["spk"]))) > 0.1,
+          "P1-9 L4 muted_all speaker tensor not properly zeroed!")
+    print(f"  [Check 7]   Matched-Cycle L3 & P0-8/P1-9 Audit: 2hF={c2f}, 2hL={c2l}, 3hF={c3f}, 3hL={c3l}, max_q=({mq_s10},{mq_std}) | "
+          f"chatter_flood voc_ticks={voc_fl}=={voc_s10} (>0, clamp={fl_clamp:.1e}) | L4 std==muted_all u8=100%: PASS")
+
+    # Check 8: CPU Always-Learning Throughput at N = 4,096
+    prose_u8 = np.ascontiguousarray(gen.get_prose("validation")[:4096], dtype=np.uint8)
+    bps_4096_16 = 0.0
+    skp_4096 = 0.0
+    for nm, nh in [(96, 32), (256, 192), (1024, 960), (4096, 4032)]:
+        bps1, skf1, skp1, pre1 = ctypes.c_double(), ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
+        bps16, skf16, skp16, pre16 = ctypes.c_double(), ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
+        t_len = 2048 if nm <= 1024 else 512
+        lib32.slm27_bench_cpu_throughput(
+            probe_dna.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), hc, hl,
+            nm, nh, t_len, 1, 1, prose_u8.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
+            ctypes.byref(bps1), ctypes.byref(skf1), ctypes.byref(skp1), ctypes.byref(pre1),
+        )
+        lib32.slm27_bench_cpu_throughput(
+            probe_dna.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), hc, hl,
+            nm, nh, t_len, 16, 16, prose_u8.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
+            ctypes.byref(bps16), ctypes.byref(skf16), ctypes.byref(skp16), ctypes.byref(pre16),
+        )
+        if nm == 4096:
+            bps_4096_16 = bps16.value
+            skp_4096 = skp1.value
+        print(f"  [Check 8]   CPU Always-Learning int8 N={nm:4d}: 1-core={bps1.value:8.1f} B/s | 16-core={bps16.value:9.1f} B/s | skipF={skf1.value:.1%} | skipP={skp1.value:.3%} | active_spk={pre1.value:.1f}")
+    speedup_vs_v10 = bps_4096_16 / 54.2
+    print(f"  [Check 8]   N=4,096 16-core speedup vs v10 (54.2 B/s): {speedup_vs_v10:.1f}x ({bps_4096_16:.1f} B/s, skipP={skp_4096:.3%})")
+    check(bps_4096_16 >= 271.0, f"N=4096 CPU throughput below 5x v10 target (271 B/s): {bps_4096_16:.1f} B/s")
+
+    # Check 8b: Permanent Dynamic GPU Roofline & Straggler Throughput Gate (pop=96, B=8, T=2200, wall_sec <= 1.50)
+    if has_gpu:
+        rng_g = np.random.default_rng(258888)
+        pop_mix = np.stack(
+            [init_decrutched_dna_v29(hc, hl, rng_g, weight_std=0.22, u_dim=u_dim) for _ in range(64)]
+            + [init_decrutched_dna_v29(hc, hl, rng_g, weight_std=0.45, u_dim=u_dim) for _ in range(32)],
+            axis=0,
+        )
+        b_gpu = gen.generate_batch("train", B=8, T=2200, stage=3, arm="C", seed=258899, K=16, backward_mix=True)
+        eval_pop_on_batch_v29(libs["gpu"], pop_mix, hc, hl, 256, 160, 3, 258900, b_gpu, use_gpu=True)
+        t_g0 = time.perf_counter()
+        eval_pop_on_batch_v29(libs["gpu"], pop_mix, hc, hl, 256, 160, 3, 258901, b_gpu, use_gpu=True)
+        wall_gpu = time.perf_counter() - t_g0
+        bt_per_s = (96.0 * 8.0 * 2200.0) / max(1e-6, wall_gpu)
+        print(f"  [Check 8b]  GPU Roofline & Straggler Gate (pop=96, B=8, T=2200, N=256, noisy mutants): "
+              f"wall={wall_gpu:.3f}s ({bt_per_s/1e6:.2f}M brain-ticks/s, {9.4/max(1e-3, wall_gpu):.1f}x vs v15)")
+        check(wall_gpu <= 1.50 and bt_per_s >= 1.1e6,
+              f"GPU Roofline Gate FAILED: wall={wall_gpu:.3f}s (> 1.50s) or {bt_per_s/1e6:.2f}M < 1.1M brain-ticks/s!")
+    else:
+        raise RuntimeError("[Check 8b FAIL] RTX 5080 GPU must be visible to pass the Dynamic GPU Roofline Gate!")
+
+    # Check 9: Stage-A _COMPILED_STEP_STE (q_alpha=1.0) <-> Native C++17 Hard Forward Parity
+    pt_rep = verify_torch_vs_cpp_parity(libs, gen, hc=hc, hl=hl, u_dim=u_dim)
+    print(f"  [Check 9]   _COMPILED_STEP_STE (q_alpha=1.0) <-> C++17 Parity: mean_wL1={pt_rep['mean_wL1']:.1f} | "
+          f"vs_cpu32=(dfit={pt_rep['torch_vs_cpu32_max_dfit']:.3e}, dw={pt_rep['torch_vs_cpu32_rel_dw']:.3e}) | "
+          f"vs_cpu64=(dfit={pt_rep['torch_vs_cpu64_max_dfit']:.3e}, dw={pt_rep['torch_vs_cpu64_rel_dw']:.3e})")
+    check(pt_rep["mean_wL1"] >= 15.0, f"PyTorch parity probe did not exercise plasticity: {pt_rep}")
+    check(pt_rep["torch_vs_cpu64_rel_dw"] < 1e-5 and pt_rep["torch_vs_cpu64_max_dfit"] < 1e-3
+          and pt_rep["torch_vs_cpu32_rel_dw"] < 1e-5 and pt_rep["torch_vs_cpu32_max_dfit"] < 1e-3,
+          f"_COMPILED_STEP_STE (q_alpha=1.0) <-> C++17 parity exceeded threshold: {pt_rep}")
+
+    # Check 10: Evolved Morphogenesis `dev_p[0..3]` Continuous Sweep (0 hardcoded percentages!)
+    b_tiny = gen.generate_batch("validation", B=4, T=120, stage=1, arm="C", seed=251010, K=8, max_seq_len=1)
+    deep_sweep = []
+    for d0 in (-2.0, 0.0, +2.0):
+        d_probe = probe_dna.copy()
+        d_probe[-4] = float(d0)
+        r_sw = eval_pop_on_batch_v29(lib32, d_probe, hc, hl, 512, 448, 1, 251011, b_tiny, mitosis_on=False, num_threads=4)
+        deep_sweep.append(float(r_sw["deep_interior_frac"].mean()))
+    print(f"  [Check 10]  Evolved Morphogenesis Sweep dev_p[0]=(-2, 0, +2) -> deep_interior_frac={[round(x, 3) for x in deep_sweep]}")
+    check(deep_sweep[0] < 0.10 and 0.40 <= deep_sweep[1] <= 0.60 and deep_sweep[2] > 0.90,
+          f"Evolved morphogenesis dev_p[0] did not span full 0%..100% range: {deep_sweep}")
+
+    # Check 11: 10,000-Byte Fast Non-Senescent Steady-State Drift Gate (full 100k B in audit_streamlm_v29.py)
+    marathon = gen.generate_marathon_stream("validation", T=10000, chapter_len=5000, stage=1, arm="C", seed=251100, K=16, max_seq_len=1)
+    lib32.slm27_reset_alloc_counter()
+    mrep = eval_marathon_cpu_v29(lib32, probe_dna, hc, hl, 1024, 960, 1, 251199, marathon, chunk_len=5000, keep_alive_clamp=True)
+    m_allocs = int(lib32.slm27_get_alloc_counter())
+    c0, c_end = mrep["chunks"][0], mrep["chunks"][-1]
+    print(f"  [Check 11]  10k-Byte Non-Senescent Gate (N=1,024, {mrep['bytes_per_sec']:.0f} B/s): "
+          f"allocs={m_allocs} | actH={c0['mean_active_hid']:.1f}->{c_end['mean_active_hid']:.1f} | "
+          f"g_inh={c0['g_inh']:.2f}->{c_end['g_inh']:.2f} | w127={c_end['w127_frac']:.3%} | s2_127={c_end['s2_127_frac']:.3%}")
+    check(m_allocs == 0, f"Marathon runtime mallocs: {m_allocs}")
+    check(c_end["mean_active_hid"] < 52.0 and c_end["w127_frac"] < 0.03 and c_end["s2_127_frac"] < 0.03,
+          f"10k-byte steady-state drift/calcification failure: {c_end}")
+
+    # Check 12: Permanent Dynamic Deep-Interior Reachability & Symmetry Gate across N = 192 -> 16,384 at zero_dna
+    zero_1d = np.zeros(n_f, dtype=np.float32)
+    deep_stats = []
+    for nm, nh in [(192, 128), (16384, 16320)]:
+        d_frac, d_cur = ctypes.c_double(), ctypes.c_double()
+        rc = lib32.slm27_probe_deep_reachability(
+            zero_1d.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), hc, hl,
+            nm, nh, ctypes.c_uint64(251212),
+            ctypes.byref(d_frac), ctypes.byref(d_cur),
+        )
+        check(rc == 0, f"slm27_probe_deep_reachability failed at N={nm} rc={rc}")
+        deep_stats.append((nm, d_frac.value, d_cur.value))
+        check(0.25 <= d_frac.value <= 0.75, f"Deep-interior symmetry violation at N={nm}: deep_frac={d_frac.value:.3f}")
+        check(d_cur.value > 1e-3, f"Deep interior disconnected (chicken-and-egg!) at N={nm}: mean|cur_deep|={d_cur.value:.3e}")
+    print(f"  [Check 12]  Deep-Interior Reachability & Symmetry (dna=0, 10 ticks): "
+          + " | ".join(f"N={nm}: deep={df:.1%}, mean|cur_deep|={dc:.4f}" for nm, df, dc in deep_stats))
+
+    # Check 13: Exam 6 Natural Zero-Shot Compositional 0-Overlap & 0-Fake-Token Gate
+    b_ex6 = gen.generate_compositional_batch("validation", B=16, T=2200, seed=221300, return_meta=True)
+    check(not np.any(b_ex6["u8"] == ord("!")), "Fake cue token '!' detected in Exam 6 stream!")
+    n_at = int((b_ex6["win_cat"] == WIN_KNOWN_1HOP).sum())
+    n_cp = int((b_ex6["win_cat"] == WIN_COMP_2FAC).sum())
+    check(n_at > 0 and n_cp > 0, f"Missing atomic/compositional windows in Exam 6: {n_at}, {n_cp}")
+    for m in b_ex6["meta"]:
+        check(len(set(m["train_pairs"]) & set(m["test_pairs"])) == 0, f"Exam 6 train/test overlap: {m}")
+        check(len(set(m["act_a"]) & set(m["act_b"])) == 0, f"Exam 6 actA/actB overlap: {m}")
+    print(f"  [Check 13]  Exam 6 Natural Compositional Zero-Overlap Gate (0 fake tokens, atomic={n_at}, comp={n_cp}): PASS")
+
+    # Check 14: Default pi = id Reversible Rehearsal + Zero Query/Silence Motor Clamp + Explicit S_8 Permutation Support
+    p_id = np.tile(np.arange(8, dtype=np.int8), (8, 1))
+    p_scram = np.tile(np.array([3, 7, 0, 5, 1, 6, 2, 4], dtype=np.int8), (8, 1))
+    b_id = gen.generate_batch("validation", B=8, T=600, stage=1, arm="C", seed=251400, K=16, perm_phon_override=p_id)
+    b_sc = gen.generate_batch("validation", B=8, T=600, stage=1, arm="C", seed=251400, K=16, perm_phon_override=p_scram)
+    r_id_z = eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, 1, 851400, b_id, num_threads=4)
+    r_sc_z = eval_pop_on_batch_v29(lib64, zero_dna, hc, hl, 256, 160, 1, 851400, b_sc, num_threads=4)
+    pop_act = pop_dna.copy()
+    pop_act[:, c_in - 1] += 0.6
+    pop_act[:, hc * c_in + (2 * u_dim) * hc] -= 1.6
+    r_id_p = eval_pop_on_batch_v29(lib64, pop_act, hc, hl, 256, 160, 1, 851400, b_id, num_threads=4)
+    r_sc_p = eval_pop_on_batch_v29(lib64, pop_act, hc, hl, 256, 160, 1, 851400, b_sc, num_threads=4)
+    z_perm_mean_diff = float(abs(r_id_z["fitness"].mean() - r_sc_z["fitness"].mean()))
+    z_max_fit = float(max(r_id_z["fitness"].mean(), r_sc_z["fitness"].mean()))
+    p_perm_food_diff = float(np.max(np.abs(r_id_p["total_food_gain"] - r_sc_p["total_food_gain"])))
+    clamp_p = float(max(r_id_p["max_abs_listen_motor_clamp"].max(), r_sc_p["max_abs_listen_motor_clamp"].max()))
+    b_def = gen.generate_batch("validation", B=16, T=300, stage=1, arm="C", seed=251410, K=8)
+    for b in range(16):
+        check(list(int(x) for x in b_def["perm_phon"][b]) == list(range(8)), "Default v29 perm_phon must be identity (pi=id)!")
+    check(z_perm_mean_diff < 2.0 and z_max_fit < -20.0 and p_perm_food_diff > 0.0 and clamp_p == 0.0,
+          f"Motor permutation consistency check failed: z_mean_diff={z_perm_mean_diff}, z_fit={z_max_fit}, food_sens={p_perm_food_diff}, clamp={clamp_p}")
+    print(f"  [Check 14]  Default pi=id + Zero Query Motor Clamp (stone_diff={z_perm_mean_diff:.3f}, "
+          f"active_food_sens={p_perm_food_diff:.2f}, query_motor_clamp={clamp_p:.1e}): PASS")
+
+    # Check 14b: Exam 7 Forked First-Shot Zero-Feedback Critical-Edge Swap (Continuous Chord Shapes & blood_dE==0)
+    ep7 = gen.generate_exam7_swap_episode("validation", seed=251420)
+    check(int(ep7["max_queries_per_chain"]) == 1 and int(ep7["num_wins_suf"]) == 16 and int(ep7["num_wins_rl4"]) == 64,
+          f"Exam 7 structure mismatch: suf={ep7['num_wins_suf']}, rl4={ep7['num_wins_rl4']}")
+    for qm in ep7["q_meta"]:
+        check(int(qm["y_A"]) != int(qm["y_B"]), f"Exam 7 swap pair has identical target: {qm}")
+    e7_res = eval_exam7_fork_cpu_v29(lib64, probe_dna, hc, hl, 256, 160, 851420, ep7)
+    check(e7_res["exam_max_abs_blood_dE"] == 0.0, f"Exam 7 blood_dE non-zero during zero-feedback exam: {e7_res['exam_max_abs_blood_dE']}")
+    check(e7_res["chord_A"].shape == (16, 8) and e7_res["chord_B"].shape == (16, 8)
+          and e7_res["chord_M"].shape == (16, 8) and e7_res["chord_RL4"].shape == (64, 8),
+          "Exam 7 continuous chord shape mismatch")
+    check(e7_res["cur_peak_A"].shape == (16, 8) and e7_res["cur_peak_B"].shape == (16, 8), "Exam 7 cur_peak shape mismatch")
+    print(f"  [Check 14b] Exam 7 Forked 1st-Shot Continuous-Chord Swap (blood_dE={e7_res['exam_max_abs_blood_dE']:.1e}, "
+          f"q_per_chain=1, chord_A/B/M=(16,8), chord_RL4=(64,8)): PASS")
+
+    # Check 15: Bitter-Lesson Automatic Pre-Launch Gate (incl. Gate-4A Zero External Argmax!)
+    bl_proc = subprocess.run(
+        [sys.executable, "-IB", str(ROOT.parent / "tools" / "bitter_lesson_gate.py"),
+         "--mode", "pre-launch", "--target-dir", str(ROOT)],
+        capture_output=True, text=True, check=False,
+    )
+    bl_out = json.loads(bl_proc.stdout) if bl_proc.stdout.strip().startswith("{") else {"ok": False, "raw": bl_proc.stdout + bl_proc.stderr}
+    check(bl_proc.returncode == 0 and bool(bl_out.get("ok")), f"Bitter-Lesson Pre-Launch Gate FAILED: {bl_out}")
+    bl_det = bl_out["details"]["streamlm_v29.hpp"]
+    check(bl_det["branches"] <= 77 and bl_det["floats"] <= 62, f"Core complexity regression: {bl_det}")
+    print(f"  [Check 15]  Bitter-Lesson Four-Gate Pre-Launch: PASS (branches={bl_det['branches']}<=77, floats={bl_det['floats']}<=62<=66)")
+
+    print(f"[Gate-0 v29] ALL 20/20 STREAMLM V29 ({n_f*4} B, u_dim={u_dim}, PURE-DARWINIAN STAGE-0 NURSERY, ZERO-ARGMAX, SPEAK_TH=0.24, P0-1/P0-3/P0-8/P1-9, CHECK-6C, CHECK-9 STE-PARITY) CHECKS PASSED!")
+
+
+if __name__ == "__main__":
+    main()

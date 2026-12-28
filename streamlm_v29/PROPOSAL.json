@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v29",
+  "branch": "research/v29-stationary-largesigma-darwinian-phylogeny",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Stationary Large-Sigma 6-Stage Pure-Darwinian Phylogeny (Round 3 of Zero-BPTT Route, aligned with StreamDNA v9.4) preserving StreamLM v26/v27/v28's exact core complexity (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 argmax, 0 softmax, symmetric signed elig_post in [-2.5, +2.5]) and bit-for-bit identical adult (ramp=1.0) Stage 1..4 physics and P0-1/P0-3/P0-8/P1-9 red-team gates: (1) Replaces vestigial post-BPTT micro-sigma (0.065->0.030) and non-stationary per-generation ramp_g with 100% stationary per-stage fitness objectives and StreamDNA v9.4-scale Sep-CMA-ES exploration across 6 stationary stages: Stage 0A (140g fixed r=0.0 toxin-free non-saturating purity L=1 nursery, K=10/20, 4,096-genome weight_std=0.32 -> top-64 dual-scale soup, sigma=0.24 [0.03, 0.65]) -> Stage 0B (120g fixed r=1.0 gentle-dissonance E_toxin=4.0 & 75% L=1 / 25% L=2 bridging with standard adult hit_used settlement and d_rate=5.0/extra_babble=1.0 on L=2, K=12/24, sigma=0.14 [0.025, 0.45]) -> Stage 1 (110g 100% standard stationary adult ramp=1.0, K=16/32, sigma=0.085 [0.02, 0.35]) -> Stage 2..4 (70g each fixed ramp=1.0, sigma=0.055 [0.015, 0.25], total 580 gens/seed); (2) Applies StreamDNA v9.4 final-HoF selection evaluating [es.mean] + top HoF candidates together on held-out dual-scale {256, 1024} validation with Silent-Stone hijack guard.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches=77 <= 77, floats=62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act, 0 v_hit/dE_contrast/th_w_std), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json: 2 SM waves = 168 blocks, stressed max_wL1_1k >= 15,000, <= 2,200 ms/gen, mean GPU power >= 110 W, est 3-seed <= 50 min at stage_a=0, stage_b=580), 20/20 Gate-0 (incl. Check 6b, Check 6c for both Stage 0A and Stage 0B + adult Stage 1, Check 7, Check 9), 8/8 sm_120 CUDA parity (incl. Stage 0A and Stage 0B, 0 spills), mandatory 2-seed Phase-0 takeoff gate (seed=101 & seed=202 Stage 0A [140g] -> Stage 0B [120g] -> Stage 1 [110g, stationary adult ramp=1.0]: BOTH val_HoF > +10.0 AND blind FP64 known_1hop_chord_dom >= 25.0% with dL_phi > +20.0), and full 3-seed blind audit beating [BL-Gate-3] (v16 anchor)."
+}
