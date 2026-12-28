@@ -1,0 +1,1297 @@
+{
+  "meta": {
+    "K_0": 16,
+    "K_A": 16,
+    "K_B": 16,
+    "M_ports": 96,
+    "pv_mode": "single_pool_nonneg_g_inh_ge_0",
+    "threads": 10,
+    "anchor": "IFT-7 v16_s3_s101 monologue: Peer=28.1%, Own=53.1%->3.1%, net=-12.5pp",
+    "elapsed_sec": 574.46,
+    "total_wall_sec": 574.46
+  },
+  "rows": [
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 4096,
+      "fork_ms": 1.81,
+      "bytes_per_sec": 17886.4,
+      "wall_sec": 8.62,
+      "base_k0_acc": 0.0,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.5,
+      "teacher_spoken_counts": [
+        12,
+        12
+      ],
+      "max_single_clone_facts": 10.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13488,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        135,
+        128
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.325,
+          "ver_own_acc": 0.0875,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.1625,
+          "ver_own_acc": 0.425,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.5,
+        "aub_acc": 0.25,
+        "facts_aub_of_32": 8.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.25,
+        "own_ret": 0.21875,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -0.5,
+        "delta_aub_vs_arm1_pp": -1.56,
+        "fidelity": 0.5
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.28125,
+        "own_ret": 0.0,
+        "aub_acc": 0.140625,
+        "facts_aub_of_32": 4.5,
+        "net_culture_vs_max_facts": -5.5,
+        "net_culture_vs_mean_facts": -3.5,
+        "delta_aub_vs_arm1_pp": -10.94,
+        "fidelity": 0.5625
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.25,
+        "own_ret": 0.0,
+        "aub_acc": 0.125,
+        "facts_aub_of_32": 4.0,
+        "net_culture_vs_max_facts": -6.0,
+        "net_culture_vs_mean_facts": -4.0,
+        "delta_aub_vs_arm1_pp": -12.5,
+        "fidelity": 0.5
+      }
+    },
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 16384,
+      "fork_ms": 7.04,
+      "bytes_per_sec": 14009.9,
+      "wall_sec": 11.07,
+      "base_k0_acc": 0.5,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.46875,
+      "teacher_spoken_counts": [
+        13,
+        12
+      ],
+      "max_single_clone_facts": 8.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13920,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        149,
+        141
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.1625,
+          "ver_own_acc": 0.1875,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.125,
+          "ver_own_acc": 0.3125,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.46875,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -0.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.125,
+        "own_ret": 0.1875,
+        "aub_acc": 0.15625,
+        "facts_aub_of_32": 5.0,
+        "net_culture_vs_max_facts": -3.0,
+        "net_culture_vs_mean_facts": -2.5,
+        "delta_aub_vs_arm1_pp": -7.81,
+        "fidelity": 0.2667
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.1875,
+        "own_ret": 0.09375,
+        "aub_acc": 0.140625,
+        "facts_aub_of_32": 4.5,
+        "net_culture_vs_max_facts": -3.5,
+        "net_culture_vs_mean_facts": -3.0,
+        "delta_aub_vs_arm1_pp": -9.38,
+        "fidelity": 0.4
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.21875,
+        "own_ret": 0.1875,
+        "aub_acc": 0.203125,
+        "facts_aub_of_32": 6.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.4667
+      }
+    },
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 65536,
+      "fork_ms": 40.5,
+      "bytes_per_sec": 7130.2,
+      "wall_sec": 21.75,
+      "base_k0_acc": 0.375,
+      "post_arm4_k0_acc": 0.0625,
+      "teacher_mean": 0.40625,
+      "teacher_spoken_counts": [
+        11,
+        10
+      ],
+      "max_single_clone_facts": 8.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13216,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        125,
+        121
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.4,
+          "ver_own_acc": 0.1125,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.175,
+          "ver_own_acc": 0.175,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.40625,
+        "aub_acc": 0.203125,
+        "facts_aub_of_32": 6.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.21875,
+        "own_ret": 0.09375,
+        "aub_acc": 0.15625,
+        "facts_aub_of_32": 5.0,
+        "net_culture_vs_max_facts": -3.0,
+        "net_culture_vs_mean_facts": -1.5,
+        "delta_aub_vs_arm1_pp": -4.69,
+        "fidelity": 0.5385
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.09375,
+        "own_ret": 0.0625,
+        "aub_acc": 0.078125,
+        "facts_aub_of_32": 2.5,
+        "net_culture_vs_max_facts": -5.5,
+        "net_culture_vs_mean_facts": -4.0,
+        "delta_aub_vs_arm1_pp": -12.5,
+        "fidelity": 0.2308
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.21875,
+        "own_ret": 0.15625,
+        "aub_acc": 0.1875,
+        "facts_aub_of_32": 6.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": -0.5,
+        "delta_aub_vs_arm1_pp": -1.56,
+        "fidelity": 0.5385
+      }
+    },
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 262144,
+      "fork_ms": 241.96,
+      "bytes_per_sec": 2737.0,
+      "wall_sec": 48.55,
+      "base_k0_acc": 0.3125,
+      "post_arm4_k0_acc": 0.125,
+      "teacher_mean": 0.46875,
+      "teacher_spoken_counts": [
+        12,
+        10
+      ],
+      "max_single_clone_facts": 9.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 9088,
+        "arm3": 10544,
+        "arm4": 9088
+      },
+      "arm3_self_spoken": [
+        111,
+        84
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.3594,
+          "ver_own_acc": 0.125,
+          "approx_bytes": 9088
+        },
+        "beta": {
+          "ver_peer_acc": 0.0469,
+          "ver_own_acc": 0.3125,
+          "approx_bytes": 9088
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.46875,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.1875,
+        "own_ret": 0.125,
+        "aub_acc": 0.15625,
+        "facts_aub_of_32": 5.0,
+        "net_culture_vs_max_facts": -4.0,
+        "net_culture_vs_mean_facts": -2.5,
+        "delta_aub_vs_arm1_pp": -7.81,
+        "fidelity": 0.4
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.1875,
+        "own_ret": 0.03125,
+        "aub_acc": 0.109375,
+        "facts_aub_of_32": 3.5,
+        "net_culture_vs_max_facts": -5.5,
+        "net_culture_vs_mean_facts": -4.0,
+        "delta_aub_vs_arm1_pp": -12.5,
+        "fidelity": 0.4
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.28125,
+        "own_ret": 0.09375,
+        "aub_acc": 0.1875,
+        "facts_aub_of_32": 6.0,
+        "net_culture_vs_max_facts": -3.0,
+        "net_culture_vs_mean_facts": -1.5,
+        "delta_aub_vs_arm1_pp": -4.69,
+        "fidelity": 0.6
+      }
+    },
+    {
+      "label": "v16_s1_s101_H16",
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 4096,
+      "fork_ms": 1.98,
+      "bytes_per_sec": 14003.6,
+      "wall_sec": 11.12,
+      "base_k0_acc": 0.4375,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.5,
+      "teacher_spoken_counts": [
+        13,
+        11
+      ],
+      "max_single_clone_facts": 8.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13504,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        137,
+        127
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.5125,
+          "ver_own_acc": 0.1875,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.1,
+          "ver_own_acc": 0.1875,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.5,
+        "aub_acc": 0.25,
+        "facts_aub_of_32": 8.0,
+        "net_culture_vs_max_facts": 0.0,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.25,
+        "own_ret": 0.1875,
+        "aub_acc": 0.21875,
+        "facts_aub_of_32": 7.0,
+        "net_culture_vs_max_facts": -1.0,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.5
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.21875,
+        "own_ret": 0.40625,
+        "aub_acc": 0.3125,
+        "facts_aub_of_32": 10.0,
+        "net_culture_vs_max_facts": 2.0,
+        "net_culture_vs_mean_facts": 2.0,
+        "delta_aub_vs_arm1_pp": 6.25,
+        "fidelity": 0.4375
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.15625,
+        "own_ret": 0.09375,
+        "aub_acc": 0.125,
+        "facts_aub_of_32": 4.0,
+        "net_culture_vs_max_facts": -4.0,
+        "net_culture_vs_mean_facts": -4.0,
+        "delta_aub_vs_arm1_pp": -12.5,
+        "fidelity": 0.3125
+      }
+    },
+    {
+      "label": "v16_s1_s101_H16",
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 16384,
+      "fork_ms": 7.76,
+      "bytes_per_sec": 8097.5,
+      "wall_sec": 18.11,
+      "base_k0_acc": 0.3125,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.59375,
+      "teacher_spoken_counts": [
+        12,
+        12
+      ],
+      "max_single_clone_facts": 10.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13840,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        142,
+        143
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.4625,
+          "ver_own_acc": 0.3625,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.15,
+          "ver_own_acc": 0.4,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.59375,
+        "aub_acc": 0.296875,
+        "facts_aub_of_32": 9.5,
+        "net_culture_vs_max_facts": -0.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.28125,
+        "own_ret": 0.1875,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -2.0,
+        "delta_aub_vs_arm1_pp": -6.25,
+        "fidelity": 0.4737
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.15625,
+        "own_ret": 0.3125,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -2.0,
+        "delta_aub_vs_arm1_pp": -6.25,
+        "fidelity": 0.2632
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.25,
+        "own_ret": 0.1875,
+        "aub_acc": 0.21875,
+        "facts_aub_of_32": 7.0,
+        "net_culture_vs_max_facts": -3.0,
+        "net_culture_vs_mean_facts": -2.5,
+        "delta_aub_vs_arm1_pp": -7.81,
+        "fidelity": 0.4211
+      }
+    },
+    {
+      "label": "v16_s1_s101_H16",
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 65536,
+      "fork_ms": 42.3,
+      "bytes_per_sec": 4054.0,
+      "wall_sec": 32.05,
+      "base_k0_acc": 0.4375,
+      "post_arm4_k0_acc": 0.0625,
+      "teacher_mean": 0.4375,
+      "teacher_spoken_counts": [
+        9,
+        13
+      ],
+      "max_single_clone_facts": 9.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13440,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        142,
+        118
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.6,
+          "ver_own_acc": 0.1625,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.1875,
+          "ver_own_acc": 0.2875,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.4375,
+        "aub_acc": 0.21875,
+        "facts_aub_of_32": 7.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.34375,
+        "own_ret": 0.125,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.5,
+        "delta_aub_vs_arm1_pp": 1.56,
+        "fidelity": 0.7857
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.28125,
+        "own_ret": 0.125,
+        "aub_acc": 0.203125,
+        "facts_aub_of_32": 6.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -0.5,
+        "delta_aub_vs_arm1_pp": -1.56,
+        "fidelity": 0.6429
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.15625,
+        "own_ret": 0.28125,
+        "aub_acc": 0.21875,
+        "facts_aub_of_32": 7.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.3571
+      }
+    },
+    {
+      "label": "v16_s1_s101_H16",
+      "dna": "v16_dend_armC_s1_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 262144,
+      "fork_ms": 277.06,
+      "bytes_per_sec": 2033.0,
+      "wall_sec": 59.38,
+      "base_k0_acc": 0.5625,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.53125,
+      "teacher_spoken_counts": [
+        12,
+        14
+      ],
+      "max_single_clone_facts": 10.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 9088,
+        "arm3": 10896,
+        "arm4": 9088
+      },
+      "arm3_self_spoken": [
+        114,
+        103
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.4531,
+          "ver_own_acc": 0.2969,
+          "approx_bytes": 9088
+        },
+        "beta": {
+          "ver_peer_acc": 0.0156,
+          "ver_own_acc": 0.25,
+          "approx_bytes": 9088
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.53125,
+        "aub_acc": 0.265625,
+        "facts_aub_of_32": 8.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.28125,
+        "own_ret": 0.09375,
+        "aub_acc": 0.1875,
+        "facts_aub_of_32": 6.0,
+        "net_culture_vs_max_facts": -4.0,
+        "net_culture_vs_mean_facts": -2.5,
+        "delta_aub_vs_arm1_pp": -7.81,
+        "fidelity": 0.5294
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.125,
+        "own_ret": 0.34375,
+        "aub_acc": 0.234375,
+        "facts_aub_of_32": 7.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.2353
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.21875,
+        "own_ret": 0.09375,
+        "aub_acc": 0.15625,
+        "facts_aub_of_32": 5.0,
+        "net_culture_vs_max_facts": -5.0,
+        "net_culture_vs_mean_facts": -3.5,
+        "delta_aub_vs_arm1_pp": -10.94,
+        "fidelity": 0.4118
+      }
+    },
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 4096,
+      "fork_ms": 1.52,
+      "bytes_per_sec": 21588.3,
+      "wall_sec": 6.44,
+      "base_k0_acc": 0.0,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.21875,
+      "teacher_spoken_counts": [
+        0,
+        8
+      ],
+      "max_single_clone_facts": 7.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 8800,
+        "arm3": 9440,
+        "arm4": 8800
+      },
+      "arm3_self_spoken": [
+        103,
+        67
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.4625,
+          "ver_own_acc": 0.025,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.0,
+          "ver_own_acc": 0.1437,
+          "approx_bytes": 6240
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.21875,
+        "aub_acc": 0.109375,
+        "facts_aub_of_32": 3.5,
+        "net_culture_vs_max_facts": -3.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.125,
+        "own_ret": 0.15625,
+        "aub_acc": 0.140625,
+        "facts_aub_of_32": 4.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": 1.0,
+        "delta_aub_vs_arm1_pp": 3.12,
+        "fidelity": 0.5714
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.21875,
+        "own_ret": 0.125,
+        "aub_acc": 0.171875,
+        "facts_aub_of_32": 5.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 2.0,
+        "delta_aub_vs_arm1_pp": 6.25,
+        "fidelity": 1.0
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.125,
+        "own_ret": 0.03125,
+        "aub_acc": 0.078125,
+        "facts_aub_of_32": 2.5,
+        "net_culture_vs_max_facts": -4.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.5714
+      }
+    },
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 16384,
+      "fork_ms": 6.61,
+      "bytes_per_sec": 16259.7,
+      "wall_sec": 9.01,
+      "base_k0_acc": 0.0,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.25,
+      "teacher_spoken_counts": [
+        0,
+        10
+      ],
+      "max_single_clone_facts": 8.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 8800,
+        "arm3": 9712,
+        "arm4": 8800
+      },
+      "arm3_self_spoken": [
+        113,
+        74
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.525,
+          "ver_own_acc": 0.0,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.0,
+          "ver_own_acc": 0.2437,
+          "approx_bytes": 6240
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.25,
+        "aub_acc": 0.125,
+        "facts_aub_of_32": 4.0,
+        "net_culture_vs_max_facts": -4.0,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.09375,
+        "own_ret": 0.1875,
+        "aub_acc": 0.140625,
+        "facts_aub_of_32": 4.5,
+        "net_culture_vs_max_facts": -3.5,
+        "net_culture_vs_mean_facts": 0.5,
+        "delta_aub_vs_arm1_pp": 1.56,
+        "fidelity": 0.375
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.15625,
+        "own_ret": 0.03125,
+        "aub_acc": 0.09375,
+        "facts_aub_of_32": 3.0,
+        "net_culture_vs_max_facts": -5.0,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.625
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.15625,
+        "own_ret": 0.15625,
+        "aub_acc": 0.15625,
+        "facts_aub_of_32": 5.0,
+        "net_culture_vs_max_facts": -3.0,
+        "net_culture_vs_mean_facts": 1.0,
+        "delta_aub_vs_arm1_pp": 3.12,
+        "fidelity": 0.625
+      }
+    },
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 65536,
+      "fork_ms": 39.48,
+      "bytes_per_sec": 8401.9,
+      "wall_sec": 20.23,
+      "base_k0_acc": 0.0,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.40625,
+      "teacher_spoken_counts": [
+        3,
+        13
+      ],
+      "max_single_clone_facts": 11.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 13616,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        126,
+        145
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.4125,
+          "ver_own_acc": 0.1,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.6125,
+          "ver_own_acc": 0.4375,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.40625,
+        "aub_acc": 0.203125,
+        "facts_aub_of_32": 6.5,
+        "net_culture_vs_max_facts": -4.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.25,
+        "own_ret": 0.40625,
+        "aub_acc": 0.328125,
+        "facts_aub_of_32": 10.5,
+        "net_culture_vs_max_facts": -0.5,
+        "net_culture_vs_mean_facts": 4.0,
+        "delta_aub_vs_arm1_pp": 12.5,
+        "fidelity": 0.6154
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.375,
+        "own_ret": 0.25,
+        "aub_acc": 0.3125,
+        "facts_aub_of_32": 10.0,
+        "net_culture_vs_max_facts": -1.0,
+        "net_culture_vs_mean_facts": 3.5,
+        "delta_aub_vs_arm1_pp": 10.94,
+        "fidelity": 0.9231
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.3125,
+        "own_ret": 0.21875,
+        "aub_acc": 0.265625,
+        "facts_aub_of_32": 8.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": 2.0,
+        "delta_aub_vs_arm1_pp": 6.25,
+        "fidelity": 0.7692
+      }
+    },
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "H": 16,
+      "efference_on": false,
+      "N": 262144,
+      "fork_ms": 229.32,
+      "bytes_per_sec": 2772.9,
+      "wall_sec": 51.21,
+      "base_k0_acc": 0.375,
+      "post_arm4_k0_acc": 0.0625,
+      "teacher_mean": 0.5625,
+      "teacher_spoken_counts": [
+        7,
+        11
+      ],
+      "max_single_clone_facts": 11.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 9088,
+        "arm3": 10944,
+        "arm4": 9088
+      },
+      "arm3_self_spoken": [
+        110,
+        110
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.4062,
+          "ver_own_acc": 0.3125,
+          "approx_bytes": 9088
+        },
+        "beta": {
+          "ver_peer_acc": 0.4375,
+          "ver_own_acc": 0.4375,
+          "approx_bytes": 9088
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.5625,
+        "aub_acc": 0.28125,
+        "facts_aub_of_32": 9.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.1875,
+        "own_ret": 0.40625,
+        "aub_acc": 0.296875,
+        "facts_aub_of_32": 9.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.5,
+        "delta_aub_vs_arm1_pp": 1.56,
+        "fidelity": 0.3333
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.375,
+        "own_ret": 0.34375,
+        "aub_acc": 0.359375,
+        "facts_aub_of_32": 11.5,
+        "net_culture_vs_max_facts": 0.5,
+        "net_culture_vs_mean_facts": 2.5,
+        "delta_aub_vs_arm1_pp": 7.81,
+        "fidelity": 0.6667
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.375,
+        "own_ret": 0.21875,
+        "aub_acc": 0.296875,
+        "facts_aub_of_32": 9.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.5,
+        "delta_aub_vs_arm1_pp": 1.56,
+        "fidelity": 0.6667
+      }
+    },
+    {
+      "label": "v17_s3_s101_H32",
+      "dna": "v17_dend_armC_s3_seed101_H32.bin",
+      "H": 32,
+      "efference_on": true,
+      "N": 4096,
+      "fork_ms": 2.8,
+      "bytes_per_sec": 6441.6,
+      "wall_sec": 24.68,
+      "base_k0_acc": 0.0625,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.09375,
+      "teacher_spoken_counts": [
+        16,
+        16
+      ],
+      "max_single_clone_facts": 2.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 14320,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        155,
+        160
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.025,
+          "ver_own_acc": 0.025,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.05,
+          "ver_own_acc": 0.0375,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.09375,
+        "aub_acc": 0.046875,
+        "facts_aub_of_32": 1.5,
+        "net_culture_vs_max_facts": -0.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.03125,
+        "own_ret": 0.0625,
+        "aub_acc": 0.046875,
+        "facts_aub_of_32": 1.5,
+        "net_culture_vs_max_facts": -0.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.3333
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.0,
+        "own_ret": 0.03125,
+        "aub_acc": 0.015625,
+        "facts_aub_of_32": 0.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.0
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.0,
+        "own_ret": 0.03125,
+        "aub_acc": 0.015625,
+        "facts_aub_of_32": 0.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.0
+      }
+    },
+    {
+      "label": "v17_s3_s101_H32",
+      "dna": "v17_dend_armC_s3_seed101_H32.bin",
+      "H": 32,
+      "efference_on": true,
+      "N": 16384,
+      "fork_ms": 5.89,
+      "bytes_per_sec": 3573.0,
+      "wall_sec": 44.89,
+      "base_k0_acc": 0.0625,
+      "post_arm4_k0_acc": 0.0,
+      "teacher_mean": 0.15625,
+      "teacher_spoken_counts": [
+        16,
+        11
+      ],
+      "max_single_clone_facts": 3.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 14272,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        154,
+        158
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.0125,
+          "ver_own_acc": 0.1375,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.0,
+          "ver_own_acc": 0.1,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.15625,
+        "aub_acc": 0.078125,
+        "facts_aub_of_32": 2.5,
+        "net_culture_vs_max_facts": -0.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.0625,
+        "own_ret": 0.0,
+        "aub_acc": 0.03125,
+        "facts_aub_of_32": 1.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": -1.5,
+        "delta_aub_vs_arm1_pp": -4.69,
+        "fidelity": 0.4
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.09375,
+        "own_ret": 0.09375,
+        "aub_acc": 0.09375,
+        "facts_aub_of_32": 3.0,
+        "net_culture_vs_max_facts": 0.0,
+        "net_culture_vs_mean_facts": 0.5,
+        "delta_aub_vs_arm1_pp": 1.56,
+        "fidelity": 0.6
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.0,
+        "own_ret": 0.0625,
+        "aub_acc": 0.03125,
+        "facts_aub_of_32": 1.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": -1.5,
+        "delta_aub_vs_arm1_pp": -4.69,
+        "fidelity": 0.0
+      }
+    },
+    {
+      "label": "v17_s3_s101_H32",
+      "dna": "v17_dend_armC_s3_seed101_H32.bin",
+      "H": 32,
+      "efference_on": true,
+      "N": 65536,
+      "fork_ms": 29.21,
+      "bytes_per_sec": 2154.9,
+      "wall_sec": 68.21,
+      "base_k0_acc": 0.1875,
+      "post_arm4_k0_acc": 0.0625,
+      "teacher_mean": 0.09375,
+      "teacher_spoken_counts": [
+        9,
+        15
+      ],
+      "max_single_clone_facts": 3.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 11360,
+        "arm3": 14176,
+        "arm4": 11360
+      },
+      "arm3_self_spoken": [
+        151,
+        155
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.075,
+          "ver_own_acc": 0.0,
+          "approx_bytes": 11360
+        },
+        "beta": {
+          "ver_peer_acc": 0.0,
+          "ver_own_acc": 0.125,
+          "approx_bytes": 11360
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.09375,
+        "aub_acc": 0.046875,
+        "facts_aub_of_32": 1.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.03125,
+        "own_ret": 0.0,
+        "aub_acc": 0.015625,
+        "facts_aub_of_32": 0.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.3333
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.0,
+        "own_ret": 0.0,
+        "aub_acc": 0.0,
+        "facts_aub_of_32": 0.0,
+        "net_culture_vs_max_facts": -3.0,
+        "net_culture_vs_mean_facts": -1.5,
+        "delta_aub_vs_arm1_pp": -4.69,
+        "fidelity": 0.0
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.0625,
+        "own_ret": 0.0,
+        "aub_acc": 0.03125,
+        "facts_aub_of_32": 1.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": -0.5,
+        "delta_aub_vs_arm1_pp": -1.56,
+        "fidelity": 0.6667
+      }
+    },
+    {
+      "label": "v17_s3_s101_H32",
+      "dna": "v17_dend_armC_s3_seed101_H32.bin",
+      "H": 32,
+      "efference_on": true,
+      "N": 262144,
+      "fork_ms": 202.86,
+      "bytes_per_sec": 906.1,
+      "wall_sec": 138.43,
+      "base_k0_acc": 0.125,
+      "post_arm4_k0_acc": 0.0625,
+      "teacher_mean": 0.15625,
+      "teacher_spoken_counts": [
+        16,
+        16
+      ],
+      "max_single_clone_facts": 4.0,
+      "dialogue_bytes_per_clone": {
+        "arm2": 9088,
+        "arm3": 11504,
+        "arm4": 9088
+      },
+      "arm3_self_spoken": [
+        128,
+        127
+      ],
+      "arm4_verify_stats": {
+        "alpha": {
+          "ver_peer_acc": 0.0156,
+          "ver_own_acc": 0.1094,
+          "approx_bytes": 9088
+        },
+        "beta": {
+          "ver_peer_acc": 0.0625,
+          "ver_own_acc": 0.1562,
+          "approx_bytes": 9088
+        }
+      },
+      "arm1_isolated": {
+        "peer_taught": 0.0,
+        "own_ret": 0.15625,
+        "aub_acc": 0.078125,
+        "facts_aub_of_32": 2.5,
+        "net_culture_vs_max_facts": -1.5,
+        "net_culture_vs_mean_facts": 0.0,
+        "delta_aub_vs_arm1_pp": 0.0,
+        "fidelity": 0.0
+      },
+      "arm2_monologue": {
+        "peer_taught": 0.0625,
+        "own_ret": 0.21875,
+        "aub_acc": 0.140625,
+        "facts_aub_of_32": 4.5,
+        "net_culture_vs_max_facts": 0.5,
+        "net_culture_vs_mean_facts": 2.0,
+        "delta_aub_vs_arm1_pp": 6.25,
+        "fidelity": 0.4
+      },
+      "arm3_reciprocal_dE0": {
+        "peer_taught": 0.03125,
+        "own_ret": 0.0625,
+        "aub_acc": 0.046875,
+        "facts_aub_of_32": 1.5,
+        "net_culture_vs_max_facts": -2.5,
+        "net_culture_vs_mean_facts": -1.0,
+        "delta_aub_vs_arm1_pp": -3.12,
+        "fidelity": 0.2
+      },
+      "arm4_socratic_verified": {
+        "peer_taught": 0.03125,
+        "own_ret": 0.09375,
+        "aub_acc": 0.0625,
+        "facts_aub_of_32": 2.0,
+        "net_culture_vs_max_facts": -2.0,
+        "net_culture_vs_mean_facts": -0.5,
+        "delta_aub_vs_arm1_pp": -1.56,
+        "fidelity": 0.2
+      }
+    }
+  ],
+  "saved_brains": {
+    "v16_s3_base_N16384": {
+      "filename": "adult_ift8_v16_s3_s101_H16_base_N16384.brain",
+      "size_mb": 76.45
+    },
+    "v16_s3_arm4_beta_N16384": {
+      "filename": "adult_ift8_v16_s3_s101_H16_arm4_beta_N16384.brain",
+      "size_mb": 78.04
+    },
+    "v16_s4_base_N16384": {
+      "filename": "adult_ift8_v16_s4_s101_H16_base_N16384.brain",
+      "size_mb": 76.38
+    },
+    "v16_s4_arm4_beta_N16384": {
+      "filename": "adult_ift8_v16_s4_s101_H16_arm4_beta_N16384.brain",
+      "size_mb": 77.76
+    }
+  }
+}

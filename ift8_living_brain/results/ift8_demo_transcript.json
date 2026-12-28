@@ -1,0 +1,427 @@
+{
+  "brain_file": "adult_ift8_v16_s3_s101_H16_arm4_beta_N16384.brain",
+  "base_brain_file": "adult_ift8_v16_s3_s101_H16_base_N16384.brain",
+  "info": {
+    "N": 16384,
+    "M": 96,
+    "H": 16,
+    "g_inh": 0.0,
+    "tick": 61360
+  },
+  "reload_probes": {
+    "peer_taught_A": {
+      "ok": 2,
+      "tot": 16,
+      "acc": 0.125,
+      "rows": [
+        {
+          "key": "A0",
+          "expected": "1",
+          "got": "W",
+          "peak_voc": 1.205,
+          "ok": false
+        },
+        {
+          "key": "A1",
+          "expected": "2",
+          "got": "c",
+          "peak_voc": 0.867,
+          "ok": false
+        },
+        {
+          "key": "A2",
+          "expected": "3",
+          "got": "",
+          "peak_voc": 0.304,
+          "ok": false
+        },
+        {
+          "key": "A3",
+          "expected": "4",
+          "got": "Y",
+          "peak_voc": 0.462,
+          "ok": false
+        },
+        {
+          "key": "A4",
+          "expected": "5",
+          "got": "",
+          "peak_voc": 0.288,
+          "ok": false
+        },
+        {
+          "key": "A5",
+          "expected": "6",
+          "got": "",
+          "peak_voc": 0.132,
+          "ok": false
+        },
+        {
+          "key": "A6",
+          "expected": "7",
+          "got": "k",
+          "peak_voc": 3.422,
+          "ok": false
+        },
+        {
+          "key": "A7",
+          "expected": "8",
+          "got": "m",
+          "peak_voc": 0.597,
+          "ok": false
+        },
+        {
+          "key": "A8",
+          "expected": "9",
+          "got": "",
+          "peak_voc": 0.048,
+          "ok": false
+        },
+        {
+          "key": "A9",
+          "expected": "a",
+          "got": "",
+          "peak_voc": 0.317,
+          "ok": false
+        },
+        {
+          "key": "C0",
+          "expected": "b",
+          "got": "b",
+          "peak_voc": 1.069,
+          "ok": true
+        },
+        {
+          "key": "C1",
+          "expected": "c",
+          "got": "c",
+          "peak_voc": 1.191,
+          "ok": true
+        },
+        {
+          "key": "PA",
+          "expected": "1",
+          "got": "5",
+          "peak_voc": 0.455,
+          "ok": false
+        },
+        {
+          "key": "PB",
+          "expected": "2",
+          "got": "e",
+          "peak_voc": 0.551,
+          "ok": false
+        },
+        {
+          "key": "PC",
+          "expected": "3",
+          "got": "",
+          "peak_voc": 0.29,
+          "ok": false
+        },
+        {
+          "key": "PD",
+          "expected": "4",
+          "got": "",
+          "peak_voc": 0.298,
+          "ok": false
+        }
+      ]
+    },
+    "own_frontier_B": {
+      "ok": 4,
+      "tot": 16,
+      "acc": 0.25,
+      "rows": [
+        {
+          "key": "B0",
+          "expected": "d",
+          "got": "",
+          "peak_voc": 0.295,
+          "ok": false
+        },
+        {
+          "key": "B1",
+          "expected": "e",
+          "got": "c",
+          "peak_voc": 0.879,
+          "ok": false
+        },
+        {
+          "key": "B2",
+          "expected": "f",
+          "got": "",
+          "peak_voc": 0.164,
+          "ok": false
+        },
+        {
+          "key": "B3",
+          "expected": "g",
+          "got": "",
+          "peak_voc": 0.192,
+          "ok": false
+        },
+        {
+          "key": "B4",
+          "expected": "h",
+          "got": "h",
+          "peak_voc": 0.646,
+          "ok": true
+        },
+        {
+          "key": "B5",
+          "expected": "j",
+          "got": "h",
+          "peak_voc": 0.412,
+          "ok": false
+        },
+        {
+          "key": "B6",
+          "expected": "k",
+          "got": "k",
+          "peak_voc": 2.179,
+          "ok": true
+        },
+        {
+          "key": "B7",
+          "expected": "m",
+          "got": "m",
+          "peak_voc": 0.811,
+          "ok": true
+        },
+        {
+          "key": "B8",
+          "expected": "n",
+          "got": "",
+          "peak_voc": 0.129,
+          "ok": false
+        },
+        {
+          "key": "B9",
+          "expected": "p",
+          "got": "p",
+          "peak_voc": 1.506,
+          "ok": true
+        },
+        {
+          "key": "D0",
+          "expected": "q",
+          "got": "b",
+          "peak_voc": 0.824,
+          "ok": false
+        },
+        {
+          "key": "D1",
+          "expected": "r",
+          "got": "c",
+          "peak_voc": 0.953,
+          "ok": false
+        },
+        {
+          "key": "QA",
+          "expected": "d",
+          "got": "",
+          "peak_voc": 0.05,
+          "ok": false
+        },
+        {
+          "key": "QB",
+          "expected": "e",
+          "got": "k",
+          "peak_voc": 0.54,
+          "ok": false
+        },
+        {
+          "key": "QC",
+          "expected": "f",
+          "got": "",
+          "peak_voc": 0.164,
+          "ok": false
+        },
+        {
+          "key": "QD",
+          "expected": "g",
+          "got": "",
+          "peak_voc": 0.129,
+          "ok": false
+        }
+      ]
+    },
+    "shared_base_K0": {
+      "ok": 0,
+      "tot": 8,
+      "acc": 0.0,
+      "rows": [
+        {
+          "key": "K0",
+          "expected": "A",
+          "got": "",
+          "peak_voc": 0.286,
+          "ok": false
+        },
+        {
+          "key": "K1",
+          "expected": "B",
+          "got": "c",
+          "peak_voc": 0.539,
+          "ok": false
+        },
+        {
+          "key": "K2",
+          "expected": "C",
+          "got": "",
+          "peak_voc": 0.232,
+          "ok": false
+        },
+        {
+          "key": "K3",
+          "expected": "D",
+          "got": "",
+          "peak_voc": 0.291,
+          "ok": false
+        },
+        {
+          "key": "K4",
+          "expected": "E",
+          "got": "",
+          "peak_voc": 0.318,
+          "ok": false
+        },
+        {
+          "key": "K5",
+          "expected": "F",
+          "got": "",
+          "peak_voc": 0.131,
+          "ok": false
+        },
+        {
+          "key": "K6",
+          "expected": "G",
+          "got": "k",
+          "peak_voc": 2.548,
+          "ok": false
+        },
+        {
+          "key": "K7",
+          "expected": "H",
+          "got": "m",
+          "peak_voc": 0.862,
+          "ok": false
+        }
+      ]
+    },
+    "unseen_silence": {
+      "ok": 2,
+      "tot": 6,
+      "acc": 0.3333,
+      "rows": [
+        {
+          "key": "Z9",
+          "expected": "",
+          "got": "",
+          "peak_voc": 0.209,
+          "ok": true
+        },
+        {
+          "key": "Q7",
+          "expected": "",
+          "got": "m",
+          "peak_voc": 0.605,
+          "ok": false
+        },
+        {
+          "key": "W8",
+          "expected": "",
+          "got": "k",
+          "peak_voc": 0.432,
+          "ok": false
+        },
+        {
+          "key": "Y5",
+          "expected": "",
+          "got": "",
+          "peak_voc": 0.127,
+          "ok": true
+        },
+        {
+          "key": "V6",
+          "expected": "",
+          "got": "k",
+          "peak_voc": 2.692,
+          "ok": false
+        },
+        {
+          "key": "U4",
+          "expected": "",
+          "got": "3",
+          "peak_voc": 0.598,
+          "ok": false
+        }
+      ]
+    }
+  },
+  "live_socratic": {
+    "fork_ms": 13.52,
+    "alpha_spoken": [
+      [
+        "X1",
+        "5"
+      ],
+      [
+        "X2",
+        "8"
+      ],
+      [
+        "X3",
+        "P"
+      ]
+    ],
+    "beta_spoken": [
+      [
+        "Y1",
+        "m"
+      ],
+      [
+        "Y2",
+        "p"
+      ],
+      [
+        "Y3",
+        "r"
+      ]
+    ],
+    "pre_beta_on_A": {
+      "X1": "m",
+      "X2": "p",
+      "X3": "r"
+    },
+    "pre_beta_on_B": {
+      "Y1": "m",
+      "Y2": "p",
+      "Y3": "r"
+    },
+    "post_beta_on_A": {
+      "X1": "m",
+      "X2": "p",
+      "X3": "P"
+    },
+    "post_beta_on_B": {
+      "Y1": "m",
+      "Y2": "p",
+      "Y3": "P"
+    },
+    "post_alpha_on_B": {
+      "Y1": "5",
+      "Y2": "p",
+      "Y3": "r"
+    },
+    "post_alpha_on_A": {
+      "X1": "5",
+      "X2": "p",
+      "X3": "r"
+    },
+    "beta_aub_ok": 2,
+    "alpha_aub_ok": 3,
+    "aub_total": 6
+  }
+}

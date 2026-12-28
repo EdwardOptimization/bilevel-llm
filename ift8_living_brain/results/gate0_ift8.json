@@ -1,0 +1,127 @@
+{
+  "all_passed": true,
+  "check0_bl_gate_and_privacy": {
+    "passed": true,
+    "bl_gate_ok": true,
+    "code_hits": [],
+    "path_hits": []
+  },
+  "check1_exact_v16_v17_parity": {
+    "passed": true,
+    "n_checks": 8,
+    "max_abs_dfit": 0.0,
+    "max_abs_dg_inh": 0.0,
+    "max_abs_ddeep": 0.0,
+    "checks": [
+      {
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 256,
+        "ref_fit": 176.2955,
+        "ift8_fit": 176.2955,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "stage": 1,
+        "n_max": 512,
+        "ref_fit": 5.9621,
+        "ift8_fit": 5.9621,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -46.8902,
+        "ift8_fit": -46.8902,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": 6.8885,
+        "ift8_fit": 6.8885,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "stage": 4,
+        "n_max": 256,
+        "ref_fit": -17.6834,
+        "ift8_fit": -17.6834,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "stage": 4,
+        "n_max": 512,
+        "ref_fit": -73.6349,
+        "ift8_fit": -73.6349,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "stage": 3,
+        "n_max": 256,
+        "ref_fit": -49.4088,
+        "ift8_fit": -49.4088,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "stage": 3,
+        "n_max": 512,
+        "ref_fit": -98.975,
+        "ift8_fit": -98.975,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      }
+    ]
+  },
+  "check2_nvme_262k_speed_and_fork": {
+    "passed": true,
+    "probes": {
+      "v16_s3_s101_H16_262k": {
+        "H": 16,
+        "efference_on": false,
+        "bytes_per_sec": 927.2,
+        "fork_ms": 374.35,
+        "g_inh_end": 1.8104,
+        "deep_interior_frac": 0.3552
+      },
+      "v17_s3_s101_H32_262k": {
+        "H": 32,
+        "efference_on": true,
+        "bytes_per_sec": 1587.5,
+        "fork_ms": 253.43,
+        "g_inh_end": 1.6992,
+        "deep_interior_frac": 0.3333
+      }
+    }
+  }
+}

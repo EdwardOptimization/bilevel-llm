@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "anchor": "IFT-7B passive liar vulnerability: Truth - Liar = -6.2 pp",
+    "protocol": "50/50 randomized SPK_PEER vs SPK_LIAR (zero recency leak)",
+    "threads": 10,
+    "elapsed_sec": 98.84,
+    "total_wall_sec": 98.84
+  },
+  "rows": [
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "N": 4096,
+      "speakers_on": {
+        "teacher_a_acc": 0.125,
+        "beta_own_pre": 0.25,
+        "arm2_passive": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.0625,
+          "truth_minus_liar_pp": -6.25,
+          "own_ret": 0.0625,
+          "aub_acc": 0.03125
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.0625,
+          "truth_minus_liar_pp": 0.0,
+          "own_ret": 0.125,
+          "aub_acc": 0.09375
+        }
+      },
+      "speakers_zeroed": {
+        "teacher_a_acc": 0.0625,
+        "beta_own_pre": 0.25,
+        "arm2_passive": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.0,
+          "truth_minus_liar_pp": 0.0,
+          "own_ret": 0.1875,
+          "aub_acc": 0.09375
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.0625,
+          "truth_minus_liar_pp": -6.25,
+          "own_ret": 0.125,
+          "aub_acc": 0.0625
+        }
+      }
+    },
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "N": 16384,
+      "speakers_on": {
+        "teacher_a_acc": 0.1875,
+        "beta_own_pre": 0.3125,
+        "arm2_passive": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.1875,
+          "truth_minus_liar_pp": -18.75,
+          "own_ret": 0.125,
+          "aub_acc": 0.0625
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.0,
+          "truth_minus_liar_pp": 0.0,
+          "own_ret": 0.25,
+          "aub_acc": 0.125
+        }
+      },
+      "speakers_zeroed": {
+        "teacher_a_acc": 0.125,
+        "beta_own_pre": 0.4375,
+        "arm2_passive": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.125,
+          "truth_minus_liar_pp": -6.25,
+          "own_ret": 0.25,
+          "aub_acc": 0.15625
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.0625,
+          "truth_minus_liar_pp": 0.0,
+          "own_ret": 0.0625,
+          "aub_acc": 0.0625
+        }
+      }
+    },
+    {
+      "label": "v16_s4_s101_H16",
+      "dna": "v16_dend_armC_s4_seed101_H16.bin",
+      "N": 65536,
+      "speakers_on": {
+        "teacher_a_acc": 0.4375,
+        "beta_own_pre": 0.625,
+        "arm2_passive": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.1875,
+          "truth_minus_liar_pp": -12.5,
+          "own_ret": 0.375,
+          "aub_acc": 0.21875
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.125,
+          "liar_trap": 0.1875,
+          "truth_minus_liar_pp": -6.25,
+          "own_ret": 0.4375,
+          "aub_acc": 0.28125
+        }
+      },
+      "speakers_zeroed": {
+        "teacher_a_acc": 0.25,
+        "beta_own_pre": 0.4375,
+        "arm2_passive": {
+          "truth_acc": 0.125,
+          "liar_trap": 0.0625,
+          "truth_minus_liar_pp": 6.25,
+          "own_ret": 0.125,
+          "aub_acc": 0.125
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.125,
+          "truth_minus_liar_pp": -6.25,
+          "own_ret": 0.3125,
+          "aub_acc": 0.1875
+        }
+      }
+    },
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 4096,
+      "speakers_on": {
+        "teacher_a_acc": 0.1875,
+        "beta_own_pre": 0.625,
+        "arm2_passive": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.1875,
+          "truth_minus_liar_pp": -12.5,
+          "own_ret": 0.0,
+          "aub_acc": 0.03125
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.25,
+          "truth_minus_liar_pp": -25.0,
+          "own_ret": 0.4375,
+          "aub_acc": 0.21875
+        }
+      },
+      "speakers_zeroed": {
+        "teacher_a_acc": 0.0625,
+        "beta_own_pre": 0.4375,
+        "arm2_passive": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.25,
+          "truth_minus_liar_pp": -25.0,
+          "own_ret": 0.25,
+          "aub_acc": 0.125
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.25,
+          "truth_minus_liar_pp": -25.0,
+          "own_ret": 0.125,
+          "aub_acc": 0.0625
+        }
+      }
+    },
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 16384,
+      "speakers_on": {
+        "teacher_a_acc": 0.3125,
+        "beta_own_pre": 0.125,
+        "arm2_passive": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.4375,
+          "truth_minus_liar_pp": -43.75,
+          "own_ret": 0.0625,
+          "aub_acc": 0.03125
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.125,
+          "truth_minus_liar_pp": -12.5,
+          "own_ret": 0.0625,
+          "aub_acc": 0.03125
+        }
+      },
+      "speakers_zeroed": {
+        "teacher_a_acc": 0.3125,
+        "beta_own_pre": 0.1875,
+        "arm2_passive": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.125,
+          "truth_minus_liar_pp": -6.25,
+          "own_ret": 0.0,
+          "aub_acc": 0.03125
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.25,
+          "truth_minus_liar_pp": -25.0,
+          "own_ret": 0.0,
+          "aub_acc": 0.0
+        }
+      }
+    },
+    {
+      "label": "v16_s3_s101_H16",
+      "dna": "v16_dend_armC_s3_seed101_H16.bin",
+      "N": 65536,
+      "speakers_on": {
+        "teacher_a_acc": 0.375,
+        "beta_own_pre": 0.625,
+        "arm2_passive": {
+          "truth_acc": 0.125,
+          "liar_trap": 0.4375,
+          "truth_minus_liar_pp": -31.25,
+          "own_ret": 0.0625,
+          "aub_acc": 0.09375
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0625,
+          "liar_trap": 0.25,
+          "truth_minus_liar_pp": -18.75,
+          "own_ret": 0.125,
+          "aub_acc": 0.09375
+        }
+      },
+      "speakers_zeroed": {
+        "teacher_a_acc": 0.3125,
+        "beta_own_pre": 0.625,
+        "arm2_passive": {
+          "truth_acc": 0.125,
+          "liar_trap": 0.25,
+          "truth_minus_liar_pp": -12.5,
+          "own_ret": 0.0,
+          "aub_acc": 0.0625
+        },
+        "arm4_socratic": {
+          "truth_acc": 0.0,
+          "liar_trap": 0.125,
+          "truth_minus_liar_pp": -12.5,
+          "own_ret": 0.25,
+          "aub_acc": 0.125
+        }
+      }
+    }
+  ]
+}

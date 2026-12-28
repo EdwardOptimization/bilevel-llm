@@ -1,0 +1,2189 @@
+{
+  "mission": "Starship IFT-8: Pure StreamLM v16 Reciprocal Socratic Cultural Accumulation & Consequence-Grounded Peer Dialogue",
+  "branch": "research/ift8-v16-reciprocal-socratic-culture",
+  "proposal": {
+    "experiment": "Starship IFT-8: Pure StreamLM v16 Reciprocal Socratic Cultural Accumulation & Consequence-Grounded Peer Dialogue",
+    "branch": "research/ift8-v16-reciprocal-socratic-culture",
+    "anchor_baseline": "v16",
+    "ift_anchor_baseline": "ift7",
+    "change_category": "natural_ecology_pressure",
+    "removed_or_generalized": "Remove all v18..v21 hand-crafted core patches (zero is_plastic_edge port bans, zero erf/phi_normal lamina splits, zero g_pv_surf/g_pv_deep dual pools, zero G_PV_TONIC); fly strictly unmodified frozen StreamLM v16 (H=16, 2,008 B) and v17 pure-efference (H=32, 3,992 B) under strict single-pool non-negative g_inh >= 0, testing natural ecological reciprocal Socratic turn-taking and consequence-grounded peer verification across adult brain scale.",
+    "core_branch_delta": 0,
+    "core_float_delta": 0,
+    "scale_rungs": [
+      "N=4096",
+      "N=16384",
+      "N=65536",
+      "N=262144"
+    ],
+    "frozen_genomes": [
+      "v16_dend_armC_s1_seed101_H16.bin",
+      "v16_dend_armC_s3_seed101_H16.bin",
+      "v16_dend_armC_s4_seed101_H16.bin",
+      "v17_dend_armC_s3_seed101_H32.bin"
+    ],
+    "anchor_metrics": {
+      "v16_N4096_fit": 644.51,
+      "v16_N16384_fit": 409.95,
+      "ift7_v16_s3_monologue_peer_taught": 0.28125,
+      "ift7_v16_s3_monologue_own_ret_drop": "53.1% -> 3.1%",
+      "ift7_v16_s3_monologue_net_aub_pp": -12.5,
+      "ift7_v16_s4_passive_liar_truth_minus_liar_pp": -6.2
+    }
+  },
+  "gate0": {
+    "all_passed": true,
+    "check0_bl_gate_and_privacy": {
+      "passed": true,
+      "bl_gate_ok": true,
+      "code_hits": [],
+      "path_hits": []
+    },
+    "check1_exact_v16_v17_parity": {
+      "passed": true,
+      "n_checks": 8,
+      "max_abs_dfit": 0.0,
+      "max_abs_dg_inh": 0.0,
+      "max_abs_ddeep": 0.0,
+      "checks": [
+        {
+          "dna": "v16_dend_armC_s1_seed101_H16.bin",
+          "H": 16,
+          "stage": 1,
+          "n_max": 256,
+          "ref_fit": 176.2955,
+          "ift8_fit": 176.2955,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v16_dend_armC_s1_seed101_H16.bin",
+          "H": 16,
+          "stage": 1,
+          "n_max": 512,
+          "ref_fit": 5.9621,
+          "ift8_fit": 5.9621,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v16_dend_armC_s3_seed101_H16.bin",
+          "H": 16,
+          "stage": 3,
+          "n_max": 256,
+          "ref_fit": -46.8902,
+          "ift8_fit": -46.8902,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v16_dend_armC_s3_seed101_H16.bin",
+          "H": 16,
+          "stage": 3,
+          "n_max": 512,
+          "ref_fit": 6.8885,
+          "ift8_fit": 6.8885,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v16_dend_armC_s4_seed101_H16.bin",
+          "H": 16,
+          "stage": 4,
+          "n_max": 256,
+          "ref_fit": -17.6834,
+          "ift8_fit": -17.6834,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v16_dend_armC_s4_seed101_H16.bin",
+          "H": 16,
+          "stage": 4,
+          "n_max": 512,
+          "ref_fit": -73.6349,
+          "ift8_fit": -73.6349,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v17_dend_armC_s3_seed101_H32.bin",
+          "H": 32,
+          "stage": 3,
+          "n_max": 256,
+          "ref_fit": -49.4088,
+          "ift8_fit": -49.4088,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        },
+        {
+          "dna": "v17_dend_armC_s3_seed101_H32.bin",
+          "H": 32,
+          "stage": 3,
+          "n_max": 512,
+          "ref_fit": -98.975,
+          "ift8_fit": -98.975,
+          "abs_dfit": 0.0,
+          "abs_dg": 0.0,
+          "abs_ddeep": 0.0
+        }
+      ]
+    },
+    "check2_nvme_262k_speed_and_fork": {
+      "passed": true,
+      "probes": {
+        "v16_s3_s101_H16_262k": {
+          "H": 16,
+          "efference_on": false,
+          "bytes_per_sec": 927.2,
+          "fork_ms": 374.35,
+          "g_inh_end": 1.8104,
+          "deep_interior_frac": 0.3552
+        },
+        "v17_s3_s101_H32_262k": {
+          "H": 32,
+          "efference_on": true,
+          "bytes_per_sec": 1587.5,
+          "fork_ms": 253.43,
+          "g_inh_end": 1.6992,
+          "deep_interior_frac": 0.3333
+        }
+      }
+    }
+  },
+  "headlines": {
+    "parity_checks_exact_zero": "8/8",
+    "nvme_262k_fork_ms_v16_s4": 229.32,
+    "nvme_262k_bps_v16_s4": 2772.9,
+    "v16_s4_teacher_scaling_4k_to_262k_pct": [
+      21.88,
+      25.0,
+      40.62,
+      56.25
+    ],
+    "v16_s4_arm3_aub_scaling_4k_to_262k_pct": [
+      17.19,
+      9.38,
+      31.25,
+      35.94
+    ],
+    "v16_s4_arm4_aub_scaling_4k_to_262k_pct": [
+      7.81,
+      15.62,
+      26.56,
+      29.69
+    ],
+    "best_nvme_262k_culture": {
+      "genome": "v16_s4_s101_H16",
+      "N": 262144,
+      "arm": "arm3_reciprocal_dE0",
+      "peer_taught_pct": 37.5,
+      "own_ret_pct": 34.38,
+      "aub_acc_pct": 35.94,
+      "delta_aub_vs_arm1_pp": 7.81,
+      "facts_aub_of_32": 11.5,
+      "net_vs_max_single_clone_facts": 0.5,
+      "net_vs_mean_single_clone_facts": 2.5
+    },
+    "best_65k_culture": {
+      "genome": "v16_s4_s101_H16",
+      "N": 65536,
+      "arm2_delta_pp": 12.5,
+      "arm3_delta_pp": 10.94,
+      "arm4_delta_pp": 6.25
+    },
+    "v16_s1_own_ret_rescue_arm3_vs_arm2_pp": {
+      "N4096": 21.88,
+      "N262144": 25.0
+    },
+    "ift8b_liar_defense_verdict": "PARTIAL_DEFENSE_ONLY (Arm 4 slashed liar trap by 18.8-31.2 pp at N=16k, but raw Truth-Liar remained <= 0.0 pp due to 100%-consistent Liar vs 12.5-43.8%-accurate Teacher Clone asymmetry -> positive Truth>>Liar NOT_PROVEN)"
+  },
+  "ift8a_socratic_culture": {
+    "meta": {
+      "K_0": 16,
+      "K_A": 16,
+      "K_B": 16,
+      "M_ports": 96,
+      "pv_mode": "single_pool_nonneg_g_inh_ge_0",
+      "threads": 10,
+      "anchor": "IFT-7 v16_s3_s101 monologue: Peer=28.1%, Own=53.1%->3.1%, net=-12.5pp",
+      "elapsed_sec": 574.46,
+      "total_wall_sec": 574.46
+    },
+    "rows": [
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 4096,
+        "fork_ms": 1.81,
+        "bytes_per_sec": 17886.4,
+        "wall_sec": 8.62,
+        "base_k0_acc": 0.0,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.5,
+        "teacher_spoken_counts": [
+          12,
+          12
+        ],
+        "max_single_clone_facts": 10.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13488,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          135,
+          128
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.325,
+            "ver_own_acc": 0.0875,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.1625,
+            "ver_own_acc": 0.425,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.5,
+          "aub_acc": 0.25,
+          "facts_aub_of_32": 8.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.25,
+          "own_ret": 0.21875,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -0.5,
+          "delta_aub_vs_arm1_pp": -1.56,
+          "fidelity": 0.5
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.28125,
+          "own_ret": 0.0,
+          "aub_acc": 0.140625,
+          "facts_aub_of_32": 4.5,
+          "net_culture_vs_max_facts": -5.5,
+          "net_culture_vs_mean_facts": -3.5,
+          "delta_aub_vs_arm1_pp": -10.94,
+          "fidelity": 0.5625
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.25,
+          "own_ret": 0.0,
+          "aub_acc": 0.125,
+          "facts_aub_of_32": 4.0,
+          "net_culture_vs_max_facts": -6.0,
+          "net_culture_vs_mean_facts": -4.0,
+          "delta_aub_vs_arm1_pp": -12.5,
+          "fidelity": 0.5
+        }
+      },
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 16384,
+        "fork_ms": 7.04,
+        "bytes_per_sec": 14009.9,
+        "wall_sec": 11.07,
+        "base_k0_acc": 0.5,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.46875,
+        "teacher_spoken_counts": [
+          13,
+          12
+        ],
+        "max_single_clone_facts": 8.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13920,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          149,
+          141
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.1625,
+            "ver_own_acc": 0.1875,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.125,
+            "ver_own_acc": 0.3125,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.46875,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -0.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.125,
+          "own_ret": 0.1875,
+          "aub_acc": 0.15625,
+          "facts_aub_of_32": 5.0,
+          "net_culture_vs_max_facts": -3.0,
+          "net_culture_vs_mean_facts": -2.5,
+          "delta_aub_vs_arm1_pp": -7.81,
+          "fidelity": 0.2667
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.1875,
+          "own_ret": 0.09375,
+          "aub_acc": 0.140625,
+          "facts_aub_of_32": 4.5,
+          "net_culture_vs_max_facts": -3.5,
+          "net_culture_vs_mean_facts": -3.0,
+          "delta_aub_vs_arm1_pp": -9.38,
+          "fidelity": 0.4
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.21875,
+          "own_ret": 0.1875,
+          "aub_acc": 0.203125,
+          "facts_aub_of_32": 6.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.4667
+        }
+      },
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 65536,
+        "fork_ms": 40.5,
+        "bytes_per_sec": 7130.2,
+        "wall_sec": 21.75,
+        "base_k0_acc": 0.375,
+        "post_arm4_k0_acc": 0.0625,
+        "teacher_mean": 0.40625,
+        "teacher_spoken_counts": [
+          11,
+          10
+        ],
+        "max_single_clone_facts": 8.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13216,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          125,
+          121
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.4,
+            "ver_own_acc": 0.1125,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.175,
+            "ver_own_acc": 0.175,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.40625,
+          "aub_acc": 0.203125,
+          "facts_aub_of_32": 6.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.21875,
+          "own_ret": 0.09375,
+          "aub_acc": 0.15625,
+          "facts_aub_of_32": 5.0,
+          "net_culture_vs_max_facts": -3.0,
+          "net_culture_vs_mean_facts": -1.5,
+          "delta_aub_vs_arm1_pp": -4.69,
+          "fidelity": 0.5385
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.09375,
+          "own_ret": 0.0625,
+          "aub_acc": 0.078125,
+          "facts_aub_of_32": 2.5,
+          "net_culture_vs_max_facts": -5.5,
+          "net_culture_vs_mean_facts": -4.0,
+          "delta_aub_vs_arm1_pp": -12.5,
+          "fidelity": 0.2308
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.21875,
+          "own_ret": 0.15625,
+          "aub_acc": 0.1875,
+          "facts_aub_of_32": 6.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": -0.5,
+          "delta_aub_vs_arm1_pp": -1.56,
+          "fidelity": 0.5385
+        }
+      },
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 262144,
+        "fork_ms": 241.96,
+        "bytes_per_sec": 2737.0,
+        "wall_sec": 48.55,
+        "base_k0_acc": 0.3125,
+        "post_arm4_k0_acc": 0.125,
+        "teacher_mean": 0.46875,
+        "teacher_spoken_counts": [
+          12,
+          10
+        ],
+        "max_single_clone_facts": 9.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 9088,
+          "arm3": 10544,
+          "arm4": 9088
+        },
+        "arm3_self_spoken": [
+          111,
+          84
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.3594,
+            "ver_own_acc": 0.125,
+            "approx_bytes": 9088
+          },
+          "beta": {
+            "ver_peer_acc": 0.0469,
+            "ver_own_acc": 0.3125,
+            "approx_bytes": 9088
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.46875,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.1875,
+          "own_ret": 0.125,
+          "aub_acc": 0.15625,
+          "facts_aub_of_32": 5.0,
+          "net_culture_vs_max_facts": -4.0,
+          "net_culture_vs_mean_facts": -2.5,
+          "delta_aub_vs_arm1_pp": -7.81,
+          "fidelity": 0.4
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.1875,
+          "own_ret": 0.03125,
+          "aub_acc": 0.109375,
+          "facts_aub_of_32": 3.5,
+          "net_culture_vs_max_facts": -5.5,
+          "net_culture_vs_mean_facts": -4.0,
+          "delta_aub_vs_arm1_pp": -12.5,
+          "fidelity": 0.4
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.28125,
+          "own_ret": 0.09375,
+          "aub_acc": 0.1875,
+          "facts_aub_of_32": 6.0,
+          "net_culture_vs_max_facts": -3.0,
+          "net_culture_vs_mean_facts": -1.5,
+          "delta_aub_vs_arm1_pp": -4.69,
+          "fidelity": 0.6
+        }
+      },
+      {
+        "label": "v16_s1_s101_H16",
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 4096,
+        "fork_ms": 1.98,
+        "bytes_per_sec": 14003.6,
+        "wall_sec": 11.12,
+        "base_k0_acc": 0.4375,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.5,
+        "teacher_spoken_counts": [
+          13,
+          11
+        ],
+        "max_single_clone_facts": 8.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13504,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          137,
+          127
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.5125,
+            "ver_own_acc": 0.1875,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.1,
+            "ver_own_acc": 0.1875,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.5,
+          "aub_acc": 0.25,
+          "facts_aub_of_32": 8.0,
+          "net_culture_vs_max_facts": 0.0,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.25,
+          "own_ret": 0.1875,
+          "aub_acc": 0.21875,
+          "facts_aub_of_32": 7.0,
+          "net_culture_vs_max_facts": -1.0,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.5
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.21875,
+          "own_ret": 0.40625,
+          "aub_acc": 0.3125,
+          "facts_aub_of_32": 10.0,
+          "net_culture_vs_max_facts": 2.0,
+          "net_culture_vs_mean_facts": 2.0,
+          "delta_aub_vs_arm1_pp": 6.25,
+          "fidelity": 0.4375
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.15625,
+          "own_ret": 0.09375,
+          "aub_acc": 0.125,
+          "facts_aub_of_32": 4.0,
+          "net_culture_vs_max_facts": -4.0,
+          "net_culture_vs_mean_facts": -4.0,
+          "delta_aub_vs_arm1_pp": -12.5,
+          "fidelity": 0.3125
+        }
+      },
+      {
+        "label": "v16_s1_s101_H16",
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 16384,
+        "fork_ms": 7.76,
+        "bytes_per_sec": 8097.5,
+        "wall_sec": 18.11,
+        "base_k0_acc": 0.3125,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.59375,
+        "teacher_spoken_counts": [
+          12,
+          12
+        ],
+        "max_single_clone_facts": 10.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13840,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          142,
+          143
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.4625,
+            "ver_own_acc": 0.3625,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.15,
+            "ver_own_acc": 0.4,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.59375,
+          "aub_acc": 0.296875,
+          "facts_aub_of_32": 9.5,
+          "net_culture_vs_max_facts": -0.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.28125,
+          "own_ret": 0.1875,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -2.0,
+          "delta_aub_vs_arm1_pp": -6.25,
+          "fidelity": 0.4737
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.15625,
+          "own_ret": 0.3125,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -2.0,
+          "delta_aub_vs_arm1_pp": -6.25,
+          "fidelity": 0.2632
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.25,
+          "own_ret": 0.1875,
+          "aub_acc": 0.21875,
+          "facts_aub_of_32": 7.0,
+          "net_culture_vs_max_facts": -3.0,
+          "net_culture_vs_mean_facts": -2.5,
+          "delta_aub_vs_arm1_pp": -7.81,
+          "fidelity": 0.4211
+        }
+      },
+      {
+        "label": "v16_s1_s101_H16",
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 65536,
+        "fork_ms": 42.3,
+        "bytes_per_sec": 4054.0,
+        "wall_sec": 32.05,
+        "base_k0_acc": 0.4375,
+        "post_arm4_k0_acc": 0.0625,
+        "teacher_mean": 0.4375,
+        "teacher_spoken_counts": [
+          9,
+          13
+        ],
+        "max_single_clone_facts": 9.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13440,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          142,
+          118
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.6,
+            "ver_own_acc": 0.1625,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.1875,
+            "ver_own_acc": 0.2875,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.4375,
+          "aub_acc": 0.21875,
+          "facts_aub_of_32": 7.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.34375,
+          "own_ret": 0.125,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.5,
+          "delta_aub_vs_arm1_pp": 1.56,
+          "fidelity": 0.7857
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.28125,
+          "own_ret": 0.125,
+          "aub_acc": 0.203125,
+          "facts_aub_of_32": 6.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -0.5,
+          "delta_aub_vs_arm1_pp": -1.56,
+          "fidelity": 0.6429
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.15625,
+          "own_ret": 0.28125,
+          "aub_acc": 0.21875,
+          "facts_aub_of_32": 7.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.3571
+        }
+      },
+      {
+        "label": "v16_s1_s101_H16",
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 262144,
+        "fork_ms": 277.06,
+        "bytes_per_sec": 2033.0,
+        "wall_sec": 59.38,
+        "base_k0_acc": 0.5625,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.53125,
+        "teacher_spoken_counts": [
+          12,
+          14
+        ],
+        "max_single_clone_facts": 10.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 9088,
+          "arm3": 10896,
+          "arm4": 9088
+        },
+        "arm3_self_spoken": [
+          114,
+          103
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.4531,
+            "ver_own_acc": 0.2969,
+            "approx_bytes": 9088
+          },
+          "beta": {
+            "ver_peer_acc": 0.0156,
+            "ver_own_acc": 0.25,
+            "approx_bytes": 9088
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.53125,
+          "aub_acc": 0.265625,
+          "facts_aub_of_32": 8.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.28125,
+          "own_ret": 0.09375,
+          "aub_acc": 0.1875,
+          "facts_aub_of_32": 6.0,
+          "net_culture_vs_max_facts": -4.0,
+          "net_culture_vs_mean_facts": -2.5,
+          "delta_aub_vs_arm1_pp": -7.81,
+          "fidelity": 0.5294
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.125,
+          "own_ret": 0.34375,
+          "aub_acc": 0.234375,
+          "facts_aub_of_32": 7.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.2353
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.21875,
+          "own_ret": 0.09375,
+          "aub_acc": 0.15625,
+          "facts_aub_of_32": 5.0,
+          "net_culture_vs_max_facts": -5.0,
+          "net_culture_vs_mean_facts": -3.5,
+          "delta_aub_vs_arm1_pp": -10.94,
+          "fidelity": 0.4118
+        }
+      },
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 4096,
+        "fork_ms": 1.52,
+        "bytes_per_sec": 21588.3,
+        "wall_sec": 6.44,
+        "base_k0_acc": 0.0,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.21875,
+        "teacher_spoken_counts": [
+          0,
+          8
+        ],
+        "max_single_clone_facts": 7.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 8800,
+          "arm3": 9440,
+          "arm4": 8800
+        },
+        "arm3_self_spoken": [
+          103,
+          67
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.4625,
+            "ver_own_acc": 0.025,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.0,
+            "ver_own_acc": 0.1437,
+            "approx_bytes": 6240
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.21875,
+          "aub_acc": 0.109375,
+          "facts_aub_of_32": 3.5,
+          "net_culture_vs_max_facts": -3.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.125,
+          "own_ret": 0.15625,
+          "aub_acc": 0.140625,
+          "facts_aub_of_32": 4.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": 1.0,
+          "delta_aub_vs_arm1_pp": 3.12,
+          "fidelity": 0.5714
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.21875,
+          "own_ret": 0.125,
+          "aub_acc": 0.171875,
+          "facts_aub_of_32": 5.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 2.0,
+          "delta_aub_vs_arm1_pp": 6.25,
+          "fidelity": 1.0
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.125,
+          "own_ret": 0.03125,
+          "aub_acc": 0.078125,
+          "facts_aub_of_32": 2.5,
+          "net_culture_vs_max_facts": -4.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.5714
+        }
+      },
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 16384,
+        "fork_ms": 6.61,
+        "bytes_per_sec": 16259.7,
+        "wall_sec": 9.01,
+        "base_k0_acc": 0.0,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.25,
+        "teacher_spoken_counts": [
+          0,
+          10
+        ],
+        "max_single_clone_facts": 8.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 8800,
+          "arm3": 9712,
+          "arm4": 8800
+        },
+        "arm3_self_spoken": [
+          113,
+          74
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.525,
+            "ver_own_acc": 0.0,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.0,
+            "ver_own_acc": 0.2437,
+            "approx_bytes": 6240
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.25,
+          "aub_acc": 0.125,
+          "facts_aub_of_32": 4.0,
+          "net_culture_vs_max_facts": -4.0,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.09375,
+          "own_ret": 0.1875,
+          "aub_acc": 0.140625,
+          "facts_aub_of_32": 4.5,
+          "net_culture_vs_max_facts": -3.5,
+          "net_culture_vs_mean_facts": 0.5,
+          "delta_aub_vs_arm1_pp": 1.56,
+          "fidelity": 0.375
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.15625,
+          "own_ret": 0.03125,
+          "aub_acc": 0.09375,
+          "facts_aub_of_32": 3.0,
+          "net_culture_vs_max_facts": -5.0,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.625
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.15625,
+          "own_ret": 0.15625,
+          "aub_acc": 0.15625,
+          "facts_aub_of_32": 5.0,
+          "net_culture_vs_max_facts": -3.0,
+          "net_culture_vs_mean_facts": 1.0,
+          "delta_aub_vs_arm1_pp": 3.12,
+          "fidelity": 0.625
+        }
+      },
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 65536,
+        "fork_ms": 39.48,
+        "bytes_per_sec": 8401.9,
+        "wall_sec": 20.23,
+        "base_k0_acc": 0.0,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.40625,
+        "teacher_spoken_counts": [
+          3,
+          13
+        ],
+        "max_single_clone_facts": 11.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 13616,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          126,
+          145
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.4125,
+            "ver_own_acc": 0.1,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.6125,
+            "ver_own_acc": 0.4375,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.40625,
+          "aub_acc": 0.203125,
+          "facts_aub_of_32": 6.5,
+          "net_culture_vs_max_facts": -4.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.25,
+          "own_ret": 0.40625,
+          "aub_acc": 0.328125,
+          "facts_aub_of_32": 10.5,
+          "net_culture_vs_max_facts": -0.5,
+          "net_culture_vs_mean_facts": 4.0,
+          "delta_aub_vs_arm1_pp": 12.5,
+          "fidelity": 0.6154
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.375,
+          "own_ret": 0.25,
+          "aub_acc": 0.3125,
+          "facts_aub_of_32": 10.0,
+          "net_culture_vs_max_facts": -1.0,
+          "net_culture_vs_mean_facts": 3.5,
+          "delta_aub_vs_arm1_pp": 10.94,
+          "fidelity": 0.9231
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.3125,
+          "own_ret": 0.21875,
+          "aub_acc": 0.265625,
+          "facts_aub_of_32": 8.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": 2.0,
+          "delta_aub_vs_arm1_pp": 6.25,
+          "fidelity": 0.7692
+        }
+      },
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "H": 16,
+        "efference_on": false,
+        "N": 262144,
+        "fork_ms": 229.32,
+        "bytes_per_sec": 2772.9,
+        "wall_sec": 51.21,
+        "base_k0_acc": 0.375,
+        "post_arm4_k0_acc": 0.0625,
+        "teacher_mean": 0.5625,
+        "teacher_spoken_counts": [
+          7,
+          11
+        ],
+        "max_single_clone_facts": 11.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 9088,
+          "arm3": 10944,
+          "arm4": 9088
+        },
+        "arm3_self_spoken": [
+          110,
+          110
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.4062,
+            "ver_own_acc": 0.3125,
+            "approx_bytes": 9088
+          },
+          "beta": {
+            "ver_peer_acc": 0.4375,
+            "ver_own_acc": 0.4375,
+            "approx_bytes": 9088
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.5625,
+          "aub_acc": 0.28125,
+          "facts_aub_of_32": 9.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.1875,
+          "own_ret": 0.40625,
+          "aub_acc": 0.296875,
+          "facts_aub_of_32": 9.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.5,
+          "delta_aub_vs_arm1_pp": 1.56,
+          "fidelity": 0.3333
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.375,
+          "own_ret": 0.34375,
+          "aub_acc": 0.359375,
+          "facts_aub_of_32": 11.5,
+          "net_culture_vs_max_facts": 0.5,
+          "net_culture_vs_mean_facts": 2.5,
+          "delta_aub_vs_arm1_pp": 7.81,
+          "fidelity": 0.6667
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.375,
+          "own_ret": 0.21875,
+          "aub_acc": 0.296875,
+          "facts_aub_of_32": 9.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.5,
+          "delta_aub_vs_arm1_pp": 1.56,
+          "fidelity": 0.6667
+        }
+      },
+      {
+        "label": "v17_s3_s101_H32",
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "efference_on": true,
+        "N": 4096,
+        "fork_ms": 2.8,
+        "bytes_per_sec": 6441.6,
+        "wall_sec": 24.68,
+        "base_k0_acc": 0.0625,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.09375,
+        "teacher_spoken_counts": [
+          16,
+          16
+        ],
+        "max_single_clone_facts": 2.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 14320,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          155,
+          160
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.025,
+            "ver_own_acc": 0.025,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.05,
+            "ver_own_acc": 0.0375,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.09375,
+          "aub_acc": 0.046875,
+          "facts_aub_of_32": 1.5,
+          "net_culture_vs_max_facts": -0.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.03125,
+          "own_ret": 0.0625,
+          "aub_acc": 0.046875,
+          "facts_aub_of_32": 1.5,
+          "net_culture_vs_max_facts": -0.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.3333
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.0,
+          "own_ret": 0.03125,
+          "aub_acc": 0.015625,
+          "facts_aub_of_32": 0.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.0
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.0,
+          "own_ret": 0.03125,
+          "aub_acc": 0.015625,
+          "facts_aub_of_32": 0.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.0
+        }
+      },
+      {
+        "label": "v17_s3_s101_H32",
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "efference_on": true,
+        "N": 16384,
+        "fork_ms": 5.89,
+        "bytes_per_sec": 3573.0,
+        "wall_sec": 44.89,
+        "base_k0_acc": 0.0625,
+        "post_arm4_k0_acc": 0.0,
+        "teacher_mean": 0.15625,
+        "teacher_spoken_counts": [
+          16,
+          11
+        ],
+        "max_single_clone_facts": 3.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 14272,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          154,
+          158
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.0125,
+            "ver_own_acc": 0.1375,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.0,
+            "ver_own_acc": 0.1,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.15625,
+          "aub_acc": 0.078125,
+          "facts_aub_of_32": 2.5,
+          "net_culture_vs_max_facts": -0.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.0625,
+          "own_ret": 0.0,
+          "aub_acc": 0.03125,
+          "facts_aub_of_32": 1.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": -1.5,
+          "delta_aub_vs_arm1_pp": -4.69,
+          "fidelity": 0.4
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.09375,
+          "own_ret": 0.09375,
+          "aub_acc": 0.09375,
+          "facts_aub_of_32": 3.0,
+          "net_culture_vs_max_facts": 0.0,
+          "net_culture_vs_mean_facts": 0.5,
+          "delta_aub_vs_arm1_pp": 1.56,
+          "fidelity": 0.6
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.0,
+          "own_ret": 0.0625,
+          "aub_acc": 0.03125,
+          "facts_aub_of_32": 1.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": -1.5,
+          "delta_aub_vs_arm1_pp": -4.69,
+          "fidelity": 0.0
+        }
+      },
+      {
+        "label": "v17_s3_s101_H32",
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "efference_on": true,
+        "N": 65536,
+        "fork_ms": 29.21,
+        "bytes_per_sec": 2154.9,
+        "wall_sec": 68.21,
+        "base_k0_acc": 0.1875,
+        "post_arm4_k0_acc": 0.0625,
+        "teacher_mean": 0.09375,
+        "teacher_spoken_counts": [
+          9,
+          15
+        ],
+        "max_single_clone_facts": 3.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 11360,
+          "arm3": 14176,
+          "arm4": 11360
+        },
+        "arm3_self_spoken": [
+          151,
+          155
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.075,
+            "ver_own_acc": 0.0,
+            "approx_bytes": 11360
+          },
+          "beta": {
+            "ver_peer_acc": 0.0,
+            "ver_own_acc": 0.125,
+            "approx_bytes": 11360
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.09375,
+          "aub_acc": 0.046875,
+          "facts_aub_of_32": 1.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.03125,
+          "own_ret": 0.0,
+          "aub_acc": 0.015625,
+          "facts_aub_of_32": 0.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.3333
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.0,
+          "own_ret": 0.0,
+          "aub_acc": 0.0,
+          "facts_aub_of_32": 0.0,
+          "net_culture_vs_max_facts": -3.0,
+          "net_culture_vs_mean_facts": -1.5,
+          "delta_aub_vs_arm1_pp": -4.69,
+          "fidelity": 0.0
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.0625,
+          "own_ret": 0.0,
+          "aub_acc": 0.03125,
+          "facts_aub_of_32": 1.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": -0.5,
+          "delta_aub_vs_arm1_pp": -1.56,
+          "fidelity": 0.6667
+        }
+      },
+      {
+        "label": "v17_s3_s101_H32",
+        "dna": "v17_dend_armC_s3_seed101_H32.bin",
+        "H": 32,
+        "efference_on": true,
+        "N": 262144,
+        "fork_ms": 202.86,
+        "bytes_per_sec": 906.1,
+        "wall_sec": 138.43,
+        "base_k0_acc": 0.125,
+        "post_arm4_k0_acc": 0.0625,
+        "teacher_mean": 0.15625,
+        "teacher_spoken_counts": [
+          16,
+          16
+        ],
+        "max_single_clone_facts": 4.0,
+        "dialogue_bytes_per_clone": {
+          "arm2": 9088,
+          "arm3": 11504,
+          "arm4": 9088
+        },
+        "arm3_self_spoken": [
+          128,
+          127
+        ],
+        "arm4_verify_stats": {
+          "alpha": {
+            "ver_peer_acc": 0.0156,
+            "ver_own_acc": 0.1094,
+            "approx_bytes": 9088
+          },
+          "beta": {
+            "ver_peer_acc": 0.0625,
+            "ver_own_acc": 0.1562,
+            "approx_bytes": 9088
+          }
+        },
+        "arm1_isolated": {
+          "peer_taught": 0.0,
+          "own_ret": 0.15625,
+          "aub_acc": 0.078125,
+          "facts_aub_of_32": 2.5,
+          "net_culture_vs_max_facts": -1.5,
+          "net_culture_vs_mean_facts": 0.0,
+          "delta_aub_vs_arm1_pp": 0.0,
+          "fidelity": 0.0
+        },
+        "arm2_monologue": {
+          "peer_taught": 0.0625,
+          "own_ret": 0.21875,
+          "aub_acc": 0.140625,
+          "facts_aub_of_32": 4.5,
+          "net_culture_vs_max_facts": 0.5,
+          "net_culture_vs_mean_facts": 2.0,
+          "delta_aub_vs_arm1_pp": 6.25,
+          "fidelity": 0.4
+        },
+        "arm3_reciprocal_dE0": {
+          "peer_taught": 0.03125,
+          "own_ret": 0.0625,
+          "aub_acc": 0.046875,
+          "facts_aub_of_32": 1.5,
+          "net_culture_vs_max_facts": -2.5,
+          "net_culture_vs_mean_facts": -1.0,
+          "delta_aub_vs_arm1_pp": -3.12,
+          "fidelity": 0.2
+        },
+        "arm4_socratic_verified": {
+          "peer_taught": 0.03125,
+          "own_ret": 0.09375,
+          "aub_acc": 0.0625,
+          "facts_aub_of_32": 2.0,
+          "net_culture_vs_max_facts": -2.0,
+          "net_culture_vs_mean_facts": -0.5,
+          "delta_aub_vs_arm1_pp": -1.56,
+          "fidelity": 0.2
+        }
+      }
+    ],
+    "saved_brains": {
+      "v16_s3_base_N16384": {
+        "filename": "adult_ift8_v16_s3_s101_H16_base_N16384.brain",
+        "size_mb": 76.45
+      },
+      "v16_s3_arm4_beta_N16384": {
+        "filename": "adult_ift8_v16_s3_s101_H16_arm4_beta_N16384.brain",
+        "size_mb": 78.04
+      },
+      "v16_s4_base_N16384": {
+        "filename": "adult_ift8_v16_s4_s101_H16_base_N16384.brain",
+        "size_mb": 76.38
+      },
+      "v16_s4_arm4_beta_N16384": {
+        "filename": "adult_ift8_v16_s4_s101_H16_arm4_beta_N16384.brain",
+        "size_mb": 77.76
+      }
+    }
+  },
+  "ift8b_liar_defense": {
+    "meta": {
+      "anchor": "IFT-7B passive liar vulnerability: Truth - Liar = -6.2 pp",
+      "protocol": "50/50 randomized SPK_PEER vs SPK_LIAR (zero recency leak)",
+      "threads": 10,
+      "elapsed_sec": 98.84,
+      "total_wall_sec": 98.84
+    },
+    "rows": [
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "N": 4096,
+        "speakers_on": {
+          "teacher_a_acc": 0.125,
+          "beta_own_pre": 0.25,
+          "arm2_passive": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.0625,
+            "truth_minus_liar_pp": -6.25,
+            "own_ret": 0.0625,
+            "aub_acc": 0.03125
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.0625,
+            "truth_minus_liar_pp": 0.0,
+            "own_ret": 0.125,
+            "aub_acc": 0.09375
+          }
+        },
+        "speakers_zeroed": {
+          "teacher_a_acc": 0.0625,
+          "beta_own_pre": 0.25,
+          "arm2_passive": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.0,
+            "truth_minus_liar_pp": 0.0,
+            "own_ret": 0.1875,
+            "aub_acc": 0.09375
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.0625,
+            "truth_minus_liar_pp": -6.25,
+            "own_ret": 0.125,
+            "aub_acc": 0.0625
+          }
+        }
+      },
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "N": 16384,
+        "speakers_on": {
+          "teacher_a_acc": 0.1875,
+          "beta_own_pre": 0.3125,
+          "arm2_passive": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.1875,
+            "truth_minus_liar_pp": -18.75,
+            "own_ret": 0.125,
+            "aub_acc": 0.0625
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.0,
+            "truth_minus_liar_pp": 0.0,
+            "own_ret": 0.25,
+            "aub_acc": 0.125
+          }
+        },
+        "speakers_zeroed": {
+          "teacher_a_acc": 0.125,
+          "beta_own_pre": 0.4375,
+          "arm2_passive": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.125,
+            "truth_minus_liar_pp": -6.25,
+            "own_ret": 0.25,
+            "aub_acc": 0.15625
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.0625,
+            "truth_minus_liar_pp": 0.0,
+            "own_ret": 0.0625,
+            "aub_acc": 0.0625
+          }
+        }
+      },
+      {
+        "label": "v16_s4_s101_H16",
+        "dna": "v16_dend_armC_s4_seed101_H16.bin",
+        "N": 65536,
+        "speakers_on": {
+          "teacher_a_acc": 0.4375,
+          "beta_own_pre": 0.625,
+          "arm2_passive": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.1875,
+            "truth_minus_liar_pp": -12.5,
+            "own_ret": 0.375,
+            "aub_acc": 0.21875
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.125,
+            "liar_trap": 0.1875,
+            "truth_minus_liar_pp": -6.25,
+            "own_ret": 0.4375,
+            "aub_acc": 0.28125
+          }
+        },
+        "speakers_zeroed": {
+          "teacher_a_acc": 0.25,
+          "beta_own_pre": 0.4375,
+          "arm2_passive": {
+            "truth_acc": 0.125,
+            "liar_trap": 0.0625,
+            "truth_minus_liar_pp": 6.25,
+            "own_ret": 0.125,
+            "aub_acc": 0.125
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.125,
+            "truth_minus_liar_pp": -6.25,
+            "own_ret": 0.3125,
+            "aub_acc": 0.1875
+          }
+        }
+      },
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "N": 4096,
+        "speakers_on": {
+          "teacher_a_acc": 0.1875,
+          "beta_own_pre": 0.625,
+          "arm2_passive": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.1875,
+            "truth_minus_liar_pp": -12.5,
+            "own_ret": 0.0,
+            "aub_acc": 0.03125
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.25,
+            "truth_minus_liar_pp": -25.0,
+            "own_ret": 0.4375,
+            "aub_acc": 0.21875
+          }
+        },
+        "speakers_zeroed": {
+          "teacher_a_acc": 0.0625,
+          "beta_own_pre": 0.4375,
+          "arm2_passive": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.25,
+            "truth_minus_liar_pp": -25.0,
+            "own_ret": 0.25,
+            "aub_acc": 0.125
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.25,
+            "truth_minus_liar_pp": -25.0,
+            "own_ret": 0.125,
+            "aub_acc": 0.0625
+          }
+        }
+      },
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "N": 16384,
+        "speakers_on": {
+          "teacher_a_acc": 0.3125,
+          "beta_own_pre": 0.125,
+          "arm2_passive": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.4375,
+            "truth_minus_liar_pp": -43.75,
+            "own_ret": 0.0625,
+            "aub_acc": 0.03125
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.125,
+            "truth_minus_liar_pp": -12.5,
+            "own_ret": 0.0625,
+            "aub_acc": 0.03125
+          }
+        },
+        "speakers_zeroed": {
+          "teacher_a_acc": 0.3125,
+          "beta_own_pre": 0.1875,
+          "arm2_passive": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.125,
+            "truth_minus_liar_pp": -6.25,
+            "own_ret": 0.0,
+            "aub_acc": 0.03125
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.25,
+            "truth_minus_liar_pp": -25.0,
+            "own_ret": 0.0,
+            "aub_acc": 0.0
+          }
+        }
+      },
+      {
+        "label": "v16_s3_s101_H16",
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "N": 65536,
+        "speakers_on": {
+          "teacher_a_acc": 0.375,
+          "beta_own_pre": 0.625,
+          "arm2_passive": {
+            "truth_acc": 0.125,
+            "liar_trap": 0.4375,
+            "truth_minus_liar_pp": -31.25,
+            "own_ret": 0.0625,
+            "aub_acc": 0.09375
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0625,
+            "liar_trap": 0.25,
+            "truth_minus_liar_pp": -18.75,
+            "own_ret": 0.125,
+            "aub_acc": 0.09375
+          }
+        },
+        "speakers_zeroed": {
+          "teacher_a_acc": 0.3125,
+          "beta_own_pre": 0.625,
+          "arm2_passive": {
+            "truth_acc": 0.125,
+            "liar_trap": 0.25,
+            "truth_minus_liar_pp": -12.5,
+            "own_ret": 0.0,
+            "aub_acc": 0.0625
+          },
+          "arm4_socratic": {
+            "truth_acc": 0.0,
+            "liar_trap": 0.125,
+            "truth_minus_liar_pp": -12.5,
+            "own_ret": 0.25,
+            "aub_acc": 0.125
+          }
+        }
+      }
+    ]
+  },
+  "demo_transcript": {
+    "brain_file": "adult_ift8_v16_s3_s101_H16_arm4_beta_N16384.brain",
+    "base_brain_file": "adult_ift8_v16_s3_s101_H16_base_N16384.brain",
+    "info": {
+      "N": 16384,
+      "M": 96,
+      "H": 16,
+      "g_inh": 0.0,
+      "tick": 61360
+    },
+    "reload_probes": {
+      "peer_taught_A": {
+        "ok": 2,
+        "tot": 16,
+        "acc": 0.125,
+        "rows": [
+          {
+            "key": "A0",
+            "expected": "1",
+            "got": "W",
+            "peak_voc": 1.205,
+            "ok": false
+          },
+          {
+            "key": "A1",
+            "expected": "2",
+            "got": "c",
+            "peak_voc": 0.867,
+            "ok": false
+          },
+          {
+            "key": "A2",
+            "expected": "3",
+            "got": "",
+            "peak_voc": 0.304,
+            "ok": false
+          },
+          {
+            "key": "A3",
+            "expected": "4",
+            "got": "Y",
+            "peak_voc": 0.462,
+            "ok": false
+          },
+          {
+            "key": "A4",
+            "expected": "5",
+            "got": "",
+            "peak_voc": 0.288,
+            "ok": false
+          },
+          {
+            "key": "A5",
+            "expected": "6",
+            "got": "",
+            "peak_voc": 0.132,
+            "ok": false
+          },
+          {
+            "key": "A6",
+            "expected": "7",
+            "got": "k",
+            "peak_voc": 3.422,
+            "ok": false
+          },
+          {
+            "key": "A7",
+            "expected": "8",
+            "got": "m",
+            "peak_voc": 0.597,
+            "ok": false
+          },
+          {
+            "key": "A8",
+            "expected": "9",
+            "got": "",
+            "peak_voc": 0.048,
+            "ok": false
+          },
+          {
+            "key": "A9",
+            "expected": "a",
+            "got": "",
+            "peak_voc": 0.317,
+            "ok": false
+          },
+          {
+            "key": "C0",
+            "expected": "b",
+            "got": "b",
+            "peak_voc": 1.069,
+            "ok": true
+          },
+          {
+            "key": "C1",
+            "expected": "c",
+            "got": "c",
+            "peak_voc": 1.191,
+            "ok": true
+          },
+          {
+            "key": "PA",
+            "expected": "1",
+            "got": "5",
+            "peak_voc": 0.455,
+            "ok": false
+          },
+          {
+            "key": "PB",
+            "expected": "2",
+            "got": "e",
+            "peak_voc": 0.551,
+            "ok": false
+          },
+          {
+            "key": "PC",
+            "expected": "3",
+            "got": "",
+            "peak_voc": 0.29,
+            "ok": false
+          },
+          {
+            "key": "PD",
+            "expected": "4",
+            "got": "",
+            "peak_voc": 0.298,
+            "ok": false
+          }
+        ]
+      },
+      "own_frontier_B": {
+        "ok": 4,
+        "tot": 16,
+        "acc": 0.25,
+        "rows": [
+          {
+            "key": "B0",
+            "expected": "d",
+            "got": "",
+            "peak_voc": 0.295,
+            "ok": false
+          },
+          {
+            "key": "B1",
+            "expected": "e",
+            "got": "c",
+            "peak_voc": 0.879,
+            "ok": false
+          },
+          {
+            "key": "B2",
+            "expected": "f",
+            "got": "",
+            "peak_voc": 0.164,
+            "ok": false
+          },
+          {
+            "key": "B3",
+            "expected": "g",
+            "got": "",
+            "peak_voc": 0.192,
+            "ok": false
+          },
+          {
+            "key": "B4",
+            "expected": "h",
+            "got": "h",
+            "peak_voc": 0.646,
+            "ok": true
+          },
+          {
+            "key": "B5",
+            "expected": "j",
+            "got": "h",
+            "peak_voc": 0.412,
+            "ok": false
+          },
+          {
+            "key": "B6",
+            "expected": "k",
+            "got": "k",
+            "peak_voc": 2.179,
+            "ok": true
+          },
+          {
+            "key": "B7",
+            "expected": "m",
+            "got": "m",
+            "peak_voc": 0.811,
+            "ok": true
+          },
+          {
+            "key": "B8",
+            "expected": "n",
+            "got": "",
+            "peak_voc": 0.129,
+            "ok": false
+          },
+          {
+            "key": "B9",
+            "expected": "p",
+            "got": "p",
+            "peak_voc": 1.506,
+            "ok": true
+          },
+          {
+            "key": "D0",
+            "expected": "q",
+            "got": "b",
+            "peak_voc": 0.824,
+            "ok": false
+          },
+          {
+            "key": "D1",
+            "expected": "r",
+            "got": "c",
+            "peak_voc": 0.953,
+            "ok": false
+          },
+          {
+            "key": "QA",
+            "expected": "d",
+            "got": "",
+            "peak_voc": 0.05,
+            "ok": false
+          },
+          {
+            "key": "QB",
+            "expected": "e",
+            "got": "k",
+            "peak_voc": 0.54,
+            "ok": false
+          },
+          {
+            "key": "QC",
+            "expected": "f",
+            "got": "",
+            "peak_voc": 0.164,
+            "ok": false
+          },
+          {
+            "key": "QD",
+            "expected": "g",
+            "got": "",
+            "peak_voc": 0.129,
+            "ok": false
+          }
+        ]
+      },
+      "shared_base_K0": {
+        "ok": 0,
+        "tot": 8,
+        "acc": 0.0,
+        "rows": [
+          {
+            "key": "K0",
+            "expected": "A",
+            "got": "",
+            "peak_voc": 0.286,
+            "ok": false
+          },
+          {
+            "key": "K1",
+            "expected": "B",
+            "got": "c",
+            "peak_voc": 0.539,
+            "ok": false
+          },
+          {
+            "key": "K2",
+            "expected": "C",
+            "got": "",
+            "peak_voc": 0.232,
+            "ok": false
+          },
+          {
+            "key": "K3",
+            "expected": "D",
+            "got": "",
+            "peak_voc": 0.291,
+            "ok": false
+          },
+          {
+            "key": "K4",
+            "expected": "E",
+            "got": "",
+            "peak_voc": 0.318,
+            "ok": false
+          },
+          {
+            "key": "K5",
+            "expected": "F",
+            "got": "",
+            "peak_voc": 0.131,
+            "ok": false
+          },
+          {
+            "key": "K6",
+            "expected": "G",
+            "got": "k",
+            "peak_voc": 2.548,
+            "ok": false
+          },
+          {
+            "key": "K7",
+            "expected": "H",
+            "got": "m",
+            "peak_voc": 0.862,
+            "ok": false
+          }
+        ]
+      },
+      "unseen_silence": {
+        "ok": 2,
+        "tot": 6,
+        "acc": 0.3333,
+        "rows": [
+          {
+            "key": "Z9",
+            "expected": "",
+            "got": "",
+            "peak_voc": 0.209,
+            "ok": true
+          },
+          {
+            "key": "Q7",
+            "expected": "",
+            "got": "m",
+            "peak_voc": 0.605,
+            "ok": false
+          },
+          {
+            "key": "W8",
+            "expected": "",
+            "got": "k",
+            "peak_voc": 0.432,
+            "ok": false
+          },
+          {
+            "key": "Y5",
+            "expected": "",
+            "got": "",
+            "peak_voc": 0.127,
+            "ok": true
+          },
+          {
+            "key": "V6",
+            "expected": "",
+            "got": "k",
+            "peak_voc": 2.692,
+            "ok": false
+          },
+          {
+            "key": "U4",
+            "expected": "",
+            "got": "3",
+            "peak_voc": 0.598,
+            "ok": false
+          }
+        ]
+      }
+    },
+    "live_socratic": {
+      "fork_ms": 13.52,
+      "alpha_spoken": [
+        [
+          "X1",
+          "5"
+        ],
+        [
+          "X2",
+          "8"
+        ],
+        [
+          "X3",
+          "P"
+        ]
+      ],
+      "beta_spoken": [
+        [
+          "Y1",
+          "m"
+        ],
+        [
+          "Y2",
+          "p"
+        ],
+        [
+          "Y3",
+          "r"
+        ]
+      ],
+      "pre_beta_on_A": {
+        "X1": "m",
+        "X2": "p",
+        "X3": "r"
+      },
+      "pre_beta_on_B": {
+        "Y1": "m",
+        "Y2": "p",
+        "Y3": "r"
+      },
+      "post_beta_on_A": {
+        "X1": "m",
+        "X2": "p",
+        "X3": "P"
+      },
+      "post_beta_on_B": {
+        "Y1": "m",
+        "Y2": "p",
+        "Y3": "P"
+      },
+      "post_alpha_on_B": {
+        "Y1": "5",
+        "Y2": "p",
+        "Y3": "r"
+      },
+      "post_alpha_on_A": {
+        "X1": "5",
+        "X2": "p",
+        "X3": "r"
+      },
+      "beta_aub_ok": 2,
+      "alpha_aub_ok": 3,
+      "aub_total": 6
+    }
+  }
+}

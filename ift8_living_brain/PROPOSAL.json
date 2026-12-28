@@ -1,0 +1,30 @@
+{
+  "experiment": "Starship IFT-8: Pure StreamLM v16 Reciprocal Socratic Cultural Accumulation & Consequence-Grounded Peer Dialogue",
+  "branch": "research/ift8-v16-reciprocal-socratic-culture",
+  "anchor_baseline": "v16",
+  "ift_anchor_baseline": "ift7",
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Remove all v18..v21 hand-crafted core patches (zero is_plastic_edge port bans, zero erf/phi_normal lamina splits, zero g_pv_surf/g_pv_deep dual pools, zero G_PV_TONIC); fly strictly unmodified frozen StreamLM v16 (H=16, 2,008 B) and v17 pure-efference (H=32, 3,992 B) under strict single-pool non-negative g_inh >= 0, testing natural ecological reciprocal Socratic turn-taking and consequence-grounded peer verification across adult brain scale.",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    "N=4096",
+    "N=16384",
+    "N=65536",
+    "N=262144"
+  ],
+  "frozen_genomes": [
+    "v16_dend_armC_s1_seed101_H16.bin",
+    "v16_dend_armC_s3_seed101_H16.bin",
+    "v16_dend_armC_s4_seed101_H16.bin",
+    "v17_dend_armC_s3_seed101_H32.bin"
+  ],
+  "anchor_metrics": {
+    "v16_N4096_fit": 644.51,
+    "v16_N16384_fit": 409.95,
+    "ift7_v16_s3_monologue_peer_taught": 0.28125,
+    "ift7_v16_s3_monologue_own_ret_drop": "53.1% -> 3.1%",
+    "ift7_v16_s3_monologue_net_aub_pp": -12.5,
+    "ift7_v16_s4_passive_liar_truth_minus_liar_pp": -6.2
+  }
+}
