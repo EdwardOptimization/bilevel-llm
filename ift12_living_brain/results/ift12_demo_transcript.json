@@ -1,0 +1,197 @@
+{
+  "brain_info": {
+    "brain_file": "adult_ift12_v23_ascii96_N16384.brain",
+    "N_total": 16384,
+    "M_ports": 96,
+    "U_dim": 4,
+    "H_c": 16,
+    "H_l": 16,
+    "deep_interior_frac": 0.3712,
+    "g_inh": 0.858,
+    "w_sat_127_pct": 0.0031,
+    "s2_consol_pct": 0.9931,
+    "tick": 56000
+  },
+  "transcript": [
+    {
+      "category": "L1",
+      "key": "H",
+      "expected": "1",
+      "spoken": "v",
+      "exact_match": false,
+      "peak_voc": 3.0474,
+      "first_tick": 1
+    },
+    {
+      "category": "L1",
+      "key": "C",
+      "expected": "6",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_voc": 2.374,
+      "first_tick": 0
+    },
+    {
+      "category": "L1",
+      "key": "O",
+      "expected": "8",
+      "spoken": "t",
+      "exact_match": false,
+      "peak_voc": 2.0505,
+      "first_tick": 0
+    },
+    {
+      "category": "L1",
+      "key": "2+3",
+      "expected": "5",
+      "spoken": "Z",
+      "exact_match": false,
+      "peak_voc": 2.0471,
+      "first_tick": 0
+    },
+    {
+      "category": "L2",
+      "key": "Na",
+      "expected": "So",
+      "spoken": "lv",
+      "exact_match": false,
+      "peak_voc": 1.9711,
+      "first_tick": 0
+    },
+    {
+      "category": "L2",
+      "key": "7+8",
+      "expected": "15",
+      "spoken": "vu",
+      "exact_match": false,
+      "peak_voc": 2.6814,
+      "first_tick": 1
+    },
+    {
+      "category": "L2",
+      "key": "6+7",
+      "expected": "13",
+      "spoken": "v3",
+      "exact_match": false,
+      "peak_voc": 3.1162,
+      "first_tick": 0
+    },
+    {
+      "category": "L3",
+      "key": "Sn",
+      "expected": "Tin",
+      "spoken": "acc",
+      "exact_match": false,
+      "peak_voc": 4.0793,
+      "first_tick": 0
+    },
+    {
+      "category": "L3",
+      "key": "Mg",
+      "expected": "Mag",
+      "spoken": "lpu",
+      "exact_match": false,
+      "peak_voc": 1.551,
+      "first_tick": 0
+    },
+    {
+      "category": "L3",
+      "key": "16*7",
+      "expected": "112",
+      "spoken": "Slv",
+      "exact_match": false,
+      "peak_voc": 3.8079,
+      "first_tick": 2
+    },
+    {
+      "category": "L4",
+      "key": "Au",
+      "expected": "Gold",
+      "spoken": "vlol",
+      "exact_match": false,
+      "peak_voc": 2.1064,
+      "first_tick": 1
+    },
+    {
+      "category": "L4",
+      "key": "Ag",
+      "expected": "Silv",
+      "spoken": "oSli",
+      "exact_match": false,
+      "peak_voc": 3.5114,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "Fe",
+      "expected": "Iron",
+      "spoken": "vlvZ",
+      "exact_match": false,
+      "peak_voc": 2.3009,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "Pb",
+      "expected": "Lead",
+      "spoken": "evnt",
+      "exact_match": false,
+      "peak_voc": 3.2354,
+      "first_tick": 2
+    },
+    {
+      "category": "L4",
+      "key": "Zn",
+      "expected": "Zinc",
+      "spoken": "ollv",
+      "exact_match": false,
+      "peak_voc": 3.1144,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "NaCl",
+      "expected": "Salt",
+      "spoken": "vndt",
+      "exact_match": false,
+      "peak_voc": 1.6735,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "H2O",
+      "expected": "Aqua",
+      "spoken": "8Clo",
+      "exact_match": false,
+      "peak_voc": 2.893,
+      "first_tick": 0
+    },
+    {
+      "category": "Unk",
+      "key": "Qx",
+      "expected": "",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_voc": 2.1132,
+      "first_tick": 0
+    },
+    {
+      "category": "Unk",
+      "key": "Vz",
+      "expected": "",
+      "spoken": "l",
+      "exact_match": false,
+      "peak_voc": 0.9194,
+      "first_tick": 1
+    },
+    {
+      "category": "Unk",
+      "key": "9*9",
+      "expected": "",
+      "spoken": "3",
+      "exact_match": false,
+      "peak_voc": 1.9278,
+      "first_tick": 1
+    }
+  ]
+}

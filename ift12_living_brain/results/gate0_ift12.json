@@ -1,0 +1,152 @@
+{
+  "all_passed": true,
+  "check0_bl_gate_manifest_privacy": {
+    "passed": true,
+    "bl_gate_ok": true,
+    "dna_manifest_verified": 18,
+    "code_hits": [],
+    "path_hits": []
+  },
+  "check1_exact_v16_and_v23_parity": {
+    "passed": true,
+    "n_checks": 8,
+    "max_abs_dfit": 0.0,
+    "max_abs_dg_inh": 0.0,
+    "max_abs_ddeep": 0.0,
+    "checks": [
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s1_seed101_H16.bin",
+        "n_max": 256,
+        "ref_fit": 149.663,
+        "ift12_fit": 149.663,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s1_seed202_H16.bin",
+        "n_max": 512,
+        "ref_fit": 115.1215,
+        "ift12_fit": 115.1215,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s3_seed101_H16.bin",
+        "n_max": 256,
+        "ref_fit": -98.019,
+        "ift12_fit": -98.019,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v16",
+        "u_dim": 1,
+        "dna": "v16_dend_armC_s3_seed303_H16.bin",
+        "n_max": 512,
+        "ref_fit": -45.179,
+        "ift12_fit": -45.179,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v23",
+        "u_dim": 4,
+        "dna": "v23_dend_armC_s1_seed101_H16.bin",
+        "n_max": 256,
+        "ref_fit": -3.5276,
+        "ift12_fit": -3.5276,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v23",
+        "u_dim": 4,
+        "dna": "v23_dend_armC_s1_seed202_H16.bin",
+        "n_max": 512,
+        "ref_fit": 406.2961,
+        "ift12_fit": 406.2961,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v23",
+        "u_dim": 4,
+        "dna": "v23_dend_armC_s3_seed101_H16.bin",
+        "n_max": 256,
+        "ref_fit": -1.0329,
+        "ift12_fit": -1.0329,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      },
+      {
+        "family": "v23",
+        "u_dim": 4,
+        "dna": "v23_dend_armC_s3_seed303_H16.bin",
+        "n_max": 512,
+        "ref_fit": -12.9504,
+        "ift12_fit": -12.9504,
+        "abs_dfit": 0.0,
+        "abs_dg": 0.0,
+        "abs_ddeep": 0.0
+      }
+    ]
+  },
+  "check2_nvme_262k_probe": {
+    "passed": true,
+    "probes": {
+      "v23_s3_s101": {
+        "u_dim": 4,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 1386.5,
+        "fork_ms": 209.62,
+        "g_inh_end": 1.078,
+        "mean_active_hid": 15.8,
+        "deep_interior_frac": 0.3712
+      },
+      "v23_s1_s101": {
+        "u_dim": 4,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 1366.9,
+        "fork_ms": 186.23,
+        "g_inh_end": 1.062,
+        "mean_active_hid": 15.96,
+        "deep_interior_frac": 0.4173
+      },
+      "v22_s3_s101": {
+        "u_dim": 4,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 1454.5,
+        "fork_ms": 195.97,
+        "g_inh_end": 0.7514,
+        "mean_active_hid": 16.27,
+        "deep_interior_frac": 0.4192
+      },
+      "v16_s3_s101": {
+        "u_dim": 1,
+        "H": 16,
+        "threads": 8,
+        "bytes_per_sec": 1060.7,
+        "fork_ms": 292.52,
+        "g_inh_end": 1.0667,
+        "mean_active_hid": 20.43,
+        "deep_interior_frac": 0.3563
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "Starship IFT-12: Pure 256x Out-of-Distribution Scaling-Law Extrapolation Audit of Multiscale-Evolved StreamLM v23 vs Single-Scale v22 and v16 Anchor on M=96 Printable ASCII & 1.00 GiB NVMe",
+  "version": "ift12",
+  "change_category": "scale_search_or_state",
+  "anchor_baseline": "v16",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [4096, 16384, 65536, 262144],
+  "removed_or_generalized": "Zero-retrain 256x OOD scaling audit (4k -> 16k -> 65k -> 262k 1.00 GiB NVMe on M=96 printable ASCII) comparing multiscale-evolved StreamLM v23 (N_evol={256,1024}) against single-scale v22 (N_evol={256}) and v16 anchor across all 3 unfiltered seeds.",
+  "hypothesis": "Dual-scale outer selection (N_evol={256, 1024} in StreamLM v23) shifts pv_k* upward with identical 2,584 B vector-soma physics, lowering steady-state g_inh and improving M=96 continual accuracy, non-senescent actH stability, multi-hop pm-2hL, 3/4-char words, 6-tick compositional recall, and closed-loop grounded agency across 4k -> 16k -> 65k -> 262k (1.00 GiB NVMe).",
+  "falsification_criteria": [
+    "If v23 fails to lower steady-state g_inh or fails to match/beat v22 and v16 on M=96 125kB continual learning at N=262,144 (1.00 GiB NVMe) across unfiltered 3 seeds, dual-scale N_evol={256,1024} extrapolation to 256x scale is NOT_PROVEN.",
+    "If v23 remains near zero on strict 1st-shot zero-feedback critical-edge swap Delta_swap, 1st-shot relational propagation remains NOT_PROVEN without v24 1st-shot ecology."
+  ]
+}
