@@ -1030,18 +1030,51 @@ def main() -> int:
             if not g4b_no_denied:
                 all_ok = False
 
-            # Write a valid, fresh PERF_RECEIPT.json and verify detached systemd-run is ALLOWED
+            # Write a 62.3 W single-SM straggler sawtooth receipt and verify PreToolUse DENIES systemd-run
             if str(BILEVEL_REPO) not in sys.path:
                 sys.path.insert(0, str(BILEVEL_REPO))
             from tools.streamlm_harness.gates import record_and_verify_perf_receipt
 
+            try:
+                record_and_verify_perf_receipt(
+                    v25_bad,
+                    stage_a_step_ms=110.0,
+                    stage_b_gen_wall_ms=1950.0,
+                    stage_b_gpu_kernel_ms=1948.0,
+                    conf1k_blocks=84,
+                    gpu_sm_count=84,
+                    stressed_stage_b_gen_wall_ms=7700.0,
+                    stressed_max_wL1_1k=65000.0,
+                    mean_gpu_power_watts=62.3,
+                    idle_gpu_power_watts=49.0,
+                )
+            except AssertionError:
+                pass
+            res_g4b_saw = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v25_sawtooth_receipt",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"systemd-run --user bash {v25_bad}/run_chain_streamlm_v25.sh"},
+                },
+                "cwd": str(tmp_p),
+            })
+            g4b_saw_denied = (res_g4b_saw.get("decision") == "deny")
+            print(f"[Self-Test streamlm_v25_systemd_62w_sawtooth] PreToolUse={'DENIED' if g4b_saw_denied else 'ALLOWED'} (expected=DENIED)")
+            if not g4b_saw_denied:
+                all_ok = False
+
+            # Write a valid, fresh 2-wave straggler-hardened PERF_RECEIPT.json and verify detached systemd-run is ALLOWED
             record_and_verify_perf_receipt(
                 v25_bad,
-                stage_a_step_ms=650.0,
-                stage_b_gen_wall_ms=1950.0,
-                stage_b_gpu_kernel_ms=1720.0,
-                conf1k_blocks=84,
+                stage_a_step_ms=110.0,
+                stage_b_gen_wall_ms=650.0,
+                stage_b_gpu_kernel_ms=640.0,
+                conf1k_blocks=168,
                 gpu_sm_count=84,
+                stressed_stage_b_gen_wall_ms=920.0,
+                stressed_max_wL1_1k=85000.0,
+                mean_gpu_power_watts=165.0,
+                idle_gpu_power_watts=49.0,
             )
             res_g4b_ok = handle_agy_pre_tool_use({
                 "toolCall": {
@@ -1056,7 +1089,7 @@ def main() -> int:
             if not g4b_ok_allowed:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 11/11 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+        print(f"[Self-Test Overall] {'ALL 12/12 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0

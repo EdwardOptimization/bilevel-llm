@@ -145,14 +145,37 @@ def test_perf_receipt_thresholds_and_sha_invalidation() -> None:
             failed_as_expected = True
         assert failed_as_expected, "Slow 96-block low-duty-cycle receipt should have raised AssertionError"
 
-        # 2. Fast wave-aligned high-duty-cycle run MUST pass
+        # 1b. 62.3 W single-SM straggler sawtooth (even with 99.9% NVML duty cycle!) MUST fail
+        failed_sawtooth = False
+        try:
+            record_and_verify_perf_receipt(
+                vroot,
+                stage_a_step_ms=110.0,
+                stage_b_gen_wall_ms=1800.0,
+                stage_b_gpu_kernel_ms=1799.0,
+                conf1k_blocks=84,
+                gpu_sm_count=84,
+                stressed_stage_b_gen_wall_ms=7700.0,
+                stressed_max_wL1_1k=65000.0,
+                mean_gpu_power_watts=62.3,
+                idle_gpu_power_watts=49.0,
+            )
+        except AssertionError:
+            failed_sawtooth = True
+        assert failed_sawtooth, "62.3W 1-wave straggler sawtooth receipt should have raised AssertionError"
+
+        # 2. Fast 2-wave straggler-hardened high-wattage run MUST pass
         rec = record_and_verify_perf_receipt(
             vroot,
-            stage_a_step_ms=620.0,
-            stage_b_gen_wall_ms=1850.0,
-            stage_b_gpu_kernel_ms=1640.0,
-            conf1k_blocks=84,
+            stage_a_step_ms=110.0,
+            stage_b_gen_wall_ms=650.0,
+            stage_b_gpu_kernel_ms=640.0,
+            conf1k_blocks=168,
             gpu_sm_count=84,
+            stressed_stage_b_gen_wall_ms=920.0,
+            stressed_max_wL1_1k=85000.0,
+            mean_gpu_power_watts=165.0,
+            idle_gpu_power_watts=49.0,
         )
         ok, errs, _ = verify_existing_perf_receipt(vroot)
         assert ok and not errs and rec["ok"], f"Valid receipt rejected: {errs}"
@@ -174,6 +197,14 @@ def test_savanna_bridge_viability_catches_v24_s3_trap() -> None:
     from data.symbolic_ecology_v23 import SymbolicEcologyGeneratorV23
 
     libs_u4 = compile_streamlm_v24_libs(v24_root, build_gpu=False, u_dim=4)
+    v22_s2 = np.frombuffer(
+        (REPO_ROOT / "streamlm_v22" / "results" / "streamlm_v22" / "v22_dend_armC_s2_seed101_H16.bin").read_bytes(),
+        dtype=np.float32,
+    )
+    v23_s2 = np.frombuffer(
+        (REPO_ROOT / "streamlm_v23" / "results" / "streamlm_v23" / "v23_dend_armC_s2_seed202_H16.bin").read_bytes(),
+        dtype=np.float32,
+    )
     v22_s3 = np.frombuffer(
         (REPO_ROOT / "streamlm_v22" / "results" / "streamlm_v22" / "v22_dend_armC_s3_seed303_H16.bin").read_bytes(),
         dtype=np.float32,
@@ -182,28 +213,42 @@ def test_savanna_bridge_viability_catches_v24_s3_trap() -> None:
         (REPO_ROOT / "streamlm_v23" / "results" / "streamlm_v23" / "v23_dend_armC_s3_seed202_H16.bin").read_bytes(),
         dtype=np.float32,
     )
+    founders = [("v22_s2", v22_s2), ("v23_s2", v23_s2), ("v22_s3", v22_s3), ("v23_s3", v23_s3)]
     stone = np.zeros_like(v22_s3)
 
-    b_s3_v24 = SymbolicEcologyGeneratorV24().generate_batch("validation", B=16, T=2200, stage=3, arm="C", seed=101 * 31 + 3 * 701, K=16)
+    # Synthetic starvation trap (modeled on pre-fix v24 Stage-3 where Stone=-94.89 beat ALL s1/s2/s3 founders=-96.4..-102.6)
     caught = False
     try:
         verify_ecological_bridge_viability(
-            lambda d: eval_pop_on_batch_v24(libs_u4["cpu32"], d, 16, 16, 256, 160, 3, 999, b_s3_v24, num_threads=8, ramp=1.0)["fitness"].mean(),
-            [("v22_s3", v22_s3), ("v23_s3", v23_s3)],
+            lambda d: -94.89 if bool(np.all(d == 0.0)) else -98.50,
+            founders,
             stone,
         )
     except AssertionError:
         caught = True
-    assert caught, "Check 5b should have caught v24 Stage-3 Silent-Stone extinction trap!"
+    assert caught, "Check 5b should catch Silent-Stone starvation traps!"
+
+    b_s3_v24 = SymbolicEcologyGeneratorV24().generate_batch("validation", B=16, T=2200, stage=3, arm="C", seed=101 * 31 + 3 * 701, K=16)
+    rep_24 = verify_ecological_bridge_viability(
+        lambda d: eval_pop_on_batch_v24(libs_u4["cpu32"], d, 16, 16, 256, 160, 3, 999, b_s3_v24, num_threads=8, ramp=1.0)["fitness"].mean(),
+        founders,
+        stone,
+        min_surplus_over_silent_stone=20.0,
+    )
+    assert rep_24["ok"], f"Remediated v24 Stage-3 Savanna Bridge should pass Check 5b: {rep_24}"
 
     b_s3_v23 = SymbolicEcologyGeneratorV23().generate_batch("validation", B=16, T=2200, stage=3, arm="C", seed=101 * 31 + 3 * 701, K=16)
     rep_23 = verify_ecological_bridge_viability(
         lambda d: eval_pop_on_batch_v24(libs_u4["cpu32"], d, 16, 16, 256, 160, 3, 999, b_s3_v23, num_threads=8, ramp=1.0)["fitness"].mean(),
-        [("v22_s3", v22_s3), ("v23_s3", v23_s3)],
+        founders,
         stone,
+        min_surplus_over_silent_stone=20.0,
     )
     assert rep_23["ok"], f"v23 Stage-3 healthy bridge should pass Check 5b: {rep_23}"
-    print(f"  [5/5] Empirical Check 5b Savanna Bridge Gate (caught v24 S3 trap < -94.9, passed v23 S3 +{rep_23['best_surplus_over_stone']:.1f}): OK")
+    print(
+        f"  [5/5] Empirical Check 5b Savanna Bridge Gate (caught starvation trap, "
+        f"passed v24 S3 +{rep_24['best_surplus_over_stone']:.1f} & v23 S3 +{rep_23['best_surplus_over_stone']:.1f}): OK"
+    )
 
 
 def main() -> None:

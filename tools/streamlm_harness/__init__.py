@@ -20,8 +20,10 @@ from .cmaes import (
     summarize_rollout_res,
 )
 from .gates import (
+    GpuPowerSampler,
     PERF_THRESHOLDS,
     compute_version_code_sha256,
+    query_gpu_power_watts,
     record_and_verify_perf_receipt,
     run_common_static_gates,
     verify_ecological_bridge_viability,
@@ -36,6 +38,7 @@ from .prefetch import AsyncBatchPrefetcher
 
 __all__ = [
     "AsyncBatchPrefetcher",
+    "GpuPowerSampler",
     "PERF_THRESHOLDS",
     "SepCMAES",
     "align_batch_size_to_sm_waves",
@@ -45,6 +48,7 @@ __all__ = [
     "dna_float_count",
     "duplicate_dna_jitter",
     "init_decrutched_dna",
+    "query_gpu_power_watts",
     "query_gpu_sm_count",
     "record_and_verify_perf_receipt",
     "run_common_static_gates",

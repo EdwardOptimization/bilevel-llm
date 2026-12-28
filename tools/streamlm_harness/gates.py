@@ -12,9 +12,11 @@ import ast
 import hashlib
 import json
 import re
+import subprocess
+import threading
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -23,10 +25,72 @@ from .gpu_wave import compute_sm_wave_metrics
 PERF_THRESHOLDS: Dict[str, float] = {
     "min_gpu_duty_cycle": 0.75,
     "min_sm_wave_efficiency_1k": 0.75,
+    "min_conf1k_waves": 2.0,
     "max_stage_a_step_ms": 1200.0,
     "max_stage_b_gen_wall_ms": 2600.0,
+    "min_stressed_max_wL1_1k": 15000.0,
+    "max_stressed_stage_b_gen_wall_ms": 2200.0,
+    "min_mean_gpu_power_watts": 110.0,
+    "min_power_above_idle_watts": 50.0,
     "max_estimated_3seed_total_min": 50.0,
 }
+
+
+def query_gpu_power_watts() -> Optional[float]:
+    """Read instantaneous GPU board power draw (W) via `nvidia-smi`."""
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=power.draw", "--format=csv,noheader,nounits"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=2.0,
+        ).strip()
+        first = out.splitlines()[0].strip() if out else ""
+        val = float(first)
+        return val if np.isfinite(val) and val > 0.0 else None
+    except Exception:
+        return None
+
+
+class GpuPowerSampler:
+    """Context manager sampling real `nvidia-smi` board power (Watts) across a timed GPU benchmark."""
+
+    def __init__(self, interval_sec: float = 0.12, idle_watts_before: Optional[float] = None) -> None:
+        self.interval_sec = float(interval_sec)
+        self.idle_watts: float = float(idle_watts_before) if idle_watts_before is not None else (query_gpu_power_watts() or 50.0)
+        self.samples: List[float] = []
+        self._stop = threading.Event()
+        self._thr: Optional[threading.Thread] = None
+
+    def _loop(self) -> None:
+        while not self._stop.is_set():
+            w = query_gpu_power_watts()
+            if w is not None:
+                self.samples.append(w)
+            self._stop.wait(self.interval_sec)
+
+    def __enter__(self) -> "GpuPowerSampler":
+        self._stop.clear()
+        self._thr = threading.Thread(target=self._loop, daemon=True)
+        self._thr.start()
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self._stop.set()
+        if self._thr is not None:
+            self._thr.join(timeout=1.5)
+        if not self.samples:
+            w = query_gpu_power_watts()
+            if w is not None:
+                self.samples.append(w)
+
+    @property
+    def mean_watts(self) -> float:
+        return float(np.mean(self.samples)) if self.samples else self.idle_watts
+
+    @property
+    def max_watts(self) -> float:
+        return float(np.max(self.samples)) if self.samples else self.idle_watts
 
 BANNED_CRUTCH_TOKENS = (
     "cur_ff",
@@ -237,13 +301,17 @@ def record_and_verify_perf_receipt(
     stage_b_gpu_kernel_ms: float,
     conf1k_blocks: int,
     gpu_sm_count: int = 84,
+    stressed_stage_b_gen_wall_ms: Optional[float] = None,
+    stressed_max_wL1_1k: Optional[float] = None,
+    mean_gpu_power_watts: Optional[float] = None,
+    idle_gpu_power_watts: float = 50.0,
     seeds_count: int = 3,
     stage_a_steps_per_seed: int = 210,
     stage_b_gens_per_seed: int = 330,
     audit_overhead_min: float = 6.0,
 ) -> Dict[str, Any]:
     """Write and validate `PERF_RECEIPT.json` from end-to-end timed Stage-A + Stage-B benchmarks
-    (with batch supply INCLUDED inside `stage_b_gen_wall_ms`)."""
+    (with batch supply, evolved high-plasticity stragglers, and live GPU board power INCLUDED)."""
     root = Path(version_root).resolve()
     duty = float(stage_b_gpu_kernel_ms) / max(1e-3, float(stage_b_gen_wall_ms))
     wave_1k = compute_sm_wave_metrics(
@@ -251,7 +319,11 @@ def record_and_verify_perf_receipt(
         n_sm=gpu_sm_count,
         min_efficiency=PERF_THRESHOLDS["min_sm_wave_efficiency_1k"],
     )
-    per_seed_ms = float(stage_a_steps_per_seed) * float(stage_a_step_ms) + float(stage_b_gens_per_seed) * float(stage_b_gen_wall_ms)
+    eff_gen_ms = max(
+        float(stage_b_gen_wall_ms),
+        float(stressed_stage_b_gen_wall_ms) if stressed_stage_b_gen_wall_ms is not None else float(stage_b_gen_wall_ms),
+    )
+    per_seed_ms = float(stage_a_steps_per_seed) * float(stage_a_step_ms) + float(stage_b_gens_per_seed) * eff_gen_ms
     est_total_min = float(seeds_count) * per_seed_ms / 60000.0 + float(audit_overhead_min)
 
     errors: List[str] = []
@@ -266,10 +338,38 @@ def record_and_verify_perf_receipt(
             f"{PERF_THRESHOLDS['min_sm_wave_efficiency_1k']:.0%} ({conf1k_blocks} blocks on {gpu_sm_count} SMs "
             f"= {wave_1k['n_waves']} waves, tail={wave_1k['tail_blocks']}/{gpu_sm_count})"
         )
+    if int(wave_1k["n_waves"]) < int(PERF_THRESHOLDS["min_conf1k_waves"]):
+        errors.append(
+            f"N=1,024 confirmation grid has only {wave_1k['n_waves']} SM wave ({conf1k_blocks} blocks on {gpu_sm_count} SMs); "
+            f"must launch >= {int(PERF_THRESHOLDS['min_conf1k_waves'])} waves (>={int(PERF_THRESHOLDS['min_conf1k_waves']) * gpu_sm_count} blocks) "
+            f"to fill multi-block/SM occupancy and hide high-plasticity stragglers!"
+        )
     if stage_a_step_ms > PERF_THRESHOLDS["max_stage_a_step_ms"]:
         errors.append(f"Stage-A {stage_a_step_ms:.1f} ms/step > {PERF_THRESHOLDS['max_stage_a_step_ms']:.1f} ms limit")
     if stage_b_gen_wall_ms > PERF_THRESHOLDS["max_stage_b_gen_wall_ms"]:
         errors.append(f"Stage-B end-to-end {stage_b_gen_wall_ms:.1f} ms/gen > {PERF_THRESHOLDS['max_stage_b_gen_wall_ms']:.1f} ms limit")
+
+    if stressed_max_wL1_1k is None or float(stressed_max_wL1_1k) < PERF_THRESHOLDS["min_stressed_max_wL1_1k"]:
+        errors.append(
+            f"Stressed straggler benchmark max_wL1_1k={stressed_max_wL1_1k} < "
+            f"{PERF_THRESHOLDS['min_stressed_max_wL1_1k']:.0f} (must benchmark hot high-plasticity stragglers, not cold N(0,0.22) stones!)"
+        )
+    if stressed_stage_b_gen_wall_ms is None or float(stressed_stage_b_gen_wall_ms) > PERF_THRESHOLDS["max_stressed_stage_b_gen_wall_ms"]:
+        errors.append(
+            f"Stressed straggler Stage-B {stressed_stage_b_gen_wall_ms} ms/gen > "
+            f"{PERF_THRESHOLDS['max_stressed_stage_b_gen_wall_ms']:.1f} ms limit"
+        )
+    pwr_delta = (float(mean_gpu_power_watts) - float(idle_gpu_power_watts)) if mean_gpu_power_watts is not None else 0.0
+    if mean_gpu_power_watts is None or float(mean_gpu_power_watts) < PERF_THRESHOLDS["min_mean_gpu_power_watts"]:
+        errors.append(
+            f"Mean GPU board power {mean_gpu_power_watts} W < {PERF_THRESHOLDS['min_mean_gpu_power_watts']:.1f} W "
+            f"(single-SM straggler sawtooth illusion detected!)"
+        )
+    elif pwr_delta < PERF_THRESHOLDS["min_power_above_idle_watts"]:
+        errors.append(
+            f"GPU power rise above idle +{pwr_delta:.1f} W < +{PERF_THRESHOLDS['min_power_above_idle_watts']:.1f} W "
+            f"(idle={idle_gpu_power_watts:.1f} W -> mean={float(mean_gpu_power_watts):.1f} W)"
+        )
     if est_total_min > PERF_THRESHOLDS["max_estimated_3seed_total_min"]:
         errors.append(f"Estimated {seeds_count}-seed total runtime {est_total_min:.1f} min > {PERF_THRESHOLDS['max_estimated_3seed_total_min']:.1f} min budget")
 
@@ -280,6 +380,11 @@ def record_and_verify_perf_receipt(
         "stage_a_step_ms": round(float(stage_a_step_ms), 2),
         "stage_b_gen_wall_ms": round(float(stage_b_gen_wall_ms), 2),
         "stage_b_gpu_kernel_ms": round(float(stage_b_gpu_kernel_ms), 2),
+        "stressed_stage_b_gen_wall_ms": round(float(stressed_stage_b_gen_wall_ms), 2) if stressed_stage_b_gen_wall_ms is not None else None,
+        "stressed_max_wL1_1k": round(float(stressed_max_wL1_1k), 1) if stressed_max_wL1_1k is not None else None,
+        "idle_gpu_power_watts": round(float(idle_gpu_power_watts), 2),
+        "mean_gpu_power_watts": round(float(mean_gpu_power_watts), 2) if mean_gpu_power_watts is not None else None,
+        "power_above_idle_watts": round(pwr_delta, 2),
         "gpu_duty_cycle": round(duty, 4),
         "conf1k_sm_wave": wave_1k,
         "estimated_3seed_total_min": round(est_total_min, 2),
@@ -293,15 +398,15 @@ def record_and_verify_perf_receipt(
 
 
 def verify_existing_perf_receipt(version_root: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
-    """Verify `PERF_RECEIPT.json` exists, matches current `code_sha256`, and passes all thresholds."""
+    """Verify `PERF_RECEIPT.json` exists, matches current `code_sha256`, and passes all straggler & power thresholds."""
     root = Path(version_root).resolve()
     rpath = root / "PERF_RECEIPT.json"
     if not rpath.is_file():
         return (
             False,
             [
-                f"[Gate-4B FAIL] Missing {root.name}/PERF_RECEIPT.json. Run end-to-end 15s throughput benchmark "
-                f"(including data prefetch + Stage-A + dual-scale Stage-B) before launching detached systemd-run!"
+                f"[Gate-4B FAIL] Missing {root.name}/PERF_RECEIPT.json. Run end-to-end throughput + stressed straggler + wattage benchmark "
+                f"(`--write-perf-receipt`) before launching detached systemd-run!"
             ],
             {},
         )
@@ -315,7 +420,7 @@ def verify_existing_perf_receipt(version_root: Path) -> Tuple[bool, List[str], D
     if rec.get("code_sha256") != cur_sha:
         errs.append(
             f"[Gate-4B FAIL] Stale {root.name}/PERF_RECEIPT.json: code changed since benchmark "
-            f"(receipt={str(rec.get('code_sha256'))[:12]} vs current={cur_sha[:12]}). Re-run perf receipt benchmark!"
+            f"(receipt={str(rec.get('code_sha256'))[:12]} vs current={cur_sha[:12]}). Re-run `--write-perf-receipt`!"
         )
     if not rec.get("ok"):
         errs.append(f"[Gate-4B FAIL] {root.name}/PERF_RECEIPT.json recorded failure: {rec.get('errors')}")
@@ -326,6 +431,31 @@ def verify_existing_perf_receipt(version_root: Path) -> Tuple[bool, List[str], D
         errs.append(
             f"[Gate-4B FAIL] conf1k SM wave_efficiency={w1k.get('wave_efficiency')} < "
             f"{PERF_THRESHOLDS['min_sm_wave_efficiency_1k']}"
+        )
+    if int(w1k.get("n_waves", 0)) < int(PERF_THRESHOLDS["min_conf1k_waves"]):
+        errs.append(
+            f"[Gate-4B FAIL] conf1k n_waves={w1k.get('n_waves')} < {int(PERF_THRESHOLDS['min_conf1k_waves'])} "
+            f"(requires >=2 SM waves to hide high-plasticity stragglers)"
+        )
+    if float(rec.get("stressed_max_wL1_1k") or 0.0) < PERF_THRESHOLDS["min_stressed_max_wL1_1k"]:
+        errs.append(
+            f"[Gate-4B FAIL] stressed_max_wL1_1k={rec.get('stressed_max_wL1_1k')} < "
+            f"{PERF_THRESHOLDS['min_stressed_max_wL1_1k']}"
+        )
+    if float(rec.get("stressed_stage_b_gen_wall_ms") or 99999.0) > PERF_THRESHOLDS["max_stressed_stage_b_gen_wall_ms"]:
+        errs.append(
+            f"[Gate-4B FAIL] stressed_stage_b_gen_wall_ms={rec.get('stressed_stage_b_gen_wall_ms')} > "
+            f"{PERF_THRESHOLDS['max_stressed_stage_b_gen_wall_ms']} ms"
+        )
+    if float(rec.get("mean_gpu_power_watts") or 0.0) < PERF_THRESHOLDS["min_mean_gpu_power_watts"]:
+        errs.append(
+            f"[Gate-4B FAIL] mean_gpu_power_watts={rec.get('mean_gpu_power_watts')} W < "
+            f"{PERF_THRESHOLDS['min_mean_gpu_power_watts']} W (low-wattage SM sawtooth rejected!)"
+        )
+    if float(rec.get("power_above_idle_watts") or 0.0) < PERF_THRESHOLDS["min_power_above_idle_watts"]:
+        errs.append(
+            f"[Gate-4B FAIL] power_above_idle_watts={rec.get('power_above_idle_watts')} W < "
+            f"+{PERF_THRESHOLDS['min_power_above_idle_watts']} W"
         )
     if float(rec.get("estimated_3seed_total_min", 999.0)) > PERF_THRESHOLDS["max_estimated_3seed_total_min"]:
         errs.append(
