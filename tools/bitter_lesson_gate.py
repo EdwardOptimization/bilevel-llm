@@ -543,12 +543,16 @@ def resolve_candidate_dirs_from_command(cmd: str, cwd: str) -> List[Path]:
         v_slm = int(m.group(2)) if m.group(2) else 0
         v_ift = int(m.group(3)) if m.group(3) else 0
         if (v_slm >= 18) or (v_ift >= 8):
+            found_for_match = False
             for r in roots:
                 cand = (r / dname).resolve() if not (r.name == dname) else r.resolve()
-                if cand not in seen and cand.exists():
-                    seen.add(cand)
-                    dirs.append(cand)
-            if not dirs:
+                if cand.exists():
+                    found_for_match = True
+                    if cand not in seen:
+                        seen.add(cand)
+                        dirs.append(cand)
+                    break
+            if not found_for_match:
                 # Even if directory wasn't found under cwd, attach expected repo path so missing-dir/proposal fails closed
                 fallback = (BILEVEL_REPO / dname) if v_slm else (IFT_WORKTREE / dname)
                 if fallback not in seen:
@@ -783,7 +787,8 @@ def main() -> int:
         choices=["agy-hook", "pre-launch", "audit-verdict", "git-pre-commit", "self-test"],
         default="agy-hook",
     )
-    ap.add_argument("--target-dir", type=str, default="")
+    ap.add_argument("--target-dir", "--version-dir", dest="target_dir", type=str, default="")
+    ap.add_argument("--require-perf-receipt", action="store_true")
     ap.add_argument("--summary", type=str, default="")
     ap.add_argument("--repo", type=str, default=str(BILEVEL_REPO))
     args = ap.parse_args()
@@ -802,9 +807,15 @@ def main() -> int:
 
     if args.mode == "pre-launch":
         if not args.target_dir:
-            print("[bitter_lesson_gate] --target-dir is required for --mode pre-launch", file=sys.stderr)
+            print("[bitter_lesson_gate] --target-dir/--version-dir is required for --mode pre-launch", file=sys.stderr)
             return 1
-        ok, errs, det = check_target_directory(Path(args.target_dir), Path(args.repo))
+        tdir = Path(args.target_dir)
+        ok, errs, det = check_target_directory(tdir, Path(args.repo))
+        if ok and args.require_perf_receipt:
+            ok_p, p_errs = check_gate4_perf_receipt_for_dir(tdir)
+            if not ok_p:
+                ok = False
+                errs.extend(p_errs)
         print(json.dumps({"ok": ok, "errors": errs, "details": det}, indent=2, ensure_ascii=False))
         return 0 if ok else 1
 

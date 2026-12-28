@@ -64,8 +64,10 @@ def duplicate_dna_jitter(
     c_base_out: int = 6,
     l_in: int = 12,
     l_out: int = 3,
+    jitter_tail: bool = True,
 ) -> np.ndarray:
-    """Exact function-preserving neutral 2x genome duplication (`jitter_eps == 0 -> max|dfit| == 0`)."""
+    """Exact function-preserving neutral 2x genome duplication (`jitter_eps == 0 -> max|dfit| == 0`;
+    when `jitter_tail=False`, keeps `tail_new = tail` so even non-zero `jitter_eps` has 0.00 parent loss!)."""
     c_in = int(c_base_in) + int(u_dim)
     c_out = int(c_base_out) + 2 * int(u_dim)
     li, lo = int(l_in), int(l_out)
@@ -94,7 +96,7 @@ def duplicate_dna_jitter(
 
     jit_c = rng.normal(0.0, jitter_eps, size=cw1.shape).astype(np.float32) if jitter_eps > 0.0 else np.zeros_like(cw1)
     jit_l = rng.normal(0.0, jitter_eps, size=lw1.shape).astype(np.float32) if jitter_eps > 0.0 else np.zeros_like(lw1)
-    jit_t = rng.normal(0.0, jitter_eps, size=(6,)).astype(np.float32) if jitter_eps > 0.0 else np.zeros((6,), dtype=np.float32)
+    jit_t = rng.normal(0.0, jitter_eps, size=(6,)).astype(np.float32) if (jitter_tail and jitter_eps > 0.0) else np.zeros((6,), dtype=np.float32)
 
     dst[d_cw1:d_cw2] = np.vstack([cw1, cw1 + jit_c]).reshape(-1)
     dst_cw2 = np.zeros((c_out, hc2), dtype=np.float32)
@@ -145,6 +147,7 @@ class SepCMAES:
         sigma_init: float = 0.075,
         popsize: int = 96,
         sigma_max: float = 0.25,
+        sigma_min: float = 0.015,
     ) -> None:
         self.mean = mean_init.astype(np.float64).copy()
         self.N = int(self.mean.size)
@@ -155,6 +158,7 @@ class SepCMAES:
         self.mueff = 1.0 / float(np.sum(self.weights ** 2))
 
         self.sigma = float(sigma_init)
+        self.sigma_min = float(sigma_min)
         self.sigma_max = float(sigma_max)
         self.cc = 4.0 / (self.N + 4.0)
         self.cs = (self.mueff + 2.0) / (self.N + self.mueff + 3.0)
@@ -204,7 +208,7 @@ class SepCMAES:
         self.diagD = np.sqrt(self.diagC)
 
         self.sigma *= math.exp(min(0.25, max(-0.25, (self.cs / self.damps) * (norm_ps / self.chiN - 1.0))))
-        self.sigma = float(np.clip(self.sigma, 0.015, self.sigma_max))
+        self.sigma = float(np.clip(self.sigma, self.sigma_min, self.sigma_max))
 
 
 def summarize_rollout_res(res: np.ndarray) -> Dict[str, Any]:

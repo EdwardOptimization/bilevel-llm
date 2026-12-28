@@ -145,7 +145,8 @@ def _assert(cond: bool, msg: str) -> None:
 
 
 def compute_version_code_sha256(version_root: Path) -> str:
-    """Compute a deterministic SHA-256 fingerprint across all code files in `version_root`."""
+    """Compute a deterministic SHA-256 fingerprint across all code files in `version_root`
+    AND shared `tools/streamlm_harness/*.py` modules."""
     root = Path(version_root).resolve()
     h = hashlib.sha256()
     skip_dirs = {"results", "build", "__pycache__", ".pytest_cache"}
@@ -159,6 +160,11 @@ def compute_version_code_sha256(version_root: Path) -> str:
         rel = p.relative_to(root).as_posix()
         h.update(rel.encode("utf-8") + b"\0")
         h.update(p.read_bytes() + b"\0")
+    harness_dir = Path(__file__).resolve().parent
+    for hp in sorted(harness_dir.glob("*.py")):
+        rel = f"tools/streamlm_harness/{hp.name}"
+        h.update(rel.encode("utf-8") + b"\0")
+        h.update(hp.read_bytes() + b"\0")
     return h.hexdigest()
 
 
@@ -206,6 +212,13 @@ def run_common_static_gates(
         )
 
     mw_src = mw_path.read_text(encoding="utf-8")
+    if version_num >= 26:
+        mw_clean_full = _strip_py_comments(mw_src)
+        for bad_v26_tok in ("v_hit", "dE_contrast", "th_w_std"):
+            _assert(
+                not re.search(rf"\b{re.escape(bad_v26_tok)}\b", mw_clean_full),
+                f"Banned Stage-A peeking/privilege token '{bad_v26_tok}' found in {mw_path.name} (banned in v26+)",
+            )
     mw_lines = mw_src.splitlines()
     tree = ast.parse(mw_src, filename=mw_path.name)
     checked_fns = set()
