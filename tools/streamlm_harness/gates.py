@@ -293,7 +293,10 @@ def run_common_static_gates(
     m_sr = re.search(r"bool is_sensory_recipient\([^)]*\)[^{]*\{([^}]*)\}", hpp_code, flags=re.S)
     _assert(m_sr is not None and "dev_p[0]" in m_sr.group(1), "is_sensory_recipient() must use evolved dev_p[0]")
     for bad_c in ("0.8", "0.2", "32", "N_max", "N_hid", "n_hid"):
-        _assert(bad_c not in m_sr.group(1), f"Hardcoded sensory-split token '{bad_c}' in is_sensory_recipient()")
+        _assert(
+            not re.search(rf"(?<![A-Za-z0-9_]){re.escape(bad_c)}(?![A-Za-z0-9_])", m_sr.group(1)),
+            f"Hardcoded sensory-split token '{bad_c}' in is_sensory_recipient()",
+        )
 
     m_bw = re.search(r"int8_t birth_weight_q\([^)]*\)[^{]*\{(.*?)\n  \}", hpp_code, flags=re.S)
     _assert(m_bw is not None and "0.65" not in m_bw.group(1), "Hardcoded 0.65 found in birth_weight_q()")

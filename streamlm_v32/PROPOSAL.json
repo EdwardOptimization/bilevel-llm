@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v32",
+  "branch": "research/v32-natural-vocal-cost-staged-vs-unstaged",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | Zero-BPTT Matched-Budget Cell A (3-Phase Natural Life) vs Cell B (Unstaged Direct)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Zero core complexity growth vs v30/v31 (0af679b) and strict negative delta vs clean v16 anchor (core/streamlm_v32.hpp untouched: branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 external argmax/softmax). Eliminates Stage-A BPTT annealing schedules completely (stage_a_steps_per_seed=0, 100% constant biological physiology from Generation 0, 0 ramp discounts on brain ATP) and fixes two anti-natural defects in symbolic_ecology: (1) Reform A replaces uncapped 56x off-target poison explosion with pure physical Actuator Output Bus Power Conservation (raw_a_sum charged at full C_speak_ATP, bus_scale = min(1, 1/raw_a_sum) shared identically by re-afference and environment) + pure linear 1.0-slot impulse settlement (ZERO outer -1/7 reward shaping) under P0-1 terminal window settlement (with legacy stage=99 v16 ruler retained solely for side-by-side post-evolution audit); (2) Reform B replaces unbalanced random 2-byte keys with shuffled balanced Latin-square minimal-pair phonology (C_i, V_j) on 8x2/8x4/8x6 grids (zero 1-tick V_j->motor mutual information; 1-tick monosynaptic reflex < Silent Stone) across 3 natural life habitats (Stage 0 infant imitation + picture book, Stage 1 student minimal-pair L=1..3, Stage 5 graduate autonomous mix {S1,S2,S3,S4}) in a Common-Random-Numbers matched-budget 240-gen Cell A (3-phase staged) vs Cell B (unstaged direct) test.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=240, 2 SM waves = 168 blocks, stressed max_wL1_1k >= 15,000, <= 2,200 ms/gen, mean GPU power >= 110 W, estimated_3seed_total_min <= 20.0 <= 50.0), 21/21 Gate-0 (incl. Check 6b P0-1 Probing Oracle, Check 6c Breath-Conservation Anti-Blob & Anti-Broken-Record < Silent Stone, Check 6d Minimal-Pair 1-Tick Monosynaptic Linear Bound < Silent Stone << 2-Tick Conjunction Oracle > +350 cal, Check 7, Check 8b, Check 9 _COMPILED_STEP_STE q_alpha=1.0 <-> C++17 parity dfit<1e-3), 9/9 sm_120 CUDA parity (0 register spills, stages 0..5), and matched-budget 240-gen Cell A vs Cell B evaluation (seed=101, 202 + auto seed=303 & N=80..16,384 FP64 scaling audit on both v32 and legacy v16-ruler if either Cell achieves 2/2 positive adult learning)."
+}
