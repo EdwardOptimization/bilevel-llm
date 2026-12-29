@@ -1,0 +1,22 @@
+{
+  "version": "StreamLM v44",
+  "branch": "research/v44-single-var-mastery-gated-graduation",
+  "track": "Route-B Strictly Single-Variable Outer-Loop Upgrade: Matched-Budget (375 main + 36 island = 411 gens/seed) Pure-Metabolic Mastery-Gated Stage Graduation + Prerequisite Survival Gates | 0 Core & 0 Ecology Diff vs v43 (4d363bd) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Single-variable replacement of rigid fixed-generation stage timers with matched-budget (<= 375 main gens + 36 island gens = 411 total gens/seed) pure-metabolic mastery-gated stage graduation (100% stomach net-energy val_hof thresholds, zero accuracy/label peeking, zero core/ecology diff vs v43)",
+  "core_branch_delta": -2,
+  "core_float_delta": -6,
+  "scale_rungs": [
+    "N=512",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=8192",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (0 functional diff on core/streamlm_v44.hpp, core/symbolic_ecology_v44.hpp, engine/streamlm_v44_cpu.cpp, engine/streamlm_v44_gpu.cu, data/symbolic_ecology_v44.py, and experiments/meta_warmup_v44.py vs v43: branches=75 <= 77 [-2 vs v16, 0 vs v43], floats=60 <= 66 [-6 vs v16, 0 vs v43], 2,520 B @ H=16 u_dim=4, 0 th_ca, 0 speak_th/vocal_chord_amp, 0 pred_act/best_act), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 22/22 Gate-0 checks (0 sm_120 spills + Check 0e O(1) n_elig_post), 10/10 sm_120 CUDA parity fixtures, exact total_main_gens_used == 375 (411 total gens/seed) accounting, and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
