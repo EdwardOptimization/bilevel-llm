@@ -1,0 +1,15 @@
+{
+  "experiment": "Starship IFT-13: Unified-Current Living-Brain Flight Test (StreamLM v41/v42, 2,520 B, 0 argmax, 0 speak_th) & 10B-20B Synapse Multi-GiB Physical RAM Scaling up to N=8,388,608 (32 GiB) on M=96 Printable ASCII",
+  "version": "ift13",
+  "change_category": "scale_search_or_state",
+  "anchor_baseline": "v16",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [4096, 16384, 65536, 262144, 1048576, 4194304, 8388608],
+  "removed_or_generalized": "First Track-B living-brain flight test of 2,520 B zero-argmax zero-speak_th Unified-Current DNA (StreamLM v41/v42) on M=96 printable ASCII, scaling 16x-32x past the old 1.00 GiB (262k) ceiling to N=1,048,576 (4 GiB, 2.53B synapses), N=4,194,304 (16 GiB, 10.12B synapses), and N=8,388,608 (32 GiB, 20.25B synapses) in 62 GiB physical RAM on 16 AVX-512 cores",
+  "hypothesis": "Unmodified frozen Unified-Current DNA (StreamLM v41/v42, 2,520 B, zero argmax, zero speak_th, symmetric signed spine calcium, single I_tot input) scales cleanly across 2,048x neuron counts from N=4,096 to N=8,388,608 (32 GiB, 20.25B synapses) on M=96 printable ASCII while revealing exact scaling behavior of chord dominance, exact 1-hop recall, Ebbinghaus savings, steady-state g_inh, and sub-threshold n_elig_post relative to locked v16 and v23 anchors.",
+  "falsification_criteria": [
+    "If StreamLM v41/v42 fails exact 0.000e+00 bit-parity against official streamlm_v41 cpu32 reference at N=256 and N=512, halt before flight tests.",
+    "If sub-threshold n_elig_post or edges_eval/tick diverges with N across 4k -> 8.39M, or if v41/v42 chord dominance / dominant-wire 1-Hop accuracy collapses on M=96 printable ASCII relative to locked v16 and v23 anchors, honestly report the exact mechanism and label unverified capabilities NOT_PROVEN."
+  ]
+}

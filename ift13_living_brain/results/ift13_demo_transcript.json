@@ -1,0 +1,200 @@
+{
+  "brain_info": {
+    "brain_file": "adult_ift13_v41_ascii96_N16384.brain",
+    "N_total": 16384,
+    "M_ports": 96,
+    "U_dim": 4,
+    "unified_v41": 1,
+    "H_c": 16,
+    "H_l": 16,
+    "deep_interior_frac": 0.6474,
+    "g_inh": 0.5456,
+    "w_sat_127_pct": 0.0004,
+    "s2_consol_pct": 0.2822,
+    "tick": 56000
+  },
+  "exact_matches": 0,
+  "total_probes": 20,
+  "transcript": [
+    {
+      "category": "L1",
+      "key": "H",
+      "expected": "1",
+      "spoken": "a",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L1",
+      "key": "C",
+      "expected": "6",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L1",
+      "key": "O",
+      "expected": "8",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L1",
+      "key": "2+3",
+      "expected": "5",
+      "spoken": "p",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L2",
+      "key": "Na",
+      "expected": "So",
+      "spoken": "oa",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L2",
+      "key": "7+8",
+      "expected": "15",
+      "spoken": "pp",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L2",
+      "key": "6+7",
+      "expected": "13",
+      "spoken": "pp",
+      "exact_match": false,
+      "peak_chord": 0.8596,
+      "first_tick": 3
+    },
+    {
+      "category": "L3",
+      "key": "Sn",
+      "expected": "Tin",
+      "spoken": "apo",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L3",
+      "key": "Mg",
+      "expected": "Mag",
+      "spoken": "aaa",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L3",
+      "key": "16*7",
+      "expected": "112",
+      "spoken": "opp",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 2
+    },
+    {
+      "category": "L4",
+      "key": "Au",
+      "expected": "Gold",
+      "spoken": "oppp",
+      "exact_match": false,
+      "peak_chord": 0.8251,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "Ag",
+      "expected": "Silv",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_chord": 0.4124,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "Fe",
+      "expected": "Iron",
+      "spoken": "oooo",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "Pb",
+      "expected": "Lead",
+      "spoken": "opap",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "Zn",
+      "expected": "Zinc",
+      "spoken": "apoo",
+      "exact_match": false,
+      "peak_chord": 0.92,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "NaCl",
+      "expected": "Salt",
+      "spoken": "aaaa",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "L4",
+      "key": "H2O",
+      "expected": "Aqua",
+      "spoken": "oppp",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 1
+    },
+    {
+      "category": "Unk",
+      "key": "Qx",
+      "expected": "",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "Unk",
+      "key": "Vz",
+      "expected": "",
+      "spoken": "o",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    },
+    {
+      "category": "Unk",
+      "key": "9*9",
+      "expected": "",
+      "spoken": "p",
+      "exact_match": false,
+      "peak_chord": 1.0,
+      "first_tick": 0
+    }
+  ]
+}
