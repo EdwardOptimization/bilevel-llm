@@ -260,6 +260,16 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v41+ requires unified post-threshold output current `h` directly!"
                 )
 
+    # 1c. core/streamlm_v*.hpp: permanently ban hand-crafted multiplicative spine-Ca wrapper `th_ca` in v43+
+    if vnum >= 43 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bth_ca\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned hand-crafted spine-Ca wrapper (`th_ca`); "
+                    f"v43+ requires unified postsynaptic eligibility threshold `un_ex = |un| - th_eff`!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
