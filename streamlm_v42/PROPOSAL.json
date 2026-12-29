@@ -1,0 +1,24 @@
+{
+  "version": "StreamLM v42",
+  "branch": "research/v42-unified-current-syllable-ladder",
+  "track": "Route-B Pure-Subtraction Unified-Current I/O (0 core diff vs v41, 2,520 B) + Stratified Active-Eating Soup (0.20, 0.24, 0.29, 0.34; top 16/stratum; 4x14 dual confirm) + 3-Island x 18-Gen Pure-Metabolic S0 Tournament + Native max_seq_len 1->2->3 Stage-1 Syllable Progression (411 total gens/seed) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Zero core changes vs v41 (2,520 B unified-current I/O); replace single-founder stone-polluted soup & abrupt 0%->45% L=2/3 Stage-1 cliff with stratified active-eating soup + 3-island 18-gen pure-metabolic S0 tournament + native max_seq_len 1->2->3 Stage-1 syllable progression",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    80,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (0 functional diff on core/streamlm_v42.hpp & core/symbolic_ecology_v42.hpp vs v41: branches=75 <= 77 [-2 vs v16], floats=61 <= 66 [-5 vs v16], 2,520 B @ H=16 u_dim=4, 0 banned crutches, 0 speak_th/vocal_chord_amp, 0 pred_act/best_act, atp_64 == atp_1k), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, total_gens=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 checks, 10/10 sm_120 CUDA parity fixtures (0 register spills), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 (B=64 blind FP64 S1 full L=1..3, 0 staples, on phase2_S1 or phase5_S5: apoptosis_total_1k <= 64, w_cort_motor_l1_1k > 1.0, S1_actH_1k >= 0.50, delta_cortex_S1_1k > 10.0), automatically continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + 100k marathon + [BL-Gate-3] audit-verdict if 2/2 pass, else hard-stopping cleanly with 0 retries."
+}

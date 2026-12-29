@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "timestamp_unix": 1798537389.423,
+  "code_sha256": "4f58374074e0d54317547453d66e10d7ceb125420f8d4e46760acb48e9727086",
+  "stage_a_step_ms": 0.0,
+  "stage_b_gen_wall_ms": 1206.5,
+  "stage_b_gpu_kernel_ms": 1206.3,
+  "stressed_stage_b_gen_wall_ms": 1432.2,
+  "stressed_max_wL1_1k": 1414774.6,
+  "idle_gpu_power_watts": 25.24,
+  "mean_gpu_power_watts": 137.01,
+  "power_above_idle_watts": 111.77,
+  "gpu_duty_cycle": 0.9998,
+  "conf1k_sm_wave": {
+    "total_blocks": 168,
+    "n_sm": 84,
+    "n_waves": 2,
+    "tail_blocks": 84,
+    "tail_wave_util": 1.0,
+    "wave_efficiency": 1.0,
+    "min_efficiency_required": 0.75,
+    "ok": true
+  },
+  "estimated_3seed_total_min": 33.43,
+  "thresholds": {
+    "min_gpu_duty_cycle": 0.75,
+    "min_sm_wave_efficiency_1k": 0.75,
+    "min_conf1k_waves": 2.0,
+    "max_stage_a_step_ms": 1200.0,
+    "max_stage_b_gen_wall_ms": 2600.0,
+    "min_stressed_max_wL1_1k": 15000.0,
+    "max_stressed_stage_b_gen_wall_ms": 2200.0,
+    "min_mean_gpu_power_watts": 110.0,
+    "min_power_above_idle_watts": 50.0,
+    "max_estimated_3seed_total_min": 50.0
+  },
+  "errors": []
+}

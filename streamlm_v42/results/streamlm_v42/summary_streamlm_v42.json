@@ -1,0 +1,3567 @@
+{
+  "version": "StreamLM v42",
+  "seeds": [
+    101,
+    202
+  ],
+  "anchor_baseline": "v16",
+  "n_evol_rungs": [
+    512,
+    1024
+  ],
+  "blind_extrapolation_rungs": [
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "soup_telemetry_per_seed": {
+    "101": {
+      "soup_stage": 0,
+      "soup_size": 32768,
+      "soup_n_max": 512,
+      "soup_n_init_hid": 400,
+      "soup_chunk_size": 504,
+      "soup_b_screen": 4,
+      "soup_stds": [
+        0.2,
+        0.24,
+        0.29,
+        0.34
+      ],
+      "min_screen_food_gain": 18.0,
+      "min_conf_food_gain": 9.0,
+      "n_rotating_screen_batches": 4,
+      "n_rotating_conf_batches": 4,
+      "conf_streams_per_scale": 56,
+      "top_k_confirmed": 64,
+      "per_stratum": {
+        "0.20": {
+          "weight_std": 0.2,
+          "n_genomes": 8192,
+          "n_above_stone": 0,
+          "n_eating_screen": 3453,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -90.25469970703125,
+          "best_eating_screen_fit": -90.25469970703125
+        },
+        "0.24": {
+          "weight_std": 0.24,
+          "n_genomes": 8192,
+          "n_above_stone": 1,
+          "n_eating_screen": 3636,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -86.95942687988281,
+          "best_eating_screen_fit": -86.95942687988281
+        },
+        "0.29": {
+          "weight_std": 0.29,
+          "n_genomes": 8192,
+          "n_above_stone": 5,
+          "n_eating_screen": 3600,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -84.54386138916016,
+          "best_eating_screen_fit": -84.54386138916016
+        },
+        "0.34": {
+          "weight_std": 0.34,
+          "n_genomes": 8192,
+          "n_above_stone": 4,
+          "n_eating_screen": 3203,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -56.33731460571289,
+          "best_eating_screen_fit": -56.33731460571289
+        }
+      },
+      "top64_stratum_hist": {
+        "0.20": 16,
+        "0.24": 16,
+        "0.29": 16,
+        "0.34": 16
+      },
+      "n_eating_screen_total": 13892,
+      "n_eating_conf": 37,
+      "winning_soup_std": 0.29,
+      "n_above_stone_screen": 10,
+      "n_above_stone_conf": 1,
+      "best_screen_fit": -56.33731460571289,
+      "best_eating_screen_fit": -56.33731460571289,
+      "best_conf_joint": -88.97008800506592,
+      "best_conf_512": -88.48639488220215,
+      "best_conf_1k": -89.45378112792969,
+      "best_conf_food_gain": 47.88682460784912,
+      "selected_founders": [
+        {
+          "founder_rank": 0,
+          "conf_index": 34,
+          "weight_std": 0.29,
+          "screen_fit": -87.48678588867188,
+          "screen_food_gain": 41.74812316894531,
+          "conf_joint": -88.97008800506592,
+          "conf_512": -88.48639488220215,
+          "conf_1k": -89.45378112792969,
+          "conf_food_gain": 47.88682460784912,
+          "conf_food_gain_512": 50.387094497680664,
+          "conf_food_gain_1k": 45.38655471801758,
+          "min_l2_to_prev": 0.0
+        },
+        {
+          "founder_rank": 1,
+          "conf_index": 52,
+          "weight_std": 0.34,
+          "screen_fit": -91.019287109375,
+          "screen_food_gain": 22.731830596923828,
+          "conf_joint": -91.66373348236084,
+          "conf_512": -91.36905670166016,
+          "conf_1k": -91.95841026306152,
+          "conf_food_gain": 13.240444302558899,
+          "conf_food_gain_512": 14.90945839881897,
+          "conf_food_gain_1k": 11.571430206298828,
+          "min_l2_to_prev": 8.73
+        },
+        {
+          "founder_rank": 2,
+          "conf_index": 6,
+          "weight_std": 0.2,
+          "screen_fit": -92.53626251220703,
+          "screen_food_gain": 27.416196823120117,
+          "conf_joint": -92.66212844848633,
+          "conf_512": -91.26194953918457,
+          "conf_1k": -94.06230735778809,
+          "conf_food_gain": 26.761349320411682,
+          "conf_food_gain_512": 33.17444610595703,
+          "conf_food_gain_1k": 20.348252534866333,
+          "min_l2_to_prev": 6.738
+        }
+      ],
+      "wall_sec": 175.74,
+      "island_tournament": {
+        "n_islands": 3,
+        "gens_per_island": 18,
+        "extra_non_winning_gens": 36,
+        "winner_island": 0,
+        "winner_founder_std": 0.29,
+        "winner_val_hof": -68.68962097167969,
+        "wall_sec": 39.06,
+        "islands": [
+          {
+            "island": 0,
+            "founder_std": 0.29,
+            "founder_conf_joint": -88.97008800506592,
+            "founder_conf_food_gain": 47.88682460784912,
+            "final_val_hof": -68.68962097167969,
+            "val_512_hof": -62.458404541015625,
+            "val_1k_hof": -74.92083740234375,
+            "final_sigma": 0.03877254049583963,
+            "reanchors": 0,
+            "wall_sec": 20.53,
+            "val_hof_by_gen": [
+              -86.68,
+              -86.68,
+              -86.68,
+              -83.02,
+              -83.02,
+              -83.02,
+              -83.02,
+              -83.02,
+              -83.02,
+              -83.02,
+              -83.02,
+              -82.08,
+              -82.08,
+              -80.89,
+              -75.44,
+              -69.34,
+              -69.34,
+              -68.69
+            ]
+          },
+          {
+            "island": 1,
+            "founder_std": 0.34,
+            "founder_conf_joint": -91.66373348236084,
+            "founder_conf_food_gain": 13.240444302558899,
+            "final_val_hof": -90.52662658691406,
+            "val_512_hof": -90.4986801147461,
+            "val_1k_hof": -90.55457305908203,
+            "final_sigma": 0.039213165083315335,
+            "reanchors": 0,
+            "wall_sec": 6.74,
+            "val_hof_by_gen": [
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53,
+              -90.53
+            ]
+          },
+          {
+            "island": 2,
+            "founder_std": 0.2,
+            "founder_conf_joint": -92.66212844848633,
+            "founder_conf_food_gain": 26.761349320411682,
+            "final_val_hof": -90.71219635009766,
+            "val_512_hof": -90.56928253173828,
+            "val_1k_hof": -90.85511016845703,
+            "final_sigma": 0.039525032163129116,
+            "reanchors": 0,
+            "wall_sec": 11.03,
+            "val_hof_by_gen": [
+              -91.26,
+              -91.26,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71
+            ]
+          }
+        ]
+      }
+    },
+    "202": {
+      "soup_stage": 0,
+      "soup_size": 32768,
+      "soup_n_max": 512,
+      "soup_n_init_hid": 400,
+      "soup_chunk_size": 504,
+      "soup_b_screen": 4,
+      "soup_stds": [
+        0.2,
+        0.24,
+        0.29,
+        0.34
+      ],
+      "min_screen_food_gain": 18.0,
+      "min_conf_food_gain": 9.0,
+      "n_rotating_screen_batches": 4,
+      "n_rotating_conf_batches": 4,
+      "conf_streams_per_scale": 56,
+      "top_k_confirmed": 64,
+      "per_stratum": {
+        "0.20": {
+          "weight_std": 0.2,
+          "n_genomes": 8192,
+          "n_above_stone": 1,
+          "n_eating_screen": 3370,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -72.314208984375,
+          "best_eating_screen_fit": -72.314208984375
+        },
+        "0.24": {
+          "weight_std": 0.24,
+          "n_genomes": 8192,
+          "n_above_stone": 2,
+          "n_eating_screen": 3506,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -81.49996185302734,
+          "best_eating_screen_fit": -81.49996185302734
+        },
+        "0.29": {
+          "weight_std": 0.29,
+          "n_genomes": 8192,
+          "n_above_stone": 4,
+          "n_eating_screen": 3461,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -84.562255859375,
+          "best_eating_screen_fit": -84.562255859375
+        },
+        "0.34": {
+          "weight_std": 0.34,
+          "n_genomes": 8192,
+          "n_above_stone": 3,
+          "n_eating_screen": 3061,
+          "n_eating_selected_for_conf": 16,
+          "best_screen_fit": -77.13842010498047,
+          "best_eating_screen_fit": -77.13842010498047
+        }
+      },
+      "top64_stratum_hist": {
+        "0.20": 16,
+        "0.24": 16,
+        "0.29": 16,
+        "0.34": 16
+      },
+      "n_eating_screen_total": 13398,
+      "n_eating_conf": 42,
+      "winning_soup_std": 0.2,
+      "n_above_stone_screen": 10,
+      "n_above_stone_conf": 1,
+      "best_screen_fit": -72.314208984375,
+      "best_eating_screen_fit": -72.314208984375,
+      "best_conf_joint": -88.12537097930908,
+      "best_conf_512": -82.3011417388916,
+      "best_conf_1k": -93.94960021972656,
+      "best_conf_food_gain": 97.72375631332397,
+      "selected_founders": [
+        {
+          "founder_rank": 0,
+          "conf_index": 3,
+          "weight_std": 0.2,
+          "screen_fit": -93.17536926269531,
+          "screen_food_gain": 115.2354507446289,
+          "conf_joint": -88.12537097930908,
+          "conf_512": -82.3011417388916,
+          "conf_1k": -93.94960021972656,
+          "conf_food_gain": 97.72375631332397,
+          "conf_food_gain_512": 147.7180633544922,
+          "conf_food_gain_1k": 47.72944927215576,
+          "min_l2_to_prev": 0.0
+        },
+        {
+          "founder_rank": 1,
+          "conf_index": 16,
+          "weight_std": 0.24,
+          "screen_fit": -81.49996185302734,
+          "screen_food_gain": 73.89641571044922,
+          "conf_joint": -91.24613189697266,
+          "conf_512": -89.5914249420166,
+          "conf_1k": -92.90083885192871,
+          "conf_food_gain": 11.658247888088226,
+          "conf_food_gain_512": 14.057750701904297,
+          "conf_food_gain_1k": 9.258745074272156,
+          "min_l2_to_prev": 6.106
+        },
+        {
+          "founder_rank": 2,
+          "conf_index": 50,
+          "weight_std": 0.34,
+          "screen_fit": -87.54483032226562,
+          "screen_food_gain": 18.0,
+          "conf_joint": -91.69825649261475,
+          "conf_512": -91.02697372436523,
+          "conf_1k": -92.36953926086426,
+          "conf_food_gain": 11.358379453420639,
+          "conf_food_gain_512": 10.264801263809204,
+          "conf_food_gain_1k": 12.451957643032074,
+          "min_l2_to_prev": 8.13
+        }
+      ],
+      "wall_sec": 178.23,
+      "island_tournament": {
+        "n_islands": 3,
+        "gens_per_island": 18,
+        "extra_non_winning_gens": 36,
+        "winner_island": 2,
+        "winner_founder_std": 0.34,
+        "winner_val_hof": -81.74187469482422,
+        "wall_sec": 33.11,
+        "islands": [
+          {
+            "island": 0,
+            "founder_std": 0.2,
+            "founder_conf_joint": -88.12537097930908,
+            "founder_conf_food_gain": 97.72375631332397,
+            "final_val_hof": -90.70536804199219,
+            "val_512_hof": -90.5730972290039,
+            "val_1k_hof": -90.83763122558594,
+            "final_sigma": 0.03959420069061106,
+            "reanchors": 0,
+            "wall_sec": 10.32,
+            "val_hof_by_gen": [
+              -92.19,
+              -91.25,
+              -91.25,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71,
+              -90.71
+            ]
+          },
+          {
+            "island": 1,
+            "founder_std": 0.24,
+            "founder_conf_joint": -91.24613189697266,
+            "founder_conf_food_gain": 11.658247888088226,
+            "final_val_hof": -90.69000244140625,
+            "val_512_hof": -90.57232666015625,
+            "val_1k_hof": -90.80768585205078,
+            "final_sigma": 0.039453710389878736,
+            "reanchors": 0,
+            "wall_sec": 6.62,
+            "val_hof_by_gen": [
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69,
+              -90.69
+            ]
+          },
+          {
+            "island": 2,
+            "founder_std": 0.34,
+            "founder_conf_joint": -91.69825649261475,
+            "founder_conf_food_gain": 11.358379453420639,
+            "final_val_hof": -81.74187469482422,
+            "val_512_hof": -76.09257507324219,
+            "val_1k_hof": -87.39117431640625,
+            "final_sigma": 0.03895411424229163,
+            "reanchors": 0,
+            "wall_sec": 15.14,
+            "val_hof_by_gen": [
+              -90.97,
+              -87.91,
+              -87.91,
+              -87.91,
+              -85.24,
+              -85.24,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74,
+              -81.74
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "germination_gate": {
+    "seeds": [
+      101,
+      202
+    ],
+    "passed_all": false,
+    "passed_via_2of2": false,
+    "n_germinated": 0,
+    "per_seed": {
+      "101": {
+        "germinated": false,
+        "best_delta_cortex_S1_1k": -0.0218658447265625,
+        "soup_init": {
+          "soup_stage": 0,
+          "soup_size": 32768,
+          "soup_n_max": 512,
+          "soup_n_init_hid": 400,
+          "soup_chunk_size": 504,
+          "soup_b_screen": 4,
+          "soup_stds": [
+            0.2,
+            0.24,
+            0.29,
+            0.34
+          ],
+          "min_screen_food_gain": 18.0,
+          "min_conf_food_gain": 9.0,
+          "n_rotating_screen_batches": 4,
+          "n_rotating_conf_batches": 4,
+          "conf_streams_per_scale": 56,
+          "top_k_confirmed": 64,
+          "per_stratum": {
+            "0.20": {
+              "weight_std": 0.2,
+              "n_genomes": 8192,
+              "n_above_stone": 0,
+              "n_eating_screen": 3453,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -90.25469970703125,
+              "best_eating_screen_fit": -90.25469970703125
+            },
+            "0.24": {
+              "weight_std": 0.24,
+              "n_genomes": 8192,
+              "n_above_stone": 1,
+              "n_eating_screen": 3636,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -86.95942687988281,
+              "best_eating_screen_fit": -86.95942687988281
+            },
+            "0.29": {
+              "weight_std": 0.29,
+              "n_genomes": 8192,
+              "n_above_stone": 5,
+              "n_eating_screen": 3600,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -84.54386138916016,
+              "best_eating_screen_fit": -84.54386138916016
+            },
+            "0.34": {
+              "weight_std": 0.34,
+              "n_genomes": 8192,
+              "n_above_stone": 4,
+              "n_eating_screen": 3203,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -56.33731460571289,
+              "best_eating_screen_fit": -56.33731460571289
+            }
+          },
+          "top64_stratum_hist": {
+            "0.20": 16,
+            "0.24": 16,
+            "0.29": 16,
+            "0.34": 16
+          },
+          "n_eating_screen_total": 13892,
+          "n_eating_conf": 37,
+          "winning_soup_std": 0.29,
+          "n_above_stone_screen": 10,
+          "n_above_stone_conf": 1,
+          "best_screen_fit": -56.33731460571289,
+          "best_eating_screen_fit": -56.33731460571289,
+          "best_conf_joint": -88.97008800506592,
+          "best_conf_512": -88.48639488220215,
+          "best_conf_1k": -89.45378112792969,
+          "best_conf_food_gain": 47.88682460784912,
+          "selected_founders": [
+            {
+              "founder_rank": 0,
+              "conf_index": 34,
+              "weight_std": 0.29,
+              "screen_fit": -87.48678588867188,
+              "screen_food_gain": 41.74812316894531,
+              "conf_joint": -88.97008800506592,
+              "conf_512": -88.48639488220215,
+              "conf_1k": -89.45378112792969,
+              "conf_food_gain": 47.88682460784912,
+              "conf_food_gain_512": 50.387094497680664,
+              "conf_food_gain_1k": 45.38655471801758,
+              "min_l2_to_prev": 0.0
+            },
+            {
+              "founder_rank": 1,
+              "conf_index": 52,
+              "weight_std": 0.34,
+              "screen_fit": -91.019287109375,
+              "screen_food_gain": 22.731830596923828,
+              "conf_joint": -91.66373348236084,
+              "conf_512": -91.36905670166016,
+              "conf_1k": -91.95841026306152,
+              "conf_food_gain": 13.240444302558899,
+              "conf_food_gain_512": 14.90945839881897,
+              "conf_food_gain_1k": 11.571430206298828,
+              "min_l2_to_prev": 8.73
+            },
+            {
+              "founder_rank": 2,
+              "conf_index": 6,
+              "weight_std": 0.2,
+              "screen_fit": -92.53626251220703,
+              "screen_food_gain": 27.416196823120117,
+              "conf_joint": -92.66212844848633,
+              "conf_512": -91.26194953918457,
+              "conf_1k": -94.06230735778809,
+              "conf_food_gain": 26.761349320411682,
+              "conf_food_gain_512": 33.17444610595703,
+              "conf_food_gain_1k": 20.348252534866333,
+              "min_l2_to_prev": 6.738
+            }
+          ],
+          "wall_sec": 175.74,
+          "island_tournament": {
+            "n_islands": 3,
+            "gens_per_island": 18,
+            "extra_non_winning_gens": 36,
+            "winner_island": 0,
+            "winner_founder_std": 0.29,
+            "winner_val_hof": -68.68962097167969,
+            "wall_sec": 39.06,
+            "islands": [
+              {
+                "island": 0,
+                "founder_std": 0.29,
+                "founder_conf_joint": -88.97008800506592,
+                "founder_conf_food_gain": 47.88682460784912,
+                "final_val_hof": -68.68962097167969,
+                "val_512_hof": -62.458404541015625,
+                "val_1k_hof": -74.92083740234375,
+                "final_sigma": 0.03877254049583963,
+                "reanchors": 0,
+                "wall_sec": 20.53,
+                "val_hof_by_gen": [
+                  -86.68,
+                  -86.68,
+                  -86.68,
+                  -83.02,
+                  -83.02,
+                  -83.02,
+                  -83.02,
+                  -83.02,
+                  -83.02,
+                  -83.02,
+                  -83.02,
+                  -82.08,
+                  -82.08,
+                  -80.89,
+                  -75.44,
+                  -69.34,
+                  -69.34,
+                  -68.69
+                ]
+              },
+              {
+                "island": 1,
+                "founder_std": 0.34,
+                "founder_conf_joint": -91.66373348236084,
+                "founder_conf_food_gain": 13.240444302558899,
+                "final_val_hof": -90.52662658691406,
+                "val_512_hof": -90.4986801147461,
+                "val_1k_hof": -90.55457305908203,
+                "final_sigma": 0.039213165083315335,
+                "reanchors": 0,
+                "wall_sec": 6.74,
+                "val_hof_by_gen": [
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53,
+                  -90.53
+                ]
+              },
+              {
+                "island": 2,
+                "founder_std": 0.2,
+                "founder_conf_joint": -92.66212844848633,
+                "founder_conf_food_gain": 26.761349320411682,
+                "final_val_hof": -90.71219635009766,
+                "val_512_hof": -90.56928253173828,
+                "val_1k_hof": -90.85511016845703,
+                "final_sigma": 0.039525032163129116,
+                "reanchors": 0,
+                "wall_sec": 11.03,
+                "val_hof_by_gen": [
+                  -91.26,
+                  -91.26,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71
+                ]
+              }
+            ]
+          }
+        },
+        "phase2a_S1_L1_1k": {
+          "S1_L1_fit": -92.23748016357422,
+          "S1_L1_delta_cortex": -0.02280426025390625,
+          "S1_full_fit": -92.23694610595703,
+          "S1_full_delta_cortex": -0.01940155029296875,
+          "w_cort_motor_l1_1k": 0.023622047244094488
+        },
+        "phase2_S1": {
+          "germinated": false,
+          "surv_ok_1k": true,
+          "apoptosis_total_1k": 0.0,
+          "awake_final_1k": 960.046875,
+          "w_cort_motor_l1_1k": 0.11417322834645668,
+          "w_cort_motor_l1_512": 0.07480314960629922,
+          "S0_fit_512": -90.42770385742188,
+          "S0_fit_1k": -90.4347915649414,
+          "delta_cortex_S0_1k": -0.0395660400390625,
+          "S1_fit_512": -92.22236633300781,
+          "S1_fit_1k": -92.23957824707031,
+          "S1_dL_phi_1k": -0.02463531494140625,
+          "zero_cortex_S1_fit": -92.21771240234375,
+          "delta_cortex_S1_512": -0.0046539306640625,
+          "delta_cortex_S1_1k": -0.0218658447265625,
+          "S1_actH_1k": 0.03171655535697937,
+          "S1_known_1hop_acc_1k": 0.0,
+          "S1_1h_dom_1k": 0.0,
+          "iso_K25_512": -92.22505187988281,
+          "iso_K25_1k": -92.24539184570312,
+          "iso_K25_4k": -92.32341766357422,
+          "N512_v42_fit": -92.21558380126953,
+          "N1024_v42_fit": -92.23860168457031,
+          "N4096_v42_fit": -92.31416320800781,
+          "pos_scaling_slope": true
+        },
+        "phase5_S5": {
+          "germinated": false,
+          "surv_ok_1k": true,
+          "apoptosis_total_1k": 0.0,
+          "awake_final_1k": 960.046875,
+          "w_cort_motor_l1_1k": 0.11417322834645668,
+          "w_cort_motor_l1_512": 0.07480314960629922,
+          "S0_fit_512": -90.42770385742188,
+          "S0_fit_1k": -90.4347915649414,
+          "delta_cortex_S0_1k": -0.0395660400390625,
+          "S1_fit_512": -92.22236633300781,
+          "S1_fit_1k": -92.23957824707031,
+          "S1_dL_phi_1k": -0.02463531494140625,
+          "zero_cortex_S1_fit": -92.21771240234375,
+          "delta_cortex_S1_512": -0.0046539306640625,
+          "delta_cortex_S1_1k": -0.0218658447265625,
+          "S1_actH_1k": 0.03171655535697937,
+          "S1_known_1hop_acc_1k": 0.0,
+          "S1_1h_dom_1k": 0.0,
+          "iso_K25_512": -92.22505187988281,
+          "iso_K25_1k": -92.24539184570312,
+          "iso_K25_4k": -92.32341766357422,
+          "N512_v42_fit": -92.21558380126953,
+          "N1024_v42_fit": -92.23860168457031,
+          "N4096_v42_fit": -92.31416320800781,
+          "pos_scaling_slope": true
+        }
+      },
+      "202": {
+        "germinated": false,
+        "best_delta_cortex_S1_1k": -0.0002593994140625,
+        "soup_init": {
+          "soup_stage": 0,
+          "soup_size": 32768,
+          "soup_n_max": 512,
+          "soup_n_init_hid": 400,
+          "soup_chunk_size": 504,
+          "soup_b_screen": 4,
+          "soup_stds": [
+            0.2,
+            0.24,
+            0.29,
+            0.34
+          ],
+          "min_screen_food_gain": 18.0,
+          "min_conf_food_gain": 9.0,
+          "n_rotating_screen_batches": 4,
+          "n_rotating_conf_batches": 4,
+          "conf_streams_per_scale": 56,
+          "top_k_confirmed": 64,
+          "per_stratum": {
+            "0.20": {
+              "weight_std": 0.2,
+              "n_genomes": 8192,
+              "n_above_stone": 1,
+              "n_eating_screen": 3370,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -72.314208984375,
+              "best_eating_screen_fit": -72.314208984375
+            },
+            "0.24": {
+              "weight_std": 0.24,
+              "n_genomes": 8192,
+              "n_above_stone": 2,
+              "n_eating_screen": 3506,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -81.49996185302734,
+              "best_eating_screen_fit": -81.49996185302734
+            },
+            "0.29": {
+              "weight_std": 0.29,
+              "n_genomes": 8192,
+              "n_above_stone": 4,
+              "n_eating_screen": 3461,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -84.562255859375,
+              "best_eating_screen_fit": -84.562255859375
+            },
+            "0.34": {
+              "weight_std": 0.34,
+              "n_genomes": 8192,
+              "n_above_stone": 3,
+              "n_eating_screen": 3061,
+              "n_eating_selected_for_conf": 16,
+              "best_screen_fit": -77.13842010498047,
+              "best_eating_screen_fit": -77.13842010498047
+            }
+          },
+          "top64_stratum_hist": {
+            "0.20": 16,
+            "0.24": 16,
+            "0.29": 16,
+            "0.34": 16
+          },
+          "n_eating_screen_total": 13398,
+          "n_eating_conf": 42,
+          "winning_soup_std": 0.2,
+          "n_above_stone_screen": 10,
+          "n_above_stone_conf": 1,
+          "best_screen_fit": -72.314208984375,
+          "best_eating_screen_fit": -72.314208984375,
+          "best_conf_joint": -88.12537097930908,
+          "best_conf_512": -82.3011417388916,
+          "best_conf_1k": -93.94960021972656,
+          "best_conf_food_gain": 97.72375631332397,
+          "selected_founders": [
+            {
+              "founder_rank": 0,
+              "conf_index": 3,
+              "weight_std": 0.2,
+              "screen_fit": -93.17536926269531,
+              "screen_food_gain": 115.2354507446289,
+              "conf_joint": -88.12537097930908,
+              "conf_512": -82.3011417388916,
+              "conf_1k": -93.94960021972656,
+              "conf_food_gain": 97.72375631332397,
+              "conf_food_gain_512": 147.7180633544922,
+              "conf_food_gain_1k": 47.72944927215576,
+              "min_l2_to_prev": 0.0
+            },
+            {
+              "founder_rank": 1,
+              "conf_index": 16,
+              "weight_std": 0.24,
+              "screen_fit": -81.49996185302734,
+              "screen_food_gain": 73.89641571044922,
+              "conf_joint": -91.24613189697266,
+              "conf_512": -89.5914249420166,
+              "conf_1k": -92.90083885192871,
+              "conf_food_gain": 11.658247888088226,
+              "conf_food_gain_512": 14.057750701904297,
+              "conf_food_gain_1k": 9.258745074272156,
+              "min_l2_to_prev": 6.106
+            },
+            {
+              "founder_rank": 2,
+              "conf_index": 50,
+              "weight_std": 0.34,
+              "screen_fit": -87.54483032226562,
+              "screen_food_gain": 18.0,
+              "conf_joint": -91.69825649261475,
+              "conf_512": -91.02697372436523,
+              "conf_1k": -92.36953926086426,
+              "conf_food_gain": 11.358379453420639,
+              "conf_food_gain_512": 10.264801263809204,
+              "conf_food_gain_1k": 12.451957643032074,
+              "min_l2_to_prev": 8.13
+            }
+          ],
+          "wall_sec": 178.23,
+          "island_tournament": {
+            "n_islands": 3,
+            "gens_per_island": 18,
+            "extra_non_winning_gens": 36,
+            "winner_island": 2,
+            "winner_founder_std": 0.34,
+            "winner_val_hof": -81.74187469482422,
+            "wall_sec": 33.11,
+            "islands": [
+              {
+                "island": 0,
+                "founder_std": 0.2,
+                "founder_conf_joint": -88.12537097930908,
+                "founder_conf_food_gain": 97.72375631332397,
+                "final_val_hof": -90.70536804199219,
+                "val_512_hof": -90.5730972290039,
+                "val_1k_hof": -90.83763122558594,
+                "final_sigma": 0.03959420069061106,
+                "reanchors": 0,
+                "wall_sec": 10.32,
+                "val_hof_by_gen": [
+                  -92.19,
+                  -91.25,
+                  -91.25,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71,
+                  -90.71
+                ]
+              },
+              {
+                "island": 1,
+                "founder_std": 0.24,
+                "founder_conf_joint": -91.24613189697266,
+                "founder_conf_food_gain": 11.658247888088226,
+                "final_val_hof": -90.69000244140625,
+                "val_512_hof": -90.57232666015625,
+                "val_1k_hof": -90.80768585205078,
+                "final_sigma": 0.039453710389878736,
+                "reanchors": 0,
+                "wall_sec": 6.62,
+                "val_hof_by_gen": [
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69,
+                  -90.69
+                ]
+              },
+              {
+                "island": 2,
+                "founder_std": 0.34,
+                "founder_conf_joint": -91.69825649261475,
+                "founder_conf_food_gain": 11.358379453420639,
+                "final_val_hof": -81.74187469482422,
+                "val_512_hof": -76.09257507324219,
+                "val_1k_hof": -87.39117431640625,
+                "final_sigma": 0.03895411424229163,
+                "reanchors": 0,
+                "wall_sec": 15.14,
+                "val_hof_by_gen": [
+                  -90.97,
+                  -87.91,
+                  -87.91,
+                  -87.91,
+                  -85.24,
+                  -85.24,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74,
+                  -81.74
+                ]
+              }
+            ]
+          }
+        },
+        "phase2a_S1_L1_1k": {
+          "S1_L1_fit": -92.6009521484375,
+          "S1_L1_delta_cortex": 0.038238525390625,
+          "S1_full_fit": -96.12278747558594,
+          "S1_full_delta_cortex": 0.15985107421875,
+          "w_cort_motor_l1_1k": 2.1417322834645667
+        },
+        "phase2_S1": {
+          "germinated": false,
+          "surv_ok_1k": true,
+          "apoptosis_total_1k": 0.0,
+          "awake_final_1k": 960.109375,
+          "w_cort_motor_l1_1k": 0.0,
+          "w_cort_motor_l1_512": 0.0,
+          "S0_fit_512": -90.40312194824219,
+          "S0_fit_1k": -90.40367889404297,
+          "delta_cortex_S0_1k": -0.0014495849609375,
+          "S1_fit_512": -92.21925354003906,
+          "S1_fit_1k": -92.21951293945312,
+          "S1_dL_phi_1k": -0.00640869140625,
+          "zero_cortex_S1_fit": -92.21925354003906,
+          "delta_cortex_S1_512": 0.0,
+          "delta_cortex_S1_1k": -0.0002593994140625,
+          "S1_actH_1k": 0.0004201408592052758,
+          "S1_known_1hop_acc_1k": 0.0006609385327164573,
+          "S1_1h_dom_1k": 0.0006609385327164573,
+          "iso_K25_512": -92.23637390136719,
+          "iso_K25_1k": -92.23716735839844,
+          "iso_K25_4k": -92.24443054199219,
+          "N512_v42_fit": -92.22531127929688,
+          "N1024_v42_fit": -92.22621154785156,
+          "N4096_v42_fit": -92.23104858398438,
+          "pos_scaling_slope": false
+        },
+        "phase5_S5": {
+          "germinated": false,
+          "surv_ok_1k": true,
+          "apoptosis_total_1k": 0.0,
+          "awake_final_1k": 960.109375,
+          "w_cort_motor_l1_1k": 0.0,
+          "w_cort_motor_l1_512": 0.0,
+          "S0_fit_512": -90.40312194824219,
+          "S0_fit_1k": -90.40367889404297,
+          "delta_cortex_S0_1k": -0.0014495849609375,
+          "S1_fit_512": -92.21925354003906,
+          "S1_fit_1k": -92.21951293945312,
+          "S1_dL_phi_1k": -0.00640869140625,
+          "zero_cortex_S1_fit": -92.21925354003906,
+          "delta_cortex_S1_512": 0.0,
+          "delta_cortex_S1_1k": -0.0002593994140625,
+          "S1_actH_1k": 0.0004201408592052758,
+          "S1_known_1hop_acc_1k": 0.0006609385327164573,
+          "S1_1h_dom_1k": 0.0006609385327164573,
+          "iso_K25_512": -92.23637390136719,
+          "iso_K25_1k": -92.23716735839844,
+          "iso_K25_4k": -92.24443054199219,
+          "N512_v42_fit": -92.22531127929688,
+          "N1024_v42_fit": -92.22621154785156,
+          "N4096_v42_fit": -92.23104858398438,
+          "pos_scaling_slope": false
+        }
+      }
+    }
+  },
+  "phase2_S1_agg": {
+    "n_seeds": 2,
+    "stages_512_agg": {
+      "S0": {
+        "fitness": {
+          "mean": -90.41541290283203,
+          "sd": 0.017382034675468873,
+          "per_seed": [
+            -90.42770385742188,
+            -90.40312194824219
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0128631591796875,
+          "sd": 0.004790579389142259,
+          "per_seed": [
+            -0.0162506103515625,
+            -0.0094757080078125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.015625,
+          "sd": 0.02209708691207961,
+          "per_seed": [
+            464.0,
+            464.03125
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.00514144989210763,
+          "sd": 0.007110151236242895,
+          "per_seed": [
+            0.010169086046516895,
+            0.000113813737698365
+          ]
+        },
+        "zero_cortex_S0_fit": {
+          "mean": -90.39872741699219,
+          "sd": 0.004952423287424092,
+          "per_seed": [
+            -90.39522552490234,
+            -90.40222930908203
+          ]
+        },
+        "delta_cortex_S0": {
+          "mean": -0.01668548583984375,
+          "sd": 0.022334457962892965,
+          "per_seed": [
+            -0.03247833251953125,
+            -0.00089263916015625
+          ]
+        }
+      },
+      "S1": {
+        "fitness": {
+          "mean": -92.22080993652344,
+          "sd": 0.00220107701663293,
+          "per_seed": [
+            -92.22236633300781,
+            -92.21925354003906
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.007717132568359375,
+          "sd": 0.0022064718132423244,
+          "per_seed": [
+            -0.00927734375,
+            -0.00615692138671875
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.0703125,
+          "sd": 0.05524271728019903,
+          "per_seed": [
+            464.03125,
+            464.109375
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007069998944643885,
+          "sd": 0.009814581772454454,
+          "per_seed": [
+            0.014009956270456314,
+            0.0001300416188314557
+          ]
+        },
+        "zero_cortex_S1_fit": {
+          "mean": -92.2184829711914,
+          "sd": 0.001089748915097676,
+          "per_seed": [
+            -92.21771240234375,
+            -92.21925354003906
+          ]
+        },
+        "delta_cortex_S1": {
+          "mean": -0.00232696533203125,
+          "sd": 0.003290825931730606,
+          "per_seed": [
+            -0.0046539306640625,
+            0.0
+          ]
+        }
+      },
+      "S2": {
+        "fitness": {
+          "mean": -92.22781372070312,
+          "sd": 0.009516421218971786,
+          "per_seed": [
+            -92.23454284667969,
+            -92.22108459472656
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.014842987060546875,
+          "sd": 0.008345750354733193,
+          "per_seed": [
+            -0.02074432373046875,
+            -0.008941650390625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 463.9921875,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            464.0,
+            463.984375
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0078125,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            0.0,
+            0.015625
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007248590154631529,
+          "sd": 0.009939827913755056,
+          "per_seed": [
+            0.014277109876275063,
+            0.00022007043298799545
+          ]
+        }
+      },
+      "S3": {
+        "fitness": {
+          "mean": -92.22537994384766,
+          "sd": 0.015008324167335321,
+          "per_seed": [
+            -92.23599243164062,
+            -92.21476745605469
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0234375,
+          "sd": 0.013530149896361246,
+          "per_seed": [
+            -0.0330047607421875,
+            -0.0138702392578125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.1328125,
+          "sd": 0.16572815184059708,
+          "per_seed": [
+            464.015625,
+            464.25
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.008423545368714258,
+          "sd": 0.011332669890989949,
+          "per_seed": [
+            0.016436953097581863,
+            0.00041013763984665275
+          ]
+        }
+      },
+      "S4": {
+        "fitness": {
+          "mean": -92.22714614868164,
+          "sd": 0.011463942794963176,
+          "per_seed": [
+            -92.2352523803711,
+            -92.21903991699219
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.011402130126953125,
+          "sd": 0.010169191608708512,
+          "per_seed": [
+            -0.01859283447265625,
+            -0.00421142578125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.0078125,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            464.0,
+            464.015625
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007013479887973517,
+          "sd": 0.009564891823438646,
+          "per_seed": [
+            0.013776879757642746,
+            0.0002500800183042884
+          ]
+        }
+      },
+      "S5": {
+        "fitness": {
+          "mean": -92.22718048095703,
+          "sd": 0.007261396236244911,
+          "per_seed": [
+            -92.23231506347656,
+            -92.2220458984375
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0163726806640625,
+          "sd": 0.006365859999085435,
+          "per_seed": [
+            -0.0208740234375,
+            -0.011871337890625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.0390625,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            464.03125,
+            464.046875
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007513937656767666,
+          "sd": 0.010258499298977954,
+          "per_seed": [
+            0.014767792075872421,
+            0.0002600832376629114
+          ]
+        }
+      }
+    },
+    "stages_1k_agg": {
+      "S0": {
+        "fitness": {
+          "mean": -90.41923522949219,
+          "sd": 0.02199998057311051,
+          "per_seed": [
+            -90.4347915649414,
+            -90.40367889404297
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.023090362548828125,
+          "sd": 0.018466388793957154,
+          "per_seed": [
+            -0.0361480712890625,
+            -0.01003265380859375
+          ]
+        },
+        "zero_cortex_fit": {
+          "mean": -90.39872741699219,
+          "sd": 0.004952423287424092,
+          "per_seed": [
+            -90.39522552490234,
+            -90.40222930908203
+          ]
+        },
+        "delta_cortex_S0_1k": {
+          "mean": -0.0205078125,
+          "sd": 0.0269524038605346,
+          "per_seed": [
+            -0.0395660400390625,
+            -0.0014495849609375
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 960.0234375,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            960.015625,
+            960.03125
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.011396005800634157,
+          "sd": 0.015805969008443877,
+          "per_seed": [
+            0.022572513669729233,
+            0.00021949793153908104
+          ]
+        }
+      },
+      "S1": {
+        "fitness": {
+          "mean": -92.22954559326172,
+          "sd": 0.014188315082707367,
+          "per_seed": [
+            -92.23957824707031,
+            -92.21951293945312
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.015522003173828125,
+          "sd": 0.012888169099843309,
+          "per_seed": [
+            -0.02463531494140625,
+            -0.00640869140625
+          ]
+        },
+        "zero_cortex_fit": {
+          "mean": -92.2184829711914,
+          "sd": 0.001089748915097676,
+          "per_seed": [
+            -92.21771240234375,
+            -92.21925354003906
+          ]
+        },
+        "delta_cortex_S1_1k": {
+          "mean": -0.0110626220703125,
+          "sd": 0.015278063997805043,
+          "per_seed": [
+            -0.0218658447265625,
+            -0.0002593994140625
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "awake_final": {
+          "mean": 960.078125,
+          "sd": 0.04419417382415922,
+          "per_seed": [
+            960.046875,
+            960.109375
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.016068348108092323,
+          "sd": 0.02212990691820104,
+          "per_seed": [
+            0.03171655535697937,
+            0.0004201408592052758
+          ]
+        }
+      }
+    },
+    "isotask_K25_width_sweep_agg": {
+      "N64_H0": {
+        "fitness": {
+          "mean": -92.22662734985352,
+          "sd": 0.012693956421905107,
+          "per_seed": [
+            -92.2176513671875,
+            -92.23560333251953
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N256_H192": {
+        "fitness": {
+          "mean": -92.22443389892578,
+          "sd": 0.016410971285777873,
+          "per_seed": [
+            -92.21282958984375,
+            -92.23603820800781
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.003463209570327308,
+          "sd": 0.004841131292657327,
+          "per_seed": [
+            0.0068864063359797,
+            4.001280467491597e-05
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N512_H448": {
+        "fitness": {
+          "mean": -92.230712890625,
+          "sd": 0.008005878168341344,
+          "per_seed": [
+            -92.22505187988281,
+            -92.23637390136719
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.008112942923617084,
+          "sd": 0.011303673960218552,
+          "per_seed": [
+            0.01610584743320942,
+            0.00012003841402474791
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N1024_H960": {
+        "fitness": {
+          "mean": -92.24127960205078,
+          "sd": 0.005815590744927202,
+          "per_seed": [
+            -92.24539184570312,
+            -92.23716735839844
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.018234456714708358,
+          "sd": 0.025164962847586857,
+          "per_seed": [
+            0.036028772592544556,
+            0.00044014083687216043
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N2048_H1984": {
+        "fitness": {
+          "mean": -92.25920486450195,
+          "sd": 0.02518830536926262,
+          "per_seed": [
+            -92.27701568603516,
+            -92.24139404296875
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.03892576156067662,
+          "sd": 0.053917606904013135,
+          "per_seed": [
+            0.07705126702785492,
+            0.0008002560934983194
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N4096_H4032": {
+        "fitness": {
+          "mean": -92.2839241027832,
+          "sd": 0.0558523292970606,
+          "per_seed": [
+            -92.32341766357422,
+            -92.24443054199219
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.07394707831554115,
+          "sd": 0.10276618821842845,
+          "per_seed": [
+            0.14661374688148499,
+            0.001280409749597311
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "scaling_L1_K48_dual_agg": {
+      "N256_H192": {
+        "v42_fitness": {
+          "mean": -92.21729278564453,
+          "sd": 0.010865120371320394,
+          "per_seed": [
+            -92.20960998535156,
+            -92.2249755859375
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.27286911010742,
+          "sd": 0.0022604197793362688,
+          "per_seed": [
+            -92.27127075195312,
+            -92.27446746826172
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N512_H448": {
+        "v42_fitness": {
+          "mean": -92.2204475402832,
+          "sd": 0.006878365676977906,
+          "per_seed": [
+            -92.21558380126953,
+            -92.22531127929688
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.24018859863281,
+          "sd": 0.026736611996158826,
+          "per_seed": [
+            -92.25909423828125,
+            -92.22128295898438
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N1024_H960": {
+        "v42_fitness": {
+          "mean": -92.23240661621094,
+          "sd": 0.008761149693656564,
+          "per_seed": [
+            -92.23860168457031,
+            -92.22621154785156
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.24802017211914,
+          "sd": 0.002130944660710802,
+          "per_seed": [
+            -92.24651336669922,
+            -92.24952697753906
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N4096_H4032": {
+        "v42_fitness": {
+          "mean": -92.2726058959961,
+          "sd": 0.05877091426274299,
+          "per_seed": [
+            -92.31416320800781,
+            -92.23104858398438
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.21406173706055,
+          "sd": 0.025414886826857188,
+          "per_seed": [
+            -92.2320327758789,
+            -92.19609069824219
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "diagnostics_agg": {
+      "w_cort_motor_l1_1k": {
+        "mean": 0.05708661417322834,
+        "sd": 0.08073266399373967,
+        "per_seed": [
+          0.11417322834645668,
+          0.0
+        ]
+      },
+      "w_cort_motor_l1_512": {
+        "mean": 0.03740157480314961,
+        "sd": 0.052893814340726,
+        "per_seed": [
+          0.07480314960629922,
+          0.0
+        ]
+      },
+      "w_coch_motor_diag_1k": {
+        "mean": -3.070866141732284,
+        "sd": 2.7142878411688343,
+        "per_seed": [
+          -1.1515748031496065,
+          -4.990157480314961
+        ]
+      },
+      "w_coch_motor_diag_512": {
+        "mean": -3.0703740157480315,
+        "sd": 2.7149838124101597,
+        "per_seed": [
+          -1.1505905511811023,
+          -4.990157480314961
+        ]
+      },
+      "w_coch_motor_offdiag_1k": {
+        "mean": -0.7917604049493814,
+        "sd": 1.1004299569984124,
+        "per_seed": [
+          -0.01363892013498313,
+          -1.5698818897637796
+        ]
+      },
+      "w_coch_motor_offdiag_512": {
+        "mean": -0.7919713160854893,
+        "sd": 1.100131683609273,
+        "per_seed": [
+          -0.014060742407199102,
+          -1.5698818897637796
+        ]
+      },
+      "w_coch_motor_margin_1k": {
+        "mean": -2.2791057367829026,
+        "sd": 1.6138578841704219,
+        "per_seed": [
+          -1.1379358830146233,
+          -3.4202755905511815
+        ]
+      },
+      "w_coch_motor_margin_512": {
+        "mean": -2.2784026996625424,
+        "sd": 1.6148521288008868,
+        "per_seed": [
+          -1.1365298087739033,
+          -3.4202755905511815
+        ]
+      },
+      "th_motor_1k": {
+        "mean": 0.7590242202860928,
+        "sd": 0.1503595007602127,
+        "per_seed": [
+          0.8653444428894631,
+          0.6527039976827226
+        ]
+      },
+      "th_motor_512": {
+        "mean": 0.7588403494687265,
+        "sd": 0.1500994419089971,
+        "per_seed": [
+          0.8649766826948946,
+          0.6527040162425584
+        ]
+      },
+      "th_cort_eff_1k": {
+        "mean": 0.7566184640009888,
+        "sd": 0.1527206426316371,
+        "per_seed": [
+          0.8646082660329867,
+          0.6486286619689908
+        ]
+      },
+      "th_cort_eff_512": {
+        "mean": 0.7568000839530401,
+        "sd": 0.1529453845913151,
+        "per_seed": [
+          0.8649488025487435,
+          0.6486513653573367
+        ]
+      }
+    }
+  },
+  "phase5_S5_agg": {
+    "n_seeds": 2,
+    "stages_512_agg": {
+      "S0": {
+        "fitness": {
+          "mean": -90.41541290283203,
+          "sd": 0.017382034675468873,
+          "per_seed": [
+            -90.42770385742188,
+            -90.40312194824219
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0128631591796875,
+          "sd": 0.004790579389142259,
+          "per_seed": [
+            -0.0162506103515625,
+            -0.0094757080078125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.015625,
+          "sd": 0.02209708691207961,
+          "per_seed": [
+            464.0,
+            464.03125
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.00514144989210763,
+          "sd": 0.007110151236242895,
+          "per_seed": [
+            0.010169086046516895,
+            0.000113813737698365
+          ]
+        },
+        "zero_cortex_S0_fit": {
+          "mean": -90.39872741699219,
+          "sd": 0.004952423287424092,
+          "per_seed": [
+            -90.39522552490234,
+            -90.40222930908203
+          ]
+        },
+        "delta_cortex_S0": {
+          "mean": -0.01668548583984375,
+          "sd": 0.022334457962892965,
+          "per_seed": [
+            -0.03247833251953125,
+            -0.00089263916015625
+          ]
+        }
+      },
+      "S1": {
+        "fitness": {
+          "mean": -92.22080993652344,
+          "sd": 0.00220107701663293,
+          "per_seed": [
+            -92.22236633300781,
+            -92.21925354003906
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.007717132568359375,
+          "sd": 0.0022064718132423244,
+          "per_seed": [
+            -0.00927734375,
+            -0.00615692138671875
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.0703125,
+          "sd": 0.05524271728019903,
+          "per_seed": [
+            464.03125,
+            464.109375
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007069998944643885,
+          "sd": 0.009814581772454454,
+          "per_seed": [
+            0.014009956270456314,
+            0.0001300416188314557
+          ]
+        },
+        "zero_cortex_S1_fit": {
+          "mean": -92.2184829711914,
+          "sd": 0.001089748915097676,
+          "per_seed": [
+            -92.21771240234375,
+            -92.21925354003906
+          ]
+        },
+        "delta_cortex_S1": {
+          "mean": -0.00232696533203125,
+          "sd": 0.003290825931730606,
+          "per_seed": [
+            -0.0046539306640625,
+            0.0
+          ]
+        }
+      },
+      "S2": {
+        "fitness": {
+          "mean": -92.22781372070312,
+          "sd": 0.009516421218971786,
+          "per_seed": [
+            -92.23454284667969,
+            -92.22108459472656
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.014842987060546875,
+          "sd": 0.008345750354733193,
+          "per_seed": [
+            -0.02074432373046875,
+            -0.008941650390625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 463.9921875,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            464.0,
+            463.984375
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0078125,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            0.0,
+            0.015625
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007248590154631529,
+          "sd": 0.009939827913755056,
+          "per_seed": [
+            0.014277109876275063,
+            0.00022007043298799545
+          ]
+        }
+      },
+      "S3": {
+        "fitness": {
+          "mean": -92.22537994384766,
+          "sd": 0.015008324167335321,
+          "per_seed": [
+            -92.23599243164062,
+            -92.21476745605469
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0234375,
+          "sd": 0.013530149896361246,
+          "per_seed": [
+            -0.0330047607421875,
+            -0.0138702392578125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.1328125,
+          "sd": 0.16572815184059708,
+          "per_seed": [
+            464.015625,
+            464.25
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.008423545368714258,
+          "sd": 0.011332669890989949,
+          "per_seed": [
+            0.016436953097581863,
+            0.00041013763984665275
+          ]
+        }
+      },
+      "S4": {
+        "fitness": {
+          "mean": -92.22714614868164,
+          "sd": 0.011463942794963176,
+          "per_seed": [
+            -92.2352523803711,
+            -92.21903991699219
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.011402130126953125,
+          "sd": 0.010169191608708512,
+          "per_seed": [
+            -0.01859283447265625,
+            -0.00421142578125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.0078125,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            464.0,
+            464.015625
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007013479887973517,
+          "sd": 0.009564891823438646,
+          "per_seed": [
+            0.013776879757642746,
+            0.0002500800183042884
+          ]
+        }
+      },
+      "S5": {
+        "fitness": {
+          "mean": -92.22718048095703,
+          "sd": 0.007261396236244911,
+          "per_seed": [
+            -92.23231506347656,
+            -92.2220458984375
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0163726806640625,
+          "sd": 0.006365859999085435,
+          "per_seed": [
+            -0.0208740234375,
+            -0.011871337890625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 464.0390625,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            464.03125,
+            464.046875
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.007513937656767666,
+          "sd": 0.010258499298977954,
+          "per_seed": [
+            0.014767792075872421,
+            0.0002600832376629114
+          ]
+        }
+      }
+    },
+    "stages_1k_agg": {
+      "S0": {
+        "fitness": {
+          "mean": -90.41923522949219,
+          "sd": 0.02199998057311051,
+          "per_seed": [
+            -90.4347915649414,
+            -90.40367889404297
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.023090362548828125,
+          "sd": 0.018466388793957154,
+          "per_seed": [
+            -0.0361480712890625,
+            -0.01003265380859375
+          ]
+        },
+        "zero_cortex_fit": {
+          "mean": -90.39872741699219,
+          "sd": 0.004952423287424092,
+          "per_seed": [
+            -90.39522552490234,
+            -90.40222930908203
+          ]
+        },
+        "delta_cortex_S0_1k": {
+          "mean": -0.0205078125,
+          "sd": 0.0269524038605346,
+          "per_seed": [
+            -0.0395660400390625,
+            -0.0014495849609375
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 960.0234375,
+          "sd": 0.011048543456039806,
+          "per_seed": [
+            960.015625,
+            960.03125
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.011396005800634157,
+          "sd": 0.015805969008443877,
+          "per_seed": [
+            0.022572513669729233,
+            0.00021949793153908104
+          ]
+        }
+      },
+      "S1": {
+        "fitness": {
+          "mean": -92.22954559326172,
+          "sd": 0.014188315082707367,
+          "per_seed": [
+            -92.23957824707031,
+            -92.21951293945312
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.015522003173828125,
+          "sd": 0.012888169099843309,
+          "per_seed": [
+            -0.02463531494140625,
+            -0.00640869140625
+          ]
+        },
+        "zero_cortex_fit": {
+          "mean": -92.2184829711914,
+          "sd": 0.001089748915097676,
+          "per_seed": [
+            -92.21771240234375,
+            -92.21925354003906
+          ]
+        },
+        "delta_cortex_S1_1k": {
+          "mean": -0.0110626220703125,
+          "sd": 0.015278063997805043,
+          "per_seed": [
+            -0.0218658447265625,
+            -0.0002593994140625
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.00033046926635822867,
+          "sd": 0.00046735411843129375,
+          "per_seed": [
+            0.0,
+            0.0006609385327164573
+          ]
+        },
+        "awake_final": {
+          "mean": 960.078125,
+          "sd": 0.04419417382415922,
+          "per_seed": [
+            960.046875,
+            960.109375
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.016068348108092323,
+          "sd": 0.02212990691820104,
+          "per_seed": [
+            0.03171655535697937,
+            0.0004201408592052758
+          ]
+        }
+      }
+    },
+    "isotask_K25_width_sweep_agg": {
+      "N64_H0": {
+        "fitness": {
+          "mean": -92.22662734985352,
+          "sd": 0.012693956421905107,
+          "per_seed": [
+            -92.2176513671875,
+            -92.23560333251953
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N256_H192": {
+        "fitness": {
+          "mean": -92.22443389892578,
+          "sd": 0.016410971285777873,
+          "per_seed": [
+            -92.21282958984375,
+            -92.23603820800781
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.003463209570327308,
+          "sd": 0.004841131292657327,
+          "per_seed": [
+            0.0068864063359797,
+            4.001280467491597e-05
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N512_H448": {
+        "fitness": {
+          "mean": -92.230712890625,
+          "sd": 0.008005878168341344,
+          "per_seed": [
+            -92.22505187988281,
+            -92.23637390136719
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.008112942923617084,
+          "sd": 0.011303673960218552,
+          "per_seed": [
+            0.01610584743320942,
+            0.00012003841402474791
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N1024_H960": {
+        "fitness": {
+          "mean": -92.24127960205078,
+          "sd": 0.005815590744927202,
+          "per_seed": [
+            -92.24539184570312,
+            -92.23716735839844
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.018234456714708358,
+          "sd": 0.025164962847586857,
+          "per_seed": [
+            0.036028772592544556,
+            0.00044014083687216043
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N2048_H1984": {
+        "fitness": {
+          "mean": -92.25920486450195,
+          "sd": 0.02518830536926262,
+          "per_seed": [
+            -92.27701568603516,
+            -92.24139404296875
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.03892576156067662,
+          "sd": 0.053917606904013135,
+          "per_seed": [
+            0.07705126702785492,
+            0.0008002560934983194
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N4096_H4032": {
+        "fitness": {
+          "mean": -92.2839241027832,
+          "sd": 0.0558523292970606,
+          "per_seed": [
+            -92.32341766357422,
+            -92.24443054199219
+          ]
+        },
+        "known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "actH": {
+          "mean": 0.07394707831554115,
+          "sd": 0.10276618821842845,
+          "per_seed": [
+            0.14661374688148499,
+            0.001280409749597311
+          ]
+        },
+        "g_inh": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "scaling_L1_K48_dual_agg": {
+      "N256_H192": {
+        "v42_fitness": {
+          "mean": -92.21729278564453,
+          "sd": 0.010865120371320394,
+          "per_seed": [
+            -92.20960998535156,
+            -92.2249755859375
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.27286911010742,
+          "sd": 0.0022604197793362688,
+          "per_seed": [
+            -92.27127075195312,
+            -92.27446746826172
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N512_H448": {
+        "v42_fitness": {
+          "mean": -92.2204475402832,
+          "sd": 0.006878365676977906,
+          "per_seed": [
+            -92.21558380126953,
+            -92.22531127929688
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.24018859863281,
+          "sd": 0.026736611996158826,
+          "per_seed": [
+            -92.25909423828125,
+            -92.22128295898438
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N1024_H960": {
+        "v42_fitness": {
+          "mean": -92.23240661621094,
+          "sd": 0.008761149693656564,
+          "per_seed": [
+            -92.23860168457031,
+            -92.22621154785156
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.24802017211914,
+          "sd": 0.002130944660710802,
+          "per_seed": [
+            -92.24651336669922,
+            -92.24952697753906
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N4096_H4032": {
+        "v42_fitness": {
+          "mean": -92.2726058959961,
+          "sd": 0.05877091426274299,
+          "per_seed": [
+            -92.31416320800781,
+            -92.23104858398438
+          ]
+        },
+        "v42_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v42_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.21406173706055,
+          "sd": 0.025414886826857188,
+          "per_seed": [
+            -92.2320327758789,
+            -92.19609069824219
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "diagnostics_agg": {
+      "w_cort_motor_l1_1k": {
+        "mean": 0.05708661417322834,
+        "sd": 0.08073266399373967,
+        "per_seed": [
+          0.11417322834645668,
+          0.0
+        ]
+      },
+      "w_cort_motor_l1_512": {
+        "mean": 0.03740157480314961,
+        "sd": 0.052893814340726,
+        "per_seed": [
+          0.07480314960629922,
+          0.0
+        ]
+      },
+      "w_coch_motor_diag_1k": {
+        "mean": -3.070866141732284,
+        "sd": 2.7142878411688343,
+        "per_seed": [
+          -1.1515748031496065,
+          -4.990157480314961
+        ]
+      },
+      "w_coch_motor_diag_512": {
+        "mean": -3.0703740157480315,
+        "sd": 2.7149838124101597,
+        "per_seed": [
+          -1.1505905511811023,
+          -4.990157480314961
+        ]
+      },
+      "w_coch_motor_offdiag_1k": {
+        "mean": -0.7917604049493814,
+        "sd": 1.1004299569984124,
+        "per_seed": [
+          -0.01363892013498313,
+          -1.5698818897637796
+        ]
+      },
+      "w_coch_motor_offdiag_512": {
+        "mean": -0.7919713160854893,
+        "sd": 1.100131683609273,
+        "per_seed": [
+          -0.014060742407199102,
+          -1.5698818897637796
+        ]
+      },
+      "w_coch_motor_margin_1k": {
+        "mean": -2.2791057367829026,
+        "sd": 1.6138578841704219,
+        "per_seed": [
+          -1.1379358830146233,
+          -3.4202755905511815
+        ]
+      },
+      "w_coch_motor_margin_512": {
+        "mean": -2.2784026996625424,
+        "sd": 1.6148521288008868,
+        "per_seed": [
+          -1.1365298087739033,
+          -3.4202755905511815
+        ]
+      },
+      "th_motor_1k": {
+        "mean": 0.7590242202860928,
+        "sd": 0.1503595007602127,
+        "per_seed": [
+          0.8653444428894631,
+          0.6527039976827226
+        ]
+      },
+      "th_motor_512": {
+        "mean": 0.7588403494687265,
+        "sd": 0.1500994419089971,
+        "per_seed": [
+          0.8649766826948946,
+          0.6527040162425584
+        ]
+      },
+      "th_cort_eff_1k": {
+        "mean": 0.7566184640009888,
+        "sd": 0.1527206426316371,
+        "per_seed": [
+          0.8646082660329867,
+          0.6486286619689908
+        ]
+      },
+      "th_cort_eff_512": {
+        "mean": 0.7568000839530401,
+        "sd": 0.1529453845913151,
+        "per_seed": [
+          0.8649488025487435,
+          0.6486513653573367
+        ]
+      }
+    }
+  }
+}
