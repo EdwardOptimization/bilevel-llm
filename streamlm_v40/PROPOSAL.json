@@ -1,0 +1,25 @@
+{
+  "version": "StreamLM v40",
+  "branch": "research/v40-supercritical-nc-multiscale-darwinian",
+  "track": "Route-B Supercritical (N_evol = {512, 1,024} on matched K=25 Z_5 -> strictly unseen blind 2k/4k/8k/16k) | Exact 84-SM Blackwell Wave Alignment (popsize=84, B_screen=4 -> 4.00 waves; dual 12x14@512 || 12x14@1024 -> 2.00+2.00 waves) + 4-Strata 32,768 Zero-Mean Soup (0.24, 0.34, 0.46, 0.60) + 340-Gen 5-Phase Sep-CMA-ES",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Preserves exact 0 functional diff vs v39 core/streamlm_v39.hpp (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, x_coch48=2.0, tabula-rasa W_birth[motor <- cortex]==0, 0 port-ID synaptic bans, 0 hand-split lamina pools, 0 artificial cue tokens, 0 external argmax/softmax) and exact 0 functional diff vs v39 core/symbolic_ecology_v39.hpp (STAGE_LEGACY_V16=99 100% untouched). Removes v24-v39's sub-critical N_screen=256 small-brain survival filter (where even ideal online int8 Widrow-Hoff L_phi* scores -100.1 < -92.2 Silent Stone on K=25 due to surface random-feature collisions) and removes v35-v39's sub-critical (N=1,024, K=36) mismatch (where ideal L_phi* scores -99.2 < -92.2 Silent Stone). Generalizes dual-stream CUDA evaluation to supercritical N_evol = [512 (n_init_hid=400), 1,024 (n_init_hid=896)] on matched K=25 (Z_5) where Probe A proved positive cortical surplus (+30.9 cal above Stone at N=512, +109.8 cal above Stone and net-positive +17.6 at N=1,024 with active g_inh=0.53..0.83), while keeping blind_extrapolation_rungs = [2048, 4096, 8192, 16384] 100% strictly unseen during evolution. Aligns popsize=84 (1 candidate per Blackwell SM) with B_screen=4 (336 blocks = 4.00 waves) and dual 12x14@512 || 12x14@1024 (168+168 blocks = 2.00+2.00 waves) over a 340-gen 5-phase schedule; in Stage 0 ONLY increases post-study long-horizon non-reviewed birth staple queries from 4 to 6 (7 total) for reliable 2/2 seed germination while keeping Stage 1..5 100% identical to v39 and fast_overwrite_window80 < -60.0 (repro=0).",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 functional diff vs v39 core headers, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=340, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 checks (incl. 9-policy Check 6d-A & Check 6d-B with zero relaxed bounds, Check 9 STE <-> C++17 parity < 1e-5 rel_dw), 10/10 sm_120 CUDA parity fixtures (incl. N=512 & dual (512, 1024) parity, 0 register spills), and deterministic 2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 ((apoptosis_total == 0 or awake_final >= 512) AND W_cortM_L1_1k > 0.5 AND S1_1k_mean_active_hid >= 0.25 AND delta_cortex_S1_1k >= 15.0 on either phase2_S1 or phase5_S5; or >=1 seed with delta_cortex_S1_1k >= 35.0 and positive scaling slope), continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + Iso-Task K=25 width curve + 100k marathon + [BL-Gate-3] audit-verdict if passed, else hard-stopping cleanly with 0 retries."
+}
