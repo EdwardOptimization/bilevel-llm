@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v30",
+  "branch": "research/v30-lyapunov-damped-stagea-seamless-stageb",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Zero core complexity growth vs v26 (507368c) and strict negative delta vs clean v16 anchor (core/streamlm_v30.hpp untouched: branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 external argmax/softmax, peripheral vocal-muscle slack speak_th=0.24 in symbolic_ecology_v30.hpp). Synthesizes v26 Cell 2 zero-peeking terminal-settled hard-endpoint Meta-BPTT with v28 seamless Stage-1 weaning by fixing three isolated optimization/selection defects: (1) Two-timescale backward spectral damping in _StateGradClip (100% forward-identity: gamma_fast=0.92, max_norm=0.65 on fast states with zero prev_a detach; gamma_syn=0.995 on W_T/S1_T/S2_T/E_loc; never skip finite opt.step() on pre-clip gnorm>600); (2) Ported v28 seamless Stage-1 L>=1 ramp scaling into symbolic_ecology_v30.hpp (100% bit-for-bit identical to v26 at adult ramp=1.0) + L1_r02 (ramp=0.20) pure-metabolic checkpoint selection + 2-restart Stage-A portfolio (512-genome GPU ramp=0.15 soup -> 8 zygotes x 10 soft steps -> 140 steps with 40 full adult q_alpha=1.0 steps); (3) Full 75-gen/stage (300 gens/seed) Stage-B Sep-CMA-ES with v26 rank-preserving top_k(12) tournament, sigma=0.035, and seamless Stage-1 ramp 0.20->1.00.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act, 0 v_hit/dE_contrast/th_w_std, 0 nested serial zygote backward loops), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json: 2 SM waves = 168 blocks, stressed max_wL1_1k >= 15,000, <= 2,200 ms/gen, mean GPU power >= 110 W, estimated_3seed_total_min <= 50.0), 19/19 Gate-0 (incl. Check 6b P0-1 Probing Oracle <20% & repro==0, Check 7 P0-8/P1-9, Check 9 _COMPILED_STEP_STE q_alpha=1.0 <-> C++17 parity dfit<1e-3 & dw<1e-5), 7/7 sm_120 CUDA parity (0 register spills), mandatory 2-seed Phase-0 takeoff gate (seed=101 & seed=202 full 75-gen Stage 1: BOTH adult ramp=1.0 val_HoF > +10.0 AND blind FP64 known_1hop_chord_dom >= 25.0% with dL_phi > +20.0), and full 3-seed blind audit beating [BL-Gate-3] (v16 anchor)."
+}
