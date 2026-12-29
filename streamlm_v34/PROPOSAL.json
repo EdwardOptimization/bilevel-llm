@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v34",
+  "branch": "research/v34-pure-darwinian-32ksoup-finesigma",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | 100% Pure Darwinian Zero-BPTT: 32,768-Genome Multi-Batch GPU Primordial Soup + 440-Gen Epistatic Basin-Matched Fine-Sigma 5-Phase Evolution + Pure-Metabolic Trust-Region Re-Anchoring",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "scale_search_or_state",
+  "removed_or_generalized": "Zero functional diff on core/streamlm_v34.hpp and core/symbolic_ecology_v34.hpp vs v33 (1a549f4), maintaining strict negative/non-increasing delta vs clean v16 anchor (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 external argmax/softmax, Attwell-Laughlin c_hid_maint=0.0 on physical stages 0..5 and 0.012 on STAGE_LEGACY_V16=99, Actuator Bus Power Conservation, Minimal-Pair phonology). Removes Stage-A BPTT from training (stage_a_steps_per_seed=0) and scales pure Darwinian search along two general axes: (1) 8x larger 32,768-genome GPU primordial soup rotated across 4 Stage-0 train batches with top-64 dual-scale (N=256, N=1,024) pure-metabolic confirmation, and (2) epistatic basin-matched fine-sigma 440-gen 5-phase Sep-CMA-ES (S0->S1->S2->S3->S5, sigma_init 0.045->0.028) with pure-metabolic trust-region elitist re-anchoring.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=440, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0, 9/9 sm_120 CUDA parity (0 register spills), and deterministic 2-seed germination gate on seed=101, 202 (apoptosis_total == 0 AND W_cortM_L1 > 0.5 AND max(S0_dL_phi, S1_dL_phi) > 15.0 on either phase2_S1 or phase5_S5), automatically continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit (v34 Event-ATP bus-conserved AND exact legacy v16 STAGE_LEGACY_V16=99 ruler via audit-verdict) + 100k non-senescent marathon if 2/2 germinate."
+}
