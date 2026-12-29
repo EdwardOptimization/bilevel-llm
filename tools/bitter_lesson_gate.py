@@ -300,6 +300,31 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v47+ unifies flush-to-zero cutoffs to exact int8 hardware LSB `SLM47_Q_INV`!"
                 )
 
+    # 1f. core/streamlm_v*.hpp: permanently ban global PV+ log-PID thermostat magic floats & pv_k_star in v48+
+    if vnum >= 48 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bpv_k_star\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned hardcoded PV+ target pin (`pv_k_star`); "
+                    f"v48+ requires biophysical same-tick perisomatic shunting `g_t = pv_gamma * g_{t-1} + pv_alpha * K(g_t)`!"
+                )
+            if re.search(r"\b0\.12f?\s*\*", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned PV+ log-PID gain constant (`0.12 *`); "
+                    f"v48+ uses 0-magic-float biophysical shunting!"
+                )
+            if re.search(r"\b1\.25f?\s*\*", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned PV+ log-PID denominator constant (`1.25 *`); "
+                    f"v48+ uses 0-magic-float biophysical shunting!"
+                )
+            if re.search(r"-\s*0\.02f?\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned PV+ log-PID clamp constant (`-0.02`); "
+                    f"v48+ uses 0-magic-float biophysical shunting!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
