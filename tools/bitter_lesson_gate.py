@@ -250,6 +250,16 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v25+ requires continuous physical chord readout without argmax/softmax!"
                 )
 
+    # 1b. core/*.hpp: permanently ban sub-threshold vocal bypass (`speak_th` / `vocal_chord_amp`) in v41+
+    if vnum >= 41 and core_dir.is_dir():
+        for hdr_hpp in sorted(list(core_dir.glob("streamlm_v*.hpp")) + list(core_dir.glob("symbolic_ecology_v*.hpp"))):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bspeak_th\b|\bvocal_chord_amp\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned sub-threshold vocal bypass (`speak_th`/`vocal_chord_amp`); "
+                    f"v41+ requires unified post-threshold output current `h` directly!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):

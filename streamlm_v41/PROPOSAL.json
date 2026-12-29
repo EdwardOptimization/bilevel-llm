@@ -1,0 +1,24 @@
+{
+  "version": "StreamLM v41",
+  "branch": "research/v41-unified-current-io-decrutched",
+  "track": "Route-B Pure-Subtraction Unified-Current I/O + Zero-Staple Cumulative-Spiral S0 -> Pure Z_5 S1 | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k | Exact 84-SM Blackwell Wave Alignment (popsize=84, B_screen=4 -> 4.00 waves; dual 12x14@512 || 12x14@1024 -> 2.00+2.00 waves) + 32,768 Soup (0.20, 0.25, 0.32, 0.42) + 340-Gen 5-Phase Sep-CMA-ES",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Remove speak_th=0.24 sub-threshold u_m vocal bypass + IDX_GLOT gain pin, merge (cur_i, x_in_i) into unified unlabeled input current I_tot (shrinking genome 2,584 B -> 2,520 B), and remove 1/n_awake dead-cell brain_atp dilution",
+  "core_branch_delta": -2,
+  "core_float_delta": -5,
+  "scale_rungs": [
+    80,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 75 <= 77 [core_branch_delta <= -2], floats <= 61 <= 66 [core_float_delta <= -1], 0 banned crutches, 0 speak_th/vocal_chord_amp), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act, 0 speak_th/vocal_chord_amp), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=340, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 checks (incl. Exact Dead-Cell ATP Invariance total_brain_atp(N=1024)==total_brain_atp(N=64) within 1e-5, 2,520 B @ u_dim=4, 9-policy Check 6d-A/6d-B, Check 9 STE <-> C++17 parity), 10/10 sm_120 CUDA parity fixtures (0 register spills), and deterministic 2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 (B=64 blind FP64 S1, 0 staples: apoptosis_total_1k <= 64, w_cort_motor_l1_1k > 1.0, S1_actH_1k >= 0.50, delta_cortex_S1_1k > 10.0 on 2/2 seeds or >= 35.0 with positive 512->1024->4096 slope on >= 1/2), continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + 100k marathon + [BL-Gate-3] audit-verdict if passed, else hard-stopping cleanly with 0 retries."
+}
