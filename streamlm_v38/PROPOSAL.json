@@ -1,0 +1,24 @@
+{
+  "version": "StreamLM v38",
+  "branch": "research/v38-cochlear-agc-consolidation-ladder",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | Unit-Variance Cochlear Hair-Cell Gain (x_coch=2.0) + 10x Spike/Vesicle Event-ATP Calibration (0.004/0.0025, c_plast=0.004 straggler-cull) + 3-Rung Interference Consolidation Ladder (K_block: 2 [S0] -> 8 [S6] -> K=25/36 [S1]) + 4-Strata 32,768 Zero-Mean Soup (0.24, 0.36, 0.50, 0.68)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Preserves exact negative core complexity delta vs locked v16 anchor (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, tabula-rasa W_birth[motor <- cortex]==0, 0 port-ID synaptic bans in brain core, 0 hand-split lamina pools, 0 artificial cue tokens, 0 external argmax/softmax). Closes the exact dimensional and consolidation bottlenecks isolated by v35 vs v37: (1) restores unit-variance cochlear hair-cell gain x_coch48=2.0 (and 2.0-scaled self-voice echo clamped to 2.0; 0 added branches, 0 added floats) so surface cortical cells reach Std(cur_surf)~0.60 near th_0=0.693 from Generation 0; (2) calibrates non-legacy Attwell-Laughlin event-ATP 10x closer to StreamDNA v9.4 (c_spike=0.004, c_vesicle=0.0025, c_plast=0.0004; STAGE_LEGACY_V16=99 100% untouched); (3) introduces a natural 3-rung interference consolidation ladder with nursery_rounds=0 across all stages: Stage 0 Infant K_block=2 (6..10t prose gap) -> Stage 6 Toddler K_block=8 (18t prose gap, 75% L=1 / 25% L=2) -> Stage 1 Adult Full-Book Blocked Exam (K_block=K, 28t prose gap, 100% identical to v37); (4) runs 32,768 zero-mean soup across (0.24, 0.36, 0.50, 0.68) followed by 6-phase 440-gen Sep-CMA-ES.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    80,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=440, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 incl. 6-policy Check 6d (4 static ZC < 0 & uncens_E < Stone on S0/S6/S1; all 5 ZC incl. plastic_recency_cache_k2 < -55.0 & repro=0 << conjunction_2tick > +3,000 on S1 K=25/36/48), Check 9 STE <-> C++17 parity (< 1e-5 rel_dw), 10/10 sm_120 CUDA parity incl. Stage 6 (0 register spills), and deterministic 2-seed cortical germination gate on seed=101, 202 (apoptosis_total == 0 AND W_cortM_L1 > 0.5 AND S1_mean_active_hid >= 0.25 AND delta_cortex_S1 >= 15.0 on either phase2_S1 or phase5_S5; or 1/2 seed delta_cortex_S1 >= 35.0 with positive N=256->1,024 slope and other >= 8.0), continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + 100k marathon + [BL-Gate-3] audit-verdict if passed, else hard-stopping cleanly with 0 retries."
+}

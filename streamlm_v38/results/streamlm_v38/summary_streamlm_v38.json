@@ -1,0 +1,2660 @@
+{
+  "version": "StreamLM v38",
+  "seeds": [
+    101,
+    202
+  ],
+  "anchor_baseline": "v16",
+  "n_evol_rungs": [
+    256,
+    1024
+  ],
+  "blind_extrapolation_rungs": [
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "soup_telemetry_per_seed": {
+    "101": {
+      "soup_stage": 0,
+      "soup_size": 32768,
+      "soup_stds": [
+        0.24,
+        0.36,
+        0.5,
+        0.68
+      ],
+      "n_rotating_batches": 4,
+      "top_k_confirmed": 64,
+      "per_stratum": {
+        "0.24": {
+          "weight_std": 0.24,
+          "n_genomes": 8192,
+          "n_above_stone": 19,
+          "best_screen_fit": 94.38668060302734
+        },
+        "0.36": {
+          "weight_std": 0.36,
+          "n_genomes": 8192,
+          "n_above_stone": 20,
+          "best_screen_fit": -18.961864471435547
+        },
+        "0.50": {
+          "weight_std": 0.5,
+          "n_genomes": 8192,
+          "n_above_stone": 16,
+          "best_screen_fit": -37.556365966796875
+        },
+        "0.68": {
+          "weight_std": 0.68,
+          "n_genomes": 8192,
+          "n_above_stone": 10,
+          "best_screen_fit": -58.5320930480957
+        }
+      },
+      "top64_stratum_hist": {
+        "0.24": 18,
+        "0.36": 20,
+        "0.50": 16,
+        "0.68": 10
+      },
+      "winning_soup_std": 0.24,
+      "n_above_stone_screen": 65,
+      "n_above_stone_conf": 44,
+      "best_screen_fit": 94.38668060302734,
+      "best_conf_joint": 56.072723388671875,
+      "best_conf_256": 59.25436782836914,
+      "best_conf_1k": 52.891075134277344,
+      "wall_sec": 109.94
+    },
+    "202": {
+      "soup_stage": 0,
+      "soup_size": 32768,
+      "soup_stds": [
+        0.24,
+        0.36,
+        0.5,
+        0.68
+      ],
+      "n_rotating_batches": 4,
+      "top_k_confirmed": 64,
+      "per_stratum": {
+        "0.24": {
+          "weight_std": 0.24,
+          "n_genomes": 8192,
+          "n_above_stone": 16,
+          "best_screen_fit": -14.647188186645508
+        },
+        "0.36": {
+          "weight_std": 0.36,
+          "n_genomes": 8192,
+          "n_above_stone": 28,
+          "best_screen_fit": -22.189971923828125
+        },
+        "0.50": {
+          "weight_std": 0.5,
+          "n_genomes": 8192,
+          "n_above_stone": 15,
+          "best_screen_fit": -15.75935173034668
+        },
+        "0.68": {
+          "weight_std": 0.68,
+          "n_genomes": 8192,
+          "n_above_stone": 9,
+          "best_screen_fit": 14.685661315917969
+        }
+      },
+      "top64_stratum_hist": {
+        "0.24": 16,
+        "0.36": 26,
+        "0.50": 14,
+        "0.68": 8
+      },
+      "winning_soup_std": 0.24,
+      "n_above_stone_screen": 68,
+      "n_above_stone_conf": 41,
+      "best_screen_fit": 14.685661315917969,
+      "best_conf_joint": -7.970547676086426,
+      "best_conf_256": 4.77532434463501,
+      "best_conf_1k": -20.716419219970703,
+      "wall_sec": 110.2
+    }
+  },
+  "germination_gate": {
+    "seeds": [
+      101,
+      202
+    ],
+    "passed_all": false,
+    "passed_via_2of2": false,
+    "passed_via_strong_35_alt": false,
+    "n_germinated": 0,
+    "per_seed": {
+      "101": {
+        "germinated": false,
+        "best_delta_cortex_S1": 0.04311370849609375,
+        "strong_35_pos_slope": false,
+        "soup_init": {
+          "soup_stage": 0,
+          "soup_size": 32768,
+          "soup_stds": [
+            0.24,
+            0.36,
+            0.5,
+            0.68
+          ],
+          "n_rotating_batches": 4,
+          "top_k_confirmed": 64,
+          "per_stratum": {
+            "0.24": {
+              "weight_std": 0.24,
+              "n_genomes": 8192,
+              "n_above_stone": 19,
+              "best_screen_fit": 94.38668060302734
+            },
+            "0.36": {
+              "weight_std": 0.36,
+              "n_genomes": 8192,
+              "n_above_stone": 20,
+              "best_screen_fit": -18.961864471435547
+            },
+            "0.50": {
+              "weight_std": 0.5,
+              "n_genomes": 8192,
+              "n_above_stone": 16,
+              "best_screen_fit": -37.556365966796875
+            },
+            "0.68": {
+              "weight_std": 0.68,
+              "n_genomes": 8192,
+              "n_above_stone": 10,
+              "best_screen_fit": -58.5320930480957
+            }
+          },
+          "top64_stratum_hist": {
+            "0.24": 18,
+            "0.36": 20,
+            "0.50": 16,
+            "0.68": 10
+          },
+          "winning_soup_std": 0.24,
+          "n_above_stone_screen": 65,
+          "n_above_stone_conf": 44,
+          "best_screen_fit": 94.38668060302734,
+          "best_conf_joint": 56.072723388671875,
+          "best_conf_256": 59.25436782836914,
+          "best_conf_1k": 52.891075134277344,
+          "wall_sec": 109.94
+        },
+        "phase2_S1": {
+          "germinated": false,
+          "apoptosis_total": 0.0,
+          "w_cort_motor_l1": 0.0,
+          "S0_fit": -90.42992401123047,
+          "S0_dL_phi": -0.0096893310546875,
+          "S6_fit": -91.41764831542969,
+          "S1_fit": -92.21438598632812,
+          "S1_dL_phi": 0.01988983154296875,
+          "zero_cortex_S1_fit": -92.25749969482422,
+          "delta_cortex_S1": 0.04311370849609375,
+          "S1_actH": 0.0,
+          "S1_known_1hop_acc": 0.0,
+          "S1_1h_dom": 0.0,
+          "N256_v38_fit": -92.24408721923828,
+          "N1024_v38_fit": -92.19764709472656,
+          "N256_v16_fit": -92.32841491699219,
+          "N1024_v16_fit": -92.25157165527344,
+          "pos_256_to_1k_slope": true
+        },
+        "phase5_S5": {
+          "germinated": false,
+          "apoptosis_total": 0.0,
+          "w_cort_motor_l1": 0.0,
+          "S0_fit": -90.42992401123047,
+          "S0_dL_phi": -0.0096893310546875,
+          "S6_fit": -91.41764831542969,
+          "S1_fit": -92.21438598632812,
+          "S1_dL_phi": 0.01988983154296875,
+          "zero_cortex_S1_fit": -92.25749969482422,
+          "delta_cortex_S1": 0.04311370849609375,
+          "S1_actH": 0.0,
+          "S1_known_1hop_acc": 0.0,
+          "S1_1h_dom": 0.0,
+          "N256_v38_fit": -92.24408721923828,
+          "N1024_v38_fit": -92.19764709472656,
+          "N256_v16_fit": -92.32841491699219,
+          "N1024_v16_fit": -92.25157165527344,
+          "pos_256_to_1k_slope": true
+        }
+      },
+      "202": {
+        "germinated": false,
+        "best_delta_cortex_S1": -0.03326416015625,
+        "strong_35_pos_slope": false,
+        "soup_init": {
+          "soup_stage": 0,
+          "soup_size": 32768,
+          "soup_stds": [
+            0.24,
+            0.36,
+            0.5,
+            0.68
+          ],
+          "n_rotating_batches": 4,
+          "top_k_confirmed": 64,
+          "per_stratum": {
+            "0.24": {
+              "weight_std": 0.24,
+              "n_genomes": 8192,
+              "n_above_stone": 16,
+              "best_screen_fit": -14.647188186645508
+            },
+            "0.36": {
+              "weight_std": 0.36,
+              "n_genomes": 8192,
+              "n_above_stone": 28,
+              "best_screen_fit": -22.189971923828125
+            },
+            "0.50": {
+              "weight_std": 0.5,
+              "n_genomes": 8192,
+              "n_above_stone": 15,
+              "best_screen_fit": -15.75935173034668
+            },
+            "0.68": {
+              "weight_std": 0.68,
+              "n_genomes": 8192,
+              "n_above_stone": 9,
+              "best_screen_fit": 14.685661315917969
+            }
+          },
+          "top64_stratum_hist": {
+            "0.24": 16,
+            "0.36": 26,
+            "0.50": 14,
+            "0.68": 8
+          },
+          "winning_soup_std": 0.24,
+          "n_above_stone_screen": 68,
+          "n_above_stone_conf": 41,
+          "best_screen_fit": 14.685661315917969,
+          "best_conf_joint": -7.970547676086426,
+          "best_conf_256": 4.77532434463501,
+          "best_conf_1k": -20.716419219970703,
+          "wall_sec": 110.2
+        },
+        "phase2_S1": {
+          "germinated": false,
+          "apoptosis_total": 0.0,
+          "w_cort_motor_l1": 0.18110236220472442,
+          "S0_fit": -90.53446960449219,
+          "S0_dL_phi": -0.106475830078125,
+          "S6_fit": -91.5445556640625,
+          "S1_fit": -92.34012603759766,
+          "S1_dL_phi": -0.08756256103515625,
+          "zero_cortex_S1_fit": -92.3068618774414,
+          "delta_cortex_S1": -0.03326416015625,
+          "S1_actH": 0.12283697724342346,
+          "S1_known_1hop_acc": 0.0,
+          "S1_1h_dom": 0.000646830530401035,
+          "N256_v38_fit": -92.394775390625,
+          "N1024_v38_fit": -92.44438171386719,
+          "N256_v16_fit": -92.50685119628906,
+          "N1024_v16_fit": -92.43217468261719,
+          "pos_256_to_1k_slope": true
+        },
+        "phase5_S5": {
+          "germinated": false,
+          "apoptosis_total": 0.0,
+          "w_cort_motor_l1": 0.18110236220472442,
+          "S0_fit": -90.53446960449219,
+          "S0_dL_phi": -0.106475830078125,
+          "S6_fit": -91.5445556640625,
+          "S1_fit": -92.34012603759766,
+          "S1_dL_phi": -0.08756256103515625,
+          "zero_cortex_S1_fit": -92.3068618774414,
+          "delta_cortex_S1": -0.03326416015625,
+          "S1_actH": 0.12283697724342346,
+          "S1_known_1hop_acc": 0.0,
+          "S1_1h_dom": 0.000646830530401035,
+          "N256_v38_fit": -92.394775390625,
+          "N1024_v38_fit": -92.44438171386719,
+          "N256_v16_fit": -92.50685119628906,
+          "N1024_v16_fit": -92.43217468261719,
+          "pos_256_to_1k_slope": true
+        }
+      }
+    }
+  },
+  "phase2_S1_agg": {
+    "n_seeds": 2,
+    "stages_agg": {
+      "S0": {
+        "fitness": {
+          "mean": -90.48219680786133,
+          "sd": 0.07392489793853196,
+          "per_seed": [
+            -90.42992401123047,
+            -90.53446960449219
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.05808258056640625,
+          "sd": 0.06843838978677781,
+          "per_seed": [
+            -0.0096893310546875,
+            -0.106475830078125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.04942210018634796,
+          "sd": 0.06989340436449515,
+          "per_seed": [
+            0.0,
+            0.09884420037269592
+          ]
+        }
+      },
+      "S6": {
+        "fitness": {
+          "mean": -91.4811019897461,
+          "sd": 0.08973704680066705,
+          "per_seed": [
+            -91.41764831542969,
+            -91.5445556640625
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0595703125,
+          "sd": 0.06398228778741802,
+          "per_seed": [
+            -0.0143280029296875,
+            -0.1048126220703125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.05608411133289337,
+          "sd": 0.07931491088062041,
+          "per_seed": [
+            0.0,
+            0.11216822266578674
+          ]
+        }
+      },
+      "S1": {
+        "fitness": {
+          "mean": -92.27725601196289,
+          "sd": 0.0889116429194297,
+          "per_seed": [
+            -92.21438598632812,
+            -92.34012603759766
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.03383636474609375,
+          "sd": 0.07598031544671124,
+          "per_seed": [
+            0.01988983154296875,
+            -0.08756256103515625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0003234152652005175,
+          "sd": 0.0004573782543250631,
+          "per_seed": [
+            0.0,
+            0.000646830530401035
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.06141848862171173,
+          "sd": 0.08685885958928236,
+          "per_seed": [
+            0.0,
+            0.12283697724342346
+          ]
+        },
+        "zero_cortex_S1_fit": {
+          "mean": -92.28218078613281,
+          "sd": 0.034904334062782004,
+          "per_seed": [
+            -92.25749969482422,
+            -92.3068618774414
+          ]
+        },
+        "delta_cortex_S1": {
+          "mean": 0.004924774169921875,
+          "sd": 0.0540073088566477,
+          "per_seed": [
+            0.04311370849609375,
+            -0.03326416015625
+          ]
+        }
+      },
+      "S2": {
+        "fitness": {
+          "mean": -92.29195404052734,
+          "sd": 0.058317751347553855,
+          "per_seed": [
+            -92.25071716308594,
+            -92.33319091796875
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.045566558837890625,
+          "sd": 0.047048021230528876,
+          "per_seed": [
+            -0.012298583984375,
+            -0.07883453369140625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.05895797908306122,
+          "sd": 0.08337917362937443,
+          "per_seed": [
+            0.0,
+            0.11791595816612244
+          ]
+        }
+      },
+      "S3": {
+        "fitness": {
+          "mean": -92.27559280395508,
+          "sd": 0.07144329149821052,
+          "per_seed": [
+            -92.2250747680664,
+            -92.32611083984375
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.05973052978515625,
+          "sd": 0.06168410443181598,
+          "per_seed": [
+            -0.01611328125,
+            -0.1033477783203125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0005605381165919282,
+          "sd": 0.0007927206067113761,
+          "per_seed": [
+            0.0,
+            0.0011210762331838565
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.059874311089515686,
+          "sd": 0.08467506278053889,
+          "per_seed": [
+            0.0,
+            0.11974862217903137
+          ]
+        }
+      },
+      "S4": {
+        "fitness": {
+          "mean": -92.27574920654297,
+          "sd": 0.09504552666431118,
+          "per_seed": [
+            -92.20854187011719,
+            -92.34295654296875
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.034473419189453125,
+          "sd": 0.11133241762807297,
+          "per_seed": [
+            0.04425048828125,
+            -0.11319732666015625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.0644245445728302,
+          "sd": 0.09111006468460645,
+          "per_seed": [
+            0.0,
+            0.1288490891456604
+          ]
+        }
+      },
+      "S5": {
+        "fitness": {
+          "mean": -92.28240585327148,
+          "sd": 0.0810568190561514,
+          "per_seed": [
+            -92.22509002685547,
+            -92.3397216796875
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.046169281005859375,
+          "sd": 0.07818678725995357,
+          "per_seed": [
+            0.00911712646484375,
+            -0.1014556884765625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0005330490405117271,
+          "sd": 0.0007538451825016498,
+          "per_seed": [
+            0.0,
+            0.0010660980810234541
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.06035959720611572,
+          "sd": 0.08536136098826604,
+          "per_seed": [
+            0.0,
+            0.12071919441223145
+          ]
+        }
+      }
+    },
+    "scaling_L1_K48_dual_agg": {
+      "N256_H192": {
+        "v38_fitness": {
+          "mean": -92.31943130493164,
+          "sd": 0.10655262783214951,
+          "per_seed": [
+            -92.24408721923828,
+            -92.394775390625
+          ]
+        },
+        "v38_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v38_1h_dom": {
+          "mean": 0.0008403361344537816,
+          "sd": 0.0011884147582967187,
+          "per_seed": [
+            0.0,
+            0.0016806722689075631
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.41763305664062,
+          "sd": 0.12617350310051706,
+          "per_seed": [
+            -92.32841491699219,
+            -92.50685119628906
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N1024_H960": {
+        "v38_fitness": {
+          "mean": -92.32101440429688,
+          "sd": 0.17446772234781607,
+          "per_seed": [
+            -92.19764709472656,
+            -92.44438171386719
+          ]
+        },
+        "v38_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v38_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.34187316894531,
+          "sd": 0.1277056253375851,
+          "per_seed": [
+            -92.25157165527344,
+            -92.43217468261719
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N4096_H4032": {
+        "v38_fitness": {
+          "mean": -92.3380241394043,
+          "sd": 0.15362762304572536,
+          "per_seed": [
+            -92.2293930053711,
+            -92.4466552734375
+          ]
+        },
+        "v38_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v38_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.34091186523438,
+          "sd": 0.1359272953703022,
+          "per_seed": [
+            -92.24479675292969,
+            -92.43702697753906
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "diagnostics_agg": {
+      "w_cort_motor_l1": {
+        "mean": 0.09055118110236221,
+        "sd": 0.12805870840386294,
+        "per_seed": [
+          0.0,
+          0.18110236220472442
+        ]
+      },
+      "w_coch_motor_diag": {
+        "mean": 0.12204724409448821,
+        "sd": 0.4127109461059279,
+        "per_seed": [
+          0.41387795275590555,
+          -0.16978346456692914
+        ]
+      },
+      "w_coch_motor_offdiag": {
+        "mean": 0.06450365579302585,
+        "sd": 0.06755892264008138,
+        "per_seed": [
+          0.016732283464566927,
+          0.11227502812148477
+        ]
+      },
+      "w_coch_motor_margin": {
+        "mean": 0.05754358830146239,
+        "sd": 0.48026986874600924,
+        "per_seed": [
+          0.39714566929133865,
+          -0.2820584926884139
+        ]
+      },
+      "th_motor": {
+        "mean": 0.6143248328626592,
+        "sd": 0.068415961401441,
+        "per_seed": [
+          0.5659474426143031,
+          0.6627022231110151
+        ]
+      },
+      "th_cort_eff": {
+        "mean": 0.6167397166899792,
+        "sd": 0.07089188139171812,
+        "per_seed": [
+          0.5666115866268229,
+          0.6668678467531355
+        ]
+      }
+    }
+  },
+  "phase5_S5_agg": {
+    "n_seeds": 2,
+    "stages_agg": {
+      "S0": {
+        "fitness": {
+          "mean": -90.48219680786133,
+          "sd": 0.07392489793853196,
+          "per_seed": [
+            -90.42992401123047,
+            -90.53446960449219
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.05808258056640625,
+          "sd": 0.06843838978677781,
+          "per_seed": [
+            -0.0096893310546875,
+            -0.106475830078125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.04942210018634796,
+          "sd": 0.06989340436449515,
+          "per_seed": [
+            0.0,
+            0.09884420037269592
+          ]
+        }
+      },
+      "S6": {
+        "fitness": {
+          "mean": -91.4811019897461,
+          "sd": 0.08973704680066705,
+          "per_seed": [
+            -91.41764831542969,
+            -91.5445556640625
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.0595703125,
+          "sd": 0.06398228778741802,
+          "per_seed": [
+            -0.0143280029296875,
+            -0.1048126220703125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.05608411133289337,
+          "sd": 0.07931491088062041,
+          "per_seed": [
+            0.0,
+            0.11216822266578674
+          ]
+        }
+      },
+      "S1": {
+        "fitness": {
+          "mean": -92.27725601196289,
+          "sd": 0.0889116429194297,
+          "per_seed": [
+            -92.21438598632812,
+            -92.34012603759766
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.03383636474609375,
+          "sd": 0.07598031544671124,
+          "per_seed": [
+            0.01988983154296875,
+            -0.08756256103515625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0003234152652005175,
+          "sd": 0.0004573782543250631,
+          "per_seed": [
+            0.0,
+            0.000646830530401035
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.06141848862171173,
+          "sd": 0.08685885958928236,
+          "per_seed": [
+            0.0,
+            0.12283697724342346
+          ]
+        },
+        "zero_cortex_S1_fit": {
+          "mean": -92.28218078613281,
+          "sd": 0.034904334062782004,
+          "per_seed": [
+            -92.25749969482422,
+            -92.3068618774414
+          ]
+        },
+        "delta_cortex_S1": {
+          "mean": 0.004924774169921875,
+          "sd": 0.0540073088566477,
+          "per_seed": [
+            0.04311370849609375,
+            -0.03326416015625
+          ]
+        }
+      },
+      "S2": {
+        "fitness": {
+          "mean": -92.29195404052734,
+          "sd": 0.058317751347553855,
+          "per_seed": [
+            -92.25071716308594,
+            -92.33319091796875
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.045566558837890625,
+          "sd": 0.047048021230528876,
+          "per_seed": [
+            -0.012298583984375,
+            -0.07883453369140625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.05895797908306122,
+          "sd": 0.08337917362937443,
+          "per_seed": [
+            0.0,
+            0.11791595816612244
+          ]
+        }
+      },
+      "S3": {
+        "fitness": {
+          "mean": -92.27559280395508,
+          "sd": 0.07144329149821052,
+          "per_seed": [
+            -92.2250747680664,
+            -92.32611083984375
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.05973052978515625,
+          "sd": 0.06168410443181598,
+          "per_seed": [
+            -0.01611328125,
+            -0.1033477783203125
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0005605381165919282,
+          "sd": 0.0007927206067113761,
+          "per_seed": [
+            0.0,
+            0.0011210762331838565
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.059874311089515686,
+          "sd": 0.08467506278053889,
+          "per_seed": [
+            0.0,
+            0.11974862217903137
+          ]
+        }
+      },
+      "S4": {
+        "fitness": {
+          "mean": -92.27574920654297,
+          "sd": 0.09504552666431118,
+          "per_seed": [
+            -92.20854187011719,
+            -92.34295654296875
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.034473419189453125,
+          "sd": 0.11133241762807297,
+          "per_seed": [
+            0.04425048828125,
+            -0.11319732666015625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.0644245445728302,
+          "sd": 0.09111006468460645,
+          "per_seed": [
+            0.0,
+            0.1288490891456604
+          ]
+        }
+      },
+      "S5": {
+        "fitness": {
+          "mean": -92.28240585327148,
+          "sd": 0.0810568190561514,
+          "per_seed": [
+            -92.22509002685547,
+            -92.3397216796875
+          ]
+        },
+        "delta_L_phi": {
+          "mean": -0.046169281005859375,
+          "sd": 0.07818678725995357,
+          "per_seed": [
+            0.00911712646484375,
+            -0.1014556884765625
+          ]
+        },
+        "repro": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "known_1hop_chord_dom": {
+          "mean": 0.0005330490405117271,
+          "sd": 0.0007538451825016498,
+          "per_seed": [
+            0.0,
+            0.0010660980810234541
+          ]
+        },
+        "nursery_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "nursery_chord_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l1_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l2_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "seq_l3_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "post_mut_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_2hop_late_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "trust_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "awake_final": {
+          "mean": 224.0,
+          "sd": 0.0,
+          "per_seed": [
+            224.0,
+            224.0
+          ]
+        },
+        "apoptosis_total": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_active_hid": {
+          "mean": 0.06035959720611572,
+          "sd": 0.08536136098826604,
+          "per_seed": [
+            0.0,
+            0.12071919441223145
+          ]
+        }
+      }
+    },
+    "scaling_L1_K48_dual_agg": {
+      "N256_H192": {
+        "v38_fitness": {
+          "mean": -92.31943130493164,
+          "sd": 0.10655262783214951,
+          "per_seed": [
+            -92.24408721923828,
+            -92.394775390625
+          ]
+        },
+        "v38_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v38_1h_dom": {
+          "mean": 0.0008403361344537816,
+          "sd": 0.0011884147582967187,
+          "per_seed": [
+            0.0,
+            0.0016806722689075631
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.41763305664062,
+          "sd": 0.12617350310051706,
+          "per_seed": [
+            -92.32841491699219,
+            -92.50685119628906
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N1024_H960": {
+        "v38_fitness": {
+          "mean": -92.32101440429688,
+          "sd": 0.17446772234781607,
+          "per_seed": [
+            -92.19764709472656,
+            -92.44438171386719
+          ]
+        },
+        "v38_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v38_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.34187316894531,
+          "sd": 0.1277056253375851,
+          "per_seed": [
+            -92.25157165527344,
+            -92.43217468261719
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "N4096_H4032": {
+        "v38_fitness": {
+          "mean": -92.3380241394043,
+          "sd": 0.15362762304572536,
+          "per_seed": [
+            -92.2293930053711,
+            -92.4466552734375
+          ]
+        },
+        "v38_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "v38_1h_dom": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "legacy_v16_fitness": {
+          "mean": -92.34091186523438,
+          "sd": 0.1359272953703022,
+          "per_seed": [
+            -92.24479675292969,
+            -92.43702697753906
+          ]
+        },
+        "legacy_v16_known_acc": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "diagnostics_agg": {
+      "w_cort_motor_l1": {
+        "mean": 0.09055118110236221,
+        "sd": 0.12805870840386294,
+        "per_seed": [
+          0.0,
+          0.18110236220472442
+        ]
+      },
+      "w_coch_motor_diag": {
+        "mean": 0.12204724409448821,
+        "sd": 0.4127109461059279,
+        "per_seed": [
+          0.41387795275590555,
+          -0.16978346456692914
+        ]
+      },
+      "w_coch_motor_offdiag": {
+        "mean": 0.06450365579302585,
+        "sd": 0.06755892264008138,
+        "per_seed": [
+          0.016732283464566927,
+          0.11227502812148477
+        ]
+      },
+      "w_coch_motor_margin": {
+        "mean": 0.05754358830146239,
+        "sd": 0.48026986874600924,
+        "per_seed": [
+          0.39714566929133865,
+          -0.2820584926884139
+        ]
+      },
+      "th_motor": {
+        "mean": 0.6143248328626592,
+        "sd": 0.068415961401441,
+        "per_seed": [
+          0.5659474426143031,
+          0.6627022231110151
+        ]
+      },
+      "th_cort_eff": {
+        "mean": 0.6167397166899792,
+        "sd": 0.07089188139171812,
+        "per_seed": [
+          0.5666115866268229,
+          0.6668678467531355
+        ]
+      }
+    }
+  }
+}
