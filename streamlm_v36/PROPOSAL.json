@@ -1,0 +1,24 @@
+{
+  "version": "StreamLM v36",
+  "branch": "research/v36-streamdna-aligned-cortical-awakening",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | StreamDNA v9.4-Aligned Cortical Awakening: Embryonic Cortex->Motor Birth Efferents + Starvation Urgency (C_basal=0.095 S0 / 0.105 S1..5) + Blocked Study-Then-Forage Spacing + Multi-Temperature 32,768 Zero-Mean Primordial Soup",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Preserves exact negative core complexity delta vs locked v16 anchor (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 port-ID synaptic bans in brain core, 0 hand-split lamina pools, 0 artificial cue tokens, 0 external argmax/softmax). Closes the three coupled root causes of cortical silence in v33-v35 via StreamDNA v9.4-aligned natural physics & search: (1) restores embryonic sparse zero-mean cortical->motor birth projections by unifying birth_weight_q post-filter to !slm36_is_plastic_post(i) (0 added branches, 0 added floats); (2) raises basal metabolic urgency to StreamDNA v9.4 levels (C_basal=0.095 S0 / 0.105 S1..5, 43.3% Silent-Stone lifespan; STAGE_LEGACY_V16=99 untouched); (3) replaces interleaved single-rule trickles in S0/S1 with blocked 2-pass upfront study + 28-tick prose consolidation gap + at most one mid-stream full-vocabulary review, verified by a 5th Check 6d zero-cortex recency-cache oracle (plastic_recency_cache_k2 < -80.0, repro == 0); (4) stratifies the 32,768 zero-mean Gaussian primordial soup equally across 4 variance strata (0.32, 0.60, 0.90, 1.20) with basin-adaptive Sep-CMA-ES sigma scaling.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    80,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=440, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 incl. 6-policy Check 6d (all 5 zero-cortex policies incl. plastic_recency_cache_k2 < -80.0, repro=0 << conjunction_2tick > +350), Check 9 STE <-> C++17 parity (< 1e-5 rel_dw), 9/9 sm_120 CUDA parity (0 register spills), and deterministic 2-seed cortical germination gate on seed=101, 202 (apoptosis_total == 0 AND W_cortM_L1 > 0.5 AND S1_mean_active_hid >= 0.25 AND delta_cortex_S1 >= 15.0 on either phase2_S1 or phase5_S5; or 1/2 seed delta_cortex_S1 >= 40.0 with positive N=256->1,024 slope and other >= 10.0), continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + 100k marathon + [BL-Gate-3] audit-verdict if passed, else hard-stopping cleanly with 0 retries."
+}
