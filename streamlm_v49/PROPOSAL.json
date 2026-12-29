@@ -1,0 +1,22 @@
+{
+  "version": "StreamLM v49",
+  "branch": "research/v49-single-var-decrutched-mitosis-apoptosis",
+  "track": "Route-B Strictly Single-Variable Subtraction: Remove all 4 mitosis & apoptosis structural plasticity nanny-lock magic floats in Section 5 of core/streamlm_v49.hpp (0.5 trophic threshold -> 0, hand-coded 0.5*w_par + 0.15*hash_normal clone interpolation -> native zero-residual dna.birth_weight_q morphogenesis, and 1e-3 apoptosis rate cutoff -> hardware int8 LSB SLM49_Q_INV) | floats = 42 <= 66 (-24 vs v16, -4 vs v48), branches = 73 <= 77 (-4 vs v16, -2 vs v48), 2,588 B @ H=16 u_dim=4 | 0 outer-loop & 0 ecology diff vs v48 (16bf93c) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Removed all 4 mitosis/apoptosis structural plasticity nanny magic floats: 0.5 trophic mitosis threshold -> 0, hand-coded 0.5*w_par + 0.15*hash_normal clone formula -> native zero-residual dna.birth_weight_q morphogenesis, and 1e-3 apoptosis rate cutoff -> hardware int8 LSB SLM49_Q_INV",
+  "core_branch_delta": -4,
+  "core_float_delta": -24,
+  "scale_rungs": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (strictly single-variable subtraction in core/streamlm_v49.hpp vs v48: branches <= 73 <= 77 [-4 vs v16, -2 vs v48], floats = 42 <= 66 [-24 vs v16, -4 vs v48], 2,588 B @ H=16 u_dim=4, 0 occurrences of w_par/best_tr=Real(0.5)/0.15*hash_normal/rate<Real(1e-3)/pv_k_star/0.12*/1.25*/-0.02/0.90*sig/0.45/0.16/0.965/th_ca/speak_th/vocal_chord_amp/pred_act/best_act, 0 outer-loop/ecology diff vs v48), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1g banning w_par, best_tr=Real(0.5), 0.15*hash_normal, and rate<Real(1e-3) in core/streamlm_v49+.hpp), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 26/26 Gate-0 checks (incl. Check 0i de-crutched mitosis/apoptosis trophic in (0, 0.5) neurogenesis + exact energy conservation + lossless sparse==dense), 10/10 sm_120 CUDA parity fixtures (0 register spills on both kernels), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}

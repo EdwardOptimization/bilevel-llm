@@ -325,6 +325,31 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v48+ uses 0-magic-float biophysical shunting!"
                 )
 
+    # 1g. core/streamlm_v*.hpp: permanently ban mitosis/apoptosis nanny-lock magic floats in v49+
+    if vnum >= 49 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bw_par\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned hand-coded parent-clone variable (`w_par`); "
+                    f"v49+ uses native zero-residual `dna.birth_weight_q(...)` morphogenesis!"
+                )
+            if re.search(r"\bbest_tr\s*=\s*Real\s*\(\s*0\.5", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned mitosis trophic nanny threshold (`best_tr = Real(0.5)`); "
+                    f"v49+ uses `best_tr = Real(0)`!"
+                )
+            if re.search(r"0\.15f?\s*\*\s*slm\d+_hash_normal", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned mitosis jitter magic constant (`0.15 * slm*_hash_normal`); "
+                    f"v49+ uses native zero-residual `dna.birth_weight_q(...)` morphogenesis!"
+                )
+            if re.search(r"\brate\s*\[[^\]]+\]\s*<\s*Real\s*\(\s*1e-3", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned arbitrary apoptosis cutoff (`rate[...] < Real(1e-3)`); "
+                    f"v49+ unifies to hardware int8 LSB `SLM49_Q_INV`!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
