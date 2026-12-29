@@ -1,0 +1,22 @@
+{
+  "version": "StreamLM v46",
+  "branch": "research/v46-single-var-contractive-evolved-s1-decay",
+  "track": "Route-B Strictly Single-Variable Subtraction: Replace v44 hardcoded 0.965 S1 decay constant with DNA-evolved contractive decay gate s1_dec = sig(s1_p + o[3]) in (0, 1) (SLM46_L_OUT=4, 647 floats = 2,588 B @ H=16 u_dim=4, zero-mean unit-fan-in muP s1_p init) | 0 outer-loop & 0 ecology diff vs v44 (aaab0ab) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Single-variable replacement of v44 hardcoded 0.965 S1 decay constant with DNA-evolved contractive decay gate s1_dec = sig(s1_p + o[3]) in (0, 1) under zero-mean unit-fan-in muP initialization (0.965 permanently banned, floats=59 [-7 vs v16], 0 outer-loop/ecology diff vs v44)",
+  "core_branch_delta": -2,
+  "core_float_delta": -7,
+  "scale_rungs": [
+    "N=512",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=8192",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (strictly single-variable replacement in core/streamlm_v46.hpp vs v44: branches=75 <= 77 [-4 vs v16, 0 vs v44], floats=59 <= 66 [-7 vs v16, -1 vs v44], 2,588 B @ H=16 u_dim=4, 0 occurrences of 0.965, 0 th_ca, 0 speak_th/vocal_chord_amp, 0 pred_act/best_act, 0 outer-loop/ecology diff vs v44), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1d banning 0.965 in core/streamlm_v45+.hpp), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 23/23 Gate-0 checks (incl. Check 0f 0 occurrences of 0.965, 100% quiet Lyapunov contraction across random zero-mean soup genomes, dynamic o[3] tag clearing upon blood_dE != 0, and exact 0.000e+00 sparse==dense), 10/10 sm_120 CUDA parity fixtures (0 register spills), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}

@@ -38,6 +38,7 @@ def init_decrutched_dna(
     c_base_out: int = 6,
     l_in: int = 12,
     l_out: int = 3,
+    n_tail: int = 6,
 ) -> np.ndarray:
     """100% pure i.i.d. zero-mean Gaussian cold-start genome with exact fan-in muP."""
     c_in = int(c_base_in) + int(u_dim)
@@ -48,6 +49,14 @@ def init_decrutched_dna(
     cw2 = rng.normal(0.0, weight_std * 0.65, size=(c_out, hc)).astype(np.float32)
     lw1 = rng.normal(0.0, lw1_std, size=(hl, int(l_in))).astype(np.float32)
     lw2 = rng.normal(0.0, weight_std * 0.65, size=(int(l_out), hl)).astype(np.float32)
+    extra_tail = int(n_tail) - 6
+    if extra_tail < 0:
+        raise ValueError(f"n_tail must be >= 6, got {n_tail}")
+    if extra_tail > 0:
+        s1p = rng.normal(0.0, weight_std * math.sqrt(float(hl)), size=(extra_tail,)).astype(np.float32)
+        pvp = rng.normal(0.0, weight_std, size=(2,)).astype(np.float32)
+        devp = rng.normal(0.0, weight_std, size=(4,)).astype(np.float32)
+        return np.concatenate([cw1.reshape(-1), cw2.reshape(-1), lw1.reshape(-1), lw2.reshape(-1), s1p, pvp, devp])
     pvp = rng.normal(0.0, weight_std, size=(2,)).astype(np.float32)
     devp = rng.normal(0.0, weight_std, size=(4,)).astype(np.float32)
     return np.concatenate([cw1.reshape(-1), cw2.reshape(-1), lw1.reshape(-1), lw2.reshape(-1), pvp, devp])
@@ -64,16 +73,17 @@ def duplicate_dna_jitter(
     c_base_out: int = 6,
     l_in: int = 12,
     l_out: int = 3,
+    n_tail: int = 6,
     jitter_tail: bool = True,
 ) -> np.ndarray:
     """Exact function-preserving neutral 2x genome duplication (`jitter_eps == 0 -> max|dfit| == 0`;
     when `jitter_tail=False`, keeps `tail_new = tail` so even non-zero `jitter_eps` has 0.00 parent loss!)."""
     c_in = int(c_base_in) + int(u_dim)
     c_out = int(c_base_out) + 2 * int(u_dim)
-    li, lo = int(l_in), int(l_out)
+    li, lo, nt = int(l_in), int(l_out), int(n_tail)
     hc2, hl2 = hc * 2, hl * 2
     dst = np.zeros(
-        dna_float_count(hc2, hl2, u_dim=u_dim, c_base_in=c_base_in, c_base_out=c_base_out, l_in=li, l_out=lo),
+        dna_float_count(hc2, hl2, u_dim=u_dim, c_base_in=c_base_in, c_base_out=c_base_out, l_in=li, l_out=lo, n_tail=nt),
         dtype=np.float32,
     )
     s_cw1 = 0
@@ -92,11 +102,11 @@ def duplicate_dna_jitter(
     cw2 = src[s_cw2:s_lw1].reshape(c_out, hc)
     lw1 = src[s_lw1:s_lw2].reshape(hl, li)
     lw2 = src[s_lw2:s_tail].reshape(lo, hl)
-    tail = src[s_tail : s_tail + 6]
+    tail = src[s_tail : s_tail + nt]
 
     jit_c = rng.normal(0.0, jitter_eps, size=cw1.shape).astype(np.float32) if jitter_eps > 0.0 else np.zeros_like(cw1)
     jit_l = rng.normal(0.0, jitter_eps, size=lw1.shape).astype(np.float32) if jitter_eps > 0.0 else np.zeros_like(lw1)
-    jit_t = rng.normal(0.0, jitter_eps, size=(6,)).astype(np.float32) if (jitter_tail and jitter_eps > 0.0) else np.zeros((6,), dtype=np.float32)
+    jit_t = rng.normal(0.0, jitter_eps, size=(nt,)).astype(np.float32) if (jitter_tail and jitter_eps > 0.0) else np.zeros((nt,), dtype=np.float32)
 
     dst[d_cw1:d_cw2] = np.vstack([cw1, cw1 + jit_c]).reshape(-1)
     dst_cw2 = np.zeros((c_out, hc2), dtype=np.float32)
@@ -107,7 +117,7 @@ def duplicate_dna_jitter(
     dst_lw2 = np.zeros((lo, hl2), dtype=np.float32)
     dst_lw2[:, :hl] = lw2
     dst[d_lw2:d_tail] = dst_lw2.reshape(-1)
-    dst[d_tail : d_tail + 6] = tail + jit_t
+    dst[d_tail : d_tail + nt] = tail + jit_t
     return dst
 
 
