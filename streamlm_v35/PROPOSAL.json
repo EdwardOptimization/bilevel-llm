@@ -1,0 +1,21 @@
+{
+  "version": "StreamLM v35",
+  "branch": "research/v35-symmetric-latinsquare-cortical-routing",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | 100% Pure Darwinian Zero-BPTT + Symmetric Balanced Latin-Square Minimal-Pair Phonology (S0..S2 & S3 Forage) + Restored v16 Adult E_toxin=12.0 (S1) / 9.5 (S0)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Zero functional diff on core/streamlm_v35.hpp vs v34 (3c4c19a), strictly preserving negative complexity delta vs clean v16 anchor (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 port-ID synaptic bans in brain core, 0 external argmax/softmax). Closes the three coupled zero-cortex loopholes exposed in v34 strictly via natural ecology pressure: (1) replaces asymmetric 8xm_v minimal pairs with symmetric balanced m_c x m_v Latin-Square grids (4x4, 5x5, 6x6, 6x8, 8x8) extended across S0, S1, S2 and Stage-3 5x5 forage; (2) restores v16 exact adult E_toxin=12.0 on Stage 1 (25.0% break-even >> 20.0%/16.7%/12.5%) and E_toxin=9.5 on Stage 0 (20.88% break-even > 20.0%), closing both C_i first-byte blur and 2-tick additive cochlea->motor superposition below Silent Stone; (3) upgrades K_256=25 (5x5), K_1k=36 (6x6), adds Zero-Cortex ablation (delta_cortex_S1), and aligns [BL-Gate-3] scaling audit apples-to-apples on phase2_S1 (L1 specialist) alongside phase5_S5.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    "N=256",
+    "N=1024",
+    "N=2048",
+    "N=4096",
+    "N=16384"
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=440, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 incl. 5-policy Check 6d (mono_vowel_1tick, mono_consonant_argmax, mono_consonant_blur, linear_2tick_chord all < 0 & < Silent Stone << conjunction_2tick > +350), 9/9 sm_120 CUDA parity (0 register spills), and deterministic 2-seed cortical germination gate on seed=101, 202 (apoptosis_total == 0 AND W_cortM_L1 > 0.5 AND delta_cortex_S1 > 10.0 on either phase2_S1 or phase5_S5), automatically continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit (phase2_S1 primary apples-to-apples with v16..v25 + phase5_S5 graduate on both v35 Event-ATP Latin-Square bus-conserved AND exact legacy v16 STAGE_LEGACY_V16=99 ruler via audit-verdict) + 100k non-senescent marathon if 2/2 germinate."
+}
