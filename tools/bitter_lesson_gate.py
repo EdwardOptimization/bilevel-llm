@@ -280,6 +280,26 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v45+ requires 100% L_phi-evolved S1 tag dynamics (`s1_raw = clamp(s1_old + ds1, -4, 4)`)!"
                 )
 
+    # 1e. core/streamlm_v*.hpp: permanently ban 0.90 cadec_o horizon cap, 0.45 ca_dec init, and 0.16 cutoff in v47+
+    if vnum >= 47 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\b0\.90f?\s*\*\s*\w*sig", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned `0.90 * sig(...)` calcium horizon ceiling; "
+                    f"v47+ requires unbounded `cadec_o = sig(o[ob + 5])` in `(0, 1)`!"
+                )
+            if re.search(r"\b0\.45f?\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned redundant `0.45` ca_dec initialization; "
+                    f"v47+ initializes `ca_dec = Real(0)`!"
+                )
+            if re.search(r"\b0\.16f?\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned arbitrary `0.16` post-Ca cutoff; "
+                    f"v47+ unifies flush-to-zero cutoffs to exact int8 hardware LSB `SLM47_Q_INV`!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
