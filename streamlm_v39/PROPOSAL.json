@@ -1,0 +1,25 @@
+{
+  "version": "StreamLM v39",
+  "branch": "research/v39-longhorizon-staple-batesian-cortex",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | Closed-Group Cyclic Latin Square (Z_4/Z_5/Z_6/8x6-Z_8/Z_8) + 3 Disjoint Byte Pools + Unified Long-Horizon Batesian Stream (S0/S1: 4 Non-Reviewed Birth Staples + Blocked Latin Study) + 4-Strata 32,768 Zero-Mean Soup (0.24, 0.36, 0.50, 0.68)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Preserves exact 0 functional diff vs v38 core (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, x_coch48=2.0, tabula-rasa W_birth[motor <- cortex]==0, 0 port-ID synaptic bans, 0 hand-split lamina pools, 0 artificial cue tokens, 0 external argmax/softmax) and exact v38 constant physiology (c_hid_maint=0.0, c_spike_atp=0.004, c_vesicle_atp=0.0025, c_plast_atp=0.004, C_basal=0.052 [S0]/0.064 [S1..S5], E_toxin=9.5 [S0]/12.0 [S1], STAGE_LEGACY_V16=99 untouched). Removes v38's colliding K_block=2/8 (Stage 6) sequential mini-block cycling (which selected ~20-50 tick fast-erasing L_phi that forgot 23/25 of S1) and removes v38's Z_8 5x5 subgrid row-intersect-col nonlinear threshold leak (|Row cap Col|=3.29 -> 30.4% > 25% break-even). Replaces both with closed-group cyclic Latin Squares (Z_4, Z_5, Z_6, 8x6 over Z_8, Z_8) over 3 strictly character-disjoint byte pools (8 staple + 4 unknown + 20 Latin <= 32) and a unified 2,200-tick long-horizon Batesian stream for Stage 0 and Stage 1 (4 non-reviewed birth staples queried over 2,200 ticks: 5 total in S0 for +64.7 cal non-erasing foothold, 3 total in S1 for anti-Silent-Stone bridge strictly below 140.8 cal basal drain, followed by blocked Latin-Square study and foraging) evolved via a clean 5-phase 440-gen Sep-CMA-ES schedule.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=440, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 incl. upgraded 9-policy two-part Check 6d-A (pure Latin include_staples=False: nonlinear_row_col_intersect & 4 linear ZC < 0 & uncens_E < Stone & repro=0; plastic_recency_cache_k2 & fast_overwrite_window80 < -55.0 & repro=0; conjunction_2tick > +700 S0 / > +2,500 S1) and Check 6d-B (actual Batesian include_staples=True: fast_overwrite_window80 < -60.0 & repro=0 on S0(25) and S1(25/36/48); all 8 non-cortical policies strictly below cortical break-even & repro=0 on S1 while ideal_staple_only_zc > Stone + 25.0 << conjunction_2tick > +2,500), Check 9 STE <-> C++17 parity (< 1e-5 rel_dw), 9/9 sm_120 CUDA parity across S0..S5 (0 register spills), and deterministic 2-seed cortical germination gate on seed=101, 202 (apoptosis_total == 0 AND W_cortM_L1 > 0.5 AND S1_mean_active_hid >= 0.25 AND delta_cortex_S1 >= 15.0 on either phase2_S1 or phase5_S5; or 1/2 seed delta_cortex_S1 >= 35.0 with positive N=256->1,024 slope and other >= 8.0), continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + 100k marathon + [BL-Gate-3] audit-verdict if passed, else hard-stopping cleanly with 0 retries."
+}
