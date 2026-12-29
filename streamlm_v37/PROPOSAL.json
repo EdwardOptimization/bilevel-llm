@@ -1,0 +1,24 @@
+{
+  "version": "StreamLM v37",
+  "branch": "research/v37-tabula-motor-zeronursery-uncensored-forage",
+  "track": "Route-B (N_evol = {256, 1,024} -> blind 2k/4k/16k) | Tabula-Rasa Motor Readout (0 diff vs v35 core) + Zero Default Nursery Coma Trap + Uncensored Post-Study Forage (C_basal=0.052 S0 / 0.064 S1..5) + Blocked Study-Then-Forage + 4-Strata 32,768 Multi-Temp Soup (0.26, 0.45, 0.68, 0.92)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [256, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Restores exact 0-functional-diff brain core vs v35 with negative complexity delta vs locked v16 anchor (branches=77 [-2 vs v16], floats=62 [-4 vs v16], 2,584 B @ H=16, u_dim=4, 0 port-ID synaptic bans in brain core, 0 hand-split lamina pools, 0 artificial cue tokens, 0 external argmax/softmax). Combines verified insights from v35 and v36 without extra heuristics: (1) restores tabula-rasa motor readout W_birth[motor <- cortex] == 0 (if (i < SLM37_N_BND || j == i) return int8_t(0);) so awake PV+-regulated cortices think covertly with 0.000 random vocal toxin bleed until L_phi writes specific cortical->motor associations; (2) eliminates the default WIN_NURSERY passive RC-capacitor coma trap (default nursery_rounds=0 across ALL stages 0..5, retaining explicit nursery_rounds=3 support for Check 5c); (3) restores uncensored post-study foraging horizon (C_basal=0.052 on S0, C_basal=0.064 on S1..5; STAGE_LEGACY_V16=99 untouched) on top of v36's blocked 2-pass study + 28-tick prose consolidation gap + single mid-stream full-vocabulary review; (4) runs 32,768 zero-mean Gaussian primordial soup across (0.26, 0.45, 0.68, 0.92) with gentle Sep-CMA-ES sigma scaling.",
+  "core_branch_delta": -2,
+  "core_float_delta": -4,
+  "scale_rungs": [
+    80,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 77, floats <= 62 <= 66, 0 banned crutches, 0 functional diff vs v35 core), Gate-2 (PROPOSAL.json), Gate-4A (shared tools.streamlm_harness, 0 pred_act/best_act), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps_per_seed=0, stage_b_gens_per_seed=440, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 21/21 Gate-0 incl. 6-policy Check 6d (4 static ZC < 0 & uncens_E < Stone, plastic_recency_cache_k2 < -12.0 & repro=0, conjunction_2tick > +500 across S0/S1 K=25,36,48), Check 9 STE <-> C++17 parity (< 1e-5 rel_dw), 9/9 sm_120 CUDA parity (0 register spills), and deterministic 2-seed cortical germination gate on seed=101, 202 (apoptosis_total == 0 AND W_cortM_L1 > 0.5 AND S1_mean_active_hid >= 0.25 AND delta_cortex_S1 >= 15.0 on either phase2_S1 or phase5_S5; or 1/2 seed delta_cortex_S1 >= 35.0 with positive N=256->1,024 slope and other >= 8.0), continuing to seed=303 + full 9-rung N=80..16,384 dual-ruler scaling audit + 100k marathon + [BL-Gate-3] audit-verdict if passed, else hard-stopping cleanly with 0 retries."
+}
