@@ -303,9 +303,19 @@ def run_common_static_gates(
     for tok in ("dev_p[1]", "dev_p[2]", "dev_p[3]"):
         _assert(tok in m_bw.group(1), f"Missing '{tok}' in birth_weight_q()")
 
-    m_bs2 = re.search(r"int8_t birth_s2_q\([^)]*\)[^{]*\{(.*?)\n  \}", hpp_code, flags=re.S)
-    _assert(m_bs2 is not None and "dev_p[1]" in m_bs2.group(1), "Missing dev_p[1] in birth_s2_q()")
-    _assert("Real(1.0)" not in m_bs2.group(1) and "Real(1)" not in m_bs2.group(1), "Hardcoded S2=1 in birth_s2_q()")
+    if version_num >= 52:
+        _assert(
+            not re.search(r"\bbirth_s2_q\b", hpp_code),
+            "Banned port-ID birth stamp `birth_s2_q` found in core/streamlm_v52+.hpp!",
+        )
+        _assert(
+            not re.search(r"\bS2_T\b", hpp_code),
+            "Banned `S2_T` matrix found in core/streamlm_v52+.hpp!",
+        )
+    else:
+        m_bs2 = re.search(r"int8_t birth_s2_q\([^)]*\)[^{]*\{(.*?)\n  \}", hpp_code, flags=re.S)
+        _assert(m_bs2 is not None and "dev_p[1]" in m_bs2.group(1), "Missing dev_p[1] in birth_s2_q()")
+        _assert("Real(1.0)" not in m_bs2.group(1) and "Real(1)" not in m_bs2.group(1), "Hardcoded S2=1 in birth_s2_q()")
     print("  [Check 0c]  Shared Static Morphogenesis Anti-Hardcoding (dev_p[0..3]): PASS")
     return {"gpu_threads": int(m_thr.group(1)), "gpu_kernels": n_kernels}
 

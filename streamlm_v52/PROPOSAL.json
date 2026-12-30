@@ -1,0 +1,25 @@
+{
+  "version": "StreamLM v52",
+  "branch": "research/v52-single-var-delete-s2-matrix",
+  "track": "Route-B Strictly Single-Variable Subtraction (Core Legacy Baggage Cleanup Step 1): Complete deletion of S2_T connectome matrix & birth_s2_q port-ID stamp (3 -> 2 synapse states: 1-byte W_T + sparse S1_T, -50% connectome int8 RAM/VRAM; L_phi shrunk from 12->H_l->4 to 11->H_l->3) | floats = 37 <= 66 (-29 vs v16, 0 vs v50), branches = 72 <= 77 (-5 vs v16, -1 vs v50), 615 floats = 2,460 B @ H=16 u_dim=4 (-128 B vs v50) | 0 outer-loop & 0 ecology diff vs v50 (348c02b) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Deleted the entire S2_T int8 connectome matrix and birth_s2_q port-ID sensory birth stamp across C++ core, CUDA kernels, CPU bridge, and PyTorch Meta-BPTT (3 -> 2 synapse states: 1-byte W_T + sparse S1_T; -50% int8 connectome RAM/VRAM; L_phi shrunk 12->H_l->4 to 11->H_l->3; genome 2,588 B -> 2,460 B @ H=16 u_dim=4)",
+  "core_branch_delta": -5,
+  "core_float_delta": -29,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (strictly single-variable subtraction in core/streamlm_v52.hpp vs v50: branches = 72 <= 77 [-5 vs v16, -1 vs v50], floats = 37 <= 66 [-29 vs v16, 0 vs v50], 2,460 B @ H=16 u_dim=4, 1,884 B @ H=16 u_dim=1, required_i8_count(1024) == 1024*1024 [1 byte/synapse, exact 50% int8 RAM/VRAM reduction], 0 occurrences of S2_T / birth_s2_q in core/streamlm_v52.hpp and engine/streamlm_v52_gpu.cu, 0 outer-loop/ecology diff vs v50 @ 348c02b), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1i permanently banning S2_T and birth_s2_q in core/streamlm_v52+.hpp), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 28/28 Gate-0 checks (incl. Check 0k S2_T/birth_s2_q deletion + Check 9 STE parity), 10/10 sm_120 CUDA parity fixtures (0 register spills on both kernels), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}

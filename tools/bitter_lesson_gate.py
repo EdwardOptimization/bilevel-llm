@@ -375,6 +375,21 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v50+ unifies `SLM50_ELIG_CAP = SLM50_W_BOUND`!"
                 )
 
+    # 1i. core/streamlm_v*.hpp: permanently ban legacy S2_T matrix & birth_s2_q port-ID stamp in v52+
+    if vnum >= 52 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bS2_T\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned legacy connectome matrix (`S2_T`); "
+                    f"v52+ uses 2-state synapses (1-byte W_T + sparse S1_T, -50% connectome int8 RAM)!"
+                )
+            if re.search(r"\bbirth_s2_q\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned port-ID birth stamp (`birth_s2_q`); "
+                    f"v52+ permanently deletes S2_T and birth_s2_q!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1225,7 +1240,37 @@ def main() -> int:
             if not g4b_ok_allowed:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 12/12 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1i regression check on synthetic streamlm_v52 containing banned S2_T / birth_s2_q
+            v52_bad = tmp_p / "streamlm_v52"
+            (v52_bad / "core").mkdir(parents=True)
+            (v52_bad / "core" / "streamlm_v52.hpp").write_text(
+                "struct X { int8_t *S2_T; int8_t birth_s2_q() { return 0; } };\n", encoding="utf-8"
+            )
+            (v52_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1i ban on S2_T and birth_s2_q in v52+",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": [512, 1024, 4096],
+                    "core_branch_delta": -5,
+                    "core_float_delta": -29,
+                }),
+                encoding="utf-8",
+            )
+            res_v52_1i = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v52_rule_1i",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v52_bad}/experiments/evolve_streamlm_v52.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            v52_1i_denied = (res_v52_1i.get("decision") == "deny") and ("S2_T" in res_v52_1i.get("reason", ""))
+            print(f"[Self-Test streamlm_v52_rule1i_s2_ban] PreToolUse={'DENIED' if v52_1i_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v52_1i_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 13/13 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0
