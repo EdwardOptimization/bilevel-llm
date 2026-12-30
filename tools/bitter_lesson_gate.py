@@ -350,6 +350,31 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v49+ unifies to hardware int8 LSB `SLM49_Q_INV`!"
                 )
 
+    # 1h. core/streamlm_v*.hpp: permanently ban internal brain head/cap magic floats (2.5, 0.08, 1.2, 0.8) in v50+
+    if vnum >= 50 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"0\.08f?\s*\*\s*ns", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned somatic noise magic constant (`0.08 * ns`); "
+                    f"v50+ unifies somatic thermal dithering to hardware 1-LSB `SLM50_Q_INV * ns * ns`!"
+                )
+            if re.search(r"Real\s*\(\s*1\.2\s*\)\s*\*", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned L_phi ds1 scale magic constant (`Real(1.2) *`); "
+                    f"v50+ unifies ds1 to symmetric unit scale `coact_gate * slm50_tanh(o[1])`!"
+                )
+            if re.search(r"Real\s*\(\s*0\.8\s*\)\s*\*", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned L_phi ds2 scale magic constant (`Real(0.8) *`); "
+                    f"v50+ unifies ds2 to symmetric unit scale `active_gate * slm50_tanh(o[2])`!"
+                )
+            if re.search(r"ELIG_CAP\s*=\s*Real\s*\(\s*2\.5", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned arbitrary calcium cap (`ELIG_CAP = Real(2.5)`); "
+                    f"v50+ unifies `SLM50_ELIG_CAP = SLM50_W_BOUND`!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):

@@ -1,0 +1,22 @@
+{
+  "version": "StreamLM v50",
+  "branch": "research/v50-single-var-hardware-unit-head-scales",
+  "track": "Route-B Strictly Single-Variable Subtraction: Unify the final 5 internal brain head/cap magic floats in core/streamlm_v50.hpp to exact hardware/unit bounds (SLM50_ELIG_CAP = SLM50_W_BOUND deleting 2.5, noise_o = SLM50_Q_INV * ns^2 deleting 0.08, and L_phi head scales (4.0, 1.2, 0.8) -> (SLM50_W_BOUND, 1, 1)), reaching the exact 37-float physical/hardware baseline | floats = 37 <= 66 (-29 vs v16, -5 vs v49), branches = 73 <= 77 (-4 vs v16, 0 vs v49), 2,588 B @ H=16 u_dim=4 | 0 outer-loop & 0 ecology diff vs v49 (a6d0a97) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Unified the final 5 internal brain head/cap magic floats to hardware/unit bounds: SLM50_ELIG_CAP = SLM50_W_BOUND (deleting 2.5), noise_o = SLM50_Q_INV * ns^2 (deleting 0.08), and L_phi head scales (4.0, 1.2, 0.8) -> (SLM50_W_BOUND, 1, 1), reaching the 37-float hardware/world baseline",
+  "core_branch_delta": -4,
+  "core_float_delta": -29,
+  "scale_rungs": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (strictly single-variable subtraction in core/streamlm_v50.hpp vs v49: branches <= 73 <= 77 [-4 vs v16, 0 vs v49], floats = 37 <= 66 [-29 vs v16, -5 vs v49], 2,588 B @ H=16 u_dim=4, 0 occurrences of 0.08*ns/Real(1.2)*/Real(0.8)*/ELIG_CAP=Real(2.5)/w_par/best_tr=Real(0.5)/0.15*hash_normal/rate<Real(1e-3)/pv_k_star/0.12*/1.25*/-0.02/0.90*sig/0.45/0.16/0.965/th_ca/speak_th/vocal_chord_amp/pred_act/best_act, 0 outer-loop/ecology diff vs v49), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1h banning 0.08*ns, Real(1.2)*, Real(0.8)*, and ELIG_CAP=Real(2.5) in core/streamlm_v50+.hpp), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 27/27 Gate-0 checks (incl. Check 0j 37-float hardware/unit head scales + Check 9 STE parity rel_dw ~ 1e-7), 10/10 sm_120 CUDA parity fixtures (g32 med_df=0.00e+00, 0 register spills on both kernels), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
