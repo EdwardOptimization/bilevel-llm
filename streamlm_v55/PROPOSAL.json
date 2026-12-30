@@ -1,0 +1,26 @@
+{
+  "version": "StreamLM v55",
+  "branch": "research/v55-single-var-hardware-lsb-morphogenesis",
+  "track": "Route-B Cohesive Core Legacy Baggage Cleanup Step 3 (Completion): Zero-Constant Uncapped Morphogenesis `birth_weight_q` via Bilateral Pre/Post Partner Handshake (`cc_p = sig(-dev_p[2])^2` in (0, 1)) & Hardware Quantum-to-Unit Geometric Mean / Log-Midpoint (`cc_sig = sqrt(Q_INV) * exp(clamp(dev_p[3], -4, 4))` in [0.0032, 9.69]) | 0 float literals inside StreamLMDNAv55 & StreamLMBrainV55, floats = 35 <= 66 (-31 vs v16, -2 vs v53), branches = 72 <= 77 (-5 vs v16, 0 vs v53), 615 floats = 2,460 B @ H=16 u_dim=4 (1,884 B @ u_dim=1), 1 byte/synapse, subcritical dev_p=0 rms = 0.0887 (+18 dB SNR vs v53 0.0791) | 0 outer-loop & 0 ecology diff vs v53 (b72f9f5) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Deleted the last 2 internal brain/DNA magic float literals in core/streamlm_v55.hpp (legacy v16 ceiling caps `0.20` on cc_p and `0.5` on cc_sig inside birth_weight_q), replacing them with uncapped bilateral pre/post partner handshake `cc_p = sig(-dev_p[2])^2` and hardware int8 quantum-to-unit geometric mean `cc_sig = sqrt(SLM55_Q_INV) * exp(clamp(dev_p[3], -4, 4))` identically across C++ core, both CUDA kernels, PyTorch Meta-BPTT, and Python decode_morphogenesis_v55 — reaching 35 total floats (-31 vs v16, -2 vs v53) and 0 internal brain/DNA magic constants while restoring +18 dB subcritical cold-start SNR (rms=0.0887 @ dev_p=0)",
+  "core_branch_delta": -5,
+  "core_float_delta": -31,
+  "core_float_delta_vs_v53": -2,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches = 72 <= 77 [-5 vs v16], floats = 35 <= 66 [-31 vs v16, -2 vs v53], 0 float literals inside StreamLMDNAv55 and StreamLMBrainV55, 2,460 B @ H=16 u_dim=4, 1,884 B @ H=16 u_dim=1, required_i8_count(1024) == 1024*1024 [1 byte/synapse], 0 occurrences of 0.20*sig/0.5*sig caps across hpp/cu/meta_warmup/symbolic_ecology, 0 functional diff on symbolic_ecology_v55.hpp, evolve_streamlm_v55.py, audit_streamlm_v55.py vs v53 @ b72f9f5), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1k banning 0.20*sig/0.5*sig caps and enforcing floats<=35 in v54+, 15/15 self-test PASS), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 30/30 Gate-0 checks (incl. Check 0m bilateral handshake & log-midpoint morphogenesis + Check 9 STE parity), 10/10 sm_120 CUDA parity fixtures (0 nvcc warnings, 0 bytes spill stores/loads on both kernels), Step-0 seed=101 S0 cortical awakening check (actH_1k >= 2.5), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
