@@ -411,6 +411,29 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v53+ requires biophysical depolarization-only spine calcium (`un_ex = un - th_eff`, `elig_post >= 0`)!"
                 )
 
+    # 1k. core/streamlm_v*.hpp: permanently ban legacy v16-era morphogenesis ceiling caps (`0.20 * sig`, `0.5 * sig`)
+    #     and enforce floats <= 35 (0 internal brain/DNA magic constants) in v54+
+    if vnum >= 54 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            hdr_txt = hdr_hpp.read_text(encoding="utf-8")
+            clean_hdr = strip_cpp_comments(hdr_txt)
+            if re.search(r"0\.20f?\s*\*\s*\w*sig", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned morphogenesis cc_p ceiling cap (`0.20 * sig`); "
+                    f"v54+ requires uncapped simplex `cc_p = sig(-dev_p[2])`!"
+                )
+            if re.search(r"0\.50?f?\s*\*\s*\w*sig", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned morphogenesis cc_sig ceiling cap (`0.5 * sig`); "
+                    f"v54+ requires unbounded `cc_sig = softplus(dev_p[3])`!"
+                )
+            c_hdr = measure_cpp_complexity(hdr_txt)
+            if c_hdr["floats"] > 35:
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} exceeds v54+ float budget ({c_hdr['floats']} > 35); "
+                    f"0 internal brain/DNA magic constants allowed in v54+!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1332,7 +1355,50 @@ def main() -> int:
             if not v53_1j_denied:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 14/14 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1k regression check on synthetic streamlm_v54 containing banned 0.20*sig / 0.5*sig caps & >35 floats
+            v54_bad = tmp_p / "streamlm_v54"
+            (v54_bad / "core").mkdir(parents=True)
+            extra_floats = " ".join(f"float f{k} = {k}.5f;" for k in range(36))
+            (v54_bad / "core" / "streamlm_v54.hpp").write_text(
+                "float f(float d2, float d3) {\n"
+                "  float cc_p = 0.20f * slm54_sig(-d2);\n"
+                "  float cc_sig = 0.5f * slm54_sig(d3);\n"
+                f"  {extra_floats}\n"
+                "  return cc_p + cc_sig;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            (v54_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1k ban on 0.20*sig / 0.5*sig morphogenesis caps and >35 floats in v54+",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": [512, 1024, 4096],
+                    "core_branch_delta": -5,
+                    "core_float_delta": -31,
+                }),
+                encoding="utf-8",
+            )
+            res_v54_1k = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v54_rule_1k",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v54_bad}/experiments/evolve_streamlm_v54.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            reason_1k = res_v54_1k.get("reason", "")
+            v54_1k_denied = (
+                (res_v54_1k.get("decision") == "deny")
+                and ("0.20 * sig" in reason_1k)
+                and ("0.5 * sig" in reason_1k)
+                and ("exceeds v54+ float budget" in reason_1k)
+            )
+            print(f"[Self-Test streamlm_v54_rule1k_morphogenesis_cap_ban] PreToolUse={'DENIED' if v54_1k_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v54_1k_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 15/15 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0
