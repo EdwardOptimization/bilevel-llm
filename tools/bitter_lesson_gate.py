@@ -375,6 +375,35 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v50+ unifies `SLM50_ELIG_CAP = SLM50_W_BOUND`!"
                 )
 
+    # 1i. core/symbolic_ecology_v*.hpp, engine/streamlm_v*_gpu.cu, experiments/meta_warmup_v*.py:
+    #     permanently ban listening-period vocal rehearsal crutch (`m_rehear`) in v51+
+    if vnum >= 51:
+        eng_dir = target_dir / "engine"
+        if core_dir.is_dir():
+            for eco_hpp in sorted(core_dir.glob("symbolic_ecology_v*.hpp")):
+                clean_eco = strip_cpp_comments(eco_hpp.read_text(encoding="utf-8"))
+                if re.search(r"\bm_rehear\b", clean_eco):
+                    errs.append(
+                        f"[Gate-4A FAIL] {eco_hpp.name} contains banned listening-period vocal rehearsal crutch (`m_rehear`); "
+                        f"v51+ requires x_ext[OFF_PHON] === 0 everywhere!"
+                    )
+        if eng_dir.is_dir():
+            for gpu_cu in sorted(eng_dir.glob("streamlm_v*_gpu.cu")):
+                clean_cu = strip_cpp_comments(gpu_cu.read_text(encoding="utf-8"))
+                if re.search(r"\bm_rehear\b", clean_cu):
+                    errs.append(
+                        f"[Gate-4A FAIL] {gpu_cu.name} contains banned listening-period vocal rehearsal crutch (`m_rehear`); "
+                        f"v51+ requires x_ext[OFF_PHON] === 0 everywhere!"
+                    )
+        if exp_dir.is_dir():
+            for mw_py in sorted(exp_dir.glob("meta_warmup_v*.py")):
+                clean_mw = re.sub(r"#[^\n]*", "", mw_py.read_text(encoding="utf-8"))
+                if re.search(r"\bm_rehear\b", clean_mw):
+                    errs.append(
+                        f"[Gate-4A FAIL] {mw_py.name} contains banned listening-period vocal rehearsal crutch (`m_rehear`); "
+                        f"v51+ requires x_ext[OFF_PHON] === 0 everywhere!"
+                    )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1225,7 +1254,48 @@ def main() -> int:
             if not g4b_ok_allowed:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 12/12 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1i regression check on synthetic streamlm_v51 containing banned `m_rehear`
+            v51_bad = tmp_p / "streamlm_v51"
+            for sub in ("core", "engine", "experiments", "tests"):
+                (v51_bad / sub).mkdir(parents=True)
+            (v51_bad / "core" / "streamlm_v51.hpp").write_text("// clean minimal stub\n", encoding="utf-8")
+            (v51_bad / "core" / "symbolic_ecology_v51.hpp").write_text("int m_rehear = 0;\n", encoding="utf-8")
+            (v51_bad / "engine" / "streamlm_v51_gpu.cu").write_text("int m_rehear = 0;\n", encoding="utf-8")
+            (v51_bad / "experiments" / "evolve_streamlm_v51.py").write_text(
+                "from tools.streamlm_harness import AsyncBatchPrefetcher, SepCMAES\n", encoding="utf-8"
+            )
+            (v51_bad / "experiments" / "meta_warmup_v51.py").write_text(
+                "import torch\nfrom tools.streamlm_harness import init_decrutched_dna\n"
+                "step_fn = torch.compile(lambda x: x)\nm_rehear = 0\n", encoding="utf-8"
+            )
+            (v51_bad / "tests" / "test_gate0_v51.py").write_text(
+                "from tools.streamlm_harness import run_common_static_gates\n", encoding="utf-8"
+            )
+            (v51_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "delete listening vocal rehearsal crutch m_rehear",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": ["N=512", "N=1024", "N=4096"],
+                    "core_branch_delta": -4,
+                    "core_float_delta": -29,
+                }),
+                encoding="utf-8",
+            )
+            res_v51_bad = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v51_m_rehear",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v51_bad}/experiments/evolve_streamlm_v51.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            v51_bad_denied = (res_v51_bad.get("decision") == "deny") and ("m_rehear" in res_v51_bad.get("reason", ""))
+            print(f"[Self-Test streamlm_v51_banned_m_rehear] PreToolUse={'DENIED' if v51_bad_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v51_bad_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 13/13 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0

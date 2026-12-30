@@ -1,0 +1,25 @@
+{
+  "version": "v51",
+  "branch": "research/v51-single-var-zero-vocal-clamp-bone-conduction",
+  "track": "Route-B Strictly Single-Variable Subtraction: Permanently eliminate the listening-period vocal rehearsal crutch (x_ext[OFF_PHON] === 0 everywhere, 0 occurrences of m_rehear) via 1-predicate corticobulbar birth-axon unification (!slm51_is_plastic_post(i) in birth_weight_q, 0 new floats, 0 new branches), continuous bone-conduction + air cochlear superposition, per-life S_8 perm_phon shuffle, and 6-round natural infant crib echoic babbling (288 ticks, 1.0 cal/win, +48 cal max) | floats = 37 <= 66 (-29 vs v16, 0 vs v50), branches = 73 <= 77 (-4 vs v16, 0 vs v50), 2,588 B @ H=16 u_dim=4 | 0 outer-loop diff vs v50 (348c02b) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Permanently eliminated the listening-period vocal rehearsal crutch (x_ext[OFF_PHON] === 0 on EVERY tick 0..T-1, 0 occurrences of m_rehear) and removed the artificial port-ID wall in birth_weight_q blocking embryonic corticobulbar axons (!slm51_is_plastic_post(i)), paired with continuous bone-conduction + air cochlear superposition, per-life S_8 perm_phon shuffle, and 6-round natural infant crib echoic babbling (288 ticks, 1.0 cal/win)",
+  "core_branch_delta": -4,
+  "core_float_delta": -29,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (floats = 37 <= 66 [-29 vs v16, 0 vs v50], branches = 73 <= 77 [-4 vs v16, 0 vs v50], 2,588 B @ H=16 u_dim=4, exact 1-predicate !slm51_is_plastic_post(i) change in core/streamlm_v51.hpp, 0 outer-loop hyperparameter diff vs v50), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95 AND v50 clamp=0 baseline 0.0%), Gate-4A (shared tools.streamlm_harness + rule 1i banning m_rehear in core/symbolic_ecology_v51+.hpp, engine/streamlm_v51+_gpu.cu, and experiments/meta_warmup_v51+.py), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with gpu_duty_cycle >= 0.75, wave_efficiency >= 0.75 across >=2 SM waves, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0 min), 28/28 Gate-0 checks (incl. Check 0k: 0k-1 unconditional max_abs_listen_motor_clamp==0.0 across S0..S5/99, 0k-2 per-life S_8 perm_phon shuffle + corticobulbar motor tie-breaking > 0.20 + chance no-plast acc, 0k-3 native C++ Nursery-Only Parrot fit < -60.0 & repro==0 on T=2200 & T=3200), 10/10 sm_120 CUDA parity fixtures (0 register spills, max_abs_listen_motor_clamp==0.0), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
