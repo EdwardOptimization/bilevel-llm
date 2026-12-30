@@ -1,0 +1,23 @@
+{
+  "version": "StreamLM v57",
+  "branch": "research/v57-single-var-delete-legacy-rate-buffer",
+  "track": "Pure Single-Variable Deletion of v9-Era Redundant Scalar rate[i] / rdec_buf[i] / rdec_o on Single-Channel 1-Byte/Synapse Core (SLM57_C_IN=5+u_dim=9, SLM57_C_OUT=5+2*u_dim=13, 583 floats = 2,332 B @ H=16 u_dim=4 [-128 B vs v53], 439 floats = 1,756 B @ u_dim=1, floats=37 <= 66 [-29 vs v16, 0 vs v53], branches=72 <= 77 [-5 vs v16, 0 vs v53], elig[i]==0 apoptosis) | 0 outer-loop & 0 ecology diff vs v53 (b72f9f5)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Deleted legacy v9-era redundant scalar firing-rate buffer rate[i], rdec_buf[i], and C_theta output head rdec_o identically across C++ core, both CUDA kernels (saving 2 KB smem @ N<=256 and deleting 2 global buffers @ N<=1,024), CPU bridge, and PyTorch Meta-BPTT; replaced apoptosis silence check rate[i] < Q_INV with existing hardware-LSB-flushed spike trace elig[i] == 0, shrinking DNA genome by 128 B to 2,332 B (583 floats @ H=16 u_dim=4; 1,756 B @ u_dim=1) on the single-channel 1-byte/synapse core.",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches = 72 <= 77 [-5 vs v16, 0 vs v53], floats = 37 <= 66 [-29 vs v16, 0 vs v53], 2,332 B @ H=16 u_dim=4, 1,756 B @ H=16 u_dim=1, required_i8_count(1024) == 1024*1024 [1 byte/synapse], 0 occurrences of rate[/rdec_buf/rdec_o across core/streamlm_v57.hpp, engine/streamlm_v57_gpu.cu, experiments/meta_warmup_v57.py, 0 outer-loop/ecology diff vs v53 @ b72f9f5), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1k permanently banning rate[/rdec_buf/rdec_o in core/streamlm_v56+.hpp, 15/15 self-test PASS), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 30/30 Gate-0 checks (incl. Check 0n rate/rdec deletion & elig==0 apoptosis), 10/10 sm_120 CUDA parity fixtures (0 register spills on both kernels), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
