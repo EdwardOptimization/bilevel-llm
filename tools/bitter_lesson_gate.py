@@ -411,6 +411,21 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v53+ requires biophysical depolarization-only spine calcium (`un_ex = un - th_eff`, `elig_post >= 0`)!"
                 )
 
+    # 1k. core/streamlm_v*.hpp: permanently ban legacy v9-era redundant scalar rate[] / rdec_buf / rdec_o in v56+
+    if vnum >= 56 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\brate\s*\[", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned legacy scalar firing-rate array (`rate[`); "
+                    f"v56+ deletes v9-era rate[] (subsumed by multi-timescale u_vec + elig) in favor of Dale dual-channel cotransmission!"
+                )
+            if re.search(r"\brdec_buf\b|\brdec_o\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned legacy firing-rate decay (`rdec_buf`/`rdec_o`); "
+                    f"v56+ deletes v9-era rate[]/rdec_buf/rdec_o and replaces o[ob+2] with cotransmitter ratio tx_o!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1332,7 +1347,47 @@ def main() -> int:
             if not v53_1j_denied:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 14/14 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1k regression check on synthetic streamlm_v56 containing banned rate[] / rdec_buf / rdec_o
+            v56_bad = tmp_p / "streamlm_v56"
+            (v56_bad / "core").mkdir(parents=True)
+            (v56_bad / "core" / "streamlm_v56.hpp").write_text(
+                "struct X {\n"
+                "  float rdec_buf[64];\n"
+                "  float *rate;\n"
+                "  void f(float &rdec_o, int i) { rdec_o = rdec_buf[i]; rate[i] = 0.0f; }\n"
+                "};\n",
+                encoding="utf-8",
+            )
+            (v56_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1k ban on legacy rate[], rdec_buf, and rdec_o in v56+",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": [512, 1024, 4096],
+                    "core_branch_delta": -5,
+                    "core_float_delta": -29,
+                }),
+                encoding="utf-8",
+            )
+            res_v56_1k = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v56_rule_1k",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v56_bad}/experiments/evolve_streamlm_v56.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            reason_1k = res_v56_1k.get("reason", "")
+            v56_1k_denied = (
+                (res_v56_1k.get("decision") == "deny")
+                and ("rate[" in reason_1k)
+                and ("rdec_buf" in reason_1k)
+            )
+            print(f"[Self-Test streamlm_v56_rule1k_delete_rate_ban] PreToolUse={'DENIED' if v56_1k_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v56_1k_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 15/15 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0

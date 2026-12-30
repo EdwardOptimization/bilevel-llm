@@ -1,0 +1,23 @@
+{
+  "version": "StreamLM v56",
+  "branch": "research/v56-single-var-delete-rate-dale-dual-channel",
+  "track": "Route-B Cohesive Core Legacy Baggage Cleanup Step 4: Delete v9-Era Redundant Scalar rate[i]/rdec_buf[i] (subsumed by multi-timescale u_vec[0..3] + hardware-LSB-flushed elig[i]) & Add Neuron-Level O(N) Spike-Conserving Dale's Dual Cotransmission (h_0, h_1) -> (cur_0, cur_1) Over the Single 1-Byte W_T Connectome | floats = 37 <= 66 (-29 vs v16, 0 vs v53), branches = 72 <= 77 (-5 vs v16, 0 vs v53), 631 floats = 2,524 B @ H=16 u_dim=4 (1,948 B @ u_dim=1), required_i8_count(N) = N * N (1 byte/synapse) | 0 outer-loop & 0 ecology diff vs v53 (b72f9f5) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Deleted legacy v9-era redundant scalar rate[i], rdec_buf[i], and rdec_o everywhere (replacing apoptosis check with existing hardware-LSB-flushed elig[i] == 0) and repurposed the freed 1-in/1-out C_theta slots for neuron-level O(N) spike-conserving Dale's-Law dual cotransmission (h_0, h_1) -> (cur_0, cur_1) over the single 1-byte W_T matrix (0 extra W_T reads, 0 zero-point variance shift, L_phi 12->H_l->3) identically across C++ core, both CUDA kernels, CPU bridge, and PyTorch Meta-BPTT",
+  "core_branch_delta": -5,
+  "core_float_delta": -29,
+  "scale_rungs": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches = 72 <= 77 [-5 vs v16, 0 vs v53], floats = 37 <= 66 [-29 vs v16, 0 vs v53], 2,524 B @ H=16 u_dim=4, 1,948 B @ H=16 u_dim=1, required_i8_count(1024) == 1024*1024 [1 byte/synapse], 0 occurrences of legacy rate[]/rdec_buf/rdec_o across core/streamlm_v56.hpp, engine/streamlm_v56_gpu.cu, experiments/meta_warmup_v56.py, 0 outer-loop/ecology diff vs v53 @ b72f9f5), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95), Gate-4A (shared tools.streamlm_harness + rule 1k permanently banning rate[/rdec_buf/rdec_o in core/streamlm_v56+.hpp, 15/15 self-test PASS), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 30/30 Gate-0 checks (incl. Check 0n Dale dual-channel cotransmission + 0 rate/rdec + Check 9 STE parity), 10/10 sm_120 CUDA parity fixtures (0 register spills on both kernels), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
