@@ -1,0 +1,25 @@
+{
+  "version": "StreamLM v60",
+  "branch": "research/v60-event-interoception-anti-cherrypick-z6",
+  "track": "Route-B Event-Driven Interoceptive Nociception/Hunger Boundary & Anti-Cherry-Picker Closed Z_6 Ecology (0 core/streamlm_v60.hpp functional diff vs v59 @ 8a2abb7): (1) Replace continuous tonic blood_dE/blood_E on [60..63] with event-driven phasic satiety (prev_gain>0), phasic nociceptive pain (prev_loss>0), pre-repro energy-surplus alarm (E>125), and hypoglycemic hunger alarm (E<65) restoring exact 0.0 resting-homeostasis tile-3 O(active) zero-skipping across E in [65,125]; (2) Replace 3x3->4x4->5x5 S0_spiral and K=25 Stage 1 with a zero-linear-corner balanced 6x6 Z_6 Latin Square (36 words, Ch1 18 balanced half-Latin words ((ii-jj)%6 in {0,1,2}), unified C_basal=0.064 on S0..S5, calibrated S1 prose spacing rng.integers(38,52)) thermodynamically extinguishing N=64, H=0 1-cell-per-motor cherry-pickers (repro==0, fit<-5.0) while leaving STAGE_LEGACY_V16==99 100% untouched; (3) Fan-in matched soup_stds=(0.18, 0.21, 0.24, 0.28) for C_IN=8 and proportionally scaled pure-metabolic mastery_hof (375 main / 411 total gens/seed) | 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse, branches=72 <= 77 (-5 vs v16, 0 vs v59), floats=37 <= 66 (-29 vs v16, 0 vs v59)",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Eliminated continuous tonic resting-tick interoceptive firing on [60..63] (converting to event-driven phasic satiety/nociception + homeostatic surplus/hunger alarms that are exact 0.0 at E in [65,125]), eliminated the 3x3 linearly separable corner in S0_spiral and the N=64 H=0 1-cell-per-motor cherry-picker loophole via a balanced 6x6 Z_6 Latin Square ecology with unified C_basal=0.064 (STAGE_LEGACY_V16==99 untouched), and fan-in matched soup_stds=(0.18,0.21,0.24,0.28) for C_IN=8 with 0 functional diff in core/streamlm_v60.hpp vs v59",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (0 functional diff in core/streamlm_v60.hpp vs v59, branches=72 <= 77, floats=37 <= 66, 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse, 0x blood_dE/blood_E in eval_vertex), Gate-2 (PROPOSAL.json), Gate-3 (beat locked clean anchor StreamLM v16 N=4,096 +644.51 / N=16,384 +409.95 on untouched read-only STAGE_LEGACY_V16==99), Gate-4A (shared tools.streamlm_harness, 15/15 self-test PASS, 5/5 harness PASS), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with gpu_duty_cycle >= 0.75, wave_efficiency >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 30/30 Gate-0 checks (incl. Check 0o resting tile-3 zero + 4-regime event-driven transduction + 0.000e+00 somatic decoupling + sparse==dense, Check 6d selective_1cell_per_motor_oracle acc<=0.20 & net_food_minus_basal<0 & fit<-5.0 & repro==0 vs conjunctive_2byte_cortical_oracle fit>+240 & repro>=40/64, Check 9 STE parity < 5e-5), 10/10 sm_120 CUDA parity fixtures (0 nvcc warnings, 0 B spills on both kernels), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=36 audit + 100k marathon."
+}
