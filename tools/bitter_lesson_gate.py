@@ -390,6 +390,27 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v52+ permanently deletes S2_T and birth_s2_q!"
                 )
 
+    # 1j. core/streamlm_v*.hpp: permanently ban legacy double-MLP L_phi (xr[]/silu(z)-silu(zr)),
+    #     5x ep_scale* input pre-multipliers, and signed hyperpolarization copysign spine-Ca in v53+
+    if vnum >= 53 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bxr\s*\[|silu\s*\(\s*z\s*\)\s*-\s*\w*silu\s*\(\s*zr", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned legacy double-MLP L_phi subtraction (`xr[]` / `silu(z) - silu(zr)`); "
+                    f"v53+ requires single-pass raw-input L_phi (-50% plasticity MLP FLOPs)!"
+                )
+            if re.search(r"ep_scale\s*\*\s*(?:h_post|elig_post|u_post|cur_post|dend_post)", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned legacy `ep_scale *` input pre-multipliers; "
+                    f"v53+ feeds raw local quantities directly into L_phi!"
+                )
+            if re.search(r"\bcopysign", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned `copysign` signed hyperpolarization spine-Ca; "
+                    f"v53+ requires biophysical depolarization-only spine calcium (`un_ex = un - th_eff`, `elig_post >= 0`)!"
+                )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1270,7 +1291,48 @@ def main() -> int:
             if not v52_1i_denied:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 13/13 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1j regression check on synthetic streamlm_v53 containing banned xr[]/silu(zr)/ep_scale*/copysign
+            v53_bad = tmp_p / "streamlm_v53"
+            (v53_bad / "core").mkdir(parents=True)
+            (v53_bad / "core" / "streamlm_v53.hpp").write_text(
+                "void f(float z, float zr, float ep_scale, float h_post, float un) {\n"
+                "  float xr[11] = {};\n"
+                "  float da = slm53_silu(z) - slm53_silu(zr);\n"
+                "  float y = ep_scale * h_post + std::copysign(da, un);\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            (v53_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1j ban on double-MLP xr/silu(zr), ep_scale*, and copysign in v53+",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": [512, 1024, 4096],
+                    "core_branch_delta": -5,
+                    "core_float_delta": -29,
+                }),
+                encoding="utf-8",
+            )
+            res_v53_1j = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v53_rule_1j",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v53_bad}/experiments/evolve_streamlm_v53.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            reason_1j = res_v53_1j.get("reason", "")
+            v53_1j_denied = (
+                (res_v53_1j.get("decision") == "deny")
+                and ("silu(z) - silu(zr)" in reason_1j)
+                and ("ep_scale *" in reason_1j)
+                and ("copysign" in reason_1j)
+            )
+            print(f"[Self-Test streamlm_v53_rule1j_singlepass_depol_ban] PreToolUse={'DENIED' if v53_1j_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v53_1j_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 14/14 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0
