@@ -411,6 +411,50 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v53+ requires biophysical depolarization-only spine calcium (`un_ex = un - th_eff`, `elig_post >= 0`)!"
                 )
 
+    # 1k. core/*.hpp: permanently ban privileged blood_dE/blood_E in eval_vertex
+    #     and legacy OFF_PROP / IDX_GLOT / encode_chord_prop in v59+
+    if vnum >= 59 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\b(?:SLM\d+_)?OFF_PROP\b|\b(?:SLM\d+_)?IDX_GLOT\b|\b(?:slm\d+_)?encode_chord_prop\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned legacy proprioception/glottis symbol "
+                    f"(`OFF_PROP`/`IDX_GLOT`/`encode_chord_prop`); v59+ routes [60..63] as push-pull afferent interoception!"
+                )
+            pos = 0
+            while True:
+                m_ev = re.search(r"\beval_vertex\s*\(", clean_hdr[pos:])
+                if not m_ev:
+                    break
+                start = pos + m_ev.start()
+                brace_open = clean_hdr.find("{", start)
+                semi = clean_hdr.find(";", start)
+                if semi >= 0 and (brace_open < 0 or semi < brace_open):
+                    ev_span = clean_hdr[start : semi + 1]
+                    next_pos = semi + 1
+                elif brace_open >= 0:
+                    depth = 0
+                    end_pos = brace_open
+                    for k in range(brace_open, len(clean_hdr)):
+                        if clean_hdr[k] == "{":
+                            depth += 1
+                        elif clean_hdr[k] == "}":
+                            depth -= 1
+                            if depth == 0:
+                                end_pos = k
+                                break
+                    ev_span = clean_hdr[start : end_pos + 1]
+                    next_pos = end_pos + 1
+                else:
+                    break
+                if re.search(r"\bblood_dE\b|\bblood_E\b", ev_span):
+                    errs.append(
+                        f"[Gate-4A FAIL] {hdr_hpp.name} passes/reads privileged global `blood_dE`/`blood_E` inside `eval_vertex`; "
+                        f"v59+ requires 100% somatic metabolic-clock decoupling (interoception routed via [60..63] boundary fibers)!"
+                    )
+                    break
+                pos = next_pos
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1332,7 +1376,56 @@ def main() -> int:
             if not v53_1j_denied:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 14/14 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1k regression check on synthetic streamlm_v59 containing banned blood_dE/blood_E in eval_vertex
+            # and legacy OFF_PROP / IDX_GLOT / encode_chord_prop in core/*.hpp
+            v59_bad = tmp_p / "streamlm_v59"
+            (v59_bad / "core").mkdir(parents=True)
+            (v59_bad / "core" / "streamlm_v59.hpp").write_text(
+                "static constexpr int SLM59_OFF_PROP = 60;\n"
+                "static constexpr int SLM59_IDX_GLOT = 63;\n"
+                "struct X {\n"
+                "  void eval_vertex(float I_tot, float blood_dE, float blood_E) const {\n"
+                "    float y = I_tot + blood_dE + blood_E;\n"
+                "    (void)y;\n"
+                "  }\n"
+                "};\n",
+                encoding="utf-8",
+            )
+            (v59_bad / "core" / "symbolic_ecology_v59.hpp").write_text(
+                "static inline void slm59_encode_chord_prop(const float *a, float *p) { (void)a; (void)p; }\n",
+                encoding="utf-8",
+            )
+            (v59_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1k ban on blood_dE/blood_E in eval_vertex and OFF_PROP/IDX_GLOT/encode_chord_prop in v59+",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": [512, 1024, 4096],
+                    "core_branch_delta": -5,
+                    "core_float_delta": -29,
+                }),
+                encoding="utf-8",
+            )
+            res_v59_1k = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v59_rule_1k",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v59_bad}/experiments/evolve_streamlm_v59.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            reason_1k = res_v59_1k.get("reason", "")
+            v59_1k_denied = (
+                (res_v59_1k.get("decision") == "deny")
+                and ("eval_vertex" in reason_1k)
+                and ("OFF_PROP" in reason_1k)
+                and ("symbolic_ecology_v59.hpp" in reason_1k)
+            )
+            print(f"[Self-Test streamlm_v59_rule1k_interoception_ban] PreToolUse={'DENIED' if v59_1k_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v59_1k_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 15/15 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0

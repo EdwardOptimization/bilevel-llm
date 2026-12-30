@@ -1,0 +1,25 @@
+{
+  "version": "StreamLM v59",
+  "branch": "research/v59-single-var-interoceptive-pain-glucose-boundary",
+  "track": "Route-B Single-Variable Interoceptive Boundary De-Crutching & Somatic Metabolic-Clock Decoupling: Remove privileged global blood_dE/blood_E broadcast arguments from C_theta (eval_vertex: SLM59_C_IN = 4 + u_dim = 8 @ u_dim=4, preserving extracellular blood_dE in L_phi eval_edge for Frey & Morris tag-and-capture), delete trigonometric proprioception [60..62] (OFF_PROP/encode_chord_prop) and dead glottis [63] (IDX_GLOT), and route [60..63] as 4 push-pull afferent interoceptive metabolic boundary fibers (OFF_INTERO=60, N_INTERO=4: phasic satiety, phasic pain, tonic energy-surplus, tonic hunger) projecting to sensory-recipient cortex on equal footing with cochlea [0..47] & speaker [56..59] | floats = 37 <= 66 (-29 vs v16, 0 vs v53), branches = 72 <= 77 (-5 vs v16, 0 vs v53), 583 floats = 2,332 B @ H=16 u_dim=4 (1,756 B @ u_dim=1, -128 B vs v53), 1 byte/synapse | 0 outer-loop & 0 ecology diff vs v53 (b72f9f5) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Removed privileged global blood_dE and blood_E broadcast inputs from somatic cell C_theta (eval_vertex: SLM59_C_IN shrunk from 6+u_dim to 4+u_dim, -128 B -> 2,332 B @ H=16 u_dim=4) and deleted trigonometric proprioception [60..62] (OFF_PROP, encode_chord_prop) and dead glottis [63] (IDX_GLOT), routing [60..63] as 4 ordinary push-pull afferent interoceptive boundary fibers (satiety, pain, energy-surplus, hunger) identically across C++ core, both CUDA kernels, CPU bridge, and PyTorch Meta-BPTT",
+  "core_branch_delta": -5,
+  "core_float_delta": -29,
+  "scale_rungs": [
+    80,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 72 <= 77 [-5 vs v16], floats <= 37 <= 66 [-29 vs v16], 583 floats = 2,332 B @ H=16 u_dim=4, 439 floats = 1,756 B @ u_dim=1, required_i8_count(1024) == 1024*1024 [1 byte/synapse], 0 occurrences of blood_dE/blood_E inside eval_vertex and 0 occurrences of OFF_PROP/IDX_GLOT/encode_chord_prop across core/*.hpp, engine/*.cu, experiments/meta_warmup_v59.py, 0 outer-loop/ecology/energy-law diff vs v53 @ b72f9f5), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95 on read-only STAGE_LEGACY_V16 == 99), Gate-4A (shared tools.streamlm_harness + rule 1k permanently banning blood_dE/blood_E in eval_vertex and OFF_PROP/IDX_GLOT/encode_chord_prop in core/*.hpp for v59+, 15/15 self-test PASS), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with stage_a_steps=0, stage_b_gens_per_seed=411, 2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), 30/30 Gate-0 checks (incl. Check 0o somatic metabolic-clock decoupling & afferent interoceptive transduction + Check 9 STE parity), 10/10 sm_120 CUDA parity fixtures (0 nvcc warnings, 0 bytes spill stores/loads on both kernels), exact total_main_gens_used == 375 (411 total gens/seed), and deterministic 2/2-seed supercritical N=1,024 cortical germination gate on seed=101, 202 -> auto seed=303 + 9-rung dual-ruler & Iso-Task K=25 audit + 100k marathon."
+}
