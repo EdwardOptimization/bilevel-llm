@@ -411,6 +411,31 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     f"v53+ requires biophysical depolarization-only spine calcium (`un_ex = un - th_eff`, `elig_post >= 0`)!"
                 )
 
+    # 1k. core/engine/experiments: permanently ban listening-period vocal rehearsal clamp (`m_rehear`) in v58+
+    if vnum >= 58:
+        eng_dir = target_dir / "engine"
+        cpp_targets = []
+        if core_dir.is_dir():
+            cpp_targets.extend(sorted(core_dir.glob("*.hpp")))
+        if eng_dir.is_dir():
+            cpp_targets.extend(sorted(eng_dir.glob("*.cu")))
+            cpp_targets.extend(sorted(eng_dir.glob("*.cpp")))
+        for src_p in cpp_targets:
+            clean_src = strip_cpp_comments(src_p.read_text(encoding="utf-8"))
+            if re.search(r"\bm_rehear\b", clean_src):
+                errs.append(
+                    f"[Gate-4A FAIL] {src_p.name} contains banned vocal rehearsal clamp (`m_rehear`); "
+                    f"v58+ requires permanent zero vocal clamp (`x_ext[OFF_PHON + m] === 0` on every tick 0..T-1)!"
+                )
+        if exp_dir.is_dir():
+            for py_p in sorted(exp_dir.glob("*.py")):
+                clean_py_r = re.sub(r"#[^\n]*", "", py_p.read_text(encoding="utf-8"))
+                if re.search(r"\bm_rehear\b", clean_py_r):
+                    errs.append(
+                        f"[Gate-4A FAIL] {py_p.name} contains banned vocal rehearsal clamp (`m_rehear`); "
+                        f"v58+ requires permanent zero vocal clamp (`x_ext[OFF_PHON + m] === 0` on every tick 0..T-1)!"
+                    )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -1332,7 +1357,42 @@ def main() -> int:
             if not v53_1j_denied:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 14/14 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # Gate-4A rule 1k regression check on synthetic streamlm_v58 containing banned `m_rehear` vocal clamp
+            v58_bad = tmp_p / "streamlm_v58"
+            (v58_bad / "core").mkdir(parents=True)
+            (v58_bad / "core" / "streamlm_v58.hpp").write_text("struct CleanV58 {};\n", encoding="utf-8")
+            (v58_bad / "core" / "symbolic_ecology_v58.hpp").write_text(
+                "void f(int m_rehear, float *x_ext) { x_ext[48] = (m_rehear == 0) ? 1.5f : 0.0f; }\n",
+                encoding="utf-8",
+            )
+            (v58_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1k ban on m_rehear vocal rehearsal clamp in v58+",
+                    "anchor_baseline": "v16",
+                    "scale_rungs": [64, 512, 1024, 4096],
+                    "core_branch_delta": 0,
+                    "core_float_delta": 0,
+                }),
+                encoding="utf-8",
+            )
+            res_v58_1k = handle_agy_pre_tool_use({
+                "toolCall": {
+                    "id": "test_v58_rule_1k",
+                    "name": "run_command",
+                    "args": {"CommandLine": f"python3 {v58_bad}/experiments/evolve_streamlm_v58.py"},
+                },
+                "cwd": str(tmp_p),
+            })
+            v58_1k_denied = (
+                (res_v58_1k.get("decision") == "deny")
+                and ("m_rehear" in res_v58_1k.get("reason", ""))
+            )
+            print(f"[Self-Test streamlm_v58_rule1k_m_rehear_ban] PreToolUse={'DENIED' if v58_1k_denied else 'ALLOWED'} (expected=DENIED)")
+            if not v58_1k_denied:
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 15/15 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0

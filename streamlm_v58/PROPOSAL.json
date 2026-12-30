@@ -1,0 +1,25 @@
+{
+  "version": "StreamLM v58",
+  "branch": "research/v58-coupled-zero-clamp-dale-crib-speech",
+  "track": "Universal 8D O(8)-Rotated UTF-8 Byte-Wave Bus (`1 Tick = 1 Native UTF-8 Byte`, Zero SplitMix64 Hash, Zero Toy Password Keys): Replaced legacy 64-wire boundary (48-wire SplitMix64 cryptographic hash ear + 8 discrete @#$%&*+= password keys + 3 trig proprioception + 1 dead glottis) with clean 48-wire (3-tile) universal 8D continuous push-pull byte-wave bus ([0..15] opponent push-pull ear + [16..31] agonist-antagonist vocal articulators with permanent zero vocal clamp x_ext[16..31] === 0 + [32..35] speaker timbre), per-life independent Haar-random Q_ear, Q_mouth in O(8), smooth 8D Malus-law wave resonance P_par = max(0, cos(theta))^2, full-duplex shared-air superposition + zero-preserving 8D RMS Receptor AGC, two-compartment dendritic NMDA spine-Ca (`un_ex = (un + dend[i]) - th_eff` with PV+-shunted O(1) margin), and simplified core/streamlm_v58.hpp (`branches <= 70 <= 77 [-7 vs v16]`, `floats <= 36 <= 66 [-30 vs v16]`, `2,652 B` @ H=16 u_dim=4, 1 byte/synapse) | N_evol = {512, 1,024} -> strictly unseen blind 2k/4k/8k/16k",
+  "anchor_baseline": "v16",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Permanently removed the 64-wire SplitMix64 cryptographic hash ear (`slm58_encode_cochlea`), 8 hardcoded `@#$%&*+=` password-key muscles (`slm58_action_index_of_byte`/`slm58_action_byte_of_index`), [60..62] trig proprioception (`slm58_encode_chord_prop`), [63] dead glottis, vocal rehearsal clamping (`m_rehear`, `x_ext[16..31] === 0` unconditionally), and half-duplex `can_speak` gagging; replaced with a minimal 48-wire (3-tile) Universal 8D continuous O(8)-rotated UTF-8 Byte-Wave Bus (`u8 in 1..255 <-> S^7`, per-life Haar Q_ear/Q_mouth in O(8), smooth Malus-law wave resonance P_par = max(0, cos)^2, 8D Receptor AGC) settling any native UTF-8 byte without hashing or hardcoded action tables.",
+  "core_branch_delta": -7,
+  "core_float_delta": -30,
+  "scale_rungs": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (`core/streamlm_v58.hpp`: branches <= 69 <= 72 <= 77, floats <= 36 <= 37 <= 66, 2,652 B @ H=16 u_dim=4 / 2,076 B @ u_dim=1, required_i8_count(1024) == 1024*1024, 0x m_rehear, 0x can_speak, 0x SplitMix64 cochlea hash, unconditional max_abs_listen_motor_clamp === 0.0 across all live stages 0..5 & 99), Gate-2 (PROPOSAL.json), Gate-3 (locked comparison against anchor_baseline='v16': N=4,096 +644.51, N=16,384 +409.95 on read-only STAGE_LEGACY_V16 == 99 with 0 contact calls), Gate-4A (shared tools.streamlm_harness + rule 1k banning m_rehear), Gate-4B (fresh code_sha256-matched PERF_RECEIPT.json with >=2 SM waves = 168 blocks @ N=1,024, gpu_duty_cycle >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), Gate-0 (0 nvcc spills on both sm_120 kernels, 5-tier thermodynamic inequality on unified Stage 1 under O(8) Malus resonance in Check 6c_S0 & 6c+/6d, Check 9 STE parity), 10/10 sm_120 CUDA parity fixtures, and strict Step-0 GO gate on pure unmixed blind FP64 Stage 1 (N=1,024: contact_echo_acc >= 50%, W_coch_diag > 0.05, known_1hop_acc >= 24%, Fit(H=0) < -10 & repro(H=0) == 0, dCort_1k > +60, prose_silence >= 85%, clamp === 0.0) under matched-budget total_main_gens_used == 375."
+}

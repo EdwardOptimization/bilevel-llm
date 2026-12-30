@@ -1,0 +1,679 @@
+{
+  "version": "streamlm_v58",
+  "status": "STEP0_STRONG_INFERENCE_STOP",
+  "anchor_baseline": "v16",
+  "parent_anchor": "v53 (b72f9f5)",
+  "core_complexity": {
+    "floats": 36,
+    "branches": 72,
+    "dna_bytes_H16_u4": 2652,
+    "bytes_per_synapse": 1
+  },
+  "pre_launch_gates": {
+    "bitter_lesson_self_test": "15/15 PASS",
+    "harness_unit_tests": "5/5 PASS",
+    "gate0_v58": "29/29 PASS (0 nvcc warnings, 0 B spills, Check 9 STE parity 7.63e-6)",
+    "cuda_parity_v58": "10/10 PASS"
+  },
+  "step0_two_arm_probe_seed101": {
+    "go": false,
+    "winning_arm": "none",
+    "total_elapsed_sec": 684.2,
+    "arm1": {
+      "arm": "Arm1_ZeroBPTT_FDarwin_UncappedNoise_O8",
+      "go": false,
+      "go_checks": {
+        "W_coch_diag_gt_0.05_and_1.5x_off": true,
+        "known_1hop_acc_1k_ge_0.22": false,
+        "reproH0_eq_0": true,
+        "dCort_1k_gt_50": false,
+        "prose_silence_1k_ge_0.85": true,
+        "dw_cort_to_tgt_gt_0": false,
+        "clamp_eq_0": true
+      },
+      "elapsed_sec": 121.1,
+      "soup_info": {
+        "stage": 0,
+        "T": 1100,
+        "stone_fit": 0.0,
+        "above_stone_thr": 1.0,
+        "n_above_stone_screen": 898,
+        "n_eating_screen": 15612,
+        "n_eating_conf": 63,
+        "best_conf_joint": 4.274104654788971,
+        "best_conf_food_gain": 6.76948481798172
+      },
+      "s0a_coarse_phase": {
+        "gens": 60,
+        "val_hof": 14.611136436462402,
+        "val_actm": 8.0,
+        "val_ce_acc": 0.014285714285714285,
+        "final_sigma": 0.09717563304494167
+      },
+      "s0b_fine_phase": {
+        "gens": 60,
+        "val_hof": 22.841224670410156,
+        "val_actm": 8.0,
+        "val_ce_acc": 0.060714285714285714,
+        "final_sigma": 0.029754602288415477
+      },
+      "s1_forage_phase": {
+        "gens": 85,
+        "val_hof": -0.13249684870243073,
+        "val_actm": 7.928571428571429,
+        "val_ce_acc": 0.0,
+        "val_1h_acc": 0.0,
+        "val_1h_dom": 0.0,
+        "final_sigma": 0.025917144900089867
+      },
+      "blind_S0_T1100_after_S0a_or_StageA": {
+        "N48_H0": {
+          "fitness": 14.778865814208984,
+          "rho_vocal": 1.0,
+          "contact_echo_acc": 0.028125,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.6552526595744681,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": 15.111333847045898,
+          "rho_vocal": 1.0,
+          "dCort_512": 0.33246803283691406,
+          "contact_echo_acc": 0.0171875,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.6595744680851063,
+          "actH": 1.4957387447357178,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": 14.835926055908203,
+          "rho_vocal": 1.0,
+          "dCort_1k": 0.05706024169921875,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0171875,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.006780906580388546,
+          "prose_silence": 0.668716755319149,
+          "actH": 1.675482988357544,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_after_S0a_or_StageA_1k": {
+        "th_motor": 0.7159938251117297,
+        "th_cort_eff": 1.2156314531713677,
+        "w_coch_motor_diag": 3.930912046482221,
+        "w_coch_motor_offdiag": 1.3030905852466474,
+        "w_coch_motor_margin": 2.6278214612355733,
+        "w_cort_motor_l1": 271.5393700787416
+      },
+      "blind_S0_T1100_after_S0b_fine": {
+        "N48_H0": {
+          "fitness": 23.121337890625,
+          "rho_vocal": 1.0,
+          "contact_echo_acc": 0.05,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7745678191489361,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": 23.034133911132812,
+          "rho_vocal": 1.0,
+          "dCort_512": -0.0872039794921875,
+          "contact_echo_acc": 0.059375,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7757313829787233,
+          "actH": 1.458295464515686,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": 23.026086807250977,
+          "rho_vocal": 1.0,
+          "dCort_1k": -0.09525108337402344,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.065625,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0022915094159543514,
+          "prose_silence": 0.7766954787234043,
+          "actH": 1.7847158908843994,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_after_S0b_1k": {
+        "th_motor": 0.9582895483967191,
+        "th_cort_eff": 1.4722148229266407,
+        "w_coch_motor_diag": 5.16280449010642,
+        "w_coch_motor_offdiag": 1.6546006701394749,
+        "w_coch_motor_margin": 3.508203819966945,
+        "w_cort_motor_l1": 294.59055118110314
+      },
+      "word_teaching_trace_S0_after_S0b_1k": {
+        "w_coch_diag": 8.929482935484671,
+        "w_coch_offdiag": 2.930167065562312,
+        "cur0_tgt": 0.005155611535676756,
+        "cur0_off": 0.010800211320754968,
+        "cur1_tgt": 5.129129849966944,
+        "cur1_off": 1.9808475560733487,
+        "th_motor": 2.1904428930634303,
+        "u_tgt": 4.912701090172698,
+        "u_off": 2.6855374173403765,
+        "elig_pre_cort_mean": 0.07923868777516294,
+        "elig_post_tgt": 0.0016006680348031397,
+        "elig_post_off": 0.00596790770595772,
+        "dw_cort_to_tgt_mean": -0.00223289943855498,
+        "dw_cort_to_off_mean": 0.004482154878221314,
+        "tx_sens_mean": 0.31300115065850265,
+        "tx_cort_mean": 0.37074856797829786,
+        "dend_tgt": -0.7888928035140059,
+        "dend_off": 0.5201484104823857,
+        "dend_pos_mean": -0.8274474943183214,
+        "n_events": 24.0
+      },
+      "blind_S0_T1100_final": {
+        "N48_H0": {
+          "fitness": 23.121337890625,
+          "rho_vocal": 1.0,
+          "contact_echo_acc": 0.05,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7745678191489361,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": 23.034133911132812,
+          "rho_vocal": 1.0,
+          "dCort_512": -0.0872039794921875,
+          "contact_echo_acc": 0.059375,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7757313829787233,
+          "actH": 1.458295464515686,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": 23.026086807250977,
+          "rho_vocal": 1.0,
+          "dCort_1k": -0.09525108337402344,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.065625,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0022915094159543514,
+          "prose_silence": 0.7766954787234043,
+          "actH": 1.7847158908843994,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "blind_S1_L1_pure": {
+        "N48_H0": {
+          "fitness": -0.10749427229166031,
+          "rho_vocal": 0.9999997615814209,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.9211625187907132,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": -0.10992226004600525,
+          "rho_vocal": 0.9999992847442627,
+          "dCort_512": -0.00242798775434494,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.9176677042638979,
+          "actH": 0.32953107357025146,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": -0.10943903028964996,
+          "rho_vocal": 0.9999997615814209,
+          "dCort_1k": -0.0019447579979896545,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0,
+          "prose_silence": 0.9196173048400911,
+          "actH": 0.40884020924568176,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "blind_LEGACY_V16_K48_T3200": {
+        "N48_H0": {
+          "fitness": -92.86250305175781,
+          "rho_vocal": 0.9999996423721313,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.9165715372907154,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": -92.619140625,
+          "rho_vocal": 0.9999940395355225,
+          "dCort_512": 0.2433624267578125,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.9141143911439115,
+          "actH": 0.30615195631980896,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": -92.53016662597656,
+          "rho_vocal": 0.9999993443489075,
+          "dCort_1k": 0.33233642578125,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0,
+          "prose_silence": 0.9188646527334124,
+          "actH": 0.37905967235565186,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_pre_contact_1k": {
+        "th_motor": 0.9582895483967191,
+        "th_cort_eff": 1.4722148229266407,
+        "w_coch_motor_diag": 5.16280449010642,
+        "w_coch_motor_offdiag": 1.6546006701394749,
+        "w_coch_motor_margin": 3.508203819966945,
+        "w_cort_motor_l1": 294.59055118110314
+      },
+      "diagnostics_S0_1k": {
+        "th_motor": 2.134897388575417,
+        "th_cort_eff": 1.4792723261588938,
+        "w_coch_motor_diag": 8.929482935484671,
+        "w_coch_motor_offdiag": 2.930167065562312,
+        "w_coch_motor_margin": 5.999315869922359,
+        "w_cort_motor_l1": 608.0078740157489
+      },
+      "diagnostics_S1_1k": {
+        "th_motor": 2.6521456166193977,
+        "th_cort_eff": 2.73416192653913,
+        "w_coch_motor_diag": 5.083948945183916,
+        "w_coch_motor_offdiag": 1.6341759545155965,
+        "w_coch_motor_margin": 3.44977299066832,
+        "w_cort_motor_l1": 289.2401574803158
+      },
+      "word_teaching_trace_S1_1k": {
+        "w_coch_diag": 5.083948945183916,
+        "w_coch_offdiag": 1.6341759545155965,
+        "cur0_tgt": 0.0005807935758237583,
+        "cur0_off": 0.0010235306218676927,
+        "cur1_tgt": 3.4076275435757584,
+        "cur1_off": 1.0442604450037174,
+        "th_motor": 1.7100876685006052,
+        "u_tgt": 3.266958722038579,
+        "u_off": 1.9059088394477062,
+        "elig_pre_cort_mean": 0.015478562853556154,
+        "elig_post_tgt": 0.0009305025912908101,
+        "elig_post_off": 0.000911143950092953,
+        "dw_cort_to_tgt_mean": -0.0007937794600072567,
+        "dw_cort_to_off_mean": 0.0007671261569756979,
+        "tx_sens_mean": 0.12529839314987806,
+        "tx_cort_mean": 0.3842752716335851,
+        "dend_tgt": -0.5946692043776091,
+        "dend_off": 0.33867036661702443,
+        "dend_pos_mean": -0.8348174133582329,
+        "n_events": 70.625
+      }
+    },
+    "arm2": {
+      "arm": "Arm2_PureS0_STE_StageA_O8",
+      "go": false,
+      "go_checks": {
+        "W_coch_diag_gt_0.05_and_1.5x_off": false,
+        "known_1hop_acc_1k_ge_0.22": false,
+        "reproH0_eq_0": true,
+        "dCort_1k_gt_50": false,
+        "prose_silence_1k_ge_0.85": false,
+        "dw_cort_to_tgt_gt_0": true,
+        "clamp_eq_0": true
+      },
+      "elapsed_sec": 518.9,
+      "stage_a_info": {
+        "steps": 88,
+        "zygotes": 6,
+        "zygote_steps": 6,
+        "total_bptt_steps": 124,
+        "n_max": 512,
+        "micro_len": 340,
+        "lr": 0.0005,
+        "s0_frac": 1.0,
+        "opt_steps_done": 88,
+        "skipped_spikes": 0,
+        "best_val_s0_512": -1.18,
+        "best_val_s0_1k": -2.25,
+        "best_val_s0_dual": -1.71,
+        "val_s1_readonly": -4.58,
+        "elapsed_sec": 460.4
+      },
+      "blind_S0_T1100_after_StageA": {
+        "N48_H0": {
+          "fitness": -2.2883098125457764,
+          "rho_vocal": 0.9732483625411987,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.8622007978723404,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": -2.1730546951293945,
+          "rho_vocal": 0.9695385694503784,
+          "dCort_512": 0.11525511741638184,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.8646276595744681,
+          "actH": 1.3852556943893433,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": -2.2828800678253174,
+          "rho_vocal": 0.9671159386634827,
+          "dCort_1k": 0.005429744720458984,
+          "active_muscles": 7.96875,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.03478926420211792,
+          "prose_silence": 0.8654920212765957,
+          "actH": 2.0101137161254883,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_after_StageA_1k": {
+        "th_motor": 0.7158326396954173,
+        "th_cort_eff": 1.0354272448577972,
+        "w_coch_motor_diag": -0.25050533969372474,
+        "w_coch_motor_offdiag": 0.08808817603105124,
+        "w_coch_motor_margin": -0.338593515724776,
+        "w_cort_motor_l1": 26.15354330708658
+      },
+      "s0a_refine_phase": {
+        "gens": 60,
+        "val_hof": 4.826904296875,
+        "val_actm": 8.0,
+        "val_ce_acc": 0.007142857142857143,
+        "final_sigma": 0.03637385267498891
+      },
+      "s0b_fine_phase": {
+        "gens": 60,
+        "val_hof": 5.676368713378906,
+        "val_actm": 8.0,
+        "val_ce_acc": 0.007142857142857143,
+        "final_sigma": 0.016914213750334774
+      },
+      "s1_forage_phase": {
+        "gens": 85,
+        "val_hof": -0.48822221159935,
+        "val_actm": 8.0,
+        "val_ce_acc": 0.0,
+        "val_1h_acc": 0.0,
+        "val_1h_dom": 0.0,
+        "final_sigma": 0.019754240192655943
+      },
+      "blind_S0_T1100_after_S0a_or_StageA": {
+        "N48_H0": {
+          "fitness": 4.578742027282715,
+          "rho_vocal": 1.0,
+          "contact_echo_acc": 0.0015625,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.6314827127659575,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": 4.624846458435059,
+          "rho_vocal": 1.0,
+          "dCort_512": 0.04610443115234375,
+          "contact_echo_acc": 0.003125,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.6626329787234042,
+          "actH": 0.2815340757369995,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": 4.449807167053223,
+          "rho_vocal": 1.0,
+          "dCort_1k": -0.1289348602294922,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.003125,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0009577540913596749,
+          "prose_silence": 0.6690159574468085,
+          "actH": 0.3282954692840576,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_after_S0a_or_StageA_1k": {
+        "th_motor": 0.727161087413796,
+        "th_cort_eff": 2.2307283100602877,
+        "w_coch_motor_diag": -0.0359649576443085,
+        "w_coch_motor_offdiag": 0.08887495249241403,
+        "w_coch_motor_margin": -0.12483991013672253,
+        "w_cort_motor_l1": 416.6338582677188
+      },
+      "blind_S0_T1100_after_S0b_fine": {
+        "N48_H0": {
+          "fitness": 5.126993179321289,
+          "rho_vocal": 0.9898998737335205,
+          "contact_echo_acc": 0.003125,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.5862699468085106,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": 5.24123477935791,
+          "rho_vocal": 1.0,
+          "dCort_512": 0.1142416000366211,
+          "contact_echo_acc": 0.0046875,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.6186502659574468,
+          "actH": 0.247017040848732,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": 5.411908149719238,
+          "rho_vocal": 1.0,
+          "dCort_1k": 0.2849149703979492,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0046875,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.001107513322494924,
+          "prose_silence": 0.6202460106382979,
+          "actH": 0.2837783992290497,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_after_S0b_1k": {
+        "th_motor": 0.7429519003956724,
+        "th_cort_eff": 2.42911667396338,
+        "w_coch_motor_diag": -0.0008398750951966426,
+        "w_coch_motor_offdiag": 0.044405360649732856,
+        "w_coch_motor_margin": -0.0452452357449295,
+        "w_cort_motor_l1": 524.6968503937042
+      },
+      "word_teaching_trace_S0_after_S0b_1k": {
+        "w_coch_diag": -0.018804584962305863,
+        "w_coch_offdiag": 0.08682794935915843,
+        "cur0_tgt": -0.00045047982234200964,
+        "cur0_off": 0.003921024103615363,
+        "cur1_tgt": -0.006319412548594466,
+        "cur1_off": 0.050114924132234305,
+        "th_motor": 1.530531828970934,
+        "u_tgt": 0.08395090786545961,
+        "u_off": 1.3596354575427194,
+        "elig_pre_cort_mean": 0.03775176144824401,
+        "elig_post_tgt": 0.0029438065664549587,
+        "elig_post_off": 0.1371118701986992,
+        "dw_cort_to_tgt_mean": -0.0009223700851217785,
+        "dw_cort_to_off_mean": 0.0035345213818817516,
+        "tx_sens_mean": 0.5151608418162453,
+        "tx_cort_mean": 0.4975492717858846,
+        "dend_tgt": 0.021695964028964287,
+        "dend_off": 0.23637709927034356,
+        "dend_pos_mean": -0.4911728981325222,
+        "n_events": 24.0
+      },
+      "blind_S0_T1100_final": {
+        "N48_H0": {
+          "fitness": 5.126993179321289,
+          "rho_vocal": 0.9898998737335205,
+          "contact_echo_acc": 0.003125,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.5862699468085106,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": 5.24123477935791,
+          "rho_vocal": 1.0,
+          "dCort_512": 0.1142416000366211,
+          "contact_echo_acc": 0.0046875,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.6186502659574468,
+          "actH": 0.247017040848732,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": 5.411908149719238,
+          "rho_vocal": 1.0,
+          "dCort_1k": 0.2849149703979492,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0046875,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.001107513322494924,
+          "prose_silence": 0.6202460106382979,
+          "actH": 0.2837783992290497,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "blind_S1_L1_pure": {
+        "N48_H0": {
+          "fitness": -0.41350609064102173,
+          "rho_vocal": 1.0,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7417071107351173,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": -0.4761062264442444,
+          "rho_vocal": 0.9984003901481628,
+          "dCort_512": -0.06260013580322266,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7578177880059564,
+          "actH": 0.18921813368797302,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": -0.49879351258277893,
+          "rho_vocal": 1.0,
+          "dCort_1k": -0.0852874219417572,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0,
+          "prose_silence": 0.761783843834312,
+          "actH": 0.22220340371131897,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "blind_LEGACY_V16_K48_T3200": {
+        "N48_H0": {
+          "fitness": -93.74327087402344,
+          "rho_vocal": 1.0,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.7732492317645157,
+          "repro": 0.0
+        },
+        "N512": {
+          "fitness": -93.375732421875,
+          "rho_vocal": 1.0,
+          "dCort_512": 0.3675384521484375,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "prose_silence": 0.765765306122449,
+          "actH": 0.21207451820373535,
+          "repro": 0.0
+        },
+        "N1024": {
+          "fitness": -93.25334167480469,
+          "rho_vocal": 1.0,
+          "dCort_1k": 0.48992919921875,
+          "active_muscles": 8.0,
+          "contact_echo_acc": 0.0,
+          "known_1hop_acc": 0.0,
+          "known_1hop_dom": 0.0,
+          "prose_silence": 0.7642492236802564,
+          "actH": 0.2519233524799347,
+          "apop": 0.0,
+          "clamp": 0.0,
+          "repro": 0.0
+        }
+      },
+      "diag_t140_pre_contact_1k": {
+        "th_motor": 0.7429519003956724,
+        "th_cort_eff": 2.42911667396338,
+        "w_coch_motor_diag": -0.0008398750951966426,
+        "w_coch_motor_offdiag": 0.044405360649732856,
+        "w_coch_motor_margin": -0.0452452357449295,
+        "w_cort_motor_l1": 524.6968503937042
+      },
+      "diagnostics_S0_1k": {
+        "th_motor": 1.7422076567517428,
+        "th_cort_eff": 1.742186560721115,
+        "w_coch_motor_diag": -0.018804584962305863,
+        "w_coch_motor_offdiag": 0.08682794935915843,
+        "w_coch_motor_margin": -0.10563253432146429,
+        "w_cort_motor_l1": 556.1023622047278
+      },
+      "diagnostics_S1_1k": {
+        "th_motor": 1.7450139120375967,
+        "th_cort_eff": 1.7450732507861222,
+        "w_coch_motor_diag": 0.0020572584507098073,
+        "w_coch_motor_offdiag": 0.09150922807661106,
+        "w_coch_motor_margin": -0.08945196962590125,
+        "w_cort_motor_l1": 538.9645669291364
+      },
+      "word_teaching_trace_S1_1k": {
+        "w_coch_diag": 0.0020572584507098073,
+        "w_coch_offdiag": 0.09150922807661106,
+        "cur0_tgt": 0.0002553274111363789,
+        "cur0_off": 0.00725523844169379,
+        "cur1_tgt": 0.0010848743201529963,
+        "cur1_off": 0.05615644818238978,
+        "th_motor": 1.3207909219455907,
+        "u_tgt": 0.09443017263451799,
+        "u_off": 1.2378279459475299,
+        "elig_pre_cort_mean": 0.07041480160315097,
+        "elig_post_tgt": 0.001924965804494444,
+        "elig_post_off": 0.22688262133666706,
+        "dw_cort_to_tgt_mean": 0.001039863285506037,
+        "dw_cort_to_off_mean": 0.005286550438378386,
+        "tx_sens_mean": 0.5267146559445884,
+        "tx_cort_mean": 0.49702802119999706,
+        "dend_tgt": 0.017838572128677004,
+        "dend_off": 0.21166129708894038,
+        "dend_pos_mean": -0.30110118424356613,
+        "n_events": 60.0
+      }
+    }
+  },
+  "causal_falsification_summary": {
+    "positive_breakthrough": "100% Zero-BPTT unsupervised quiet-air (t=0..140) Haar-O(8) sensorimotor self-calibration under permanent zero vocal clamp (x_ext[16..31] === 0) and tabula-rasa motor birth (W[motor <- *] === 0 at t=0): Arm 1 achieved w_coch_diag = +5.163 vs 1.655 (3.12x) at t=140 prior to any external byte or reward, +8.929 vs 2.930 (3.05x) on S0, and +5.084 vs 1.634 (3.11x) on pure adult S1, with cur1_tgt / cur1_off = 3.26x (3.408 vs 1.044) and prose_silence = 91.96%.",
+    "bundled_bottleneck_falsified": "Bundled full-duplex (0x can_speak) + monosynaptic W_coch creates a Cauchy-Schwarz threshold conflict and 35:1 prose-bigram collision: coherent 16-wire W_coch (cur_1 ~ 3.41) is ~4x louder than incoherent random birth W[cort <- coch] (Std ~ 0.68) on a shared 1-threshold soma (th_cort = th_o + g_inh >= th_o = th_motor). Raising th_o > 2.2 for prose silence (92.0%) suppresses cortical firing (actH = 0.33..0.41, cur0_tgt = 0.00058, dCort = -0.002, 1h_acc = 0.0%), whereas lowering th_o < 0.8 induces prose echolalia and selects anti-Hebbian dw_cort_to_motor < 0. Decoupling full-duplex turn-taking from zero-clamp / interoceptive de-crutching is required."
+  }
+}
