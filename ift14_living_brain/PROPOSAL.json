@@ -1,0 +1,15 @@
+{
+  "experiment": "Starship IFT-14: Full-Suite 20.24B-Synapse (32.0 GiB RAM) Living-Brain Cognitive & Continual Exam of De-Crutched StreamLM v50 (37 floats, 2,588 B) and StreamLM v48 (46 floats, 2,588 B) vs v41/v23/v16 on M=96 Printable ASCII",
+  "version": "ift14",
+  "change_category": "scale_search_or_state",
+  "anchor_baseline": "v16",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [4096, 16384, 65536, 262144, 1048576, 4194304, 8388608],
+  "removed_or_generalized": "First full-suite 16-core AVX-512 Track-B living-brain flight exam (ZERO early stop) of unmodified de-crutched 37-float StreamLM v50 (unfiltered 3-seed S1 + S5) and 46-float StreamLM v48 with biophysical same-tick PV+ shunting, zero th_ca, zero 0.965 S1 decay pin, zero argmax, and zero speak_th across N=4,096 to N=8,388,608 (32.0 GiB RAM, 20.24B synapses), plus pure-cochlear (clamp=0) vs vocal-rehearsal (clamp=1) bottleneck quantification on M=96 printable ASCII",
+  "hypothesis": "Removing th_ca and replacing global PV+ PID with biophysical same-tick perisomatic PV+ shunting in StreamLM v48/v50 collapses n_elig_post at N=8,388,608 (20.24B synapses) from IFT-13's 75,136/tick down to O(sqrt(ln N)), accelerates 32.0 GiB throughput, eliminates v41_s0's M=96 scaling collapse across 4k->8.39M, and cleanly exposes every remaining ecological and cognitive bottleneck (pure-cochlear clamp=0 gap, L=1..4 word chaining, pm-2hL, 1st-shot blood_dE=0 critical-edge swap 2hF/2hL/3hF/3hL, 6-tick comp2fac hc1 vs hc2, and R_step1=0 closed-loop tool inquiry) for StreamLM v51+.",
+  "falsification_criteria": [
+    "If any of the 12/12 M=8 T=500 parity checks (v50 x8 + v48 x2 + v41 x2, plus v50 mitosis parity) fails exact 0.000e+00 bit-parity against official streamlm_v50/v48/v41 cpu32 references, halt before flight tests.",
+    "If n_elig_post fails to collapse at N=8,388,608 (32.0 GiB, 20.24B synapses), or if v50/v48 underperform on pure-cochlear clamp=0, L=1..4 words, pm-2hL, 1st-shot edge swap, 6-tick comp2fac, or closed-loop tool inquiry, report every metric candidly, label unmastered capabilities NOT_PROVEN, and rank the exact bottlenecks for StreamLM v51+."
+  ]
+}
