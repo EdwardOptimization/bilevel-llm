@@ -1,0 +1,15 @@
+{
+  "experiment": "Starship IFT-15: Full-Suite 1-Byte/Synapse (40.48 Billion Synapses, 64 GiB PCIe 5.0 NVMe) & O(active) Event-Driven Lazy-Soma Living-Brain Flight Exam of StreamLM v53/v52/v61 vs v50 & v16 on M=96 Printable ASCII",
+  "version": "ift15",
+  "change_category": "scale_search_or_state",
+  "anchor_baseline": "v16",
+  "core_branch_delta": 0,
+  "core_float_delta": 0,
+  "scale_rungs": [4096, 16384, 65536, 262144, 1048576, 4194304, 8388608, 16777216],
+  "removed_or_generalized": "True 1-byte/synapse memory elimination (zero sens_s2_q and zero second-matrix byte in SparseS1Slot15 for v52/v53/v61), single-pass raw-input L_phi (-50% plasticity MLP FLOPs) with biophysical depolarization-only spine-Ca in v53/v61, somatic metabolic-clock decoupling (0x blood_dE/blood_E in C_theta) with event-driven interoceptive boundary fibers [OFF_INTERO..OFF_INTERO+3] enabling an O(active) event-driven lazy resting-soma engine on v61, and 2x scale-up to N=16,777,216 (64.0 GiB PCIe 5.0 NVMe page arena, 40.48 Billion synapses, 0.00 GiB swap) with zero DNA edits, zero argmax, zero softmax, zero speak_th, zero th_ca, and zero 0.965 in v50+.",
+  "hypothesis": "1-byte/synapse elimination and single-pass L_phi in StreamLM v53 sustain or exceed v50's 20.24B-synapse continual recall up to 40.48B synapses (64 GiB NVMe, 0 swap) while reducing plasticity compute and testing whether depolarization-only spine-Ca improves 3-seed consistency or 6-tick comp2fac hc1; and somatic metabolic-clock decoupling in StreamLM v61 enables an O(active) lazy resting-soma engine that skips >95% of cortical C_theta evaluations on quiet/response ticks for a major multi-GiB throughput speedup at 8.39M and 16.78M.",
+  "falsification_criteria": [
+    "If any of the 18/18 M=8 T=500 bit-parity checks (v53 x8 + mitosis, v52 x2, v61 x4 + mitosis, v50 x2) fails exact 0.000e+00 parity against official streamlm_v53/v52/v61/v50 cpu32 references, halt before flight tests.",
+    "If N=16,777,216 (64 GiB NVMe, 40.48B synapses) triggers any Linux swap (>0.00 GiB), if v61 lazy_soma fails to preserve recall or accelerate multi-GiB B/s, or if cognitive bottlenecks (pure-cochlear clamp=0, pm-2hL, 1st-shot edge swap, comp2fac hc1, closed-loop tool inquiry, L=2..4 words) remain unsolved, report every metric candidly and label unmastered capabilities NOT_PROVEN."
+  ]
+}
