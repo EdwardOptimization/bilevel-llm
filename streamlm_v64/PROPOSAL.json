@@ -1,0 +1,27 @@
+{
+  "version": "StreamLM v64",
+  "branch": "research/v64-coupled-zero-motor-privilege-full-duplex",
+  "track": "Coordinated Removal of the Complete 4-Piece Vocal-Motor Privilege Interlock on Frozen v61/v63 Ecology (Gate-C verified): (1) Zero-Partition Exchangeable Stochastic Birth (0x is_sensory_pre, 0x i < N_BND), (2) Permanent Zero Listening Motor Clamp (0x m_rehear, x_ext[OFF_PHON + m] === 0), (3) Full-Duplex Shared-Air Acoustic Superposition (0x can_speak, Omni-7 physical stapedius/acoustic masking ext_atten = 1 / (1 + 4 * prev_a_sum)), and (4) Homogeneous Motor/Cortical Soma PV+ Inhibition & Gain (is_neur = slm64_is_plastic_post(i)) with Two-Compartment Covert Dendritic Spine-Ca (un_ex = un + dend[i] - th_eff). Preserves 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse, branches <= 69 <= 77 [-8 vs v16], floats = 35 <= 66 [-31 vs v16], Gate-A/B/C/D compliance, and ALL 3 founder seeds {101, 202, 303} x 9 FP64 scale rungs (N=64..16,384).",
+  "anchor_baseline": "v16",
+  "parent_baseline": "v63",
+  "single_intervention_surface": "ecology_full_duplex",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Coordinated removal of all 4 interlocking vocal-motor privileges: kept v63 zero-partition exchangeable birth (0x is_sensory_pre, 0x i<N_BND), permanently deleted listening-time motor rehearsal clamp (m_rehear, x_ext[48..55]===0), deleted half-duplex vocal gag (can_speak) & cochlear multiplexer in favor of Omni-7 full-duplex shared-air acoustic superposition with self-masking 1/(1+4*prev_a_sum), and unified motor [48..55] & cortical [64..N_max) soma PV+ shunting/gain via is_neur=slm64_is_plastic_post(i) with covert dendritic spine-Ca un_ex=un+dend[i]-th_eff on frozen v61/v63 ecology.",
+  "core_branch_delta": -8,
+  "core_float_delta": -31,
+  "scale_rungs": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches <= 69 <= 77, floats = 35 <= 66, 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse), Gate-2 (PROPOSAL.json), Gate-3 (compare ALL 3 unfiltered founder seeds {101, 202, 303} against locked clean anchor StreamLM v16 N=4,096 +644.51 / N=16,384 +409.95 and v53/v61/v63 without promoting sub-anchor or NOT_PROVEN claims to focus.md), Gate-4A (incl. permanent rule 1m banning m_rehear and can_speak on v64+) & Gate-4B (live stressed RTX 5080 PERF_RECEIPT.json), Semantic Gates A..D (Gate-C normalized-hash frozen ecology vs v63, Gate-D founder-complete 3-seed 9-rung matched-FP64 scaling & Experience-to-Criterion audit), all Gate-0 checks (33/33 incl. Check 14 zero-clamp full-duplex & Check 9 STE parity), and 10/10 sm_120 CUDA parity fixtures (0 nvcc warnings, 0 B spills on both kernels)."
+}

@@ -567,6 +567,31 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                                 f"v63+ requires zero-partition exchangeable morphogenesis!"
                             )
 
+    # 1m. core/, engine/, experiments/: permanently ban listening rehearsal clamp (`m_rehear`)
+    #     and half-duplex vocal gag (`can_speak`) in v64+
+    if vnum >= 64:
+        scan_dirs = [
+            (core_dir, ("*.hpp",), True),
+            (target_dir / "engine", ("*.cpp", "*.cu", "*.hpp"), True),
+            (exp_dir, ("*.py",), False),
+        ]
+        for sdir, globs, is_cpp in scan_dirs:
+            if not sdir.is_dir():
+                continue
+            for pat_g in globs:
+                for sf in sorted(sdir.glob(pat_g)):
+                    raw_s = sf.read_text(encoding="utf-8")
+                    clean_s = strip_cpp_comments(raw_s) if is_cpp else re.sub(r"#[^\n]*", "", raw_s)
+                    for btok, bmsg in (
+                        (r"\bm_rehear\b", "banned listening-time motor clamp (`m_rehear`)"),
+                        (r"\bcan_speak\b", "banned half-duplex vocal gag (`can_speak`)"),
+                    ):
+                        if re.search(btok, clean_s):
+                            errs.append(
+                                f"[Gate-4A FAIL] {sf.name} contains {bmsg}; "
+                                f"v64+ requires permanent zero-clamp full-duplex shared-air vocalization!"
+                            )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -2461,7 +2486,56 @@ def main() -> int:
                 print("    ->", errs_d_drop, errs_d_over, errs_d_honest)
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 21/21 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # 22. Gate-4A rule 1m: v64+ bans m_rehear and can_speak across core/, engine/, experiments/
+            v64_bad = tmp_p / "streamlm_v64"
+            for sub in ("core", "data", "engine", "experiments", "tests"):
+                (v64_bad / sub).mkdir(parents=True, exist_ok=True)
+            (v64_bad / "core" / "streamlm_v64.hpp").write_text(
+                "struct D { bool is_sensory_recipient(uint64_t uid_i) const { return uid_i > 0; } "
+                "int8_t birth_weight_q(uint64_t uid_i, uint64_t uid_j, bool i_broad) const { return 0; } };\n",
+                encoding="utf-8",
+            )
+            (v64_bad / "core" / "symbolic_ecology_v64.hpp").write_text(
+                "void f() { int m_rehear = -1; bool can_speak = true; (void)m_rehear; (void)can_speak; }\n",
+                encoding="utf-8",
+            )
+            (v64_bad / "engine" / "streamlm_v64_gpu.cu").write_text(
+                "void k1() { bool can_speak = false; (void)can_speak; }\n",
+                encoding="utf-8",
+            )
+            (v64_bad / "experiments" / "meta_warmup_v64.py").write_text(
+                "import torch\nfrom tools.streamlm_harness import init_decrutched_dna\n"
+                "step_fn = torch.compile(lambda x: x)\n"
+                "m_rehear = -1\n",
+                encoding="utf-8",
+            )
+            (v64_bad / "PROPOSAL.json").write_text(
+                json.dumps({
+                    "change_category": "remove_scaffold",
+                    "removed_or_generalized": "testing rule 1m ban on m_rehear and can_speak in v64+",
+                    "anchor_baseline": "v16",
+                    "parent_baseline": "v63",
+                    "single_intervention_surface": "ecology_full_duplex",
+                    "scale_rungs": GATE_D_REQUIRED_RUNGS,
+                    "core_branch_delta": -8,
+                    "core_float_delta": -31,
+                }),
+                encoding="utf-8",
+            )
+            ok_1m, errs_1m, _ = check_target_directory(v64_bad, repo, require_proposal=True)
+            m1_caught = (
+                (not ok_1m)
+                and any("symbolic_ecology_v64.hpp" in e and "m_rehear" in e for e in errs_1m)
+                and any("symbolic_ecology_v64.hpp" in e and "can_speak" in e for e in errs_1m)
+                and any("streamlm_v64_gpu.cu" in e and "can_speak" in e for e in errs_1m)
+                and any("meta_warmup_v64.py" in e and "m_rehear" in e for e in errs_1m)
+            )
+            print(f"[Self-Test streamlm_v64_rule1m_zero_clamp_full_duplex_ban] DENIED={m1_caught} (expected=True)")
+            if not m1_caught:
+                print("    ->", errs_1m)
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 22/22 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0
