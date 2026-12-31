@@ -1,0 +1,27 @@
+{
+  "version": "StreamLM v63",
+  "branch": "research/v63-gate-ad-zero-partition-exchangeable-birth",
+  "track": "Experiment A: Single-Variable Zero-Partition Exchangeable Stochastic Birth on Frozen StreamLM v61 Substrate (Pit-Stop Red-Team Correction Plan Steps 1 & 3, hardened under Semantic Gates A..D). Deletes `slm63_is_sensory_pre(j)`, removes `int i` and `if (i < SLM63_N_BND)` from `is_sensory_recipient(uid_i)`, and replaces port-partitioned `birth_weight_q` with the 100% port-index-free exchangeable `(uid_i, uid_j, i_broad)` stochastic birth law (0 port-ID partitions, 0 magic floats 0.20/0.5 -> branches=69 <= 70 <= 77 [-8 vs v16, -3 vs v61], floats=35 <= 66 [-31 vs v16, -2 vs v61], 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse). Keeps v61 ecology, calorie schedule, absorbing-death solvency, can_speak, and listening rehearsal (1.5) 100% frozen (Gate-C normalized-hash verified), and executes ALL 3 pre-registered founder seeds {101, 202, 303} unconditionally across all 9 matched-FP64 scale rungs (N=64..16,384) with Experience-to-Criterion audit (Gate-D).",
+  "anchor_baseline": "v16",
+  "parent_baseline": "v61",
+  "single_intervention_surface": "core_morphogenesis",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "remove_scaffold",
+  "removed_or_generalized": "Deleted port-ID birth partitions in core/streamlm_v63.hpp: removed slm63_is_sensory_pre(j), removed int i and i < SLM63_N_BND guard from is_sensory_recipient(uid_i), and removed i < SLM63_N_BND, j >= SLM63_N_BND, and magic float literals 0.20 & 0.5 from birth_weight_q(uid_i, uid_j, i_broad) so BOTH motor [48..55] and cortical [64..N_max) plastic postsynapses draw exchangeable embryonic weights from all alive presynaptic nodes (sensory, motor efference, cortex) while holding v61 ecology and energy physics 100% frozen.",
+  "core_branch_delta": -8,
+  "core_float_delta": -31,
+  "scale_rungs": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (branches=69 <= 70 <= 77, floats=35 <= 66, 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse), Gate-2 (PROPOSAL.json), Gate-3 (compare ALL 3 unfiltered founder seeds {101, 202, 303} against locked clean anchor StreamLM v16 N=4,096 +644.51 / N=16,384 +409.95 and v53/v61 without promoting sub-anchor or NOT_PROVEN claims to focus.md), Gate-4A/4B (shared tools.streamlm_harness + live stressed RTX 5080 PERF_RECEIPT.json: gpu_duty_cycle >= 0.75, wave_efficiency >= 0.75, mean_gpu_power_watts >= 110 W, stressed_max_wL1_1k >= 15,000, stressed_stage_b_gen_wall_ms <= 2,200 ms, estimated_3seed_total_min <= 50.0), Semantic Gates A..D (Gate-A diagnostic taint isolation + dynamic randomization invariance + zero seed-dropping, Gate-B absorbing-death & 4-trajectory solvency invariance, Gate-C normalized-hash frozen v61 ecology, Gate-D founder-complete 3-seed 9-rung matched-FP64 scaling & Experience-to-Criterion audit), all Gate-0 checks (incl. Check 0p/0q/1s & Check 9 STE parity), and 10/10 sm_120 CUDA parity fixtures (0 nvcc warnings, 0 B spills on both kernels)."
+}

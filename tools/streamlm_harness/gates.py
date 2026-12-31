@@ -9,8 +9,10 @@ Centralizes Check 0 / 0b / 0c and `PERF_RECEIPT.json` validation so individual
 from __future__ import annotations
 
 import ast
+import copy
 import hashlib
 import json
+import math
 import re
 import subprocess
 import threading
@@ -128,6 +130,66 @@ BANNED_META_PEEK_TOKENS = (
     "trust_acc",
     "wage_loc",
 )
+
+DIAGNOSTIC_IDENTIFIERS = frozenset({
+    "rho_vocal",
+    "d_eff",
+    "out_rho_vocal",
+    "out_d_eff",
+    "known_1hop_ok",
+    "known_1hop_acc",
+    "known_1hop_dom_sum",
+    "known_1hop_chord_dom",
+    "nursery_ok",
+    "nursery_dom_sum",
+    "flow_2hop_ok",
+    "flow_2hop_acc",
+    "flow_3hop_ok",
+    "flow_3hop_acc",
+    "trust_ok",
+    "trust_acc",
+    "comp_ok",
+    "comp_acc",
+    "post_mut_ok",
+    "seq_l1_ok",
+    "seq_l2_ok",
+    "seq_l3_ok",
+    "unknown_silent",
+    "prose_silent_ticks",
+    "takeoff_passed",
+    "germ_rc",
+})
+
+_DIAG_EXTRA_MUTATE_FIELDS = frozenset({
+    "nursery_tot",
+    "known_1hop_tot",
+    "unknown_tot",
+    "post_mut_tot",
+    "post_mut_stale",
+    "flow_2hop_tot",
+    "flow_3hop_tot",
+    "flow_2hop_late_tot",
+    "flow_2hop_late_ok",
+    "flow_3hop_late_tot",
+    "flow_3hop_late_ok",
+    "seq_l1_tot",
+    "seq_l2_tot",
+    "seq_l3_tot",
+    "trust_tot",
+    "trust_liar_trap",
+    "new_spk_tot",
+    "new_spk_ok",
+    "spoof_tot",
+    "spoof_ok",
+    "spoof_trapped",
+    "comp_tot",
+    "prose_ticks",
+    "mean_flow_latency",
+    "mean_2hop_latency",
+    "mean_3hop_latency",
+    "mean_2hop_late_latency",
+    "mean_3hop_late_latency",
+})
 
 
 def _strip_cpp_comments(src: str) -> str:
@@ -290,18 +352,40 @@ def run_common_static_gates(
 
     # Check 0c: Morphogenesis Anti-Hardcoding
     hpp_code = _strip_cpp_comments(hpp_path.read_text(encoding="utf-8"))
-    m_sr = re.search(r"bool is_sensory_recipient\([^)]*\)[^{]*\{([^}]*)\}", hpp_code, flags=re.S)
-    _assert(m_sr is not None and "dev_p[0]" in m_sr.group(1), "is_sensory_recipient() must use evolved dev_p[0]")
+    m_sr = re.search(r"bool is_sensory_recipient\(([^)]*)\)[^{]*\{([^}]*)\}", hpp_code, flags=re.S)
+    _assert(m_sr is not None and "dev_p[0]" in m_sr.group(2), "is_sensory_recipient() must use evolved dev_p[0]")
     for bad_c in ("0.8", "0.2", "32", "N_max", "N_hid", "n_hid"):
         _assert(
-            not re.search(rf"(?<![A-Za-z0-9_]){re.escape(bad_c)}(?![A-Za-z0-9_])", m_sr.group(1)),
+            not re.search(rf"(?<![A-Za-z0-9_]){re.escape(bad_c)}(?![A-Za-z0-9_])", m_sr.group(2)),
             f"Hardcoded sensory-split token '{bad_c}' in is_sensory_recipient()",
         )
 
-    m_bw = re.search(r"int8_t birth_weight_q\([^)]*\)[^{]*\{(.*?)\n  \}", hpp_code, flags=re.S)
-    _assert(m_bw is not None and "0.65" not in m_bw.group(1), "Hardcoded 0.65 found in birth_weight_q()")
+    m_bw = re.search(r"int8_t birth_weight_q\(([^)]*)\)[^{]*\{(.*?)\n  \}", hpp_code, flags=re.S)
+    _assert(m_bw is not None and "0.65" not in m_bw.group(2), "Hardcoded 0.65 found in birth_weight_q()")
     for tok in ("dev_p[1]", "dev_p[2]", "dev_p[3]"):
-        _assert(tok in m_bw.group(1), f"Missing '{tok}' in birth_weight_q()")
+        _assert(tok in m_bw.group(2), f"Missing '{tok}' in birth_weight_q()")
+
+    if version_num >= 63:
+        _assert(
+            not re.search(r"\bslm\d+_is_sensory_pre\b|\bis_sensory_pre\b", hpp_code),
+            "Banned port-ID helper `is_sensory_pre` found in core/streamlm_v63+.hpp!",
+        )
+        sr_full = m_sr.group(1) + "\n" + m_sr.group(2)
+        bw_full = m_bw.group(1) + "\n" + m_bw.group(2)
+        for fn_name, span in (("is_sensory_recipient", sr_full), ("birth_weight_q", bw_full)):
+            for pat, desc in (
+                (r"\b(?:SLM\d+_)?N_BND\b|\bN_bnd\b", "N_BND/N_bnd"),
+                (r"\b(?:SLM\d+_)?OFF_PHON\b", "OFF_PHON"),
+                (r"\b(?:SLM\d+_)?OFF_SPK\b", "OFF_SPK"),
+                (r"\b(?:SLM\d+_)?OFF_INTERO\b", "OFF_INTERO"),
+                (r"\bis_sensory_pre\b|\bslm\d+_is_sensory_pre\b", "is_sensory_pre"),
+                (r"\bint\s+i\b", "int i"),
+                (r"\bint\s+j\b", "int j"),
+            ):
+                _assert(
+                    not re.search(pat, span),
+                    f"Banned port-index token `{desc}` found inside {fn_name}() in core/streamlm_v63+.hpp!",
+                )
 
     if version_num >= 52:
         _assert(
@@ -528,4 +612,252 @@ def verify_ecological_bridge_viability(
         f"evolution will collapse into Silent Stones!",
     )
     return rep
+
+
+def _mutate_diagnostic_fields(obj: Any, rng: np.random.Generator, diag_keys: frozenset) -> Tuple[Any, int]:
+    """Deep-clone rollout records and overwrite all diagnostic fields with adversarial random values."""
+    n_mutated = 0
+    if isinstance(obj, np.ndarray) and obj.dtype.names:
+        cloned = obj.copy()
+        for fname in obj.dtype.names:
+            if fname in diag_keys:
+                fdt = cloned.dtype.fields[fname][0]
+                if np.issubdtype(fdt, np.floating):
+                    cloned[fname] = rng.uniform(-500.0, 500.0, size=cloned.shape).astype(fdt)
+                elif np.issubdtype(fdt, np.bool_):
+                    cloned[fname] = rng.integers(0, 2, size=cloned.shape).astype(fdt)
+                else:
+                    cloned[fname] = rng.integers(0, 10000, size=cloned.shape).astype(fdt)
+                n_mutated += 1
+        return cloned, n_mutated
+    if isinstance(obj, dict):
+        out: Dict[str, Any] = {}
+        for k, v in obj.items():
+            if k in diag_keys:
+                if isinstance(v, np.ndarray):
+                    if np.issubdtype(v.dtype, np.floating):
+                        out[k] = rng.uniform(-500.0, 500.0, size=v.shape).astype(v.dtype)
+                    elif np.issubdtype(v.dtype, np.bool_):
+                        out[k] = rng.integers(0, 2, size=v.shape).astype(v.dtype)
+                    else:
+                        out[k] = rng.integers(0, 10000, size=v.shape).astype(v.dtype)
+                elif isinstance(v, bool):
+                    out[k] = bool(rng.integers(0, 2))
+                elif isinstance(v, (int, np.integer)):
+                    out[k] = int(rng.integers(0, 10000))
+                elif isinstance(v, (float, np.floating)):
+                    out[k] = float(rng.uniform(-500.0, 500.0))
+                else:
+                    out[k] = copy.deepcopy(v)
+                n_mutated += 1
+            else:
+                sub, nm = _mutate_diagnostic_fields(v, rng, diag_keys)
+                out[k] = sub
+                n_mutated += nm
+        return out, n_mutated
+    if isinstance(obj, list):
+        out_l = []
+        for item in obj:
+            sub, nm = _mutate_diagnostic_fields(item, rng, diag_keys)
+            out_l.append(sub)
+            n_mutated += nm
+        return out_l, n_mutated
+    if isinstance(obj, tuple):
+        out_t = []
+        for item in obj:
+            sub, nm = _mutate_diagnostic_fields(item, rng, diag_keys)
+            out_t.append(sub)
+            n_mutated += nm
+        return tuple(out_t), n_mutated
+    return copy.deepcopy(obj), 0
+
+
+def _normalize_select_output(out: Any) -> Tuple[np.ndarray, np.ndarray, bool]:
+    if isinstance(out, dict):
+        fit = np.asarray(out["fitness"], dtype=np.float64)
+        rank = np.asarray(out["ranking"], dtype=np.int64)
+        grad = bool(out["graduate"])
+        return fit, rank, grad
+    if isinstance(out, (tuple, list)) and len(out) == 3:
+        return (
+            np.asarray(out[0], dtype=np.float64),
+            np.asarray(out[1], dtype=np.int64),
+            bool(out[2]),
+        )
+    raise TypeError("select_fn must return dict {'fitness', 'ranking', 'graduate'} or 3-tuple (fitness, ranking, graduate)")
+
+
+def verify_diagnostic_randomization_invariance(
+    select_fn: Any,
+    records: Any,
+    n_trials: int = 3,
+    rng_seed: int = 20261231,
+) -> Dict[str, Any]:
+    """Gate-A Dynamic Metamorphic Test:
+    Clones a structured rollout batch, overwrites every diagnostic field (`known_1hop_ok`,
+    `known_1hop_dom_sum`, `seq_l*`, `prose_silent_ticks`, `unknown_silent`, `rho_vocal`,
+    `d_eff`, etc.) with adversarial random numbers while holding physical energy /
+    reproduction / ticks_alive fixed, and asserts 100% identical fitness array, parent
+    ranking, and graduation decision."""
+    diag_keys = DIAGNOSTIC_IDENTIFIERS | _DIAG_EXTRA_MUTATE_FIELDS
+    base_fit, base_rank, base_grad = _normalize_select_output(select_fn(records))
+    rng = np.random.default_rng(int(rng_seed))
+    total_mutated = 0
+    for trial in range(int(n_trials)):
+        corrupted, n_mut = _mutate_diagnostic_fields(records, rng, diag_keys)
+        _assert(
+            n_mut > 0,
+            "[Gate-A FAIL] verify_diagnostic_randomization_invariance received records with 0 diagnostic fields to randomize!",
+        )
+        total_mutated = n_mut
+        c_fit, c_rank, c_grad = _normalize_select_output(select_fn(corrupted))
+        _assert(
+            np.array_equal(base_fit, c_fit),
+            f"[Gate-A FAIL] Fitness array changed under adversarial diagnostic randomization (trial={trial}, "
+            f"max_diff={float(np.max(np.abs(base_fit - c_fit))) if base_fit.size else 0.0:.6g})!",
+        )
+        _assert(
+            np.array_equal(base_rank, c_rank),
+            f"[Gate-A FAIL] Parent ranking changed under adversarial diagnostic randomization (trial={trial}: "
+            f"{base_rank.tolist()} != {c_rank.tolist()})!",
+        )
+        _assert(
+            base_grad == c_grad,
+            f"[Gate-A FAIL] Graduation decision changed under adversarial diagnostic randomization "
+            f"(trial={trial}: {base_grad} != {c_grad})!",
+        )
+    return {
+        "ok": True,
+        "n_trials": int(n_trials),
+        "diagnostic_fields_mutated_per_trial": int(total_mutated),
+        "fitness_shape": list(base_fit.shape),
+        "graduate": bool(base_grad),
+    }
+
+
+def _extract_scalar_field(rec: Any, key: str) -> float:
+    if isinstance(rec, dict):
+        return float(rec[key])
+    if isinstance(rec, np.void) or (isinstance(rec, np.ndarray) and rec.dtype.names):
+        arr = np.asarray(rec[key])
+        return float(arr.reshape(-1)[0])
+    raise TypeError(f"Unsupported rollout record type {type(rec)} for key '{key}'")
+
+
+def verify_absorbing_death_and_solvency(
+    eval_fn: Any,
+    zero_intake_spec: Any,
+    late_food_spec: Any,
+    lethal_toxin_spec: Any,
+    solvency_pos_spec: Any,
+    solvency_neg_spec: Any,
+    T: int = 2200,
+    E_init: float = 100.0,
+    C_basal: float = 0.064,
+) -> Dict[str, Any]:
+    """Gate-B Dynamic 4-Trajectory Absorbing-Death & Energy-Solvency Invariant:
+      (i)   Zero-intake silent brain dies at ticks_alive <= ceil(E_init / C_basal) + 2 (< T, never immortal).
+      (ii)  Injecting food windows strictly after starvation produces 0.0 additional total_food_gain,
+            0 repro_count, and 0.0 additional weight_l1_delta vs zero-late-food baseline
+            (E_t <= 0 => forall s > t: dW_s = 0, dR_s = 0, intake_s = 0).
+      (iii) Lethal toxin crossing E <= 0 terminates immediately (strictly earlier than basal starvation).
+      (iv)  Thermodynamic monotonicity: net +cal trajectory strictly outranks net -cal high-gross-harvest
+            / high-ATP trajectory under contractual fitness `cum_net_E + 25*repro + 0.005*ticks_alive`.
+    """
+    r_zero = eval_fn(zero_intake_spec)
+    r_late = eval_fn(late_food_spec)
+    r_tox = eval_fn(lethal_toxin_spec)
+    r_pos = eval_fn(solvency_pos_spec)
+    r_neg = eval_fn(solvency_neg_spec)
+
+    max_starve_ticks = int(math.ceil(float(E_init) / float(C_basal))) + 2
+
+    t_zero = int(round(_extract_scalar_field(r_zero, "ticks_alive")))
+    e_zero = _extract_scalar_field(r_zero, "energy_final")
+    fg_zero = _extract_scalar_field(r_zero, "total_food_gain")
+    rc_zero = int(round(_extract_scalar_field(r_zero, "repro_count")))
+    wl_zero = _extract_scalar_field(r_zero, "weight_l1_delta")
+
+    _assert(
+        1 <= t_zero <= max_starve_ticks and t_zero < int(T),
+        f"[Gate-B FAIL] (i) Zero-intake silent brain failed to starve promptly: "
+        f"ticks_alive={t_zero} (expected <= {max_starve_ticks} and < T={T})!",
+    )
+    _assert(
+        e_zero == 0.0,
+        f"[Gate-B FAIL] (i) Starved silent brain has non-zero energy_final={e_zero}!",
+    )
+
+    t_late = int(round(_extract_scalar_field(r_late, "ticks_alive")))
+    fg_late = _extract_scalar_field(r_late, "total_food_gain")
+    rc_late = int(round(_extract_scalar_field(r_late, "repro_count")))
+    wl_late = _extract_scalar_field(r_late, "weight_l1_delta")
+
+    _assert(
+        t_late == t_zero,
+        f"[Gate-B FAIL] (ii) Post-death food altered ticks_alive ({t_late} != {t_zero})!",
+    )
+    _assert(
+        abs(fg_late - fg_zero) == 0.0,
+        f"[Gate-B FAIL] (ii) Dead brain harvested post-starvation food ({fg_late} vs {fg_zero})!",
+    )
+    _assert(
+        rc_late == 0 and rc_zero == 0,
+        f"[Gate-B FAIL] (ii) Dead brain reproduced post-starvation (rc_late={rc_late}, rc_zero={rc_zero})!",
+    )
+    _assert(
+        abs(wl_late - wl_zero) == 0.0,
+        f"[Gate-B FAIL] (ii) Dead brain mutated weights post-starvation (dW_late={wl_late} vs dW_zero={wl_zero})!",
+    )
+
+    t_tox = int(round(_extract_scalar_field(r_tox, "ticks_alive")))
+    e_tox = _extract_scalar_field(r_tox, "energy_final")
+    tl_tox = _extract_scalar_field(r_tox, "total_toxin_loss")
+    _assert(
+        1 <= t_tox < t_zero and t_tox < int(T) and e_tox == 0.0 and tl_tox > 0.0,
+        f"[Gate-B FAIL] (iii) Lethal toxin failed immediate absorbing termination: "
+        f"t_tox={t_tox} vs t_zero={t_zero}, energy_final={e_tox}, toxin_loss={tl_tox}!",
+    )
+
+    net_pos = _extract_scalar_field(r_pos, "cum_net_energy")
+    fit_pos = _extract_scalar_field(r_pos, "fitness")
+    fg_pos = _extract_scalar_field(r_pos, "total_food_gain")
+    net_neg = _extract_scalar_field(r_neg, "cum_net_energy")
+    fit_neg = _extract_scalar_field(r_neg, "fitness")
+    fg_neg = _extract_scalar_field(r_neg, "total_food_gain")
+
+    _assert(
+        net_pos > 0.0 and net_neg < 0.0,
+        f"[Gate-B FAIL] (iv) Solvency test fixtures invalid: expected net_pos>0 ({net_pos:+.2f}) and net_neg<0 ({net_neg:+.2f})!",
+    )
+    _assert(
+        fit_pos > fit_neg,
+        f"[Gate-B FAIL] (iv) Energy-loser inversion detected: net {net_pos:+.2f} cal (fit={fit_pos:+.2f}, food={fg_pos:.1f}) "
+        f"lost to net {net_neg:+.2f} cal (fit={fit_neg:+.2f}, food={fg_neg:.1f})!",
+    )
+
+    # Verify exact contractual Stage-B fitness equation on every trajectory
+    for lbl, rec in (("zero", r_zero), ("late", r_late), ("tox", r_tox), ("pos", r_pos), ("neg", r_neg)):
+        cne = _extract_scalar_field(rec, "cum_net_energy")
+        rp = _extract_scalar_field(rec, "repro_count")
+        ta = _extract_scalar_field(rec, "ticks_alive")
+        ft = _extract_scalar_field(rec, "fitness")
+        exp_ft = cne + 25.0 * rp + 0.005 * ta
+        _assert(
+            abs(ft - exp_ft) <= 1e-2,
+            f"[Gate-B FAIL] Trajectory '{lbl}' violates contractual fitness equation: "
+            f"fit={ft:.4f} vs expected {exp_ft:.4f} (cum_net={cne:.4f}, repro={rp}, ticks={ta})!",
+        )
+
+    return {
+        "ok": True,
+        "max_starve_ticks": max_starve_ticks,
+        "t_zero": t_zero,
+        "t_late": t_late,
+        "t_tox": t_tox,
+        "post_death_food_delta": abs(fg_late - fg_zero),
+        "post_death_weight_delta": abs(wl_late - wl_zero),
+        "solvency_pos": {"cum_net_energy": net_pos, "food_gain": fg_pos, "fitness": fit_pos},
+        "solvency_neg": {"cum_net_energy": net_neg, "food_gain": fg_neg, "fitness": fit_neg},
+    }
 

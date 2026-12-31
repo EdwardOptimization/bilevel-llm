@@ -40,13 +40,15 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import json
+import math
 import os
 import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 def _discover_bilevel_repo() -> Path:
     env_p = os.environ.get("BILEVEL_REPO")
@@ -96,6 +98,85 @@ ALLOWED_CHANGE_CATEGORIES = {
     "scale_search_or_state",
     "natural_ecology_pressure",
 }
+
+ALLOWED_INTERVENTION_SURFACES = {
+    "core_morphogenesis",
+    "ecology_listen_clamp",
+    "ecology_full_duplex",
+    "core_local_inhibition",
+    "core_local_homeostasis",
+    "ecology_world_pressure",
+}
+
+DIAGNOSTIC_IDENTIFIERS: Set[str] = {
+    "rho_vocal",
+    "d_eff",
+    "out_rho_vocal",
+    "out_d_eff",
+    "known_1hop_ok",
+    "known_1hop_acc",
+    "known_1hop_dom_sum",
+    "known_1hop_chord_dom",
+    "nursery_ok",
+    "nursery_dom_sum",
+    "flow_2hop_ok",
+    "flow_2hop_acc",
+    "flow_3hop_ok",
+    "flow_3hop_acc",
+    "trust_ok",
+    "trust_acc",
+    "comp_ok",
+    "comp_acc",
+    "post_mut_ok",
+    "seq_l1_ok",
+    "seq_l2_ok",
+    "seq_l3_ok",
+    "unknown_silent",
+    "prose_silent_ticks",
+    "takeoff_passed",
+    "germ_rc",
+}
+
+GATE_D_REQUIRED_SEEDS = [101, 202, 303]
+GATE_D_REQUIRED_RUNGS = [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384]
+
+_GATE_A_PROTECTED_SINKS: Set[str] = {
+    "fit_screen",
+    "fit_conf_512",
+    "fit_conf_1k",
+    "fit_conf_joint",
+    "fit_rank",
+    "raw_top",
+    "healthy",
+    "shift",
+    "top_k",
+    "top5_conf",
+    "sel_indices",
+    "eating_order",
+    "order_all",
+    "win_idx",
+    "j_best",
+    "hof_fit",
+    "hof_dna",
+    "grad_now",
+    "mastery_achieved",
+    "graduated_early",
+    "loss",
+    "total_loss",
+    "val_score",
+    "best_val",
+    "best_dna",
+    "curr_dna",
+    "f_joint",
+    "f512",
+    "f1k",
+    "sc",
+    "eat_mask",
+    "eat_ord",
+    "fitness",
+}
+
+_GATE_A_RANK_CALLS: Set[str] = {"argsort", "argmax", "argmin", "sort", "sorted", "topk"}
 
 BANNED_CORE_PATTERNS: List[Tuple[str, str]] = [
     (r"\bis_plastic_edge\b", "port-ID synaptic edge ban (`is_plastic_edge` / M1 crutch)"),
@@ -455,6 +536,37 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     break
                 pos = next_pos
 
+    # 1l. core/streamlm_v*.hpp: permanently ban port-ID morphogenesis partitions in v63+
+    if vnum >= 63 and core_dir.is_dir():
+        for hdr_hpp in sorted(core_dir.glob("streamlm_v*.hpp")):
+            clean_hdr = strip_cpp_comments(hdr_hpp.read_text(encoding="utf-8"))
+            if re.search(r"\bslm\d+_is_sensory_pre\b|\bis_sensory_pre\b", clean_hdr):
+                errs.append(
+                    f"[Gate-4A FAIL] {hdr_hpp.name} contains banned port-ID helper `is_sensory_pre`; "
+                    f"v63+ requires zero-partition exchangeable (uid_i, uid_j) morphogenesis!"
+                )
+            for fn_name, pat_fn in (
+                ("is_sensory_recipient", r"bool\s+is_sensory_recipient\s*\(([^)]*)\)[^{]*\{([^}]*)\}"),
+                ("birth_weight_q", r"int8_t\s+birth_weight_q\s*\(([^)]*)\)[^{]*\{(.*?)\n  \}"),
+            ):
+                m_fn = re.search(pat_fn, clean_hdr, flags=re.S)
+                if m_fn:
+                    span = m_fn.group(1) + "\n" + m_fn.group(2)
+                    for bpat, bdesc in (
+                        (r"\b(?:SLM\d+_)?N_BND\b|\bN_bnd\b", "N_BND/N_bnd"),
+                        (r"\b(?:SLM\d+_)?OFF_PHON\b", "OFF_PHON"),
+                        (r"\b(?:SLM\d+_)?OFF_SPK\b", "OFF_SPK"),
+                        (r"\b(?:SLM\d+_)?OFF_INTERO\b", "OFF_INTERO"),
+                        (r"\bis_sensory_pre\b|\bslm\d+_is_sensory_pre\b", "is_sensory_pre"),
+                        (r"\bint\s+i\b", "int i"),
+                        (r"\bint\s+j\b", "int j"),
+                    ):
+                        if re.search(bpat, span):
+                            errs.append(
+                                f"[Gate-4A FAIL] {hdr_hpp.name} `{fn_name}()` contains banned port-index token `{bdesc}`; "
+                                f"v63+ requires zero-partition exchangeable morphogenesis!"
+                            )
+
     # 2. experiments/evolve_streamlm_v*.py: must use shared SepCMAES & AsyncBatchPrefetcher (no sync generate_batch in loop)
     if exp_dir.is_dir():
         for ev_py in sorted(exp_dir.glob("evolve_streamlm_v*.py")):
@@ -551,6 +663,717 @@ def check_gate4_shared_harness_static(target_dir: Path, vnum: int) -> List[str]:
                     )
 
     return errs
+
+
+def _taint_is_any(t: Any) -> bool:
+    if isinstance(t, bool):
+        return t
+    if isinstance(t, tuple):
+        return any(_taint_is_any(x) for x in t)
+    if isinstance(t, dict):
+        return any(_taint_is_any(v) for v in t.values())
+    return False
+
+
+def _merge_taint(a: Any, b: Any) -> Any:
+    if a is None:
+        return b
+    if b is None:
+        return a
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = dict(a)
+        for k, v in b.items():
+            out[k] = _merge_taint(out.get(k, False), v)
+        return out
+    if isinstance(a, tuple) and isinstance(b, tuple):
+        n = max(len(a), len(b))
+        return tuple(_merge_taint(a[i] if i < len(a) else False, b[i] if i < len(b) else False) for i in range(n))
+    return _taint_is_any(a) or _taint_is_any(b)
+
+
+def _eval_expr_taint(node: Optional[ast.AST], var_taint: Dict[str, Any], fn_ret_taint: Dict[str, Any]) -> Any:
+    if node is None:
+        return False
+    if isinstance(node, ast.Name):
+        if node.id in DIAGNOSTIC_IDENTIFIERS:
+            return True
+        return var_taint.get(node.id, False)
+    if isinstance(node, ast.Constant):
+        return False
+    if isinstance(node, ast.Dict):
+        dmap: Dict[str, Any] = {}
+        any_unk = False
+        for k_node, v_node in zip(node.keys, node.values):
+            vt = _eval_expr_taint(v_node, var_taint, fn_ret_taint)
+            if isinstance(k_node, ast.Constant) and isinstance(k_node.value, str):
+                dmap[k_node.value] = vt
+            elif _taint_is_any(vt):
+                any_unk = True
+        if any_unk:
+            return True
+        return dmap
+    if isinstance(node, ast.Tuple):
+        return tuple(_eval_expr_taint(e, var_taint, fn_ret_taint) for e in node.elts)
+    if isinstance(node, ast.Subscript):
+        sl = node.slice
+        if isinstance(sl, ast.Constant) and isinstance(sl.value, str):
+            if sl.value in DIAGNOSTIC_IDENTIFIERS:
+                return True
+            base_t = _eval_expr_taint(node.value, var_taint, fn_ret_taint)
+            if isinstance(base_t, dict):
+                return base_t.get(sl.value, False)
+            return _taint_is_any(base_t)
+        if isinstance(sl, ast.Constant) and isinstance(sl.value, int):
+            base_t = _eval_expr_taint(node.value, var_taint, fn_ret_taint)
+            if isinstance(base_t, tuple) and 0 <= sl.value < len(base_t):
+                return base_t[sl.value]
+        return _taint_is_any(_eval_expr_taint(node.value, var_taint, fn_ret_taint)) or _taint_is_any(
+            _eval_expr_taint(sl, var_taint, fn_ret_taint)
+        )
+    if isinstance(node, ast.Attribute):
+        if node.attr in DIAGNOSTIC_IDENTIFIERS:
+            return True
+        return _taint_is_any(_eval_expr_taint(node.value, var_taint, fn_ret_taint))
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Attribute) and node.func.attr == "copy" and not node.args and not node.keywords:
+            return _eval_expr_taint(node.func.value, var_taint, fn_ret_taint)
+        if isinstance(node.func, ast.Attribute) and node.func.attr == "get" and node.args:
+            k0 = node.args[0]
+            if isinstance(k0, ast.Constant) and isinstance(k0.value, str):
+                if k0.value in DIAGNOSTIC_IDENTIFIERS:
+                    return True
+                base_t = _eval_expr_taint(node.func.value, var_taint, fn_ret_taint)
+                if isinstance(base_t, dict):
+                    def_t = _eval_expr_taint(node.args[1], var_taint, fn_ret_taint) if len(node.args) >= 2 else False
+                    return _merge_taint(base_t.get(k0.value, False), def_t)
+        if isinstance(node.func, ast.Name) and node.func.id in fn_ret_taint:
+            rt = fn_ret_taint[node.func.id]
+            # Only propagate argument taint from non-dict/non-telemetry scalar/array args if actually tainted
+            arg_t = any(
+                _taint_is_any(_eval_expr_taint(a, var_taint, fn_ret_taint))
+                for a in node.args
+                if not isinstance(_eval_expr_taint(a, var_taint, fn_ret_taint), dict)
+            ) or any(
+                _taint_is_any(_eval_expr_taint(kw.value, var_taint, fn_ret_taint))
+                for kw in node.keywords
+                if kw.arg != "resume_state" and not isinstance(_eval_expr_taint(kw.value, var_taint, fn_ret_taint), dict)
+            )
+            if arg_t:
+                return True
+            return rt
+        # Built-in scalar cast (`float(...)`, `int(...)`, `bool(...)`, `str(...)`)
+        if isinstance(node.func, ast.Name) and node.func.id in ("float", "int", "bool", "str", "round", "abs"):
+            return any(_taint_is_any(_eval_expr_taint(a, var_taint, fn_ret_taint)) for a in node.args)
+        # Generic call: tainted if receiver or any arg is tainted
+        if isinstance(node.func, ast.Attribute) and _taint_is_any(_eval_expr_taint(node.func.value, var_taint, fn_ret_taint)):
+            return True
+        if any(_taint_is_any(_eval_expr_taint(a, var_taint, fn_ret_taint)) for a in node.args):
+            return True
+        if any(_taint_is_any(_eval_expr_taint(kw.value, var_taint, fn_ret_taint)) for kw in node.keywords):
+            return True
+        return False
+    # General composite expressions (BinOp, UnaryOp, Compare, BoolOp, IfExp, ListComp, etc.)
+    for child in ast.iter_child_nodes(node):
+        if _taint_is_any(_eval_expr_taint(child, var_taint, fn_ret_taint)):
+            return True
+    return False
+
+
+def _expr_is_diag_tainted(node: Optional[ast.AST], var_taint: Dict[str, Any], fn_ret_taint: Dict[str, Any]) -> bool:
+    return _taint_is_any(_eval_expr_taint(node, var_taint, fn_ret_taint))
+
+
+def _extract_target_names(tgt: ast.AST) -> List[str]:
+    names: List[str] = []
+    if isinstance(tgt, ast.Name):
+        names.append(tgt.id)
+    elif isinstance(tgt, (ast.Tuple, ast.List)):
+        for elt in tgt.elts:
+            names.extend(_extract_target_names(elt))
+    elif isinstance(tgt, ast.Subscript) and isinstance(tgt.value, ast.Name):
+        names.append(tgt.value.id)
+    return names
+
+
+def _is_gate_a_selection_fn(fn_name: str) -> bool:
+    if fn_name.startswith(("_check_germ", "verify_", "bench_", "_write_", "_build_stressed", "eval_champion", "summarize_")):
+        return False
+    return (
+        fn_name in ("metabolic_meta_bptt_loss", "eval_cpp_multistage_val", "_run_single_stage_a_restart", "_run_zygote_warmup")
+        or fn_name.startswith(("screen_primordial_soup", "evolve_phase", "run_evolution", "eval_multiscale_hof"))
+    )
+
+
+def _check_python_ast_diagnostic_taint(py_path: Path) -> List[str]:
+    errs: List[str] = []
+    src = py_path.read_text(encoding="utf-8")
+    try:
+        tree = ast.parse(src, filename=py_path.name)
+    except SyntaxError as exc:
+        return [f"[Gate-A FAIL] {py_path.name} syntax error: {exc}"]
+
+    fn_ret_taint: Dict[str, Any] = {}
+
+    def _assign_target_taint(tgt: ast.AST, val_t: Any, var_taint: Dict[str, Any], enforce_sinks: bool, fn_name: str, lineno: int) -> None:
+        if isinstance(tgt, (ast.Tuple, ast.List)) and isinstance(val_t, tuple):
+            for idx, elt in enumerate(tgt.elts):
+                et = val_t[idx] if idx < len(val_t) else False
+                _assign_target_taint(elt, et, var_taint, enforce_sinks, fn_name, lineno)
+            return
+        if isinstance(tgt, ast.Subscript) and isinstance(tgt.value, ast.Name):
+            base_nm = tgt.value.id
+            sl = tgt.slice
+            if isinstance(sl, ast.Constant) and isinstance(sl.value, str):
+                cur_b = var_taint.get(base_nm)
+                if not isinstance(cur_b, dict):
+                    cur_b = {}
+                else:
+                    cur_b = dict(cur_b)
+                cur_b[sl.value] = val_t
+                var_taint[base_nm] = cur_b
+                if enforce_sinks and base_nm in _GATE_A_PROTECTED_SINKS and _taint_is_any(val_t):
+                    errs.append(
+                        f"[Gate-A FAIL] {py_path.name}:{lineno} (`{fn_name}`): "
+                        f"diagnostic taint flows into protected selection/fitness variable `{base_nm}`!"
+                    )
+                return
+        is_t = _taint_is_any(val_t)
+        for nm in _extract_target_names(tgt):
+            if isinstance(val_t, (dict, tuple)):
+                var_taint[nm] = val_t
+            elif is_t:
+                var_taint[nm] = True
+            elif isinstance(tgt, ast.Name):
+                var_taint[nm] = False
+            if enforce_sinks and nm in _GATE_A_PROTECTED_SINKS and is_t:
+                errs.append(
+                    f"[Gate-A FAIL] {py_path.name}:{lineno} (`{fn_name}`): "
+                    f"diagnostic taint flows into protected selection/fitness variable `{nm}`!"
+                )
+
+    def _analyze_fn(fn_node: ast.FunctionDef, outer_taint: Dict[str, Any], enforce_sinks: bool) -> Any:
+        var_taint: Dict[str, Any] = dict(outer_taint)
+        ret_taint: Any = None
+
+        def _scan_stmts(stmts: List[ast.stmt]) -> None:
+            nonlocal ret_taint
+            for st in stmts:
+                if isinstance(st, ast.FunctionDef):
+                    sub_enforce = enforce_sinks and _is_gate_a_selection_fn(st.name)
+                    fn_ret_taint[st.name] = _analyze_fn(st, var_taint, sub_enforce)
+                    continue
+
+                if isinstance(st, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                    val = st.value
+                    targets = st.targets if isinstance(st, ast.Assign) else [st.target]
+                    val_t = _eval_expr_taint(val, var_taint, fn_ret_taint)
+                    if isinstance(st, ast.AugAssign):
+                        val_t = _taint_is_any(val_t) or _expr_is_diag_tainted(st.target, var_taint, fn_ret_taint)
+                    for tgt in targets:
+                        _assign_target_taint(tgt, val_t, var_taint, enforce_sinks, fn_node.name, st.lineno)
+                    if enforce_sinks and val is not None:
+                        _check_calls_in_expr(val, st.lineno)
+
+                elif isinstance(st, ast.Expr):
+                    if enforce_sinks:
+                        _check_calls_in_expr(st.value, st.lineno)
+
+                elif isinstance(st, ast.Return):
+                    cur_rt = _eval_expr_taint(st.value, var_taint, fn_ret_taint)
+                    ret_taint = _merge_taint(ret_taint, cur_rt)
+                    if enforce_sinks and fn_node.name == "metabolic_meta_bptt_loss":
+                        loss_t = cur_rt[0] if isinstance(cur_rt, tuple) and cur_rt else cur_rt
+                        if _taint_is_any(loss_t):
+                            errs.append(
+                                f"[Gate-A FAIL] {py_path.name}:{st.lineno} (`{fn_node.name}`): "
+                                f"returned meta-BPTT loss is tainted by a diagnostic identifier!"
+                            )
+
+                elif isinstance(st, ast.If):
+                    if enforce_sinks and _expr_is_diag_tainted(st.test, var_taint, fn_ret_taint):
+                        controls_protected = False
+                        for sub in ast.walk(st):
+                            if isinstance(sub, (ast.Break, ast.Continue, ast.Return)):
+                                controls_protected = True
+                                break
+                            if isinstance(sub, ast.Assign):
+                                for t in sub.targets:
+                                    if any(nm in _GATE_A_PROTECTED_SINKS for nm in _extract_target_names(t)):
+                                        controls_protected = True
+                                        break
+                            if isinstance(sub, ast.Call):
+                                cname = sub.func.attr if isinstance(sub.func, ast.Attribute) else (
+                                    sub.func.id if isinstance(sub.func, ast.Name) else ""
+                                )
+                                if cname in ("tell", "_save_ckpt", "backward") or cname.startswith("evolve_phase"):
+                                    controls_protected = True
+                                    break
+                        if controls_protected:
+                            errs.append(
+                                f"[Gate-A FAIL] {py_path.name}:{st.lineno} (`{fn_node.name}`): "
+                                f"diagnostic-tainted `if` branch controls selection/checkpoint/graduation!"
+                            )
+                    _scan_stmts(st.body)
+                    _scan_stmts(st.orelse)
+
+                elif isinstance(st, (ast.For, ast.While)):
+                    _scan_stmts(st.body)
+                    _scan_stmts(st.orelse)
+                elif isinstance(st, ast.With):
+                    _scan_stmts(st.body)
+                elif isinstance(st, ast.Try):
+                    _scan_stmts(st.body)
+                    for h in st.handlers:
+                        _scan_stmts(h.body)
+                    _scan_stmts(st.orelse)
+                    _scan_stmts(st.finalbody)
+
+        def _check_calls_in_expr(expr: ast.AST, lineno: int) -> None:
+            for sub in ast.walk(expr):
+                if not isinstance(sub, ast.Call):
+                    continue
+                if isinstance(sub.func, ast.Attribute):
+                    attr = sub.func.attr
+                    if attr == "tell":
+                        fit_arg = sub.args[2] if len(sub.args) >= 3 else None
+                        for kw in sub.keywords:
+                            if kw.arg in ("fitness", "fit", "scores"):
+                                fit_arg = kw.value
+                        if fit_arg is not None and _expr_is_diag_tainted(fit_arg, var_taint, fn_ret_taint):
+                            errs.append(
+                                f"[Gate-A FAIL] {py_path.name}:{lineno} (`{fn_node.name}`): "
+                                f"diagnostic taint flows into `es.tell(...)` fitness vector!"
+                            )
+                    elif attr == "backward":
+                        if _expr_is_diag_tainted(sub.func.value, var_taint, fn_ret_taint):
+                            errs.append(
+                                f"[Gate-A FAIL] {py_path.name}:{lineno} (`{fn_node.name}`): "
+                                f"diagnostic taint flows into `.backward()`!"
+                            )
+                    elif attr in _GATE_A_RANK_CALLS:
+                        if any(_expr_is_diag_tainted(a, var_taint, fn_ret_taint) for a in sub.args) or any(
+                            _expr_is_diag_tainted(kw.value, var_taint, fn_ret_taint) for kw in sub.keywords
+                        ):
+                            errs.append(
+                                f"[Gate-A FAIL] {py_path.name}:{lineno} (`{fn_node.name}`): "
+                                f"diagnostic taint flows into ranking call `.{attr}(...)`!"
+                            )
+                elif isinstance(sub.func, ast.Name) and sub.func.id in _GATE_A_RANK_CALLS:
+                    if any(_expr_is_diag_tainted(a, var_taint, fn_ret_taint) for a in sub.args) or any(
+                        _expr_is_diag_tainted(kw.value, var_taint, fn_ret_taint) for kw in sub.keywords
+                    ):
+                        errs.append(
+                            f"[Gate-A FAIL] {py_path.name}:{lineno} (`{fn_node.name}`): "
+                            f"diagnostic taint flows into ranking call `{sub.func.id}(...)`!"
+                        )
+
+        _scan_stmts(fn_node.body)
+        return False if ret_taint is None else ret_taint
+
+    top_taint: Dict[str, Any] = {}
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            fn_ret_taint[node.name] = _analyze_fn(node, {}, _is_gate_a_selection_fn(node.name))
+        elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            val_t = _eval_expr_taint(node.value, top_taint, fn_ret_taint)
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for tgt in targets:
+                _assign_target_taint(tgt, val_t, top_taint, True, "<module>", node.lineno)
+        elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+            c = node.value
+            if isinstance(c.func, ast.Attribute) and c.func.attr == "tell":
+                fit_arg = c.args[2] if len(c.args) >= 3 else None
+                if fit_arg is not None and _expr_is_diag_tainted(fit_arg, top_taint, fn_ret_taint):
+                    errs.append(
+                        f"[Gate-A FAIL] {py_path.name}:{node.lineno}: diagnostic taint flows into `es.tell(...)`!"
+                    )
+    return errs
+
+
+def check_gate_a_diagnostic_isolation(target_dir: Path, vnum: int) -> List[str]:
+    """Gate-A (v63+): Static C++/CUDA fitness purity, Python AST diagnostic taint isolation,
+    and hard ban on diagnostic seed-dropping in `run_chain_streamlm_v*.sh`."""
+    if vnum < 63:
+        return []
+    errs: List[str] = []
+    core_dir = target_dir / "core"
+    eng_dir = target_dir / "engine"
+    exp_dir = target_dir / "experiments"
+
+    # 1. C++/CUDA fitness purity
+    cpp_files: List[Path] = []
+    if core_dir.is_dir():
+        cpp_files.extend(sorted(core_dir.glob("symbolic_ecology_v*.hpp")))
+    if eng_dir.is_dir():
+        cpp_files.extend(sorted(eng_dir.glob("streamlm_v*_gpu.cu")))
+    for cf in cpp_files:
+        clean = strip_cpp_comments(cf.read_text(encoding="utf-8"))
+        for m in re.finditer(r"(?:\b(?:res|s_res)\.fitness|\bout_fitness(?:\s*\[[^\]]*\])?)\s*=\s*([^;]+);", clean):
+            rhs = m.group(1)
+            for did in sorted(DIAGNOSTIC_IDENTIFIERS):
+                if re.search(rf"\b{re.escape(did)}\b", rhs):
+                    errs.append(
+                        f"[Gate-A FAIL] {cf.name} fitness assignment references diagnostic identifier `{did}`: `{rhs.strip()}`"
+                    )
+
+    # 2. Python AST diagnostic taint analysis
+    if exp_dir.is_dir():
+        for py_f in sorted(list(exp_dir.glob("evolve_streamlm_v*.py")) + list(exp_dir.glob("meta_warmup_v*.py"))):
+            errs.extend(_check_python_ast_diagnostic_taint(py_f))
+
+    # 3. Hard ban on diagnostic early-exit seed-dropping in run_chain_streamlm_v*.sh
+    for sh_f in sorted(target_dir.glob("run_chain_streamlm_v*.sh")):
+        sh_clean = re.sub(r"#[^\n]*", "", sh_f.read_text(encoding="utf-8"))
+        for bad_tok in ("germ_rc", "GERM_RC", "check-germination", "2seed-final"):
+            if re.search(rf"\b{re.escape(bad_tok)}\b", sh_clean):
+                errs.append(
+                    f"[Gate-A FAIL] {sh_f.name} contains banned diagnostic seed-dropping logic (`{bad_tok}`); "
+                    f"v63+ requires ALL 3 pre-registered founder seeds (101, 202, 303) to run unconditionally!"
+                )
+        for sd in GATE_D_REQUIRED_SEEDS:
+            if not re.search(rf"--seed\s+{sd}\b", sh_clean):
+                errs.append(
+                    f"[Gate-A FAIL] {sh_f.name} does not run pre-registered founder `--seed {sd}`!"
+                )
+        if not re.search(r"--mode\s+full-scaling", sh_clean) or "101,202,303" not in sh_clean:
+            errs.append(
+                f"[Gate-A FAIL] {sh_f.name} must unconditionally run `--mode full-scaling --seeds 101,202,303`!"
+            )
+        # Ensure `--seed 303` and `--mode full-scaling` are not gated inside an `if ... fi` conditional
+        for m_if in re.finditer(r"\bif\b(.*?)\bfi\b", sh_clean, flags=re.S):
+            blk = m_if.group(1)
+            if re.search(r"--seed\s+303\b|--mode\s+full-scaling", blk):
+                errs.append(
+                    f"[Gate-A FAIL] {sh_f.name} conditionally gates `--seed 303` or `--mode full-scaling` inside `if ... fi`; "
+                    f"all 3 founder seeds and the 9-rung audit must execute unconditionally!"
+                )
+    return errs
+
+
+def check_gate_b_absorbing_death_solvency(target_dir: Path, vnum: int) -> List[str]:
+    """Gate-B (v63+): Ban debt ledgers, non-absorbing E floor clamping, and harvest-ratio fitness rewrites;
+    mechanically require absorbing death (`E <= 0` break / `s_keep_alive = 0`) and contractual Stage-B fitness."""
+    if vnum < 63:
+        return []
+    errs: List[str] = []
+    core_dir = target_dir / "core"
+    eng_dir = target_dir / "engine"
+    exp_dir = target_dir / "experiments"
+
+    eco_hpps = sorted(core_dir.glob("symbolic_ecology_v*.hpp")) if core_dir.is_dir() else []
+    gpu_cus = sorted(eng_dir.glob("streamlm_v*_gpu.cu")) if eng_dir.is_dir() else []
+    mw_pys = sorted(exp_dir.glob("meta_warmup_v*.py")) if exp_dir.is_dir() else []
+
+    banned_solvency_pats = [
+        (r"\b(?:debt|cum_debt|energy_debt|non_repayable|STAGE_CRIB)\b", "banned debt ledger / STAGE_CRIB immortality scaffold"),
+        (r"\bf_harvest\s*/", "banned harvest-ratio fitness rewrite (`f_harvest / ...`)"),
+        (
+            r"\b(?:total_food_gain|food_gain|harvest)\s*/\s*\(\s*(?:Real\s*\(\s*)?1(?:\.0f?)?\s*\+",
+            "banned harvest-ratio fitness rewrite (`harvest / (1 + ...)`)",
+        ),
+        (
+            r"/\s*\(\s*(?:Real\s*\(\s*)?1(?:\.0f?)?\s*\+\s*0\.\d+f?\s*\*\s*(?:A|atp|total_atp|brain_atp|speak_atp)\b",
+            "banned energy-loser ATP-divisor fitness rewrite (`H / (1 + c*A)`)",
+        ),
+        (
+            r"\b(?:s_)?E\s*=\s*(?:std::)?(?:max|fmaxf?)\s*\(\s*(?:Real\s*\(\s*)?0(?:\.0f?)?",
+            "banned non-absorbing energy floor clamp (`E = max(0, ...)` without immediate death break)",
+        ),
+    ]
+
+    for cf in [*eco_hpps, *gpu_cus]:
+        clean = strip_cpp_comments(cf.read_text(encoding="utf-8"))
+        for pat, desc in banned_solvency_pats:
+            if re.search(pat, clean):
+                errs.append(f"[Gate-B FAIL] {cf.name} contains {desc}!")
+
+    for pf in mw_pys:
+        clean_py = re.sub(r"#[^\n]*", "", pf.read_text(encoding="utf-8"))
+        for pat, desc in banned_solvency_pats[:4]:
+            if re.search(pat, clean_py):
+                errs.append(f"[Gate-B FAIL] {pf.name} contains {desc}!")
+
+    # Contractual absorbing death & Stage-B fitness equation on CPU
+    for eco_hpp in eco_hpps:
+        clean = strip_cpp_comments(eco_hpp.read_text(encoding="utf-8"))
+        if not re.search(r"if\s*\(\s*E\s*<=\s*Real\s*\(\s*0\s*\)\s*\)\s*\{\s*E\s*=\s*Real\s*\(\s*0\s*\)\s*;\s*break\s*;\s*\}", clean):
+            errs.append(
+                f"[Gate-B FAIL] {eco_hpp.name} missing mandatory absorbing-death termination "
+                f"`if (E <= Real(0)) {{ E = Real(0); break; }}`!"
+            )
+        if not re.search(
+            r"\bres\.fitness\s*=\s*float\s*\(\s*double\s*\(\s*cum_net_E\s*\)\s*\+\s*25\.0\s*\*\s*double\s*\(\s*res\.repro_count\s*\)\s*\+\s*0\.005\s*\*\s*double\s*\(\s*res\.ticks_alive\s*\)\s*\)\s*;",
+            clean,
+        ):
+            errs.append(
+                f"[Gate-B FAIL] {eco_hpp.name} missing contractual Stage-B fitness "
+                f"`cum_net_E + 25.0 * repro_count + 0.005 * ticks_alive`!"
+            )
+
+    # Contractual absorbing death & Stage-B fitness equation on BOTH GPU kernels
+    for cu_f in gpu_cus:
+        clean = strip_cpp_comments(cu_f.read_text(encoding="utf-8"))
+        n_die = len(re.findall(r"if\s*\(\s*s_E\s*<=\s*0(?:\.0f?)?\s*\)\s*\{[^}]*s_keep_alive\s*=\s*0", clean, flags=re.S))
+        if n_die < 2:
+            errs.append(
+                f"[Gate-B FAIL] {cu_f.name} must enforce absorbing death (`if (s_E <= 0) {{ ... s_keep_alive = 0; }}`) "
+                f"in BOTH GPU kernels (found {n_die} < 2)!"
+            )
+        n_fit = len(
+            re.findall(
+                r"\bs_res\.fitness\s*=\s*float\s*\(\s*double\s*\(\s*s_cum_net_E\s*\)\s*\+\s*25\.0\s*\*\s*double\s*\(\s*s_res\.repro_count\s*\)\s*\+\s*0\.005\s*\*\s*double\s*\(\s*s_res\.ticks_alive\s*\)\s*\)\s*;",
+                clean,
+            )
+        )
+        if n_fit < 2:
+            errs.append(
+                f"[Gate-B FAIL] {cu_f.name} must enforce contractual Stage-B fitness "
+                f"`s_cum_net_E + 25.0 * repro_count + 0.005 * ticks_alive` in BOTH GPU kernels (found {n_fit} < 2)!"
+            )
+    return errs
+
+
+def _normalize_version_source(src: str, is_cpp: bool) -> str:
+    clean = strip_cpp_comments(src) if is_cpp else re.sub(r"#[^\n]*", "", src)
+    clean = re.sub(r"streamlm_v\d+(?![0-9])", "streamlm_vX", clean)
+    clean = re.sub(r"SLM\d+(?![0-9])", "SLMX", clean)
+    clean = re.sub(r"slm\d+(?![0-9])", "slmx", clean)
+    clean = re.sub(r"V\d+(?![0-9])", "VX", clean)
+    clean = re.sub(r"(?<![A-Za-z0-9])v\d+(?![0-9])", "vX", clean)
+    clean = re.sub(r"_v\d+(?![0-9])", "_vX", clean)
+    return re.sub(r"\s+", " ", clean).strip()
+
+
+def _extract_energy_settlement_block(cpp_src: str) -> Optional[str]:
+    clean = strip_cpp_comments(cpp_src)
+    m_start = re.search(r"stage_energy_config_v\d+\s*\(", clean)
+    if not m_start:
+        return None
+    m_settle = re.search(r"settle_window_tick\s*\(", clean[m_start.start() :])
+    if not m_settle:
+        return None
+    brace_open = clean.find("{", m_start.start() + m_settle.end())
+    if brace_open < 0:
+        return None
+    depth = 0
+    end_pos = -1
+    for k in range(brace_open, len(clean)):
+        if clean[k] == "{":
+            depth += 1
+        elif clean[k] == "}":
+            depth -= 1
+            if depth == 0:
+                end_pos = k + 1
+                break
+    if end_pos < 0:
+        return None
+    return clean[m_start.start() : end_pos]
+
+
+def _load_parent_file_text(parent_tag: str, rel_subpath: str, repo_dir: Path) -> Optional[str]:
+    p_dir = repo_dir / f"streamlm_{parent_tag}"
+    f_disk = p_dir / rel_subpath
+    if f_disk.is_file():
+        return f_disk.read_text(encoding="utf-8")
+    if (repo_dir / ".git").exists():
+        try:
+            return subprocess.check_output(
+                ["git", "-C", str(repo_dir), "show", f"HEAD:streamlm_{parent_tag}/{rel_subpath}"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            return None
+    return None
+
+
+def check_gate_c_frozen_ecology(
+    target_dir: Path,
+    vnum: int,
+    proposal: Optional[Dict[str, Any]],
+    repo_dir: Path,
+) -> Tuple[List[str], Dict[str, Any]]:
+    """Gate-C (v63+): Enforce single-intervention budget via normalized hashes of
+    `data/symbolic_ecology_v*.py` and the `stage_energy_config_* .. settle_window_tick` block
+    in `core/symbolic_ecology_v*.hpp` against declared `parent_baseline`."""
+    if vnum < 63:
+        return [], {}
+    errs: List[str] = []
+    info: Dict[str, Any] = {}
+    if proposal is None:
+        return errs, info
+
+    parent_raw = str(proposal.get("parent_baseline", "")).strip().lower()
+    surface = str(proposal.get("single_intervention_surface", "")).strip()
+    if not re.fullmatch(r"v\d+", parent_raw):
+        errs.append(
+            f"[Gate-C FAIL] PROPOSAL.json on v63+ must declare `parent_baseline` (e.g. 'v61'), got '{parent_raw}'."
+        )
+    if surface not in ALLOWED_INTERVENTION_SURFACES:
+        errs.append(
+            f"[Gate-C FAIL] PROPOSAL.json on v63+ must declare `single_intervention_surface` in "
+            f"{sorted(ALLOWED_INTERVENTION_SURFACES)}, got '{surface}'."
+        )
+    if errs:
+        return errs, info
+
+    info["parent_baseline"] = parent_raw
+    info["single_intervention_surface"] = surface
+    if surface == "ecology_world_pressure":
+        info["ecology_frozen_enforced"] = False
+        return errs, info
+
+    info["ecology_frozen_enforced"] = True
+    cur_py_path = target_dir / "data" / f"symbolic_ecology_v{vnum}.py"
+    cur_hpp_path = target_dir / "core" / f"symbolic_ecology_v{vnum}.hpp"
+    par_py_src = _load_parent_file_text(parent_raw, f"data/symbolic_ecology_{parent_raw}.py", repo_dir)
+    par_hpp_src = _load_parent_file_text(parent_raw, f"core/symbolic_ecology_{parent_raw}.hpp", repo_dir)
+
+    if cur_py_path.is_file() and par_py_src is not None:
+        h_cur_py = hashlib.sha256(_normalize_version_source(cur_py_path.read_text(encoding="utf-8"), is_cpp=False).encode("utf-8")).hexdigest()
+        h_par_py = hashlib.sha256(_normalize_version_source(par_py_src, is_cpp=False).encode("utf-8")).hexdigest()
+        info["eco_py_sha256"] = h_cur_py
+        info["parent_eco_py_sha256"] = h_par_py
+        if h_cur_py != h_par_py:
+            errs.append(
+                f"[Gate-C FAIL] {cur_py_path.name} normalized hash ({h_cur_py[:12]}) differs from "
+                f"parent_baseline `{parent_raw}` ({h_par_py[:12]}) while single_intervention_surface='{surface}' != 'ecology_world_pressure'!"
+            )
+    elif cur_py_path.is_file() and par_py_src is None:
+        errs.append(
+            f"[Gate-C FAIL] Cannot locate parent_baseline `{parent_raw}` file `data/symbolic_ecology_{parent_raw}.py` for frozen-ecology verification!"
+        )
+
+    if cur_hpp_path.is_file() and par_hpp_src is not None:
+        cur_blk = _extract_energy_settlement_block(cur_hpp_path.read_text(encoding="utf-8"))
+        par_blk = _extract_energy_settlement_block(par_hpp_src)
+        if cur_blk is None:
+            errs.append(
+                f"[Gate-C FAIL] Could not locate `stage_energy_config_* .. settle_window_tick` block in {cur_hpp_path.name}!"
+            )
+        elif par_blk is None:
+            errs.append(
+                f"[Gate-C FAIL] Could not locate `stage_energy_config_* .. settle_window_tick` block in parent `{parent_raw}`!"
+            )
+        else:
+            h_cur_hpp = hashlib.sha256(_normalize_version_source(cur_blk, is_cpp=True).encode("utf-8")).hexdigest()
+            h_par_hpp = hashlib.sha256(_normalize_version_source(par_blk, is_cpp=True).encode("utf-8")).hexdigest()
+            info["eco_hpp_block_sha256"] = h_cur_hpp
+            info["parent_eco_hpp_block_sha256"] = h_par_hpp
+            if h_cur_hpp != h_par_hpp:
+                errs.append(
+                    f"[Gate-C FAIL] {cur_hpp_path.name} energy/window-settlement block normalized hash ({h_cur_hpp[:12]}) "
+                    f"differs from parent_baseline `{parent_raw}` ({h_par_hpp[:12]}) while single_intervention_surface='{surface}' != 'ecology_world_pressure'!"
+                )
+    elif cur_hpp_path.is_file() and par_hpp_src is None:
+        errs.append(
+            f"[Gate-C FAIL] Cannot locate parent_baseline `{parent_raw}` file `core/symbolic_ecology_{parent_raw}.hpp` for frozen-ecology verification!"
+        )
+    return errs, info
+
+
+def _summary_version_num(summary_obj: Dict[str, Any]) -> int:
+    vstr = str(summary_obj.get("version", ""))
+    m = re.search(r"v(\d+)", vstr, flags=re.I)
+    return int(m.group(1)) if m else 0
+
+
+def check_founder_complete_scaling_receipt(summary_obj: Dict[str, Any]) -> Tuple[bool, List[str], Dict[str, Any]]:
+    """Gate-D (v63+): Founder-Complete Unfiltered 3-Seed 9-Rung Matched-FP64 Scaling &
+    Experience-to-Criterion Audit Gate."""
+    errs: List[str] = []
+    seeds_eval = summary_obj.get("seeds_evaluated")
+    if seeds_eval != GATE_D_REQUIRED_SEEDS:
+        errs.append(
+            f"[Gate-D FAIL] `seeds_evaluated`={seeds_eval} != {GATE_D_REQUIRED_SEEDS} "
+            f"(ALL 3 pre-registered founder seeds must be evaluated with zero seed-dropping!)."
+        )
+
+    # Check matched FP64 precision across all 9 rungs
+    prec = str(summary_obj.get("scaling_precision", "")).upper()
+    if prec != "FP64":
+        errs.append(f"[Gate-D FAIL] `scaling_precision`='{prec}' != 'FP64' (all 9 rungs must hold precision fixed at FP64!).")
+
+    sc_iso = summary_obj.get("isotask_K25_scaling_armC")
+    sc_leg = summary_obj.get("zero_retrain_scaling_armC")
+    sc_primary = sc_iso if isinstance(sc_iso, dict) and sc_iso else (sc_leg if isinstance(sc_leg, dict) else {})
+    if not sc_primary:
+        errs.append("[Gate-D FAIL] Missing 9-rung scaling table (`isotask_K25_scaling_armC` / `zero_retrain_scaling_armC`).")
+
+    e2c_25_means: List[Optional[float]] = []
+    e2c_50_means: List[Optional[float]] = []
+    rung_fits: Dict[int, float] = {}
+
+    for nm in GATE_D_REQUIRED_RUNGS:
+        nh = max(0, nm - 64)
+        rk = f"N{nm}_H{nh}"
+        entry = sc_primary.get(rk)
+        if not isinstance(entry, dict):
+            errs.append(f"[Gate-D FAIL] Missing required scale rung `{rk}` in primary 9-rung scaling table.")
+            e2c_25_means.append(None)
+            e2c_50_means.append(None)
+            continue
+        if str(entry.get("precision", prec)).upper() != "FP64":
+            errs.append(f"[Gate-D FAIL] Rung `{rk}` precision='{entry.get('precision')}' != 'FP64'.")
+        fit_obj = entry.get("fitness", {})
+        for stat_k in ("mean", "median", "min", "max"):
+            sv = fit_obj.get(stat_k)
+            if sv is None or not math.isfinite(float(sv)):
+                errs.append(f"[Gate-D FAIL] Rung `{rk}` fitness missing/non-finite `{stat_k}`.")
+        ps = fit_obj.get("per_seed")
+        if not isinstance(ps, list) or len(ps) != 3 or not all(isinstance(x, (int, float)) and math.isfinite(float(x)) for x in ps):
+            errs.append(f"[Gate-D FAIL] Rung `{rk}` fitness `per_seed` must contain 3 finite founder values.")
+        else:
+            rung_fits[nm] = float(fit_obj["mean"])
+
+        e2c = entry.get("experience_to_criterion")
+        if not isinstance(e2c, dict):
+            errs.append(f"[Gate-D FAIL] Rung `{rk}` missing `experience_to_criterion` telemetry.")
+            e2c_25_means.append(None)
+            e2c_50_means.append(None)
+            continue
+        for ek in ("exp_to_crit_25", "exp_to_crit_50", "early_vs_late_1hop_acc_gain"):
+            if ek not in e2c:
+                errs.append(f"[Gate-D FAIL] Rung `{rk}` `experience_to_criterion` missing `{ek}`.")
+        e25_m = e2c.get("exp_to_crit_25", {}).get("mean") if isinstance(e2c.get("exp_to_crit_25"), dict) else None
+        e50_m = e2c.get("exp_to_crit_50", {}).get("mean") if isinstance(e2c.get("exp_to_crit_50"), dict) else None
+        e2c_25_means.append(float(e25_m) if isinstance(e25_m, (int, float)) and math.isfinite(float(e25_m)) else None)
+        e2c_50_means.append(float(e50_m) if isinstance(e50_m, (int, float)) and math.isfinite(float(e50_m)) else None)
+
+    def _has_3rung_monotonic_decrease(vals: List[Optional[float]]) -> bool:
+        run = 1
+        for i in range(1, len(vals)):
+            if vals[i - 1] is not None and vals[i] is not None and vals[i] < vals[i - 1]:
+                run += 1
+                if run >= 3:
+                    return True
+            else:
+                run = 1
+        return False
+
+    e2c_monotone = _has_3rung_monotonic_decrease(e2c_25_means) or _has_3rung_monotonic_decrease(e2c_50_means)
+    no_16k_collapse = (4096 in rung_fits and 16384 in rung_fits and rung_fits[16384] >= rung_fits[4096])
+    can_claim_proven = bool(seeds_eval == GATE_D_REQUIRED_SEEDS and e2c_monotone and no_16k_collapse)
+
+    status = str(summary_obj.get("central_conjecture_status", "")).strip()
+    if status not in ("PROVEN", "NOT_PROVEN"):
+        errs.append(f"[Gate-D FAIL] `central_conjecture_status`='{status}' must be 'PROVEN' or 'NOT_PROVEN'.")
+    elif status == "PROVEN" and not can_claim_proven:
+        errs.append(
+            f"[Gate-D FAIL] Overclaimed `central_conjecture_status='PROVEN'` without meeting strict criteria "
+            f"(seeds_ok={seeds_eval == GATE_D_REQUIRED_SEEDS}, e2c_3rung_decrease={e2c_monotone}, "
+            f"no_4k_to_16k_collapse={no_16k_collapse}) — MUST be honestly labeled 'NOT_PROVEN'!"
+        )
+
+    rep = {
+        "seeds_evaluated": seeds_eval,
+        "scaling_precision": prec,
+        "e2c_3rung_monotonic_decrease": e2c_monotone,
+        "no_4k_to_16k_collapse": no_16k_collapse,
+        "can_claim_proven": can_claim_proven,
+        "central_conjecture_status": status,
+    }
+    return len(errs) == 0, errs, rep
 
 
 def parse_version_num(dir_name: str) -> Tuple[str, int]:
@@ -653,6 +1476,15 @@ def check_target_directory(
     if kind == "streamlm" and vnum >= 24 and not has_human_override:
         errors.extend(check_gate4_shared_harness_static(target_dir, vnum))
 
+    # Semantic Gates A, B, C on v63+
+    if kind == "streamlm" and vnum >= 63 and not has_human_override:
+        errors.extend(check_gate_a_diagnostic_isolation(target_dir, vnum))
+        errors.extend(check_gate_b_absorbing_death_solvency(target_dir, vnum))
+        gc_errs, gc_info = check_gate_c_frozen_ecology(target_dir, vnum, proposal, repo_dir)
+        errors.extend(gc_errs)
+        if gc_info:
+            details["gate_c_frozen_ecology"] = gc_info
+
     # Gate 2: Mandatory machine-checked PROPOSAL.json for all new versions (v18+ / ift8+)
     if require_proposal:
         if proposal is None:
@@ -697,14 +1529,21 @@ def check_target_directory(
 
 
 def check_summary_vs_v16_anchor(summary_obj: Dict[str, Any], repo_dir: Path = BILEVEL_REPO) -> Tuple[bool, str, Dict[str, Any]]:
-    """Gate 3: Compare blind zero-retrain scaling curve directly against locked clean `v16` anchor."""
+    """Gate 3 (+ Gate D on v63+): Compare blind zero-retrain scaling curve directly against locked clean `v16` anchor."""
+    vnum_s = _summary_version_num(summary_obj)
+    gate_d_rep: Dict[str, Any] = {}
+    if vnum_s >= 63:
+        ok_d, d_errs, gate_d_rep = check_founder_complete_scaling_receipt(summary_obj)
+        if not ok_d:
+            return False, " ; ".join(d_errs), {"gate_d": gate_d_rep}
+
     _, _, anc_4k, anc_16k = load_v16_anchor_metrics(repo_dir)
     sc = summary_obj.get("zero_retrain_scaling_armC", {})
     f256 = sc.get("N256_H192", {}).get("fitness", {}).get("mean")
     f4k = sc.get("N4096_H4032", {}).get("fitness", {}).get("mean")
     f16k = sc.get("N16384_H16320", {}).get("fitness", {}).get("mean")
     if f4k is None or f16k is None:
-        return False, "[Gate-3 FAIL] Missing N=4,096 or N=16,384 zero_retrain_scaling_armC metrics.", {}
+        return False, "[Gate-3 FAIL] Missing N=4,096 or N=16,384 zero_retrain_scaling_armC metrics.", {"gate_d": gate_d_rep}
 
     f256_v = float(f256) if f256 is not None else 0.0
     f4k_v = float(f4k)
@@ -722,6 +1561,8 @@ def check_summary_vs_v16_anchor(summary_obj: Dict[str, Any], repo_dir: Path = BI
         "delta_16384_vs_v16": round(d16k, 2),
         "slope_256_to_4096": round(slope_256_to_4k, 2),
     }
+    if gate_d_rep:
+        rep["gate_d"] = gate_d_rep
     if slope_256_to_4k <= 0.0:
         return (
             False,
@@ -813,6 +1654,14 @@ def run_git_pre_commit(repo_dir: Path) -> Tuple[bool, List[str]]:
                         ok_p, p_errs = check_gate4_perf_receipt_for_dir(tdir)
                         if not ok_p:
                             errs.extend(p_errs)
+                        if vnum >= 63:
+                            sum_p = tdir / "results" / top / f"summary_streamlm_v{vnum}.json"
+                            if sum_p.is_file():
+                                ok_d, d_errs, _ = check_founder_complete_scaling_receipt(
+                                    json.loads(sum_p.read_text(encoding="utf-8"))
+                                )
+                                if not ok_d:
+                                    errs.extend(d_errs)
 
     # 3. Gate 3 check if focus.md is being updated alongside or promoting a sub-v16 StreamLM version
     if any(rel.endswith("wiki/pages/focus.md") for rel in staged):
@@ -1425,7 +2274,194 @@ def main() -> int:
             if not v59_1k_denied:
                 all_ok = False
 
-        print(f"[Self-Test Overall] {'ALL 15/15 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
+            # --- Semantic Gate A..D & v63+ Zero-Index Morphogenesis Self-Tests ---
+            def _make_clean_v63_skeleton(root_v63: Path) -> None:
+                for sub in ("core", "data", "engine", "experiments", "tests"):
+                    (root_v63 / sub).mkdir(parents=True, exist_ok=True)
+                (root_v63 / "core" / "streamlm_v63.hpp").write_text(
+                    "struct D {\n"
+                    "  bool is_sensory_recipient(uint64_t uid_i) const {\n"
+                    "    return slm63_hash_normal(uid_i, 0x5E45ULL) > slm63_clamp(dev_p[0], Real(-3), Real(3));\n"
+                    "  }\n"
+                    "  int8_t birth_weight_q(uint64_t uid_i, uint64_t uid_j, bool i_broad) const {\n"
+                    "    if (i_broad) return slm63_quant_int8(slm63_softplus(dev_p[1]) * slm63_sig(dev_p[2]));\n"
+                    "    return slm63_quant_int8(dev_p[3]);\n"
+                    "  }\n"
+                    "};\n",
+                    encoding="utf-8",
+                )
+                v61_eco_hpp = (repo / "streamlm_v61" / "core" / "symbolic_ecology_v61.hpp").read_text(encoding="utf-8")
+                v61_eco_py = (repo / "streamlm_v61" / "data" / "symbolic_ecology_v61.py").read_text(encoding="utf-8")
+                v63_eco_hpp = v61_eco_hpp.replace("SLM61", "SLM63").replace("slm61", "slm63").replace("V61", "V63").replace("v61", "v63")
+                v63_eco_py = v61_eco_py.replace("SLM61", "SLM63").replace("slm61", "slm63").replace("V61", "V63").replace("v61", "v63")
+                (root_v63 / "core" / "symbolic_ecology_v63.hpp").write_text(v63_eco_hpp, encoding="utf-8")
+                (root_v63 / "data" / "symbolic_ecology_v63.py").write_text(v63_eco_py, encoding="utf-8")
+                (root_v63 / "engine" / "streamlm_v63_gpu.cu").write_text(
+                    "void k1() { if (s_E <= 0.0f) { s_E = 0.0f; s_keep_alive = 0; } s_res.fitness = float(double(s_cum_net_E) + 25.0 * double(s_res.repro_count) + 0.005 * double(s_res.ticks_alive)); }\n"
+                    "void k2() { if (s_E <= 0.0f) { s_E = 0.0f; s_keep_alive = 0; } s_res.fitness = float(double(s_cum_net_E) + 25.0 * double(s_res.repro_count) + 0.005 * double(s_res.ticks_alive)); }\n",
+                    encoding="utf-8",
+                )
+                (root_v63 / "experiments" / "evolve_streamlm_v63.py").write_text(
+                    "import numpy as np\nfrom tools.streamlm_harness import AsyncBatchPrefetcher, SepCMAES\n"
+                    "def evolve_phase_v63(r1k, es, pop, z):\n"
+                    "    def eval_multiscale_hof():\n"
+                    "        f512 = r1k['fitness'].mean(axis=1)\n"
+                    "        kdom = r1k['known_1hop_dom_sum'].sum(axis=1)\n"
+                    "        return f512, kdom\n"
+                    "    f_vals, kdoms = eval_multiscale_hof()\n"
+                    "    es.tell(pop, z, f_vals)\n"
+                    "    print(kdoms)\n",
+                    encoding="utf-8",
+                )
+                (root_v63 / "experiments" / "meta_warmup_v63.py").write_text(
+                    "import torch\nfrom tools.streamlm_harness import init_decrutched_dna\n"
+                    "step_fn = torch.compile(lambda x: x)\n"
+                    "def metabolic_meta_bptt_loss(e_net):\n"
+                    "    return -e_net.mean()\n",
+                    encoding="utf-8",
+                )
+                (root_v63 / "tests" / "test_gate0_v63.py").write_text(
+                    "from tools.streamlm_harness import run_common_static_gates\n",
+                    encoding="utf-8",
+                )
+                (root_v63 / "run_chain_streamlm_v63.sh").write_text(
+                    "#!/usr/bin/env bash\n"
+                    "python3 evolve_streamlm_v63.py --seed 101\n"
+                    "python3 evolve_streamlm_v63.py --seed 202\n"
+                    "python3 evolve_streamlm_v63.py --seed 303\n"
+                    "python3 audit_streamlm_v63.py --mode full-scaling --seeds 101,202,303\n",
+                    encoding="utf-8",
+                )
+                (root_v63 / "PROPOSAL.json").write_text(
+                    json.dumps({
+                        "change_category": "remove_scaffold",
+                        "removed_or_generalized": "remove port-ID partitions from birth_weight_q and is_sensory_recipient",
+                        "anchor_baseline": "v16",
+                        "parent_baseline": "v61",
+                        "single_intervention_surface": "core_morphogenesis",
+                        "scale_rungs": GATE_D_REQUIRED_RUNGS,
+                        "core_branch_delta": -7,
+                        "core_float_delta": -31,
+                    }),
+                    encoding="utf-8",
+                )
+
+            # 16. Clean v63 skeleton (with read-only kdom telemetry) MUST PASS Gate A, B, C & 4A
+            v63_clean = tmp_p / "streamlm_v63"
+            _make_clean_v63_skeleton(v63_clean)
+            ok_c63, errs_c63, _ = check_target_directory(v63_clean, repo, require_proposal=True)
+            print(f"[Self-Test streamlm_v63_clean_gate_abc] PASS={ok_c63} (expected=True)")
+            if not ok_c63:
+                print("    ->", errs_c63)
+                all_ok = False
+
+            # 17. Gate-A catches v58 rho_vocal* in C++/Python AND germ_rc seed-dropping in run_chain
+            (v63_clean / "experiments" / "evolve_streamlm_v63.py").write_text(
+                "import numpy as np\nfrom tools.streamlm_harness import AsyncBatchPrefetcher, SepCMAES\n"
+                "def evolve_phase_v63(r1k, es, pop, z):\n"
+                "    fit_rank = r1k['fitness'].mean(axis=1) * r1k['rho_vocal'].mean(axis=1)\n"
+                "    es.tell(pop, z, fit_rank)\n",
+                encoding="utf-8",
+            )
+            (v63_clean / "run_chain_streamlm_v63.sh").write_text(
+                "#!/usr/bin/env bash\n"
+                "python3 evolve_streamlm_v63.py --seed 101\n"
+                "python3 evolve_streamlm_v63.py --seed 202\n"
+                "GERM_RC=$?\n"
+                "if [ $GERM_RC -eq 0 ]; then python3 evolve_streamlm_v63.py --seed 303; fi\n",
+                encoding="utf-8",
+            )
+            ok_ga, errs_ga, _ = check_target_directory(v63_clean, repo, require_proposal=True)
+            ga_caught = (not ok_ga) and any("Gate-A FAIL" in e and "fit_rank" in e for e in errs_ga) and any("GERM_RC" in e for e in errs_ga)
+            print(f"[Self-Test streamlm_v63_gate_a_taint_and_seed_drop] DENIED={ga_caught} (expected=True)")
+            if not ga_caught:
+                print("    ->", errs_ga)
+                all_ok = False
+
+            # 18. Gate-B catches v62 debt immortality and H/(1+0.06*A) harvest-ratio rewrite
+            _make_clean_v63_skeleton(v63_clean)
+            (v63_clean / "core" / "symbolic_ecology_v63.hpp").write_text(
+                "void f(float &E, float &debt, float H, float A, float &out_fitness) {\n"
+                "  E = std::max(Real(0), E);\n"
+                "  debt += 1.0f;\n"
+                "  out_fitness = H / (1.0f + 0.06f * A);\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            ok_gb, errs_gb, _ = check_target_directory(v63_clean, repo, require_proposal=True)
+            gb_caught = (
+                (not ok_gb)
+                and any("debt" in e for e in errs_gb)
+                and any("1 + c*A" in e for e in errs_gb)
+                and any("absorbing-death" in e for e in errs_gb)
+            )
+            print(f"[Self-Test streamlm_v63_gate_b_debt_and_ratio] DENIED={gb_caught} (expected=True)")
+            if not gb_caught:
+                print("    ->", errs_gb)
+                all_ok = False
+
+            # 19. Gate-C catches undeclared ecology price edit vs parent_baseline=v61
+            _make_clean_v63_skeleton(v63_clean)
+            p_eco_hpp = v63_clean / "core" / "symbolic_ecology_v63.hpp"
+            p_eco_hpp.write_text(p_eco_hpp.read_text(encoding="utf-8").replace("Real(36.0f)", "Real(99.0f)"), encoding="utf-8")
+            ok_gc, errs_gc, _ = check_target_directory(v63_clean, repo, require_proposal=True)
+            gc_caught = (not ok_gc) and any("Gate-C FAIL" in e for e in errs_gc)
+            print(f"[Self-Test streamlm_v63_gate_c_frozen_ecology] DENIED={gc_caught} (expected=True)")
+            if not gc_caught:
+                print("    ->", errs_gc)
+                all_ok = False
+
+            # 20. v63+ zero-index morphogenesis catches N_BND / is_sensory_pre / int i / int j
+            _make_clean_v63_skeleton(v63_clean)
+            (v63_clean / "core" / "streamlm_v63.hpp").write_text(
+                "static inline bool slm63_is_sensory_pre(int j) { return j < 48; }\n"
+                "struct D {\n"
+                "  bool is_sensory_recipient(int i, uint64_t uid_i) const { if (i < SLM63_N_BND) return false; return uid_i > 0; }\n"
+                "  int8_t birth_weight_q(int i, int j, uint64_t uid_i, uint64_t uid_j, bool sr) const { return 0; }\n"
+                "};\n",
+                encoding="utf-8",
+            )
+            ok_zidx, errs_zidx, _ = check_target_directory(v63_clean, repo, require_proposal=True)
+            zidx_caught = (not ok_zidx) and any("is_sensory_pre" in e for e in errs_zidx) and any("N_BND" in e for e in errs_zidx)
+            print(f"[Self-Test streamlm_v63_zero_index_morphogenesis] DENIED={zidx_caught} (expected=True)")
+            if not zidx_caught:
+                print("    ->", errs_zidx)
+                all_ok = False
+
+            # 21. Gate-D catches dropped seed303 & overclaimed PROVEN, allows honest 3-seed 9-rung NOT_PROVEN
+            def _make_v63_summary(seeds_list: List[int], status_str: str, fit16k: float = 100.0) -> Dict[str, Any]:
+                rungs_dict = {}
+                for nm in GATE_D_REQUIRED_RUNGS:
+                    nh = max(0, nm - 64)
+                    val = fit16k if nm == 16384 else (200.0 if nm == 4096 else 50.0)
+                    rungs_dict[f"N{nm}_H{nh}"] = {
+                        "n_max": nm, "n_hid": nh, "precision": "FP64",
+                        "fitness": {"mean": val, "median": val, "min": val, "max": val, "per_seed": [val] * len(seeds_list)},
+                        "experience_to_criterion": {
+                            "exp_to_crit_25": {"mean": 12.0, "median": 12.0, "min": 10.0, "max": 14.0, "per_seed": [10.0, 12.0, 14.0][: len(seeds_list)]},
+                            "exp_to_crit_50": {"mean": None, "median": None, "min": None, "max": None, "per_seed": [None] * len(seeds_list)},
+                            "early_vs_late_1hop_acc_gain": {"mean": 0.05, "median": 0.05, "min": 0.0, "max": 0.1, "per_seed": [0.0, 0.05, 0.1][: len(seeds_list)]},
+                        },
+                    }
+                return {
+                    "version": "StreamLM v63",
+                    "seeds_evaluated": seeds_list,
+                    "scaling_precision": "FP64",
+                    "central_conjecture_status": status_str,
+                    "isotask_K25_scaling_armC": rungs_dict,
+                    "zero_retrain_scaling_armC": rungs_dict,
+                }
+
+            ok_d_drop, errs_d_drop, _ = check_founder_complete_scaling_receipt(_make_v63_summary([101, 202], "NOT_PROVEN"))
+            ok_d_over, errs_d_over, _ = check_founder_complete_scaling_receipt(_make_v63_summary([101, 202, 303], "PROVEN", fit16k=100.0))
+            ok_d_honest, errs_d_honest, _ = check_founder_complete_scaling_receipt(_make_v63_summary([101, 202, 303], "NOT_PROVEN", fit16k=100.0))
+            gd_ok = (not ok_d_drop) and (not ok_d_over) and ok_d_honest
+            print(f"[Self-Test streamlm_v63_gate_d_founder_complete_and_honesty] PASS={gd_ok} (drop_denied={not ok_d_drop}, overclaim_denied={not ok_d_over}, honest_ok={ok_d_honest})")
+            if not gd_ok:
+                print("    ->", errs_d_drop, errs_d_over, errs_d_honest)
+                all_ok = False
+
+        print(f"[Self-Test Overall] {'ALL 21/21 REGRESSION CHECKS PASSED' if all_ok else 'FAILED'}")
         return 0 if all_ok else 1
 
     return 0

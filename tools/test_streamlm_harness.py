@@ -31,6 +31,9 @@ from tools.streamlm_harness import (  # noqa: E402
     duplicate_dna_jitter,
     init_decrutched_dna,
     record_and_verify_perf_receipt,
+    run_common_static_gates,
+    verify_absorbing_death_and_solvency,
+    verify_diagnostic_randomization_invariance,
     verify_ecological_bridge_viability,
     verify_existing_perf_receipt,
 )
@@ -246,9 +249,146 @@ def test_savanna_bridge_viability_catches_v24_s3_trap() -> None:
     )
     assert rep_23["ok"], f"v23 Stage-3 healthy bridge should pass Check 5b: {rep_23}"
     print(
-        f"  [5/5] Empirical Check 5b Savanna Bridge Gate (caught starvation trap, "
+        f"  [5/8] Empirical Check 5b Savanna Bridge Gate (caught starvation trap, "
         f"passed v24 S3 +{rep_24['best_surplus_over_stone']:.1f} & v23 S3 +{rep_23['best_surplus_over_stone']:.1f}): OK"
     )
+
+
+def test_gate_a_diagnostic_randomization_invariance() -> None:
+    dt = np.dtype([
+        ("fitness", np.float32),
+        ("cum_net_energy", np.float32),
+        ("repro_count", np.int32),
+        ("ticks_alive", np.int32),
+        ("known_1hop_ok", np.int32),
+        ("known_1hop_dom_sum", np.float32),
+        ("prose_silent_ticks", np.int32),
+        ("unknown_silent", np.int32),
+        ("rho_vocal", np.float32),
+    ])
+    recs = np.zeros((4, 2), dtype=dt)
+    recs["fitness"] = np.array([[10.0, 12.0], [5.0, 7.0], [30.0, 28.0], [-90.0, -92.0]], dtype=np.float32)
+    recs["known_1hop_dom_sum"] = np.array([[0.2, 0.3], [0.8, 0.9], [0.5, 0.4], [0.0, 0.0]], dtype=np.float32)
+    recs["rho_vocal"] = np.array([[0.1, 0.1], [0.9, 0.9], [0.5, 0.5], [0.0, 0.0]], dtype=np.float32)
+
+    def clean_selector(r: np.ndarray) -> dict:
+        fit = r["fitness"].mean(axis=1)
+        return {"fitness": fit, "ranking": np.argsort(-fit), "graduate": bool(fit.max() >= 25.0)}
+
+    def leaky_selector(r: np.ndarray) -> dict:
+        fit = r["fitness"].mean(axis=1) + 20.0 * r["known_1hop_dom_sum"].mean(axis=1)
+        return {"fitness": fit, "ranking": np.argsort(-fit), "graduate": bool(fit.max() >= 25.0)}
+
+    rep = verify_diagnostic_randomization_invariance(clean_selector, recs)
+    assert rep["ok"] and rep["diagnostic_fields_mutated_per_trial"] >= 5
+
+    caught = False
+    try:
+        verify_diagnostic_randomization_invariance(leaky_selector, recs)
+    except AssertionError:
+        caught = True
+    assert caught, "Gate-A metamorphic helper failed to catch diagnostic-leaking selector!"
+    print("  [6/8] Gate-A verify_diagnostic_randomization_invariance (caught leaky, passed clean): OK")
+
+
+def test_gate_b_absorbing_death_and_solvency() -> None:
+    def healthy_eval(spec: dict) -> dict:
+        return dict(spec)
+
+    zero_s = {"ticks_alive": 1563, "energy_final": 0.0, "total_food_gain": 0.0, "repro_count": 0, "weight_l1_delta": 0.0, "total_toxin_loss": 0.0, "cum_net_energy": -100.0, "fitness": -100.0 + 0.005 * 1563}
+    late_s = dict(zero_s)
+    tox_s = {"ticks_alive": 420, "energy_final": 0.0, "total_food_gain": 0.0, "repro_count": 0, "weight_l1_delta": 1.2, "total_toxin_loss": 75.0, "cum_net_energy": -100.0, "fitness": -100.0 + 0.005 * 420}
+    pos_s = {"ticks_alive": 2200, "energy_final": 101.0, "total_food_gain": 150.0, "repro_count": 0, "weight_l1_delta": 12.0, "total_toxin_loss": 0.0, "cum_net_energy": 1.0, "fitness": 1.0 + 0.005 * 2200}
+    neg_s = {"ticks_alive": 2200, "energy_final": 90.0, "total_food_gain": 400.0, "repro_count": 0, "weight_l1_delta": 50.0, "total_toxin_loss": 20.0, "cum_net_energy": -10.0, "fitness": -10.0 + 0.005 * 2200}
+
+    rep = verify_absorbing_death_and_solvency(healthy_eval, zero_s, late_s, tox_s, pos_s, neg_s)
+    assert rep["ok"]
+
+    # Immortal silent brain must fail
+    immortal_zero = dict(zero_s, ticks_alive=2200, fitness=-100.0 + 0.005 * 2200)
+    caught_immortal = False
+    try:
+        verify_absorbing_death_and_solvency(healthy_eval, immortal_zero, immortal_zero, tox_s, pos_s, neg_s)
+    except AssertionError:
+        caught_immortal = True
+    assert caught_immortal, "Gate-B failed to catch immortal silent brain!"
+
+    # Post-death zombie food harvesting must fail
+    zombie_late = dict(late_s, total_food_gain=36.0)
+    caught_zombie = False
+    try:
+        verify_absorbing_death_and_solvency(healthy_eval, zero_s, zombie_late, tox_s, pos_s, neg_s)
+    except AssertionError:
+        caught_zombie = True
+    assert caught_zombie, "Gate-B failed to catch post-death zombie intake!"
+
+    # Energy-loser inversion (e.g. H/(1+0.06A)) must fail
+    inverted_neg = dict(neg_s, fitness=80.0)
+    caught_inv = False
+    try:
+        verify_absorbing_death_and_solvency(healthy_eval, zero_s, late_s, tox_s, pos_s, inverted_neg)
+    except AssertionError:
+        caught_inv = True
+    assert caught_inv, "Gate-B failed to catch energy-loser fitness inversion!"
+    print("  [7/8] Gate-B verify_absorbing_death_and_solvency (caught immortal/zombie/inversion, passed clean): OK")
+
+
+def test_check0c_v63_zero_index_morphogenesis() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        v63_dir = Path(tmp) / "streamlm_v63"
+        for sub in ("core", "engine", "experiments"):
+            (v63_dir / sub).mkdir(parents=True)
+        (v63_dir / "core" / "symbolic_ecology_v63.hpp").write_text("// continuous\n", encoding="utf-8")
+        (v63_dir / "engine" / "streamlm_v63_gpu.cu").write_text(
+            "static constexpr int SLM63_GPU_THREADS = 128;\n"
+            "struct GpuDnaViewV63 { const float *dev_p; };\n"
+            "extern __shared__ float sm[];\n"
+            "void k1() { for (int t = 0; t < T; ++t) { if (!s_keep_alive) break; } }\n"
+            "void k2() { for (int t = 0; t < T; ++t) { if (!s_keep_alive) break; } }\n",
+            encoding="utf-8",
+        )
+        (v63_dir / "experiments" / "evolve_streamlm_v63.py").write_text("x = 1\n", encoding="utf-8")
+        (v63_dir / "experiments" / "meta_warmup_v63.py").write_text(
+            "def metabolic_meta_bptt_loss():\n    return 0\n"
+            "def eval_cpp_multistage_val():\n    return 0\n",
+            encoding="utf-8",
+        )
+        # Bad v63 header with port-ID N_BND inside birth_weight_q MUST fail Check 0c
+        (v63_dir / "core" / "streamlm_v63.hpp").write_text(
+            "struct D {\n"
+            "  bool is_sensory_recipient(int i, uint64_t uid_i) const {\n"
+            "    if (i < SLM63_N_BND) return false;\n"
+            "    return slm63_hash_normal(uid_i, 0x5E45ULL) > dev_p[0];\n"
+            "  }\n"
+            "  int8_t birth_weight_q(int i, int j, uint64_t uid_i, uint64_t uid_j, bool sr) const {\n"
+            "    return (dev_p[1] + dev_p[2] + dev_p[3]) > 0 ? 1 : 0;\n"
+            "  }\n"
+            "};\n",
+            encoding="utf-8",
+        )
+        caught_bad = False
+        try:
+            run_common_static_gates(v63_dir, version_num=63)
+        except AssertionError:
+            caught_bad = True
+        assert caught_bad, "Check 0c v63+ failed to catch port-index N_BND/int i/int j!"
+
+        # Clean zero-index exchangeable v63 header MUST pass Check 0c
+        (v63_dir / "core" / "streamlm_v63.hpp").write_text(
+            "struct D {\n"
+            "  bool is_sensory_recipient(uint64_t uid_i) const {\n"
+            "    return slm63_hash_normal(uid_i, 0x5E45ULL) > slm63_clamp(dev_p[0], Real(-3), Real(3));\n"
+            "  }\n"
+            "  int8_t birth_weight_q(uint64_t uid_i, uint64_t uid_j, bool i_broad) const {\n"
+            "    if (i_broad) return slm63_quant_int8(slm63_softplus(dev_p[1]) * dev_p[2]);\n"
+            "    return slm63_quant_int8(dev_p[3]);\n"
+            "  }\n"
+            "};\n",
+            encoding="utf-8",
+        )
+        out = run_common_static_gates(v63_dir, version_num=63)
+        assert out["gpu_threads"] == 128 and out["gpu_kernels"] == 2
+    print("  [8/8] Check 0c v63+ zero-index morphogenesis (caught N_BND/int i/j, passed exchangeable): OK")
 
 
 def main() -> None:
@@ -259,7 +399,10 @@ def main() -> None:
     test_async_prefetch_exact_determinism()
     test_perf_receipt_thresholds_and_sha_invalidation()
     test_savanna_bridge_viability_catches_v24_s3_trap()
-    print("[streamlm_harness] ALL 5/5 UNIT & PARITY TESTS PASSED!")
+    test_gate_a_diagnostic_randomization_invariance()
+    test_gate_b_absorbing_death_and_solvency()
+    test_check0c_v63_zero_index_morphogenesis()
+    print("[streamlm_harness] ALL 8/8 UNIT & PARITY TESTS PASSED!")
 
 
 if __name__ == "__main__":

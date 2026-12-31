@@ -20,12 +20,15 @@ from .cmaes import (
     summarize_rollout_res,
 )
 from .gates import (
+    DIAGNOSTIC_IDENTIFIERS,
     GpuPowerSampler,
     PERF_THRESHOLDS,
     compute_version_code_sha256,
     query_gpu_power_watts,
     record_and_verify_perf_receipt,
     run_common_static_gates,
+    verify_absorbing_death_and_solvency,
+    verify_diagnostic_randomization_invariance,
     verify_ecological_bridge_viability,
     verify_existing_perf_receipt,
 )
@@ -38,6 +41,7 @@ from .prefetch import AsyncBatchPrefetcher
 
 __all__ = [
     "AsyncBatchPrefetcher",
+    "DIAGNOSTIC_IDENTIFIERS",
     "GpuPowerSampler",
     "PERF_THRESHOLDS",
     "SepCMAES",
@@ -53,6 +57,8 @@ __all__ = [
     "record_and_verify_perf_receipt",
     "run_common_static_gates",
     "summarize_rollout_res",
+    "verify_absorbing_death_and_solvency",
+    "verify_diagnostic_randomization_invariance",
     "verify_ecological_bridge_viability",
     "verify_existing_perf_receipt",
 ]
