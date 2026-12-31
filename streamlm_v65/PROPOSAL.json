@@ -1,0 +1,27 @@
+{
+  "version": "StreamLM v65",
+  "branch": "research/v65-physical-bush-depletion-quiet-birth-s0",
+  "track": "Physical Finite-Fruit-Bush Resource Depletion & Quiet-Birth Grounding on Juvenile Stage 0 (0 functional diff on core/streamlm_v65.hpp vs v64: 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse, branches = 69 <= 77 [-8 vs v16], floats = 35 <= 66 [-31 vs v16], 0x m_rehear, 0x can_speak, 0x is_sensory_pre, 0x i < N_BND; Adult Stages 1..5 & STAGE_LEGACY_V16 untouched). Removes the 5th (clamp=1.5-era) ecological interlock on juvenile Stage 0 via (1) physical depletable 8-bush fruit stock (bush_rem[8] = 72.0 cal/bush on stage==0), (2) mild juvenile unripe sourness (E_toxin = 1.5 on stage==0 ONLY), (3) quiet-birth self-hearing air (100 quiet ticks + 8 single-shot contact-echo calls at 6.0 cal on stage==0 ONLY), and (4) standard linear power-conserving actuator bus settlement du_hit = du * (a_hit / a_sum) (preserving positive Gen-0 exploration return while starving FullProseScreamer and 1MuscleBlindRepeater and keeping 8WireUniformBlob non-reproducing on Stage 0 and extinct on Stage 1), under 100% contractual absorbing-death fitness (Gate-A/B/C/D compliant, 0 rho_vocal, 0 debt immortality) across ALL 3 founder seeds {101, 202, 303} x 9 FP64 scale rungs (N=64..16,384).",
+  "anchor_baseline": "v16",
+  "parent_baseline": "v64",
+  "single_intervention_surface": "ecology_world_pressure",
+  "anchor_baseline_n_evol_rungs": [256],
+  "n_evol_rungs": [512, 1024],
+  "blind_extrapolation_rungs": [2048, 4096, 8192, 16384],
+  "change_category": "natural_ecology_pressure",
+  "removed_or_generalized": "Removed the 5th (clamp=1.5-era) juvenile Stage 0 ecological interlock with 0 functional diff on core/streamlm_v65.hpp (branches=69, floats=35, 2,332 B): replaced lethal juvenile E_toxin=9.5 on Stage 0 with physical finite-fruit-bush resource depletion (bush_rem[8]=72.0 cal/bush), mild unripe sourness (E_toxin=1.5), quiet-birth self-hearing window (100 quiet ticks + 8 shuffled single-shot contact-echo calls at 6.0 cal), and standard linear power-conserving actuator bus settlement du_hit = du * (a_hit / a_sum) so FullProseScreamer and 1-muscle blind repeaters starve, 8-wire uniform blobs cannot reproduce (and go extinct on Stage 1), while clean Gen-0 exploration and cortical 2-byte word learning thrive; Adult Stages 1..5 remain 100% untouched.",
+  "core_branch_delta": -8,
+  "core_float_delta": -31,
+  "scale_rungs": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "falsification_criteria": "Must pass Bitter-Lesson Gate-1 (0 functional diff on core/streamlm_v65.hpp vs v64: branches = 69 <= 77, floats = 35 <= 66, 583 floats = 2,332 B @ H=16 u_dim=4, 1 byte/synapse), Gate-2 (PROPOSAL.json with single_intervention_surface='ecology_world_pressure'), Gate-3 (compare ALL 3 unfiltered founder seeds {101, 202, 303} against locked clean anchor StreamLM v16 N=4,096 +644.51 / N=16,384 +409.95 and v53/v61/v64 without promoting sub-anchor or NOT_PROVEN claims to focus.md), Gate-4A (incl. rule 1l/1m) & Gate-4B (live stressed RTX 5080 PERF_RECEIPT.json), Semantic Gates A..D (Gate-A pure metabolic selection, Gate-B absorbing death, Gate-C declared ecology_world_pressure, Gate-D founder-complete 3-seed 9-rung matched-FP64 scaling & Experience-to-Criterion audit), all Gate-0 checks (34/34 incl. Check 6c_S0 7-tier Stage 0 thermodynamic ladder & Check 9 STE parity with bush_rem and linear du_hit), and 10/10 sm_120 CUDA parity fixtures (0 nvcc warnings, 0 B spills on both kernels)."
+}
